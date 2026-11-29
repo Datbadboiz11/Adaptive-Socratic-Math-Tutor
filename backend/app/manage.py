@@ -7,6 +7,7 @@ from pathlib import Path
 from psycopg.types.json import Jsonb
 from app.db import connect
 from app.contracts import ContentBank
+from app import knowledge
 
 BASE = Path(__file__).resolve().parents[1]
 CONTENT = BASE.parent / 'content' / 'linear_equations.v1.json'
@@ -43,7 +44,49 @@ def seed(connection, path=CONTENT):
     inserted = sum(seed_problem(connection, bank.topic_id, problem.source_group,
                                 problem.to_public().model_dump(mode='json'), problem.model_dump(mode='json'))
                    for problem in bank.problems)
-    return {'inserted': inserted, 'total_in_bank': len(bank.problems), 'human_review': 'unchanged'}
+    bkt_inserted = seed_bkt_parameters(connection)
+    return {'inserted': inserted, 'total_in_bank': len(bank.problems),
+            'bkt_parameter_rows_inserted': bkt_inserted, 'human_review': 'unchanged'}
+
+
+def seed_bkt_parameters(connection, path=None):
+    """Register the bootstrap row once and reject edits to an already-used version."""
+    parameter_path = path or (BASE.parent / 'content' / 'bkt.bootstrap.v1.json')
+    data = json.loads(parameter_path.read_text(encoding='utf-8'))
+    params = knowledge._validated_parameter_row(data)
+    source_description = data.get('source') or 'Source description not supplied.'
+    limitations = data.get('limitations', '')
+    metadata = {
+        'source_skill_id': data.get('skill_id'),
+        'formula_reference': data.get('formula_reference'),
+        'rationale': data.get('rationale'),
+    }
+    inserted = connection.execute(
+        '''INSERT INTO bkt_parameter_versions
+           (parameter_version,skill_id,prior,learn,guess,slip,forget,source_type,
+            source_description,limitations,metadata)
+           VALUES (%s,'__default__',%s,%s,%s,%s,%s,'bootstrap',%s,%s,%s)
+           ON CONFLICT (parameter_version,skill_id) DO NOTHING''',
+        (params['parameter_version'], params['prior'], params['learn'], params['guess'],
+         params['slip'], params['forget'], source_description, limitations, Jsonb(metadata)),
+    ).rowcount
+    saved = connection.execute(
+        '''SELECT prior,learn,guess,slip,forget,source_type,source_description,limitations,metadata
+           FROM bkt_parameter_versions WHERE parameter_version=%s AND skill_id='__default__' ''',
+        (params['parameter_version'],),
+    ).fetchone()
+    expected = {
+        'prior': params['prior'], 'learn': params['learn'], 'guess': params['guess'],
+        'slip': params['slip'], 'forget': params['forget'], 'source_type': 'bootstrap',
+        'source_description': source_description, 'limitations': limitations,
+        'metadata': metadata,
+    }
+    if not saved or any(saved[key] != value for key, value in expected.items()):
+        raise ValueError(
+            f"BKT parameters are immutable for {params['parameter_version']}/__default__; "
+            "create a new parameter_version instead"
+        )
+    return inserted
 
 
 def seed_problem(connection, topic_id, source_group, public, private):

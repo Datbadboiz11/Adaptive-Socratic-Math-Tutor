@@ -1,16 +1,16 @@
 {
-  "checked_at": "2026-10-01T18:37:43.216816+00:00",
+  "checked_at": "2026-11-29T17:09:00.709987+00:00",
   "environment": "local FastAPI TestClient, PostgreSQL 17, isolated schema, LLM disabled",
   "versions": {
     "content": "0.1.0",
-    "validator": "linear-rational-1.0.0",
+    "validator": "symbolic-bounded-2.2.0",
     "bkt": "g2-bootstrap-1.0.0"
   },
   "source_sha256": {
-    "frontend/app/workspace.tsx": "debcee682c2390194170bd893e4ccde34c44039be2cdd406c8c685e64a2eea11",
-    "frontend/app/workspace.css": "4c5f041348a28f37945c9fbaa9383d0708a226badfed98f97bb654c2c8e01b1a",
-    "backend/app/tutor_service.py": "e1e4bacc6ca17f82d134bd19e68018576d889f985a2dd1dfcb2d6560032c568a",
-    "backend/app/math_validator.py": "71a05f8620a17667418cd899e71e296d38d1633993c7881cd2bcb792cc5d9a1c",
+    "frontend/app/workspace.tsx": "0673d81ba5ca9c931bbc62065c3db9fdc8bcf5c2d046727355e67100bc1833bf",
+    "frontend/app/workspace.css": "18f20f00a205a546712f55660fc12761a4286a9b806abbfbf9e10cb1dfb04c9e",
+    "backend/app/tutor_service.py": "9f87ad07d1546047914490966370c6c6f5fc97482f089776154049ee3ecd182a",
+    "backend/app/math_validator.py": "9b8c66c3827e38ff797b91e80397ddc25d817054ef7d8a6c9ba8042f5a73d249",
     "content/linear_equations.v1.json": "800c9512cd967e1a7137da10e070e63da185485e18edc1483abf4c18fbe1effd",
     "content/bkt.bootstrap.v1.json": "384153fc8b516633ab21b066dd071f8f5f0db047fbe5133bab2a5b661c144b7b"
   },

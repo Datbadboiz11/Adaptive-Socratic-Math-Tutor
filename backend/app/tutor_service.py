@@ -7,7 +7,7 @@ from psycopg.types.json import Jsonb
 from app.db import connect
 from app.manage import digest
 from app.member2_runtime import ASSESSMENT_MODE, approved_demo_problem, demo_topic_ids
-from app import knowledge, tutor, teaching_runtime
+from app import knowledge, progress, tutor, teaching_runtime
 
 
 def context(c, row):
@@ -51,27 +51,32 @@ def context(c, row):
 
 def persist_evidence(c, row, op, turn_id, a, allowed):
     if not allowed['eligible']: return None
+    params=progress.parameters_for(c,op['target_skill_id'])
+    version=params['parameter_version']
     # Serialize mastery across DIFFERENT sessions for one student/skill as well.
     c.execute('''INSERT INTO knowledge_states(student_id,skill_id,mastery,evidence_count,parameter_version)
         VALUES (%s,%s,%s,0,%s) ON CONFLICT DO NOTHING''',
-        (row['student_id'],op['target_skill_id'],knowledge.PARAMETERS['prior'],knowledge.VERSION))
+        (row['student_id'],op['target_skill_id'],params['prior'],version))
     before=c.execute('SELECT * FROM knowledge_states WHERE student_id=%s AND skill_id=%s FOR UPDATE',
                      (row['student_id'],op['target_skill_id'])).fetchone()
-    if before['parameter_version']!=knowledge.VERSION: raise ValueError('Parameter version migration required')
+    if before['parameter_version']!=version: raise ValueError('Parameter version migration required')
     correct=a['assessment_status']=='verified_correct'
-    values=knowledge.update(before['mastery'],correct)
+    values=knowledge.update(before['mastery'],correct,params)
     oid=uuid4(); count=before['evidence_count']+1
     c.execute('''INSERT INTO observations(observation_id,student_id,opportunity_id,skill_id,turn_id,correct,
         prediction_before,mastery_before,mastery_after,parameter_version,protocol_version)
         VALUES (%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,'g2-v1')''',
         (oid,row['student_id'],op['opportunity_id'],op['target_skill_id'],turn_id,correct,
-         values['prediction_before'],values['mastery_before'],values['mastery_after'],knowledge.VERSION))
+         values['prediction_before'],values['mastery_before'],values['mastery_after'],version))
     c.execute('INSERT INTO mastery_history(observation_id,state_before,state_after) VALUES (%s,%s,%s)',
-        (oid,Jsonb({'mastery':before['mastery'],'evidence_count':before['evidence_count'],'parameter_version':knowledge.VERSION}),
-         Jsonb({'mastery':values['mastery_after'],'evidence_count':count,'parameter_version':knowledge.VERSION})))
-    c.execute('UPDATE knowledge_states SET mastery=%s,evidence_count=%s WHERE student_id=%s AND skill_id=%s',
-              (values['mastery_after'],count,row['student_id'],op['target_skill_id']))
-    return {'observation_id':str(oid),**values,'evidence_count':count,'parameter_version':knowledge.VERSION}
+        (oid,Jsonb({'mastery':before['mastery'],'evidence_count':before['evidence_count'],'parameter_version':version}),
+         Jsonb({'mastery':values['mastery_after'],'evidence_count':count,'parameter_version':version})))
+    synced=progress.sync_knowledge_progress(
+        c,row['student_id'],op['target_skill_id'],correct=correct,params=params,
+        observation_id=oid,mastery_before=values['mastery_before'],mastery_after=values['mastery_after'],
+        parameter_version=version)
+    return {'observation_id':str(oid),**values,'evidence_count':synced['evidence_count'],
+            'parameter_version':version}
 
 
 def process(session_id, body, student):
@@ -148,6 +153,9 @@ def process(session_id, body, student):
         evidence=persist_evidence(c,row,op,turn_id,a,allowed)
         # Outcome records the FIRST correct completion, not a later supported retry.
         outcome=('assisted_correct' if op['assistance_received'] or op['assistance_level'] else 'independent_correct') if a['assessment_status']=='verified_correct' else None
+        if outcome=='assisted_correct' and op.get('outcome') is None:
+            progress.sync_knowledge_progress(c,row['student_id'],op['target_skill_id'],
+                                             correct=True,assisted=True)
         # Delivery and the assistance flag commit atomically with the result. Retrieval alone is not delivery.
         if response.get('content_refs'):
             chunk=prepared['selected_chunk']

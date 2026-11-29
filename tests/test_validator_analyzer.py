@@ -92,6 +92,28 @@ def test_every_catalog_misconception_has_a_family():
     assert "sign_error" in CARELESS_FAMILIES
 
 
+@pytest.mark.parametrize("task, steps, candidate, family", [
+    ({"concept_id": "N01", "expression": "-18-(-7)", "primary_skill_id": "SK-N01-SIGNED-ADD"},
+     ["-25"], "M_INT_01", "integer_sign_error"),
+    ({"concept_id": "N07", "expression": "3/4÷2/5", "primary_skill_id": "SK-N07-PRIMARY"},
+     ["3/10"], "M_FRAC_02", "fraction_operation_error"),
+    ({"concept_id": "A09", "expression": "(x+8)/(x+2)", "primary_skill_id": "SK-A09-PRIMARY"},
+     ["4"], "M_RAT_02", "rational_simplification_error"),
+    ({"concept_id": "F01", "equations": ["y=2*x+1", "x=-3"], "primary_skill_id": "SK-F01-VALUE"},
+     ["y-1=2*x; x=-3", "y=7; x=-3"], "M_FUNC_01", "function_substitution_error"),
+    ({"concept_id": "E08", "equations": ["x+y=5", "x-y=1"], "primary_skill_id": "SK-E08-PRIMARY"},
+     ["2*x=6; y=5-x", "x=-3; y=2"], "M_SYS_02", "sign_error"),
+])
+def test_new_concept_diagnoses_map_into_agent_families(task, steps, candidate, family):
+    analyzer = ValidatorAnalyzer(lambda _problem_id: task, validate=math_validator.validate)
+    current = SimpleNamespace(problem_id="NEW-CONCEPT", target_skill_id=task["primary_skill_id"])
+    result = analyzer(SimpleNamespace(current=current), steps)
+    assert result.assessment_status == "verified_incorrect"
+    assert result.misconception_candidate == candidate
+    assert result.error_family == family
+    assert result.diagnosis_status == "suspected"
+
+
 def test_every_demo_problem_is_gradable_by_the_validator():
     """Agent có thể giao bất kỳ bài mẫu nào, nên đề và đáp án của mọi bài phải nằm trong phạm vi
     validator (chỉ biến x, y): nộp đáp án đúng phải được chấm là đúng, không phải "unverified"."""

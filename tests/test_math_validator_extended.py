@@ -137,6 +137,26 @@ class ExtendedMathValidatorTests(unittest.TestCase):
         self.assertEqual(result['assessment_status'], 'unverified')
         self.assertEqual(result['reason_code'], 'unsupported_scope')
 
+    def test_unicode_arithmetic_operators_are_normalized_for_bounded_parser(self):
+        cases = [
+            ({'concept_id': 'N01', 'expression': '−8 − (−3)'}, ['−5']),
+            ({'concept_id': 'N07', 'expression': '2/3 × 3/5'}, ['2/5']),
+            ({'concept_id': 'N07', 'expression': '3/4 ÷ 2/5'}, ['15/8']),
+        ]
+        for problem, steps in cases:
+            with self.subTest(problem=problem):
+                self.assertEqual(assessment(problem, steps)['assessment_status'], 'verified_correct')
+
+    def test_inequalities_remain_out_of_scope(self):
+        for problem in (
+            {'concept_id': 'F04', 'equation': 'x<3'},
+            {'concept_id': 'F07', 'equation': 'x>2'},
+        ):
+            with self.subTest(problem=problem):
+                result = assessment(problem, ['x=4'])
+                self.assertEqual(result['assessment_status'], 'unverified')
+                self.assertEqual(result['reason_code'], 'unsupported_scope')
+
     def test_malicious_text_is_never_executed(self):
         result = assessment({'equation': 'x=1', 'primary_skill_id': 'E01'},
                             ['__import__(\"os\").system(\"calc\")'])

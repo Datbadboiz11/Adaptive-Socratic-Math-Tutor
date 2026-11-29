@@ -59,3 +59,39 @@ Các file chỉ được coi là đạt khi script tương ứng đã chạy th�
 - Docker Desktop ban đầu chưa chạy, nên lượt DB test đầu không kết nối được. Đã bật Docker và giữ nguyên volume.
 - Giới hạn worker 1 giây khiến lượt browser đầu trả `cannot_verify`, không tạo observation. Đã nâng thời hạn tổng khởi động + xác minh lên 3 giây, vẫn hủy process nếu quá hạn; chưa cam kết SLA 1 giây.
 - Khi chạy suite cùng lúc build Docker, một lượt worker hợp lệ vẫn không hoàn tất trong 3 giây. Giữ [JUnit của lượt đó](evidence/tests-during-build.xml) để đối chiếu, đã che token demo tạm. Vì vậy lần nghiệm thu cuối chạy sau build; bài chưa xác minh không bị coi là sai hoặc cập nhật BKT.
+
+
+## TASK 3 — Xác minh Docker, PostgreSQL + pgvector và DB acceptance
+
+Ngày chạy: 2026-11-29. Các lệnh chạy trên Windows PowerShell với Python `.venv-1` (Python 3.12). File `.env` đã tồn tại; chỉ đọc biến kết nối trong tiến trình, không ghi secret ra log. `docker compose config --quiet` hợp lệ. Lần chạy thường, `docker info` bị Windows từ chối quyền trên Docker named pipe; chạy lại trong ngữ cảnh có quyền truy cập Docker thành công (Docker Desktop 29.8.2, Linux engine). Không gặp pipe không tồn tại hoặc lỗi `C:\Users\DELL\.docker\config.json: Access is denied`, nên không cần thêm hướng dẫn troubleshooting cho hai lỗi đó vào README. Kiểm tra migration trước bootstrap không phát hiện checksum cũ của file `003_progress.sql` rỗng; không reset volume.
+
+| Lệnh / kiểm tra | Kết quả thực tế |
+|---|---|
+| Kiểm tra `.env` và `docker compose config --quiet` | PASS; `.env` có sẵn, cấu hình Compose hợp lệ, không ghi secret vào báo cáo. |
+| `docker info` | PASS khi chạy với quyền Docker; Docker Desktop 29.8.2, Linux engine. Lần chạy thường gặp `permission denied` trên Docker named pipe. |
+| Kiểm tra migration ledger và checksum `003_progress.sql` | Không có migration cũ với checksum file rỗng; giữ nguyên volume, không chạy `down -v`. |
+| `docker compose up -d --wait db` | PASS; PostgreSQL 17 + pgvector healthy. |
+| `$env:PYTHONPATH = "backend"; .venv-1\Scripts\python.exe -m app.manage bootstrap` | PASS; áp dụng 6 migration; seed 6/6; BKT parameter rows 1; Member 2 seed 78. |
+| `.venv-1\Scripts\python.exe scripts/dev/test_phase3_local.py` | PASS: 1,443 passed, 5 skipped, 0 failed (415.48 giây). |
+| `.venv-1\Scripts\python.exe -m pytest tests/test_kb_db.py tests/test_progress.py -v` | PASS: 46 passed (15.09 giây). |
+| `.venv-1\Scripts\python.exe scripts/checks/check_phase5_api.py` | PASS: 7 API/DB acceptance cases. |
+| `docker compose up --build -d --wait` | PASS; backend, frontend và PostgreSQL đều healthy; init hoàn tất. Build có cảnh báo npm audit về 1 dependency critical. |
+| `docker build --build-arg INSTALL_RAG=true -f backend/Dockerfile -t mo-tutor-stage3:local .` | PASS; image tạo thành công, ID `sha256:acf2eab62bd8583e3bfbb56cfedbcea81c46425fb88eaa32e63683b31b820a91` (754,996,381 bytes). |
+| `GET /health/live` tại `http://127.0.0.1:8000` | PASS: HTTP 200, `status=ok`. |
+| `GET /health/ready` tại `http://127.0.0.1:8000` | PASS: HTTP 200, `status=ready`, database connected. |
+| `GET /api/v1/topics` trên container | PASS: HTTP 200, 14 chủ đề sau khi xác thực Bearer token demo. Không token trả HTTP 401 theo yêu cầu xác thực. Token thử nghiệm được xóa ngay sau kiểm tra. |
+
+SHA-256 của source và evidence:
+
+| Tệp / artifact | SHA-256 |
+|---|---|
+| `compose.yaml` | `5083842e72ea0ccd28ba35d20d24503e8ce7a0e30456997a0fb1bf76ba7c2f14` |
+| `backend/Dockerfile` | `51d8875eb58396a9f1f85c7edc98ee172a2079c9e607570670df5b7ce9281e32` |
+| `backend/app/manage.py` | `819fa8f6eb957609eac621c0dc5dbb531fac34b9467f031c78c3388c641670d9` |
+| `backend/app/knowledge.py` | `0207d67dcbfbb405c459c55e09f5fa78e76fc572704ccbb949fb909d30e97821` |
+| `backend/app/progress.py` | `40b55f27bf7214704de2a15dc91a5c9a755ed3ac949cbe29185a5def86a31acf` |
+| `backend/app/tutor_service.py` | `9f87ad07d1546047914490966370c6c6f5fc97482f089776154049ee3ecd182a` |
+| `backend/migrations/003_progress.sql` | `2f21a817a43d66a9de0e3dced136827024c128b9652926937fc5518e0486fad4` |
+| `docs/implementation/mvp/phase3/evidence/tests.xml` | `cc681619e0fc71542e56f888cec4bd6187c865697f18d5c2b9f98d00d31d81d5` |
+| `docs/implementation/mvp/phase5/api-checks.json` | `544894ed6153da9c895489cbee1740b8018b389317e7bb54a16061c3d696c799` |
+| Người kiểm tra / chữ ký | |
