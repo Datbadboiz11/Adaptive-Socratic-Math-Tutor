@@ -62,6 +62,22 @@ ERROR_FAMILY = {
     "M_DOMAIN_02": "accepted_excluded_root",
     "M_QUAD_01": "missing_quadratic_root",
     "M_QUAD_02": "quadratic_root_sign",
+    "M_RAT_01": "lost_domain_restriction",
+    "M_RAT_02": "rational_additive_cancellation",
+    "M_SYS_01": "dropped_system_constraint",
+    "M_SYS_02": "system_coordinate_sign",
+    "M_INT_01": "subtracting_negative_sign",
+    "M_INT_02": "negative_integer_sum_sign",
+    "M_FRAC_01": "fraction_multiply_rule",
+    "M_FRAC_02": "fraction_divide_reciprocal",
+    "M_FUNC_01": "function_input_sign",
+    "M_FUNC_02": "function_coefficient_dropped",
+    "M_GROUP_01": "grouping_factorization_error",
+    "M_GROUP_02": "grouping_factor_sign_error",
+    "M_MODEL_01": "model_operation_reversal",
+    "M_MODEL_02": "model_multiplication_as_addition",
+    "M_SUB_01": "substitution_sign_error",
+    "M_SUB_02": "substitution_power_error",
 }
 
 
@@ -319,7 +335,9 @@ def evaluate(document: dict[str, Any], cases: list[dict[str, Any]], dataset_sha2
     case_results: list[dict[str, Any]] = []
     # Keep a small bounded worker pool: each case still runs in its own
     # sandboxed math_worker process with an independent 2.75-second timeout.
-    with ThreadPoolExecutor(max_workers=min(4, max(1, len(cases)))) as pool:
+    # Keep worker load serial: each isolated interpreter has a strict 2.75s
+    # ceiling, and parallel SymPy imports can cause false timeout abstentions.
+    with ThreadPoolExecutor(max_workers=1) as pool:
         raw_results = list(pool.map(
             lambda case: validate_bounded(case["problem"], case["steps"], timeout=2.75),
             cases,

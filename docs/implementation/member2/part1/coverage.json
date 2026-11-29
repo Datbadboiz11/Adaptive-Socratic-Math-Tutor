@@ -3801,7 +3801,7 @@
       "note": "Đối chiếu phạm vi để chuyển phiên bản sau; chưa đổi ID, seed, lịch sử hoặc tham số BKT đang chạy."
     }
   ],
-  "current_validator_version": "symbolic-bounded-2.2.0",
+  "current_validator_version": "symbolic-bounded-2.3.0",
   "recorded_validator_version_matches": false,
   "pack_inventory": {
     "Pilot canonical": {

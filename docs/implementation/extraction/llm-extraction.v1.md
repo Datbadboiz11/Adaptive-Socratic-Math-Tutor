@@ -1,6 +1,6 @@
 # LLM extraction cho Analyzer, bản v1
 
-**Trạng thái:** bản nháp của Member 3, code và test xong. Hợp đồng chờ Member 1 review (PRD §8: Member 1 review hợp đồng extraction). **Chưa chạy với model thật**; mọi test dùng LLM giả.
+**Trạng thái:** bản nháp của Member 3, code và test xong. **Member 1 đã review và chốt 5 điểm hợp đồng tại §9 (30/11/2026).** **Chưa chạy với model thật**; mọi test dùng LLM giả.
 **Liên quan:** plan §8.2, PRD FR-04, FR-05; grammar nhập bài [`g2-v1`](../mvp/phase1/INPUT_GRAMMAR.md); [Agent LLM](../agent/llm-agent.v1.md) (dùng chung client và cách đo chi phí).
 
 ## 1. Vai trò
@@ -137,6 +137,16 @@ Kết quả hiện có: chỉ luật 19/19 khớp; LLM giả 32/32 khớp, `sile
 3. Dòng chép đề có bị loại khỏi đánh số như hiện tại không? Cách nhận dòng chép đề: trùng nguyên một phương trình trong đề.
 4. Mở rộng grammar cho các concept khác ra sao? Hiện extraction chỉ áp cho E02.
 5. Hai bổ sung so với đặc tả `g2-v1`: chấp nhận `X` hoa, và coi mũi tên hay dấu `;` là ngắt giữa hai bước. Đặc tả hiện ghi "V1 chưa nhận dấu mũi tên"; nếu Member 1 không đồng ý thì chỉ cần bỏ phần này.
+
+### Kết quả chốt của Member 1 cho §9 (30/11/2026)
+
+1. **Đầu ra `normalized` theo `g2-v1`:** Đồng ý Validator nhận danh sách chuỗi `normalized` theo `g2-v1` thông qua `ExtractionResult.graded_lines()` (`list[str]`), để parser của validator tự dựng cây biểu thức.
+2. **Thứ tự chạy extraction:** Đồng ý chạy extraction trước ở bước `analyze` (luật tất định xử lý bài sạch trước, chỉ gọi LLM khi có chữ lẫn công thức và vẫn áp chốt chặn trung thực `FIDELITY_REASONS`).
+3. **Dòng chép đề (`restated_problem`):** Đồng ý giữ dòng trùng phương trình đề với `role = "restated_problem"`, `index = None` và loại khỏi `graded_lines()` để khớp `offset = 1` ở `ValidatorAnalyzer`.
+4. **Mở rộng grammar:** Đồng ý giữ `g2-v1` cho `E01`/`E02` ở v1; khi mở rộng sang các concept `A`, `N`, `F`, `E08` hoặc `E04/E06`, sẽ mở `g2-v2` có test đối xứng với parser của validator.
+5. **Chấp nhận `X` hoa và ngắt đoạn bằng mũi tên / `;`:**
+   - Đồng ý chuẩn hóa `X` hoa thành `x` thường (`WORD` nhiều ký tự vẫn giữ nguyên không bị ảnh hưởng).
+   - Đồng ý coi mũi tên (`→`, `=>`, `->`) và `;` là dấu ngắt giữa hai đoạn trong `StepExtractor._segments`, với điều kiện các đoạn sau tách được đưa thành **từng phần tử riêng trong `steps[]`** qua `graded_lines()` (lưu ý không truyền nguyên chuỗi một dòng còn dính `;` hoặc mũi tên vào parser đơn tuyến tính của `math_validator`, vì `math_validator` coi một dòng có mũi tên là `ambiguous_input` còn chuỗi có `;` bị `split_rows` hiểu như hệ phương trình).
 
 **Member 2:**
 1. UI nhập bài theo từng dòng (`steps`) hay gõ tự do (`message`)? Extraction nhận được cả hai.

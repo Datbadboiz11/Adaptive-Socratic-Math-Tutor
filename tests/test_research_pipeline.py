@@ -10,7 +10,7 @@ from pathlib import Path
 from unittest.mock import patch
 
 from research.bkt.benchmark import benchmark, evaluate, read_split
-from research.bkt.metrics import metrics
+from research.bkt.metrics import metrics, student_cluster_bootstrap_ci
 from research.bkt.model import fit, likelihood_gradient, pack, step
 from research.data.preprocess_assistments_2017 import COLUMNS, DEFAULT_CONFIG, preprocess, pseudonym, split_students
 
@@ -122,6 +122,35 @@ class MetricsTests(unittest.TestCase):
         for y, p in (([], []), ([0], []), ([2], [.2]), ([0], [float("nan")]), ([0], [1.1])):
             with self.assertRaises(ValueError):
                 metrics(y, p)
+
+    def test_student_cluster_bootstrap_is_reproducible_and_reports_missing_auc(self):
+        rows = [
+            {"student_id": "s1", "correct": 1, "a": .8, "b": .7},
+            {"student_id": "s1", "correct": 0, "a": .3, "b": .4},
+            {"student_id": "s2", "correct": 1, "a": .7, "b": .6},
+            {"student_id": "s3", "correct": 0, "a": .2, "b": .3},
+        ]
+        first = student_cluster_bootstrap_ci(rows, ["a", "b"], replicates=40, seed=17)
+        second = student_cluster_bootstrap_ci(rows, ["a", "b"], replicates=40, seed=17)
+        self.assertEqual(first, second)
+        self.assertEqual(first["resampling_unit"], "student_id")
+        self.assertEqual(first["students"], 3)
+        self.assertEqual(first["models"]["a"]["log_loss"]["valid_replicates"], 40)
+        self.assertLessEqual(first["models"]["a"]["log_loss"]["lower"],
+                             first["models"]["a"]["log_loss"]["upper"])
+        self.assertNotIn("s1", json.dumps(first))
+
+        one_class_rows = [{"student_id": "s1", "correct": 1, "a": .8},
+                          {"student_id": "s2", "correct": 1, "a": .7}]
+        one_class = student_cluster_bootstrap_ci(one_class_rows, ["a"], replicates=10)
+        self.assertIsNone(one_class["models"]["a"]["auc"]["lower"])
+        self.assertEqual(one_class["models"]["a"]["auc"]["valid_replicates"], 0)
+
+    def test_student_cluster_bootstrap_abstains_with_one_cluster(self):
+        rows = [{"student_id": "only", "correct": 1, "a": .8}]
+        result = student_cluster_bootstrap_ci(rows, ["a"], replicates=5)
+        self.assertEqual(result["status"], "insufficient_clusters")
+        self.assertIsNone(result["models"]["a"]["brier"]["lower"])
 
 
 class BKTTests(unittest.TestCase):
@@ -263,6 +292,8 @@ class OptimizerTests(unittest.TestCase):
             self.assertTrue(report_path.is_file())
             self.assertTrue(report_path.with_suffix(".md").is_file())
             self.assertIn("Calibration: expected vs observed", result["markdown_report"])
+            self.assertIn("bootstrap_ci", result)
+            self.assertEqual(result["bootstrap_ci"]["dev"]["status"], "insufficient_clusters")
 
             # The sealed split is opened only after an explicit opt-in.
             with (processed / "test.csv").open("w", encoding="utf-8", newline="") as stream:

@@ -9,7 +9,9 @@ import re
 import sympy as sp
 
 CONCEPT_IDS = frozenset(
-    [f'A0{i}' for i in range(1, 9)] + [f'E0{i}' for i in range(1, 7)]
+    [f'A0{i}' for i in range(1, 10)]
+    + [f'E0{i}' for i in range(1, 7)] + ['E08']
+    + ['N01', 'N07', 'F01']
 )
 
 
@@ -29,7 +31,7 @@ def _canonical_trace(text):
     text = str(text).lower()
     for source, replacement in (
         ('Ã¢Ë†â€™', '-'), ('âˆ’', '-'), ('−', '-'),
-        ('Ã—', '*'), ('×', '*'), ('·', '*'),
+        ('Ã—', '*'), ('×', '*'), ('·', '*'), ('Ã·', '÷'), ('÷', '÷'),
     ):
         text = text.replace(source, replacement)
     text = re.sub(r'(?<=[0-9xy)])\*(?=[xy(])', '', text)
@@ -653,6 +655,237 @@ def _negated_quadratic_roots(context):
     )
 
 
+def _integer_subtracts_negative(source_text, before, after):
+    match = re.fullmatch(r'\(?([+-]?\d+)\)?-\(([+-]?\d+)\)', _canonical_trace(source_text))
+    if not match:
+        return False
+    left, right = (sp.Integer(value) for value in match.groups())
+    if right >= 0:
+        return False
+    incorrect = left - abs(right)
+    return _sympy_equal(after, incorrect) and not _sympy_equal(before, after)
+
+
+def _negative_integer_sum_as_difference(source_text, before, after):
+    match = re.fullmatch(
+        r'\(?([+-]?\d+)\)?\+\(?([+-]?\d+)\)?',
+        _canonical_trace(source_text),
+    )
+    if not match:
+        return False
+    left, right = (sp.Integer(value) for value in match.groups())
+    if left >= 0 or right >= 0:
+        return False
+    # A common sign misconception subtracts magnitudes and keeps the first sign.
+    incorrect = -abs(left) + abs(right)
+    return _sympy_equal(after, incorrect) and not _sympy_equal(before, after)
+
+
+def _fraction_calculation(source_text):
+    source = _canonical_trace(source_text)
+    match = re.fullmatch(
+        r'\(?([+-]?\d+)/([+-]?\d+)\)?([*÷])\(?([+-]?\d+)/([+-]?\d+)\)?',
+        source,
+    )
+    if match:
+        a, b, operator, c, d = match.groups()
+    else:
+        # The canonical trace removes an explicit * between parenthesized
+        # factors; accept that exact adjacency while rejecting + or - between
+        # fractions (where a sign could otherwise look like part of a number).
+        match = re.fullmatch(
+            r'\(([+-]?\d+)/([+-]?\d+)\)\(([+-]?\d+)/([+-]?\d+)\)', source,
+        )
+        if not match:
+            return None
+        a, b, c, d = match.groups()
+        operator = '*'
+    a, b, c, d = (sp.Integer(value) for value in (a, b, c, d))
+    if b == 0 or d == 0:
+        return None
+    return a, b, operator, c, d
+
+
+def _fraction_multiply_adds_parts(source_text, before, after):
+    parts = _fraction_calculation(source_text)
+    if parts is None:
+        return False
+    a, b, operator, c, d = parts
+    if operator != '*':
+        return False
+    incorrect = sp.Rational(a + c, b + d) if b + d != 0 else None
+    return (incorrect is not None and _sympy_equal(after, incorrect)
+            and not _sympy_equal(before, after))
+
+
+def _fraction_division_without_reciprocal(source_text, before, after):
+    parts = _fraction_calculation(source_text)
+    if parts is None:
+        return False
+    a, b, operator, c, d = parts
+    if operator != '÷' or c == 0:
+        return False
+    incorrect = sp.Rational(a * c, b * d)
+    return _sympy_equal(after, incorrect) and not _sympy_equal(before, after)
+
+
+def _system_point(state):
+    """Return the unique (x, y) solution represented by a bounded system state."""
+    from .math_validator import state_signature
+
+    if not isinstance(state, dict) or state.get('kind') != 'equations' or 'y' not in state.get('variables', ()):
+        return None
+    try:
+        signature = state_signature(state)
+        rows = signature[2] if signature[0] == 'two_variable_system' else ()
+    except Exception:
+        return None
+    if (len(rows) != 2 or rows[0][0] != 1 or rows[0][1] != 0
+            or rows[1][0] != 0 or rows[1][1] != 1):
+        return None
+    return -rows[0][2], -rows[1][2]
+
+
+def _system_function_input(state):
+    """Extract y=f(x), x=a from an already parsed two-variable system."""
+    if not isinstance(state, dict) or state.get('kind') != 'equations' or 'y' not in state.get('variables', ()):
+        return None
+    x, y = sp.Symbol('x', real=True), sp.Symbol('y', real=True)
+    input_value = None
+    function = None
+    for equation in state.get('equations', ()):
+        expr = sp.together(equation['expr']).as_numer_denom()[0]
+        if y not in expr.free_symbols and x in expr.free_symbols:
+            try:
+                poly = sp.Poly(expr, x)
+            except Exception:
+                continue
+            if poly.degree() == 1 and poly.coeff_monomial(x) != 0:
+                candidate = sp.cancel(-poly.coeff_monomial(1) / poly.coeff_monomial(x))
+                if input_value is not None and not _sympy_equal(input_value, candidate):
+                    return None
+                input_value = candidate
+        elif y in expr.free_symbols and x in expr.free_symbols:
+            try:
+                poly_y = sp.Poly(expr, y)
+                if poly_y.degree() != 1:
+                    continue
+                candidate = sp.cancel(-poly_y.coeff_monomial(1) / poly_y.coeff_monomial(y))
+                if candidate.free_symbols.issubset({x}) and sp.Poly(candidate, x).degree() <= 2:
+                    function = candidate
+            except Exception:
+                continue
+    if input_value is None or function is None:
+        return None
+    return x, input_value, function
+
+
+def _function_wrong_input_sign(context):
+    data = _system_function_input(context.before_state)
+    point = _system_point(context.after_state)
+    if data is None or point is None:
+        return False
+    x, input_value, function = data
+    if input_value == 0 or point[0] != input_value:
+        return False
+    wrong_value = sp.simplify(function.subs(x, -input_value))
+    right_value = sp.simplify(function.subs(x, input_value))
+    return (not _sympy_equal(wrong_value, right_value)
+            and _sympy_equal(point[1], wrong_value))
+
+
+def _function_coefficient_dropped(context):
+    data = _system_function_input(context.before_state)
+    point = _system_point(context.after_state)
+    if data is None or point is None:
+        return False
+    x, input_value, function = data
+    try:
+        polynomial = sp.Poly(function, x)
+    except Exception:
+        return False
+    if polynomial.degree() != 1 or point[0] != input_value:
+        return False
+    coefficient = polynomial.coeff_monomial(x)
+    constant = polynomial.coeff_monomial(1)
+    if coefficient in (0, 1):
+        return False
+    # The learner substitutes x but drops its multiplier in m*x+b.
+    incorrect = sp.simplify(input_value + constant)
+    correct = sp.simplify(function.subs(x, input_value))
+    return not _sympy_equal(incorrect, correct) and _sympy_equal(point[1], incorrect)
+
+
+def _rational_domain_dropped(context):
+    from .math_validator import state_signature
+
+    try:
+        before_sig = state_signature(context.before_state)
+        after_sig = state_signature(context.after_state)
+    except Exception:
+        return False
+    if before_sig[0] != 'expression' or after_sig[0] != 'expression':
+        return False
+    before_domain, before_expr = before_sig[1], before_sig[2]
+    after_domain, after_expr = after_sig[1], after_sig[2]
+    return (before_domain[0] == after_domain[0] == 'cofinite_domain'
+            and bool(before_domain[1] - after_domain[1])
+            and _sympy_equal(before_expr, after_expr))
+
+
+def _rational_addends_cancelled(context):
+    from .math_validator import state_signature
+
+    try:
+        before_sig = state_signature(context.before_state)
+        after_sig = state_signature(context.after_state)
+    except Exception:
+        return False
+    if before_sig[0] != 'expression' or after_sig[0] != 'expression':
+        return False
+    source = before_sig[2]
+    symbols = tuple(source.free_symbols)
+    if len(symbols) != 1:
+        return False
+    variable = symbols[0]
+    numerator, denominator = sp.together(source).as_numer_denom()
+    try:
+        numerator_poly, denominator_poly = sp.Poly(numerator, variable), sp.Poly(denominator, variable)
+    except Exception:
+        return False
+    if numerator_poly.degree() != 1 or denominator_poly.degree() != 1:
+        return False
+    leading_n = numerator_poly.coeff_monomial(variable)
+    leading_d = denominator_poly.coeff_monomial(variable)
+    constant_n, constant_d = numerator_poly.coeff_monomial(1), denominator_poly.coeff_monomial(1)
+    if leading_n == 0 or constant_n == 0 or constant_d == 0 or not _sympy_equal(leading_n, leading_d):
+        return False
+    incorrect = sp.cancel(constant_n / constant_d)
+    return _sympy_equal(after_sig[2], incorrect) and not _sympy_equal(before_sig[2], after_sig[2])
+
+
+def _system_constraint_dropped(context):
+    before_point = _system_point(context.before_state)
+    after_point = _system_point(context.after_state)
+    if before_point is None or after_point is not None:
+        return False
+    before_state, after_state = context.before_state, context.after_state
+    return (len(before_state.get('equations', ())) >= 2
+            and len(after_state.get('equations', ())) < len(before_state.get('equations', ())))
+
+
+def _system_coordinate_sign_flipped(context):
+    before_point = _system_point(context.before_state)
+    after_point = _system_point(context.after_state)
+    if before_point is None or after_point is None:
+        return False
+    flips = [index for index, (before, after) in enumerate(zip(before_point, after_point))
+             if before != 0 and _sympy_equal(after, -before)]
+    unchanged = [index for index, (before, after) in enumerate(zip(before_point, after_point))
+                 if _sympy_equal(before, after)]
+    return len(flips) == 1 and len(unchanged) == 1 and flips[0] != unchanged[0]
+
+
 def _trace_detector(concept_id, aliases=(), examples=(), rule=None, side_rule=None):
     aliases = frozenset(str(alias).lower() for alias in aliases)
     examples = frozenset(
@@ -808,6 +1041,14 @@ MISCONCEPTION_CATALOG = {
                        examples=(('x^2-x-6', '(x-3)(x-2)'),),
                        rule=lambda context: _wrong_grouping(context, sign_error=True)),
     ),
+    'A09': (
+        _misconception('A09', 'M_RAT_01', 'Rút gọn phân thức nhưng làm mất điều kiện mẫu khác không.',
+                       aliases=('rational_domain_dropped', 'cancelled_denominator_condition'),
+                       examples=(('(x^2-4)/(x-2)', 'x+2'),), rule=_rational_domain_dropped),
+        _misconception('A09', 'M_RAT_02', 'Khử các số hạng cộng qua tử và mẫu như thể chúng là thừa số.',
+                       aliases=('cancelled_addends', 'rational_additive_cancellation'),
+                       examples=(('(x+6)/(x+2)', '3'),), rule=_rational_addends_cancelled),
+    ),
     'E01': (
         _misconception('E01', 'M_EQ_01', 'Chỉ thực hiện phép toán ngược ở một vế phương trình.',
                        aliases=('one_sided_inverse', 'ERR-LIN-001', 'ERR-LIN-005'),
@@ -877,6 +1118,38 @@ MISCONCEPTION_CATALOG = {
                        examples=(('x^2-5x+6=0', 'x=-2 or x=-3'),),
                        rule=_negated_quadratic_roots),
     ),
+    'E08': (
+        _misconception('E08', 'M_SYS_01', 'Bỏ một phương trình nên hệ không còn đủ ràng buộc để xác định nghiệm duy nhất.',
+                       aliases=('system_constraint_dropped', 'one_equation_omitted'),
+                       examples=(('x+y=5; x-y=1', 'x+y=5'),), rule=_system_constraint_dropped),
+        _misconception('E08', 'M_SYS_02', 'Đổi sai dấu của một tọa độ khi thế nghiệm vào hệ hai ẩn.',
+                       aliases=('system_coordinate_sign', 'system_substitution_sign'),
+                       examples=(('x=3; y=2', 'x=-3; y=2'),), rule=_system_coordinate_sign_flipped),
+    ),
+    'N01': (
+        _misconception('N01', 'M_INT_01', 'Coi phép trừ một số âm là phép trừ số dương cùng độ lớn.',
+                       aliases=('subtract_negative_as_positive', 'integer_subtraction_sign'),
+                       examples=(('-18-(-7)', '-25'),), side_rule=_integer_subtracts_negative),
+        _misconception('N01', 'M_INT_02', 'Cộng hai số âm bằng cách lấy hiệu độ lớn và giữ dấu số hạng đầu.',
+                       aliases=('negative_sum_as_difference', 'integer_addition_sign'),
+                       examples=(('(-15)+(-8)', '-7'),), side_rule=_negative_integer_sum_as_difference),
+    ),
+    'N07': (
+        _misconception('N07', 'M_FRAC_01', 'Nhân phân số bằng cách cộng tử số và cộng mẫu số.',
+                       aliases=('fraction_multiply_add_parts', 'fraction_multiplication_rule'),
+                       examples=(('2/3*4/5', '3/4'),), side_rule=_fraction_multiply_adds_parts),
+        _misconception('N07', 'M_FRAC_02', 'Chia phân số mà không nhân với phân số nghịch đảo.',
+                       aliases=('fraction_division_no_reciprocal', 'fraction_division_rule'),
+                       examples=(('3/4÷2/5', '3/10'),), side_rule=_fraction_division_without_reciprocal),
+    ),
+    'F01': (
+        _misconception('F01', 'M_FUNC_01', 'Thay giá trị âm của biến bằng giá trị đối khi tính giá trị hàm số.',
+                       aliases=('function_input_sign', 'negative_function_input'),
+                       examples=(('y=x+2; x=-3', 'y=5; x=-3'),), rule=_function_wrong_input_sign),
+        _misconception('F01', 'M_FUNC_02', 'Bỏ hệ số của biến khi tính giá trị hàm số.',
+                       aliases=('function_coefficient_dropped', 'function_slope_ignored'),
+                       examples=(('y=3*x+2; x=-4', 'y=-2; x=-4'),), rule=_function_coefficient_dropped),
+    ),
 }
 
 
@@ -889,13 +1162,13 @@ def resolve_concept_id(problem):
     for field in ('primary_skill_id', 'target_skill_id', 'skill_id'):
         value = problem.get(field)
         if isinstance(value, str):
-            match = re.search(r'\b(A0[1-8]|E0[1-6])\b', value.upper())
+            match = re.search(r'\b([NAEF]\d{2})\b', value.upper())
             if match and match.group(1) in CONCEPT_IDS:
                 return match.group(1)
     for field in ('problem_id', 'task_id'):
         value = problem.get(field)
         if isinstance(value, str):
-            match = re.search(r'\b(A0[1-8]|E0[1-6])\b', value.upper())
+            match = re.search(r'\b([NAEF]\d{2})\b', value.upper())
             if match and match.group(1) in CONCEPT_IDS:
                 return match.group(1)
     if str(problem.get('primary_skill_id', '')).upper() == 'SK-LIN-SOLVE':

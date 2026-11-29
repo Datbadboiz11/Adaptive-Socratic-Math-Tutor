@@ -7,10 +7,15 @@ import json
 import platform
 from collections import Counter, defaultdict, deque
 from pathlib import Path
+from statistics import fmean, median
 
-from research.bkt.metrics import metrics
+from research.bkt.metrics import metrics, student_cluster_bootstrap_ci
 from research.bkt.model import fit, sequences, step
 from research.data.preprocess_assistments_2017 import ROOT, digest_file, load_config
+
+BOOTSTRAP_REPLICATES = 1000
+BOOTSTRAP_SEED = 20261130
+PREDICTION_NAMES = ["bkt_per_skill", "bkt_pooled", "majority_rate", "skill_rate", "history_rate"]
 
 
 def read_split(path: Path) -> list[dict]:
@@ -75,7 +80,77 @@ def evaluate(rows: list[dict], models: dict, pooled: dict, skill_rates: dict, gl
     return result, output
 
 
-def _markdown_report(dev_results: dict, test_results: dict | None) -> str:
+def _boundary_analysis(train_groups: dict, models: dict, fit_config: dict) -> dict:
+    """Describe whether boundary fits coincide with limited or short sequences."""
+    fitted = []
+    for skill, rows in sorted(train_groups.items()):
+        model = models[skill]
+        if model.get("source") != "skill_train_mle":
+            continue
+        per_student = defaultdict(list)
+        for row in rows:
+            per_student[row["student_id"]].append(row["correct"])
+        lengths = [len(values) for values in per_student.values()]
+        boundary = list(model.get("boundary_parameters", []))
+        observations = sum(lengths)
+        row = {
+            "skill_id": skill,
+            "boundary_parameters": boundary,
+            "boundary_fit": bool(boundary),
+            "observations": observations,
+            "sequences": len(lengths),
+            "positive": sum(values for seq in per_student.values() for values in seq),
+            "negative": observations - sum(values for seq in per_student.values() for values in seq),
+            "median_sequence_length": median(lengths),
+            "mean_sequence_length": fmean(lengths),
+            "short_sequences_le_2": sum(length <= 2 for length in lengths),
+            "short_sequence_fraction": sum(length <= 2 for length in lengths) / len(lengths),
+            "near_min_observations": observations < 2 * fit_config["min_observations"],
+            "near_min_sequences": len(lengths) < 2 * fit_config["min_sequences"],
+            "median_sequence_le_2": median(lengths) <= 2,
+        }
+        fitted.append(row)
+
+    boundary = [row for row in fitted if row["boundary_fit"]]
+    stable = [row for row in fitted if not row["boundary_fit"]]
+
+    def summarize(rows):
+        if not rows:
+            return {"skills": 0}
+        return {
+            "skills": len(rows),
+            "median_observations": median(row["observations"] for row in rows),
+            "median_sequences": median(row["sequences"] for row in rows),
+            "median_sequence_length": median(row["median_sequence_length"] for row in rows),
+            "mean_short_sequence_fraction": fmean(row["short_sequence_fraction"] for row in rows),
+            "near_min_observations_skills": sum(row["near_min_observations"] for row in rows),
+            "near_min_sequences_skills": sum(row["near_min_sequences"] for row in rows),
+            "median_sequence_le_2_skills": sum(row["median_sequence_le_2"] for row in rows),
+        }
+
+    return {
+        "fit_skill_count": len(fitted),
+        "boundary_skill_count": len(boundary),
+        "boundary_parameter_count": sum(len(row["boundary_parameters"]) for row in boundary),
+        "fit_support_thresholds": {
+            "minimum_observations": fit_config["min_observations"],
+            "minimum_sequences": fit_config["min_sequences"],
+            "near_minimum_definition": "below twice the corresponding fit threshold",
+            "short_sequence_definition": "student-skill sequence length <= 2 observations",
+        },
+        "boundary_fit_support": summarize(boundary),
+        "nonboundary_fit_support": summarize(stable),
+        "boundary_skills": boundary,
+        "interpretation": (
+            "All listed skills passed the optimizer's hard support thresholds. Near-minimum and "
+            "sequence-length summaries are descriptive diagnostics, not causal explanations of a boundary fit."
+        ),
+    }
+
+
+def _markdown_report(dev_results: dict, test_results: dict | None,
+                     bootstrap_results: dict | None = None,
+                     boundary_analysis: dict | None = None) -> str:
     labels = (
         ("bkt_pooled", "Pooled BKT"),
         ("bkt_per_skill", "Per-skill BKT"),
@@ -115,6 +190,37 @@ def _markdown_report(dev_results: dict, test_results: dict | None) -> str:
                 lines.append(
                     f"| {split} | {label} | {interval} | {bucket['n']} | "
                     f"{display(bucket['mean_prediction'])} | {display(bucket['observed_rate'])} |"
+                )
+    if bootstrap_results:
+        lines.extend(["", "### Cluster-bootstrap 95% confidence intervals", "",
+                      "Resampling unit: student_id, with replacement; paired resamples across models.", "",
+                      "| Split | Model | Metric | 95% CI | Valid replicates |",
+                      "|---|---|---|---:|---:|"])
+        for split, ci in bootstrap_results.items():
+            for key, label in labels:
+                for metric_name in ("log_loss", "auc", "brier"):
+                    interval = ci["models"][key][metric_name]
+                    lines.append(
+                        f"| {split} | {label} | {metric_name} | "
+                        f"[{display(interval['lower'])}, {display(interval['upper'])}] | "
+                        f"{interval['valid_replicates']} / {ci['replicates']} |"
+                    )
+    if boundary_analysis:
+        boundary = boundary_analysis["boundary_fit_support"]
+        stable = boundary_analysis["nonboundary_fit_support"]
+        lines.extend(["", "### Per-skill boundary-fit diagnostics", "",
+                      f"{boundary_analysis['boundary_skill_count']} / {boundary_analysis['fit_skill_count']} "
+                      "fitted skills touched at least one parameter bound.", "",
+                      "| Fit group | Skills | Median observations | Median sequences | Median sequence length | "
+                      "Near-min observations | Near-min sequences | Median length <= 2 |",
+                      "|---|---:|---:|---:|---:|---:|---:|---:|"])
+        for label, summary in (("Boundary", boundary), ("No boundary", stable)):
+            if summary["skills"]:
+                lines.append(
+                    f"| {label} | {summary['skills']} | {summary['median_observations']} | "
+                    f"{summary['median_sequences']} | {summary['median_sequence_length']:.2f} | "
+                    f"{summary['near_min_observations_skills']} | {summary['near_min_sequences_skills']} | "
+                    f"{summary['median_sequence_le_2_skills']} |"
                 )
     return "\n".join(lines) + "\n"
 
@@ -189,6 +295,12 @@ def benchmark(processed: Path, output: Path, *, evaluate_test: bool = False) -> 
         print(f"Skill {i}/{len(groups)}: {models[skill]['source']}", flush=True)
 
     results, predictions = evaluate(dev, models, pooled, rates, global_rate)
+    bootstrap_results = {
+        "dev": student_cluster_bootstrap_ci(
+            predictions, PREDICTION_NAMES, replicates=BOOTSTRAP_REPLICATES, seed=BOOTSTRAP_SEED
+        )
+    }
+    boundary_analysis = _boundary_analysis(groups, models, fit_config)
     with (artifact_dir / "dev_predictions.csv").open("w", encoding="utf-8", newline="") as stream:
         writer = csv.DictWriter(stream, fieldnames=list(predictions[0]))
         writer.writeheader()
@@ -196,6 +308,9 @@ def benchmark(processed: Path, output: Path, *, evaluate_test: bool = False) -> 
     test_results, test_predictions = None, None
     if test is not None:
         test_results, test_predictions = evaluate(test, models, pooled, rates, global_rate)
+        bootstrap_results["test"] = student_cluster_bootstrap_ci(
+            test_predictions, PREDICTION_NAMES, replicates=BOOTSTRAP_REPLICATES, seed=BOOTSTRAP_SEED
+        )
         with (artifact_dir / "test_predictions.csv").open("w", encoding="utf-8", newline="") as stream:
             writer = csv.DictWriter(stream, fieldnames=list(test_predictions[0]))
             writer.writeheader()
@@ -219,6 +334,8 @@ def benchmark(processed: Path, output: Path, *, evaluate_test: bool = False) -> 
               "model_sources": source_counts,
               "dev_parameter_sources": dict(Counter(r["parameter_source"] for r in predictions)),
               "boundary_skill_fits": sum(bool(m.get("boundary_parameters")) for m in models.values()),
+              "boundary_analysis": boundary_analysis,
+              "bootstrap_ci": bootstrap_results,
               "pooled_diagnostics": {k: v for k, v in pooled.items() if k != "parameters"},
               "results": results, "test_results": test_results,
               "pybkt_parity": "NOT RUN: optional dependency unavailable",
@@ -226,10 +343,11 @@ def benchmark(processed: Path, output: Path, *, evaluate_test: bool = False) -> 
                     "Test is not opened unless --evaluate-test is explicitly supplied.",
                     "Bounds and support thresholds are predeclared engineering choices, not universal BKT standards.",
                     "Moving average uses up to five preceding observed outcomes for each evaluation student; cold start uses train prevalence.",
+                    "Confidence intervals resample evaluation students with replacement; AUC replicates without both classes are excluded for AUC only.",
                     "Learning during excluded help/scaffold is not modeled; later observations may follow instruction.",
                     "MLE may reach a local optimum; no claim that latent mastery is identifiable or calibrated.",
                     "Research parameters are NOT installed into the product or mapped to Vietnamese skills."]}
-    markdown = _markdown_report(results, test_results)
+    markdown = _markdown_report(results, test_results, bootstrap_results, boundary_analysis)
     report["markdown_report"] = markdown
     report_path.parent.mkdir(parents=True, exist_ok=True)
     report_path.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")

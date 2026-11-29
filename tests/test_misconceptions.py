@@ -11,7 +11,7 @@ from app.misconceptions import CONCEPT_IDS, MISCONCEPTION_CATALOG, TraceContext
 
 
 class MisconceptionCatalogTests(unittest.TestCase):
-    def test_catalog_covers_all_fourteen_concepts_with_callable_detectors(self):
+    def test_catalog_covers_all_supported_concepts_with_callable_detectors(self):
         self.assertEqual(set(MISCONCEPTION_CATALOG), CONCEPT_IDS)
         identifiers = []
         for concept_id, entries in MISCONCEPTION_CATALOG.items():
@@ -96,6 +96,64 @@ class MisconceptionCatalogTests(unittest.TestCase):
                 self.assertEqual(assessment['assessment_status'], 'verified_incorrect')
                 self.assertEqual(assessment['misconception_candidate'], expected_id)
                 self.assertEqual(assessment['diagnosis_status'], 'suspected')
+
+    def test_new_concept_rules_generalize_across_unicode_and_near_misses(self):
+        cases = [
+            ({'concept_id': 'N01', 'expression': '−23 − (−8)'}, ['−31'], 'M_INT_01', ['−15']),
+            ({'concept_id': 'N01', 'expression': '(−17)+(−9)'}, ['−8'], 'M_INT_02', ['−26']),
+            ({'concept_id': 'N07', 'expression': '3/7 × 2/5'}, ['5/12'], 'M_FRAC_01', ['6/35']),
+            ({'concept_id': 'N07', 'expression': '5/8 ÷ 3/4'}, ['15/32'], 'M_FRAC_02', ['5/6']),
+            ({'concept_id': 'A09', 'expression': '(x^2−9)/(x−3)'}, ['x+3'], 'M_RAT_01',
+             ['x+3; x != 3']),
+            ({'concept_id': 'A09', 'expression': '(x+10)/(x+4)'}, ['5/2'], 'M_RAT_02',
+             ['1+6/(x+4)']),
+            ({'concept_id': 'F01', 'equations': ['y=2*x+3', 'x=−5']},
+             ['y−3=2*x; x=−5', 'y=13; x=−5'], 'M_FUNC_01', ['y=−7; x=−5']),
+            ({'concept_id': 'F01', 'equations': ['y=4*x−1', 'x=3']},
+             ['y+1=4*x; x=3', 'y=2; x=3'], 'M_FUNC_02', ['y=11; x=3']),
+            ({'concept_id': 'E08', 'equations': ['2*x+y=8', 'x−y=1']},
+             ['2*x+y=8'], 'M_SYS_01', ['x=3; y=2']),
+            ({'concept_id': 'E08', 'equations': ['x+y=1', 'x−y=5']},
+             ['2*x=6; y=1−x', 'x=−3; y=−2'], 'M_SYS_02', ['x=3; y=−2']),
+        ]
+        for problem, wrong_steps, expected_id, correct_steps in cases:
+            with self.subTest(concept=problem['concept_id'], expected=expected_id):
+                wrong = validate(problem, wrong_steps)['assessment']
+                self.assertEqual(wrong['assessment_status'], 'verified_incorrect')
+                self.assertEqual(wrong['misconception_candidate'], expected_id)
+                self.assertEqual(wrong['diagnosis_status'], 'suspected')
+                correct = validate(problem, correct_steps)['assessment']
+                self.assertEqual(correct['assessment_status'], 'verified_correct')
+                self.assertIsNone(correct['misconception_candidate'])
+
+    def test_new_concept_step_two_errors_do_not_add_cascading_diagnoses(self):
+        cases = [
+            ({'concept_id': 'N01', 'expression': '-31-(-12)'},
+             ['(-31)-(-12)', '-43'], 'M_INT_01'),
+            ({'concept_id': 'N07', 'expression': '2/3*4/5'},
+             ['(2/3)*(4/5)', '6/8'], 'M_FRAC_01'),
+            ({'concept_id': 'A09', 'expression': '(x^2-4)/(x-2)'},
+             ['((x^2-4)/(x-2))', 'x+2'], 'M_RAT_01'),
+            ({'concept_id': 'F01', 'equations': ['y=x+2', 'x=-3']},
+             ['y-2=x; x=-3', 'y=5; x=-3'], 'M_FUNC_01'),
+            ({'concept_id': 'E08', 'equations': ['x+y=5', 'x-y=1']},
+             ['2*x=6; y=5-x', 'x=-3; y=2'], 'M_SYS_02'),
+        ]
+        for problem, steps, expected_id in cases:
+            with self.subTest(expected=expected_id):
+                assessment = validate(problem, steps)['assessment']
+                self.assertEqual(assessment['assessment_status'], 'verified_incorrect')
+                self.assertEqual(assessment['first_error_step'], 2)
+                self.assertEqual(assessment['misconception_candidate'], expected_id)
+                self.assertEqual(assessment['evidence'], ['step:2:not_equivalent'])
+
+    def test_fraction_detector_does_not_treat_fraction_addition_as_multiplication(self):
+        result = validate(
+            {'concept_id': 'N07', 'expression': '7/10+1/5'}, ['8/15'],
+        )['assessment']
+        self.assertEqual(result['assessment_status'], 'verified_incorrect')
+        self.assertEqual(result['misconception_candidate'], 'unknown')
+        self.assertEqual(result['diagnosis_status'], 'unverified')
 
     def test_negative_distribution_reference_step_is_mathematically_correct(self):
         result = validate(

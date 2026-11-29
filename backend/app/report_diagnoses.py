@@ -60,7 +60,24 @@ def diagnoses(turns, opportunities):
     return result
 
 
-def parameter_source(version, parameters):
+def parameter_source(version, parameters, connection=None, skill_id=None):
+    """Resolve provenance for registered historical parameter versions."""
+    if connection is not None and version:
+        if skill_id:
+            row = connection.execute(
+                """SELECT source_description FROM bkt_parameter_versions
+                   WHERE parameter_version=%s AND skill_id IN (%s,'__default__')
+                   ORDER BY CASE WHEN skill_id=%s THEN 0 ELSE 1 END LIMIT 1""",
+                (version, skill_id, skill_id),
+            ).fetchone()
+        else:
+            row = connection.execute(
+                """SELECT source_description FROM bkt_parameter_versions
+                   WHERE parameter_version=%s ORDER BY skill_id LIMIT 1""",
+                (version,),
+            ).fetchone()
+        if row:
+            return row['source_description']
     if version == parameters['parameter_version']:
         return parameters['source']
     return 'Chưa có nguồn tham số lưu trữ cho phiên bản ' + str(version)

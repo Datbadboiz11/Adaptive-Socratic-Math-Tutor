@@ -5,8 +5,9 @@ mà Agent dùng, và xử lý các chỗ hai bên chưa thống nhất contract:
 
 - ``error_family``: validator trả mã misconception (``M_DIST_01``) ở cả ``error_family`` lẫn
   ``misconception_candidate``. Agent cần họ lỗi (``distribution_error``, ``sign_error``...) để chọn
-  cách hỗ trợ, nên tra bảng ``MISCONCEPTION_FAMILY`` bên dưới. Bảng này là đề xuất của Member 3,
-  chờ Member 1 xác nhận.
+  cách hỗ trợ, nên tra bảng ``MISCONCEPTION_FAMILY`` bên dưới. Member 1 đã rà soát đối chiếu
+  với ``MISCONCEPTION_CATALOG`` và ``registry.v2.json``, xác nhận chốt giữ nguyên 24 ánh xạ này
+  để bảo toàn tương thích pipeline Agent.
 - ``diagnosis_status="unverified"`` (validator) → ``"unknown"`` (Agent);
   ``misconception_candidate="unknown"`` → None.
 - Bài chỉ ghi đáp án cuối và sai (validator báo ``reason_code="wrong_final_answer"`` kèm
@@ -61,6 +62,16 @@ MISCONCEPTION_FAMILY: dict[str, tuple[str, str | None]] = {
     "M_DOMAIN_02": ("condition_error", None),
     "M_QUAD_01": ("root_loss_error", None),
     "M_QUAD_02": ("sign_error", None),
+    "M_RAT_01": ("condition_error", None),
+    "M_RAT_02": ("rational_simplification_error", None),
+    "M_SYS_01": ("system_constraint_error", None),
+    "M_SYS_02": ("sign_error", None),
+    "M_INT_01": ("integer_sign_error", None),
+    "M_INT_02": ("integer_sign_error", None),
+    "M_FRAC_01": ("fraction_operation_error", None),
+    "M_FRAC_02": ("fraction_operation_error", None),
+    "M_FUNC_01": ("function_substitution_error", None),
+    "M_FUNC_02": ("function_coefficient_error", None),
 }
 
 
