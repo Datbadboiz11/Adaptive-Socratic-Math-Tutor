@@ -64,6 +64,22 @@ python scripts/authoring/prepare_member2_pilot.py --edition v2 --output artifact
 
 Thư mục xuất phải mới. Lựa chọn v2 xử lý đúng 13 concept và kiểm trùng trong baseline curriculum cùng lô đang tạo.
 
+## Bản đã duyệt của Member 1 và Member 3
+
+Ngày 30/11/2026, theo xác nhận của lead, hai bộ nháp được ghi nhận là `human_approved`:
+
+- [member1-original.v1](batches/member1-original.v1/manifest.json): 13 concept của Member 1, do Member 3 duyệt. Bảng phân công ghi người duyệt là Member 2; manifest lưu cả hai vai trò và lý do (`reviewer_deviation_note`).
+- [member3-original.v1](batches/member3-original.v1/manifest.json): 14 concept của Member 3, do Member 1 duyệt đúng phân công.
+
+Mỗi bản ghi biên bản duyệt có hash của từng pack. Hai bản này chưa được nạp vào web (`runtime_publication: false`). Tái tạo từ bộ hồ sơ review trong `artifacts/` (thư mục xuất phải mới):
+
+```powershell
+python scripts/authoring/prepare_member1_pilot.py --output artifacts/member1-review-01
+python scripts/authoring/build_member1_release.py --owner "Member 1" --reviewer "Member 3" --reviewer-note "..." --review-dir artifacts/member1-review-01
+python scripts/authoring/prepare_member3_pilot.py --output artifacts/member3-review-04
+python scripts/authoring/build_member1_release.py --owner "Member 3" --review-dir artifacts/member3-review-04
+```
+
 ## Nghiệm thu
 
 ```powershell

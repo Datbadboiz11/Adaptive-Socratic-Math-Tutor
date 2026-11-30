@@ -1,0 +1,278 @@
+{
+  "basis": "independent_review_records",
+  "content_version": "0.2.0-member1-draft",
+  "files_sha256": {
+    "approved-bank.json": "ff02d7ab4faabe2bd8b3a275d1700e550425444f75f19315877487539032b7d8",
+    "registry-snapshot.json": "110da9ced1bd86b21f1886336dfa52c88ffad9ac999fd8cebf28a8539a7c1eb5"
+  },
+  "owner": "Member 1",
+  "packs": {
+    "A03": {
+      "approved_pack_sha256": "49e0ad52d91e18c4539b6213d44b9e52045fdb44dff21363bfd0faaa9a8f332f",
+      "review": {
+        "checklist": {
+          "curriculum_scope": "pass",
+          "disclosure": "pass",
+          "mathematics": "pass",
+          "pedagogy_language": "pass",
+          "source_rights": "pass"
+        },
+        "comments": "Member 3 (lead) đã duyệt 13 concept của Member 1 trên bản hiện hành (sau các lượt sửa đến PR #17). Nhóm giao Member 3 duyệt thay cho Member 2 theo bảng phân công. Ghi nhận theo xác nhận của lead ngày 30/11/2026.",
+        "decision": "approved",
+        "pack_sha256": "516c2c881c632035bf96870241b0373d535ff45dfc2f908b58fdcfc54facf959",
+        "protocol_version": "authoring-1.0.0",
+        "review_id": "M1-ORIG01-REVIEW-20261130",
+        "reviewed_at": "2026-11-30T14:14:55+07:00",
+        "reviewer": "Member 3"
+      },
+      "review_material_sha256": "87a3585214aa0f23d98c2935e07047a08323f4a864c10f44021ccb961e107b94"
+    },
+    "A06": {
+      "approved_pack_sha256": "2bb4dfd588c7334da8fad18b8bc5c3e25b1a894698550a84b66af4b886b84f91",
+      "review": {
+        "checklist": {
+          "curriculum_scope": "pass",
+          "disclosure": "pass",
+          "mathematics": "pass",
+          "pedagogy_language": "pass",
+          "source_rights": "pass"
+        },
+        "comments": "Member 3 (lead) đã duyệt 13 concept của Member 1 trên bản hiện hành (sau các lượt sửa đến PR #17). Nhóm giao Member 3 duyệt thay cho Member 2 theo bảng phân công. Ghi nhận theo xác nhận của lead ngày 30/11/2026.",
+        "decision": "approved",
+        "pack_sha256": "210f8951e20479926a9cc5b108a027e100088b562bd9d5f66295a2a981794689",
+        "protocol_version": "authoring-1.0.0",
+        "review_id": "M1-ORIG01-REVIEW-20261130",
+        "reviewed_at": "2026-11-30T14:14:55+07:00",
+        "reviewer": "Member 3"
+      },
+      "review_material_sha256": "1e22ee870b17821feaab12116e4148931f8c9de469e44c5c81a2341cf3961f8a"
+    },
+    "A09": {
+      "approved_pack_sha256": "c967e829c3eca73fbc7b8cd4330d27ea200502e674e752f80b025e5ed3c245cc",
+      "review": {
+        "checklist": {
+          "curriculum_scope": "pass",
+          "disclosure": "pass",
+          "mathematics": "pass",
+          "pedagogy_language": "pass",
+          "source_rights": "pass"
+        },
+        "comments": "Member 3 (lead) đã duyệt 13 concept của Member 1 trên bản hiện hành (sau các lượt sửa đến PR #17). Nhóm giao Member 3 duyệt thay cho Member 2 theo bảng phân công. Ghi nhận theo xác nhận của lead ngày 30/11/2026.",
+        "decision": "approved",
+        "pack_sha256": "6073d9efdb5bb02dd5979e0b9b66906f0c70af0f843b11a923da15b18529e4f8",
+        "protocol_version": "authoring-1.0.0",
+        "review_id": "M1-ORIG01-REVIEW-20261130",
+        "reviewed_at": "2026-11-30T14:14:55+07:00",
+        "reviewer": "Member 3"
+      },
+      "review_material_sha256": "f2c7d944a7d45355a255c7c62e5cf9a1b0e9986ea92ea6b45918fe2ef9946718"
+    },
+    "E02": {
+      "approved_pack_sha256": "c7fd7f0e0f2d1821694c1d2a740f94a91c0ce2c70e45c61d54d3782dcc35f25f",
+      "review": {
+        "checklist": {
+          "curriculum_scope": "pass",
+          "disclosure": "pass",
+          "mathematics": "pass",
+          "pedagogy_language": "pass",
+          "source_rights": "pass"
+        },
+        "comments": "Member 3 (lead) đã duyệt 13 concept của Member 1 trên bản hiện hành (sau các lượt sửa đến PR #17). Nhóm giao Member 3 duyệt thay cho Member 2 theo bảng phân công. Ghi nhận theo xác nhận của lead ngày 30/11/2026.",
+        "decision": "approved",
+        "pack_sha256": "4d22a5db1fa05a030bdee3ef2b88ec212b81cb82386adff3abfb6e503c235eba",
+        "protocol_version": "authoring-1.0.0",
+        "review_id": "M1-ORIG01-REVIEW-20261130",
+        "reviewed_at": "2026-11-30T14:14:55+07:00",
+        "reviewer": "Member 3"
+      },
+      "review_material_sha256": "4ab6b727a078af7c893c607ec4b3c885e915ff512937e9423d9650113ccdeb48"
+    },
+    "E05": {
+      "approved_pack_sha256": "850d3ebc5b537010a8701f74a200a252fd558b9074c01c451fd2b732b80cb31b",
+      "review": {
+        "checklist": {
+          "curriculum_scope": "pass",
+          "disclosure": "pass",
+          "mathematics": "pass",
+          "pedagogy_language": "pass",
+          "source_rights": "pass"
+        },
+        "comments": "Member 3 (lead) đã duyệt 13 concept của Member 1 trên bản hiện hành (sau các lượt sửa đến PR #17). Nhóm giao Member 3 duyệt thay cho Member 2 theo bảng phân công. Ghi nhận theo xác nhận của lead ngày 30/11/2026.",
+        "decision": "approved",
+        "pack_sha256": "e5465311b3f8e1f2a654cbd4edd3f9dc9936d551c3abfa4fbfeba3671222f33d",
+        "protocol_version": "authoring-1.0.0",
+        "review_id": "M1-ORIG01-REVIEW-20261130",
+        "reviewed_at": "2026-11-30T14:14:55+07:00",
+        "reviewer": "Member 3"
+      },
+      "review_material_sha256": "1ede62fe7a759d614c509ca05c2e5fe16a8caf39e4f4a93536e3538d3f45bbb4"
+    },
+    "E08": {
+      "approved_pack_sha256": "9b0876ff0ac055750f47556339ec3845e930298eca27af3f1521f9ce2ea7142f",
+      "review": {
+        "checklist": {
+          "curriculum_scope": "pass",
+          "disclosure": "pass",
+          "mathematics": "pass",
+          "pedagogy_language": "pass",
+          "source_rights": "pass"
+        },
+        "comments": "Member 3 (lead) đã duyệt 13 concept của Member 1 trên bản hiện hành (sau các lượt sửa đến PR #17). Nhóm giao Member 3 duyệt thay cho Member 2 theo bảng phân công. Ghi nhận theo xác nhận của lead ngày 30/11/2026.",
+        "decision": "approved",
+        "pack_sha256": "d9237032fb360ec7ea5e5379fd35ba8beb3904db60c7a860090ccbb89523d96b",
+        "protocol_version": "authoring-1.0.0",
+        "review_id": "M1-ORIG01-REVIEW-20261130",
+        "reviewed_at": "2026-11-30T14:14:55+07:00",
+        "reviewer": "Member 3"
+      },
+      "review_material_sha256": "b552b067d5d8e359cfb6cfc8bfc967a410112ba912d42085c824e76d8f355c55"
+    },
+    "F01": {
+      "approved_pack_sha256": "3da8b6e1993eb6285e340c9a3d57a9892b92f5a4af0b1ac36929ac7f63047714",
+      "review": {
+        "checklist": {
+          "curriculum_scope": "pass",
+          "disclosure": "pass",
+          "mathematics": "pass",
+          "pedagogy_language": "pass",
+          "source_rights": "pass"
+        },
+        "comments": "Member 3 (lead) đã duyệt 13 concept của Member 1 trên bản hiện hành (sau các lượt sửa đến PR #17). Nhóm giao Member 3 duyệt thay cho Member 2 theo bảng phân công. Ghi nhận theo xác nhận của lead ngày 30/11/2026.",
+        "decision": "approved",
+        "pack_sha256": "1fd8fe44011eef007f8f26224583c0b589bcfde35da36bd5aaaa3c7e9e5d799e",
+        "protocol_version": "authoring-1.0.0",
+        "review_id": "M1-ORIG01-REVIEW-20261130",
+        "reviewed_at": "2026-11-30T14:14:55+07:00",
+        "reviewer": "Member 3"
+      },
+      "review_material_sha256": "45ba95f3c7d802c7489f941e754a72ced13bd03679f7011ab677ea62b22de3d1"
+    },
+    "F04": {
+      "approved_pack_sha256": "a27d4db916f8ea85131c9870a0bf04037910da09b13ee6e68430238f0e4fa000",
+      "review": {
+        "checklist": {
+          "curriculum_scope": "pass",
+          "disclosure": "pass",
+          "mathematics": "pass",
+          "pedagogy_language": "pass",
+          "source_rights": "pass"
+        },
+        "comments": "Member 3 (lead) đã duyệt 13 concept của Member 1 trên bản hiện hành (sau các lượt sửa đến PR #17). Nhóm giao Member 3 duyệt thay cho Member 2 theo bảng phân công. Ghi nhận theo xác nhận của lead ngày 30/11/2026.",
+        "decision": "approved",
+        "pack_sha256": "27510dcaa72b20d60891700703299164051ca591aaae4f6260fd5dcc5114e9ea",
+        "protocol_version": "authoring-1.0.0",
+        "review_id": "M1-ORIG01-REVIEW-20261130",
+        "reviewed_at": "2026-11-30T14:14:55+07:00",
+        "reviewer": "Member 3"
+      },
+      "review_material_sha256": "3cd1dcd71437b0142a9bafe8f08145474390f9871ffdc376d064bc8952bdf6ca"
+    },
+    "F07": {
+      "approved_pack_sha256": "056f76ff00e8f5b2164db43278b3955c4b962ebb510b52b7a5ee785ca6b068fd",
+      "review": {
+        "checklist": {
+          "curriculum_scope": "pass",
+          "disclosure": "pass",
+          "mathematics": "pass",
+          "pedagogy_language": "pass",
+          "source_rights": "pass"
+        },
+        "comments": "Member 3 (lead) đã duyệt 13 concept của Member 1 trên bản hiện hành (sau các lượt sửa đến PR #17). Nhóm giao Member 3 duyệt thay cho Member 2 theo bảng phân công. Ghi nhận theo xác nhận của lead ngày 30/11/2026.",
+        "decision": "approved",
+        "pack_sha256": "73bdeb1505b303dd294c0d8ab6a275ad0a76b05a8e668ba413330c845063c9e2",
+        "protocol_version": "authoring-1.0.0",
+        "review_id": "M1-ORIG01-REVIEW-20261130",
+        "reviewed_at": "2026-11-30T14:14:55+07:00",
+        "reviewer": "Member 3"
+      },
+      "review_material_sha256": "bb097d295acb5dcce9604b74b543b9b4e3cee809aa45aad7803f7d72324e69b9"
+    },
+    "N01": {
+      "approved_pack_sha256": "9365ceed82bdd0cdc9a1408ee5ba68dae7fbbf9591abd003b2b3ea5bcee8a195",
+      "review": {
+        "checklist": {
+          "curriculum_scope": "pass",
+          "disclosure": "pass",
+          "mathematics": "pass",
+          "pedagogy_language": "pass",
+          "source_rights": "pass"
+        },
+        "comments": "Member 3 (lead) đã duyệt 13 concept của Member 1 trên bản hiện hành (sau các lượt sửa đến PR #17). Nhóm giao Member 3 duyệt thay cho Member 2 theo bảng phân công. Ghi nhận theo xác nhận của lead ngày 30/11/2026.",
+        "decision": "approved",
+        "pack_sha256": "5e8d0f119549d0eda4089d9602246a03cad6b04ced8637769b03a933deaf6127",
+        "protocol_version": "authoring-1.0.0",
+        "review_id": "M1-ORIG01-REVIEW-20261130",
+        "reviewed_at": "2026-11-30T14:14:55+07:00",
+        "reviewer": "Member 3"
+      },
+      "review_material_sha256": "38eacf82ce027a7ca59dc750004d255bfd540de3c95a0edd7b137c324104a762"
+    },
+    "N04": {
+      "approved_pack_sha256": "3001c815a003bb8c8791f5a3a6c3072339401e6eb0460f44e5fe02ee401e2bd6",
+      "review": {
+        "checklist": {
+          "curriculum_scope": "pass",
+          "disclosure": "pass",
+          "mathematics": "pass",
+          "pedagogy_language": "pass",
+          "source_rights": "pass"
+        },
+        "comments": "Member 3 (lead) đã duyệt 13 concept của Member 1 trên bản hiện hành (sau các lượt sửa đến PR #17). Nhóm giao Member 3 duyệt thay cho Member 2 theo bảng phân công. Ghi nhận theo xác nhận của lead ngày 30/11/2026.",
+        "decision": "approved",
+        "pack_sha256": "0053a7b62d0debe44a4d7dd25a5c1e0ffc712e8b169964f0b5cbb5b082bb2dec",
+        "protocol_version": "authoring-1.0.0",
+        "review_id": "M1-ORIG01-REVIEW-20261130",
+        "reviewed_at": "2026-11-30T14:14:55+07:00",
+        "reviewer": "Member 3"
+      },
+      "review_material_sha256": "2af147fb06c5d9acc87391c903da2580d18277ef5f336b7d40a62b64d5690564"
+    },
+    "N07": {
+      "approved_pack_sha256": "5d8e1bac040dc04c66d2040c11bb4d444053b94eb529cf44c2246fab7b0acf96",
+      "review": {
+        "checklist": {
+          "curriculum_scope": "pass",
+          "disclosure": "pass",
+          "mathematics": "pass",
+          "pedagogy_language": "pass",
+          "source_rights": "pass"
+        },
+        "comments": "Member 3 (lead) đã duyệt 13 concept của Member 1 trên bản hiện hành (sau các lượt sửa đến PR #17). Nhóm giao Member 3 duyệt thay cho Member 2 theo bảng phân công. Ghi nhận theo xác nhận của lead ngày 30/11/2026.",
+        "decision": "approved",
+        "pack_sha256": "550140efc724d3882efb8a78359c05e4504288ee1a39c884bec6c4ae837b3da8",
+        "protocol_version": "authoring-1.0.0",
+        "review_id": "M1-ORIG01-REVIEW-20261130",
+        "reviewed_at": "2026-11-30T14:14:55+07:00",
+        "reviewer": "Member 3"
+      },
+      "review_material_sha256": "c91b37948c844c8d3336afc34ceb03d27543c26c5cb879a9d7ecf080fffeab3d"
+    },
+    "N10": {
+      "approved_pack_sha256": "6ea4dd122cc391df550db036de7bcc61319c8e0a5efa047d632bbf7b10871b1f",
+      "review": {
+        "checklist": {
+          "curriculum_scope": "pass",
+          "disclosure": "pass",
+          "mathematics": "pass",
+          "pedagogy_language": "pass",
+          "source_rights": "pass"
+        },
+        "comments": "Member 3 (lead) đã duyệt 13 concept của Member 1 trên bản hiện hành (sau các lượt sửa đến PR #17). Nhóm giao Member 3 duyệt thay cho Member 2 theo bảng phân công. Ghi nhận theo xác nhận của lead ngày 30/11/2026.",
+        "decision": "approved",
+        "pack_sha256": "161b321d9d6772fa21d36b24776c906d42902bac0fe5b24ba52c99bc7f0a8854",
+        "protocol_version": "authoring-1.0.0",
+        "review_id": "M1-ORIG01-REVIEW-20261130",
+        "reviewed_at": "2026-11-30T14:14:55+07:00",
+        "reviewer": "Member 3"
+      },
+      "review_material_sha256": "573e2bb7ba44ea50b08ac6ee07df52c8da9fd98dfadebe8cd8a6983928c0de15"
+    }
+  },
+  "record_id": "M1-ORIG01-REVIEW-20261130",
+  "review_status": "human_approved",
+  "reviewer": "Member 3",
+  "reviewer_deviation_note": "Nhóm giao Member 3 (lead) duyệt 13 concept của Member 1 thay Member 2; lead xác nhận ngày 30/11/2026.",
+  "revision": "member1-original.v1",
+  "runtime_publication": false,
+  "workboard_reviewer": "Member 2"
+}

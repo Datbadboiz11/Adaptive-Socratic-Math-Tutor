@@ -1,8 +1,13 @@
-"""Build a Member 1 release only from independently approved Member 2 review records.
+"""Build a Member 1 (or Member 3) release only from independently approved review records.
 
 The script never edits a draft or fills reviewer fields. Each per-concept
 ``review-template.json`` must contain a complete, hash-matching approval before
 the release directory is created.
+
+``--owner`` chọn bộ nội dung (mặc định Member 1). Người duyệt mặc định theo bảng phân công
+(Member 1 → Member 2, Member 3 → Member 1). Nếu nhóm thực tế giao người khác duyệt, truyền
+``--reviewer`` kèm ``--reviewer-note`` ghi lý do; manifest lưu cả người duyệt theo phân công lẫn
+người duyệt thực tế. Tác giả không bao giờ được tự duyệt bộ của mình.
 """
 from __future__ import annotations
 
@@ -21,8 +26,16 @@ from app.content_authoring import ContentReview, apply_review, check_draft, dige
 from app.curriculum import CurriculumRegistry, PilotBank, load_curriculum  # noqa: E402
 from app.member2_foundation import load_workboard  # noqa: E402
 
-DEFAULT_REVIEW_DIR = ROOT / "artifacts/member1-review-01"
-DEFAULT_OUTPUT = ROOT / "content/authoring/batches/member1-original.v1"
+OWNERS = ("Member 1", "Member 3")
+
+
+def _slug(owner: str) -> str:
+    return "member" + owner.split()[-1]
+
+
+def default_paths(owner: str) -> tuple[Path, Path]:
+    slug = _slug(owner)
+    return ROOT / f"artifacts/{slug}-review-01", ROOT / f"content/authoring/batches/{slug}-original.v1"
 REQUIRED_CHECKS = {"mathematics", "curriculum_scope", "pedagogy_language", "disclosure", "source_rights"}
 
 
@@ -33,7 +46,7 @@ def _file_hash(path: Path) -> str:
 def _load_approved_review(path: Path, pack, reviewer_role: str) -> ContentReview:
     raw = load_json(path)
     if raw.get("decision") != "approved":
-        raise ValueError(f"{path}: this concept has not received an approved Member 2 review")
+        raise ValueError(f"{path}: this concept has not received an approved independent review")
     review = ContentReview.model_validate(raw)
     if set(review.checklist.model_dump()) != REQUIRED_CHECKS or any(
         status != "pass" for status in review.checklist.model_dump().values()
@@ -48,7 +61,7 @@ def _load_approved_review(path: Path, pack, reviewer_role: str) -> ContentReview
     return review
 
 
-def _prepare(review_dir: Path):
+def _prepare(review_dir: Path, owner: str = "Member 1", reviewer: str | None = None):
     manifest = load_json(review_dir / "manifest.json")
     expected_artifacts = manifest.get("artifact_sha256", {})
     for required in ("registry-snapshot.json", "draft-bank.json"):
@@ -58,15 +71,16 @@ def _prepare(review_dir: Path):
 
     registry = CurriculumRegistry.model_validate_json((review_dir / "registry-snapshot.json").read_text(encoding="utf-8"))
     draft_bank = PilotBank.model_validate_json((review_dir / "draft-bank.json").read_text(encoding="utf-8"))
-    assignment = next(item for item in load_workboard().assignments if item.owner == "Member 1")
-    if assignment.reviewer != "Member 2":
-        raise ValueError("Workboard reviewer for Member 1 is not Member 2")
+    assignment = next(item for item in load_workboard().assignments if item.owner == owner)
+    reviewer = reviewer or assignment.reviewer
+    if reviewer.casefold() == owner.casefold():
+        raise ValueError(f"{owner} cannot review its own content")
     assigned = set(assignment.concept_ids)
-    if (set(manifest.get("member1_concepts", [])) != assigned
+    if (set(manifest.get(f"{_slug(owner)}_concepts", [])) != assigned
             or {pack.concept_id for pack in draft_bank.packs} != assigned
             or registry.content_version != draft_bank.content_version
             or manifest.get("content_version") != draft_bank.content_version):
-        raise ValueError("Review bundle does not exactly match the Member 1 workboard scope")
+        raise ValueError(f"Review bundle does not exactly match the {owner} workboard scope")
 
     _, baseline_bank = load_curriculum(revision="v2")
     snapshot_concepts = {concept.concept_id: concept for concept in registry.concepts}
@@ -85,7 +99,7 @@ def _prepare(review_dir: Path):
         request = load_json(review_dir / f"{concept_id}/request.json")
         from app.content_authoring import DraftRequest
         request = DraftRequest.model_validate(request)
-        review = _load_approved_review(review_dir / f"{concept_id}/review-template.json", pack, assignment.reviewer)
+        review = _load_approved_review(review_dir / f"{concept_id}/review-template.json", pack, reviewer)
         checked = check_draft(pack, request, registry, baseline_bank)
         if not checked.passed:
             raise ValueError(f"{concept_id} has machine-check errors; no release created")
@@ -163,7 +177,7 @@ def _seed(projected, registry: CurriculumRegistry):
     return {"inserted": inserted, "total": len(projected), "transaction": "single", "human_review": "unchanged"}
 
 
-def _load_existing_release(path: Path):
+def _load_existing_release(path: Path, owner: str = "Member 1"):
     manifest = load_json(path / "manifest.json")
     if manifest.get("review_status") != "human_approved":
         raise ValueError("Existing release is not marked human_approved")
@@ -172,10 +186,10 @@ def _load_existing_release(path: Path):
         raise ValueError("Existing release checksum mismatch")
     registry = CurriculumRegistry.model_validate_json(raw_files["registry-snapshot.json"])
     bank = PilotBank.model_validate_json(raw_files["approved-bank.json"])
-    assignment = next(item for item in load_workboard().assignments if item.owner == "Member 1")
+    assignment = next(item for item in load_workboard().assignments if item.owner == owner)
     assigned = set(assignment.concept_ids)
     if {pack.concept_id for pack in bank.packs} != assigned or set(manifest.get("packs", {})) != assigned:
-        raise ValueError("Existing release is outside the Member 1 workboard scope")
+        raise ValueError(f"Existing release is outside the {owner} workboard scope")
     if manifest.get("content_version") != bank.content_version or registry.content_version != bank.content_version:
         raise ValueError("Existing release content versions do not match")
     record_id = manifest.get("record_id")
@@ -192,7 +206,8 @@ def _load_existing_release(path: Path):
     return registry, bank
 
 
-def _write_new_directory(output: Path, registry: CurriculumRegistry, bank: PilotBank, reviews: dict):
+def _write_new_directory(output: Path, registry: CurriculumRegistry, bank: PilotBank, reviews: dict,
+                         review_roles: dict | None = None):
     batch_root = (ROOT / "content/authoring/batches").resolve()
     output = output.resolve()
     if output == batch_root or not output.is_relative_to(batch_root):
@@ -208,7 +223,8 @@ def _write_new_directory(output: Path, registry: CurriculumRegistry, bank: Pilot
         (output / name).write_text(payload, encoding="utf-8", newline="\n")
         hashes[name] = hashlib.sha256(payload.encode("utf-8")).hexdigest()
     manifest = {
-        "basis": "member2_independent_review_records",
+        **(review_roles or {}),
+        "basis": "independent_review_records",
         "content_version": bank.content_version,
         "files_sha256": hashes,
         "packs": reviews,
@@ -226,31 +242,43 @@ def _write_new_directory(output: Path, registry: CurriculumRegistry, bank: Pilot
 def _single_review_id(reviews: dict) -> str:
     values = {item["review"]["review_id"] for item in reviews.values()}
     if len(values) != 1:
-        raise ValueError("All 13 concept review records must use one shared Member 2 batch review_id")
+        raise ValueError("All concept review records must use one shared batch review_id")
     return next(iter(values))
 
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--review-dir", type=Path, default=DEFAULT_REVIEW_DIR)
-    parser.add_argument("--output", type=Path, default=DEFAULT_OUTPUT)
+    parser.add_argument("--owner", choices=OWNERS, default="Member 1")
+    parser.add_argument("--reviewer", help="Người duyệt thực tế nếu khác bảng phân công, ví dụ 'Member 3'")
+    parser.add_argument("--reviewer-note", help="Lý do người duyệt khác bảng phân công (bắt buộc khi dùng --reviewer)")
+    parser.add_argument("--review-dir", type=Path)
+    parser.add_argument("--output", type=Path)
     parser.add_argument("--seed", action="store_true", help="Seed into PostgreSQL after complete release validation")
     parser.add_argument("--seed-existing", type=Path,
                         help="Seed a previously exported, checksum-verified Member 1 release without rewriting it")
     args = parser.parse_args()
     try:
+        default_review_dir, default_output = default_paths(args.owner)
+        review_dir, output_dir = args.review_dir or default_review_dir, args.output or default_output
+        assigned_reviewer = next(item.reviewer for item in load_workboard().assignments if item.owner == args.owner)
+        if args.reviewer and args.reviewer != assigned_reviewer and not (args.reviewer_note or "").strip():
+            raise ValueError("--reviewer khác bảng phân công thì phải có --reviewer-note")
+        review_roles = {"owner": args.owner, "reviewer": args.reviewer or assigned_reviewer,
+                        "workboard_reviewer": assigned_reviewer}
+        if args.reviewer and args.reviewer != assigned_reviewer:
+            review_roles["reviewer_deviation_note"] = args.reviewer_note.strip()
         if args.seed_existing:
-            registry, bank = _load_existing_release(args.seed_existing.resolve())
+            registry, bank = _load_existing_release(args.seed_existing.resolve(), args.owner)
             result = {"release": str(args.seed_existing.resolve().relative_to(ROOT)),
                       "review_status": "human_approved", "concepts": len(bank.packs),
                       "runtime_publication": False,
                       "db_seed": _seed(_seed_preflight(registry, bank), registry)}
             print(json.dumps(result, ensure_ascii=False, indent=2))
             return 0
-        registry, bank, reviews = _prepare(args.review_dir.resolve())
+        registry, bank, reviews = _prepare(review_dir.resolve(), args.owner, review_roles["reviewer"])
         _single_review_id(reviews)
         projected = _seed_preflight(registry, bank) if args.seed else None
-        output = _write_new_directory(args.output, registry, bank, reviews)
+        output = _write_new_directory(output_dir, registry, bank, reviews, review_roles)
         result = {"release": str(output.relative_to(ROOT)), "review_status": "human_approved",
                   "concepts": len(bank.packs), "runtime_publication": False}
         if projected is not None:

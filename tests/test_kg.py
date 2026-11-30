@@ -52,7 +52,7 @@ def real():
 def test_real_registry_loads_as_dag(real):
     assert len(real.concepts) == 40 and len(real.edges) == 68
     assert not [i for i in real.warnings if i.severity == "error"]
-    assert all(real.status(e.edge_id) == "draft" for e in real.edges)  # chưa có cạnh nào được duyệt
+    assert all(real.status(e.edge_id) == "human_approved" for e in real.edges)  # registry.v3: duyệt 30/11/2026
 
 
 @pytest.mark.parametrize("edges,code", [
@@ -120,8 +120,14 @@ def test_successors_list_other_prerequisites(real):
     assert real.successors("F10", include_drafts=True) == []
 
 
-def test_drafts_are_hidden_by_default(real):
-    assert real.prerequisites("E02") == [] and real.successors("E02") == []
+def test_approved_edges_are_visible_by_default(real):
+    assert real.prerequisites("E02") == real.prerequisites("E02", include_drafts=True) != []
+    assert real.successors("E02") == real.successors("E02", include_drafts=True) != []
+
+
+def test_drafts_are_hidden_by_default():
+    draft = KnowledgeGraph.load(ROOT / "content/curriculum/registry.v1.json")  # v1 vẫn để cạnh nháp
+    assert draft.prerequisites("E02") == [] and draft.successors("E02") == []
 
 
 def test_approved_only_needs_edge_and_both_concepts_approved():
@@ -153,12 +159,15 @@ def test_tool_returns_contract_objects_within_limits(real):
         found = tool(concept_id)
         assert found.errors == [] and found.source == "registry_file", concept_id
         assert len(found.edges) <= MAX_CONTEXT_EDGES
-        assert all(e.review_status == "draft" for e in found.edges)
+        assert all(e.review_status == "human_approved" for e in found.edges)
     assert tool("E02").graph_version == real.version
 
 
 def test_tool_is_approved_only_unless_asked(real):
-    assert KGTool(real)("E02").edges == [] and KGTool(real)("E02").next_concepts == []
+    draft = KnowledgeGraph.load(ROOT / "content/curriculum/registry.v1.json")
+    assert KGTool(draft)("E02").edges == [] and KGTool(draft)("E02").next_concepts == []
+    assert KGTool(draft, include_drafts=True)("E02").edges
+    assert KGTool(real)("E02").edges == KGTool(real, include_drafts=True)("E02").edges != []
 
 
 def test_tool_reports_unknown_concept(real):

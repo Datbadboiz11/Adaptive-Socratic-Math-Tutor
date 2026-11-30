@@ -17,6 +17,7 @@ from app.agent.graph import (  # noqa: E402
     TutorReply,
 )
 from app.agent.kg_tool import KGTool  # noqa: E402
+from app.kg.graph import KnowledgeGraph  # noqa: E402
 from app.agent.fakes import ScriptedProposer  # noqa: E402
 from app.agent.stubs import StubTools  # noqa: E402
 from app.generation.templates import TemplateGenerator  # noqa: E402
@@ -65,7 +66,7 @@ def test_full_session_flow(engine):
     back = decisions[4]
     assert back.final.edge_ids == ["PRE-A02-E02"] and back.kg_source == "registry_file"
     assert {"PRE-A02-E02", "PRE-A03-E02", "PRE-E01-E02"} <= set(back.candidate_edge_ids)
-    assert back.graph_version and back.graph_version.startswith("0.1.0+")
+    assert back.graph_version and back.graph_version.startswith("0.3.0+")
 
 
 def test_bkt_only_updates_on_independent_first_attempt(engine):
@@ -183,13 +184,25 @@ def test_neo4j_outage_falls_back_to_registry_without_losing_kg():
     assert records[1].tool_errors == []  # đang nghỉ gọi Neo4j nên không lặp lại lỗi mỗi lượt
 
 
-def test_approved_only_kg_gives_no_edges_while_registry_is_draft():
-    eng = TutorEngine(config(), Services(tools=StubTools(kg=KGTool())))
+def test_approved_only_kg_gives_no_edges_on_a_draft_registry():
+    # registry.v1 vẫn để cạnh ở trạng thái nháp: KGTool mặc định không thấy cạnh nào nên không backtrack.
+    draft = KnowledgeGraph.load(ROOT / "content/curriculum/registry.v1.json")
+    eng = TutorEngine(config(), Services(tools=StubTools(kg=KGTool(draft))))
     sid = eng.start("demo-a", "E02-P001").session_id
     for args in [("submit", WRONG), ("submit", WRONG), ("request_hint",), ("request_hint",)]:
         run(eng, sid, *args)
     assert run(eng, sid, "submit", WRONG).action == "scaffold"
     assert all(not d.candidate_edge_ids for d in eng.decisions(sid))
+
+
+def test_default_kg_backtracks_on_approved_edges():
+    # registry.v3: 68 cạnh đã duyệt (30/11/2026), nên KGTool mặc định (chỉ cạnh đã duyệt) đủ để backtrack.
+    eng = TutorEngine(config(), Services(tools=StubTools(kg=KGTool())))
+    sid = eng.start("demo-a", "E02-P001").session_id
+    for args in [("submit", WRONG), ("submit", WRONG), ("request_hint",), ("request_hint",)]:
+        run(eng, sid, *args)
+    assert run(eng, sid, "submit", WRONG).action == "backtrack"
+    assert any(d.candidate_edge_ids for d in eng.decisions(sid))
 
 
 PROBE_FLOW = [("submit", ["7x = 15"]), ("submit", ["7x = 15"]), ("request_hint",), ("request_hint",),
