@@ -447,6 +447,151 @@
         "title": "ProblemPublic",
         "type": "object"
       },
+      "ProgressSkill": {
+        "additionalProperties": false,
+        "properties": {
+          "assisted_correct": {
+            "default": 0,
+            "title": "Assisted Correct",
+            "type": "integer"
+          },
+          "concept_id": {
+            "title": "Concept Id",
+            "type": "string"
+          },
+          "evidence_count": {
+            "title": "Evidence Count",
+            "type": "integer"
+          },
+          "independent_observations": {
+            "title": "Independent Observations",
+            "type": "integer"
+          },
+          "mastery": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Mastery"
+          },
+          "parameter_version": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Parameter Version"
+          },
+          "recent_independent": {
+            "items": {
+              "type": "boolean"
+            },
+            "title": "Recent Independent",
+            "type": "array"
+          },
+          "skill_id": {
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,79}$",
+            "title": "Skill Id",
+            "type": "string"
+          },
+          "source_description": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Source Description"
+          },
+          "status": {
+            "enum": [
+              "estimated",
+              "insufficient_data"
+            ],
+            "title": "Status",
+            "type": "string"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          }
+        },
+        "required": [
+          "concept_id",
+          "skill_id",
+          "title",
+          "mastery",
+          "evidence_count",
+          "independent_observations",
+          "status"
+        ],
+        "title": "ProgressSkill",
+        "type": "object"
+      },
+      "ProgressSummary": {
+        "additionalProperties": false,
+        "properties": {
+          "assisted_correct": {
+            "title": "Assisted Correct",
+            "type": "integer"
+          },
+          "hypotheses": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "title": "Hypotheses",
+            "type": "array"
+          },
+          "independent_correct": {
+            "title": "Independent Correct",
+            "type": "integer"
+          },
+          "independent_observations": {
+            "title": "Independent Observations",
+            "type": "integer"
+          },
+          "problems_attempted": {
+            "title": "Problems Attempted",
+            "type": "integer"
+          },
+          "session_count": {
+            "title": "Session Count",
+            "type": "integer"
+          },
+          "skills": {
+            "items": {
+              "$ref": "#/components/schemas/ProgressSkill"
+            },
+            "title": "Skills",
+            "type": "array"
+          },
+          "student_id": {
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,79}$",
+            "title": "Student Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "student_id",
+          "session_count",
+          "problems_attempted",
+          "independent_observations",
+          "independent_correct",
+          "assisted_correct"
+        ],
+        "title": "ProgressSummary",
+        "type": "object"
+      },
       "PublicProblemV3": {
         "additionalProperties": false,
         "properties": {
@@ -709,6 +854,153 @@
         "title": "Report",
         "type": "object"
       },
+      "RuntimeDemoProblem": {
+        "additionalProperties": false,
+        "description": "Expanded task contract for approved final-answer demo sessions.",
+        "properties": {
+          "concept_id": {
+            "anyOf": [
+              {
+                "pattern": "^[NAEF](0[1-9]|10)$",
+                "type": "string"
+              },
+              {
+                "const": "CON-LINEAR-01",
+                "type": "string"
+              }
+            ],
+            "title": "Concept Id"
+          },
+          "content_version": {
+            "maxLength": 80,
+            "minLength": 1,
+            "title": "Content Version",
+            "type": "string"
+          },
+          "contract_version": {
+            "const": "member2-final-answer-1.0.0",
+            "default": "member2-final-answer-1.0.0",
+            "title": "Contract Version",
+            "type": "string"
+          },
+          "difficulty": {
+            "enum": [
+              "introductory",
+              "standard"
+            ],
+            "title": "Difficulty",
+            "type": "string"
+          },
+          "domain": {
+            "const": "real_numbers",
+            "default": "real_numbers",
+            "title": "Domain",
+            "type": "string"
+          },
+          "family_id": {
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,79}$",
+            "title": "Family Id",
+            "type": "string"
+          },
+          "primary_skill_id": {
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,79}$",
+            "title": "Primary Skill Id",
+            "type": "string"
+          },
+          "problem_id": {
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,79}$",
+            "title": "Problem Id",
+            "type": "string"
+          },
+          "prompt": {
+            "maxLength": 2000,
+            "minLength": 1,
+            "title": "Prompt",
+            "type": "string"
+          },
+          "task": {
+            "$ref": "#/components/schemas/RuntimeDemoTask"
+          }
+        },
+        "required": [
+          "problem_id",
+          "content_version",
+          "concept_id",
+          "primary_skill_id",
+          "family_id",
+          "prompt",
+          "task",
+          "difficulty"
+        ],
+        "title": "RuntimeDemoProblem",
+        "type": "object"
+      },
+      "RuntimeDemoTask": {
+        "additionalProperties": false,
+        "description": "Task projection for approved internal demo content across all batches.",
+        "properties": {
+          "expression": {
+            "maxLength": 160,
+            "minLength": 1,
+            "title": "Expression",
+            "type": "string"
+          },
+          "kind": {
+            "enum": [
+              "numeric",
+              "evaluate",
+              "polynomial",
+              "linear_equation",
+              "quadratic_vertex",
+              "fraction_compare",
+              "number_conversion",
+              "factored_polynomial",
+              "rational_operation",
+              "word_equation",
+              "quadratic_roots",
+              "linear_elimination",
+              "function_domain",
+              "quadratic_axis",
+              "exponent_numeric",
+              "linear_inequality",
+              "log_value",
+              "exp_log_equation",
+              "vieta",
+              "quadratic_monotonic",
+              "slope_intercept",
+              "special_factoring",
+              "product_equation",
+              "square_root",
+              "rational_simplify",
+              "rational_equation",
+              "linear_substitution",
+              "linear_function_sign",
+              "quadratic_sign"
+            ],
+            "title": "Kind",
+            "type": "string"
+          },
+          "variable_value": {
+            "anyOf": [
+              {
+                "maxLength": 160,
+                "minLength": 1,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Variable Value"
+          }
+        },
+        "required": [
+          "kind",
+          "expression"
+        ],
+        "title": "RuntimeDemoTask",
+        "type": "object"
+      },
       "SaveDraft": {
         "additionalProperties": false,
         "properties": {
@@ -796,6 +1088,9 @@
               },
               {
                 "$ref": "#/components/schemas/PublicProblemV3"
+              },
+              {
+                "$ref": "#/components/schemas/RuntimeDemoProblem"
               }
             ],
             "title": "Problem"
@@ -1198,7 +1493,21 @@
                 "linear_elimination",
                 "function_domain",
                 "quadratic_axis",
-                "exponent_numeric"
+                "exponent_numeric",
+                "linear_inequality",
+                "log_value",
+                "exp_log_equation",
+                "vieta",
+                "quadratic_monotonic",
+                "slope_intercept",
+                "special_factoring",
+                "product_equation",
+                "square_root",
+                "rational_simplify",
+                "rational_equation",
+                "linear_substitution",
+                "linear_function_sign",
+                "quadratic_sign"
               ],
               "type": "string"
             },
@@ -1313,6 +1622,7 @@
               "draft_template",
               "reviewed_hint",
               "reviewed_kb",
+              "reviewed_pack",
               "assessment_feedback"
             ],
             "title": "Response Source",
@@ -1734,6 +2044,102 @@
           }
         },
         "summary": "Me"
+      }
+    },
+    "/api/v1/progress": {
+      "get": {
+        "operationId": "progress_summary_api_v1_progress_get",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "authorization",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProgressSummary"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            },
+            "description": "Conflict"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            },
+            "description": "Unprocessable Entity"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            },
+            "description": "Service Unavailable"
+          }
+        },
+        "summary": "Progress Summary"
       }
     },
     "/api/v1/sessions": {

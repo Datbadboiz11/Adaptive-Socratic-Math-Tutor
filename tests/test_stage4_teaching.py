@@ -109,6 +109,8 @@ def test_wrong_kb_hint_correct_new_independent_report(learner,database,concept):
     wrong,_=send(learner,session,steps=pack.errors[0].response_steps)
     # Lần nộp độc lập đầu tiên của opportunity là một quan sát BKT (lead 28/11/2026), kể cả khi sai.
     assert wrong['response_source']=='reviewed_kb' and wrong['observation']['evidence_count']==1
+    assert wrong['response_source']=='reviewed_kb'
+    assert wrong['observation']['parameter_version']=='vn-init-1.0.0'
     assert wrong['message']==pack.hints[0].text
     assert wrong['session']['assistance_received']
     assert wrong['tutor']['content_refs'][0]['content_id']==concept+'-hint-1'
@@ -128,6 +130,8 @@ def test_wrong_kb_hint_correct_new_independent_report(learner,database,concept):
     assert response.status_code==200,response.text
     report=response.json()
     assert (report['independent_correct'],report['assisted_correct'],report['valid_observations'])==(1,1,2)
+    assert report['skills'][0]['mastery_before'] is not None
+    assert report['skills'][0]['parameter_version']=='vn-init-1.0.0'
     assert report['skills'][0]['incorrect_submissions']==1 and report['skills'][0]['evidence_turn_ids']
     assert client.get(f"/api/v1/sessions/{session['session_id']}/report",headers=headers).json()==report
 
@@ -296,3 +300,20 @@ def test_agent_on_still_delivers_reviewed_kb_hints(learner,database,monkeypatch)
         assert hinted['tutor']['content_refs'][0]['content_id']==f'A01-hint-{level}'
         assert hinted['observation'] is None
         session=hinted['session']
+
+
+def test_agent_honors_hint_request_after_unparseable_answer(learner,database,monkeypatch):
+    """A clarification turn must not block the learner's separate hint request."""
+    monkeypatch.setenv('TUTOR_AGENT','rule')
+    pack=next(p for p in database[1].packs if p.concept_id=='A01')
+    session=start(learner,'A01')
+    unclear,_=send(learner,session,steps=['?'])
+    assert unclear['assessment']['assessment_status']=='needs_clarification'
+    assert unclear['tutor']['action']=='clarify'
+
+    hinted,_=send(learner,unclear['session'],action='request_hint')
+    assert hinted['tutor']['action']=='hint'
+    assert hinted['response_source']=='reviewed_kb'
+    assert hinted['message']==pack.hints[0].text
+    assert hinted['tutor']['hint_level']>=1
+    assert hinted['observation'] is None

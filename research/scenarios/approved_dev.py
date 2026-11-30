@@ -250,20 +250,20 @@ def scenarios() -> list[ScenarioDraft]:
         labels(["clarify"], ["minimal_hint", "scaffold", "backtrack", "conceptual_question", "next_problem"],
                "Không có gì để chấm: hỏi lại em muốn nộp gì và nhắc cách nộp. Gợi ý lúc này là đoán lỗi khi chưa có bài "
                "làm.", intents=["resolve_input", "restate_task"]))
-    add(session("AP-13", P("A07", 1)).work(["2*(9*x+15)"], "needs_clarification"),
-        "A07: đặt nhân tử chung nhưng chưa phải nhân tử chung lớn nhất", ["ambiguous_input", "unfinished_answer"],
+    add(session("AP-13", P("A07", 1)).work(["2*(9*x+15)"], "unfinished"),
+        "A07: đặt nhân tử chung nhưng chưa phải nhân tử chung lớn nhất", ["unfinished_answer"],
         unclear("Biểu thức bằng đề nhưng 2 chưa phải nhân tử chung lớn nhất, đề lại yêu cầu lớn nhất: nhắc em xem "
                 "trong ngoặc còn đặt chung được nữa không, hoặc nhắc lại yêu cầu của đề. Không đổi bài."))
-    add(session("AP-18", P("E03", 1)).work(["x = 8"], "needs_clarification"),
-        "E03: giải ra x thay vì nộp ẩn, đơn vị, điều kiện và phương trình", ["ambiguous_input", "misread_task"],
+    add(session("AP-18", P("E03", 1)).work(["x = 8"], "unfinished"),
+        "E03: giải ra x thay vì nộp ẩn, đơn vị, điều kiện và phương trình", ["unfinished_answer"],
         unclear("Đề yêu cầu lập phương trình theo mẫu nộp, em lại nộp giá trị của x: nhắc lại em cần nộp gì. Bài "
                 "lời văn chưa có phương trình nên không chấm được cách lập."))
     add(session("AP-35", P("N05", 1)).work(["5/14 < 7/18"], "needs_clarification"),
         "N05: so sánh đúng nhưng chưa quy đồng như đề yêu cầu", ["ambiguous_input", "unfinished_answer"],
         unclear("Đề yêu cầu ghi hai phân số cùng mẫu; em chỉ ghi dấu so sánh: nhắc em quy đồng rồi ghi lại. Chưa xác "
                 "minh được em so sánh bằng cách nào."))
-    add(session("AP-40", P("N08", 5)).work(["6.25/100"], "needs_clarification"),
-        "N08: đổi phần trăm thành phân số nhưng chưa đưa về phân số tối giản", ["ambiguous_input", "unfinished_answer"],
+    add(session("AP-40", P("N08", 5)).work(["6.25/100"], "unfinished"),
+        "N08: đổi phần trăm thành phân số nhưng chưa đưa về phân số tối giản", ["unfinished_answer"],
         unclear("Em mới viết lại 6,25% thành phép chia cho 100, chưa phải phân số tối giản như đề yêu cầu: đề nghị em "
                 "làm tiếp hoặc nhắc dạng đáp án."))
 
@@ -353,8 +353,8 @@ def scenarios() -> list[ScenarioDraft]:
                "đề, hoặc nhắc quy tắc nhân đơn thức với đa thức ở mức nhẹ (như AP-11). Chia nhỏ bước hay ví dụ mẫu là hỗ "
                "trợ quá mức khi em chưa thử.",
                intents=["elicit_reasoning", "recall_rule", "restate_task"]))
-    add(session("AP-43", P("A07", 2)).work(["-4*(-7*x+11)"], "needs_clarification"),
-        "A07: đặt nhân tử chung âm trong khi đề yêu cầu hệ số dương", ["condition_error", "ambiguous_input"],
+    add(session("AP-43", P("A07", 2)).work(["-4*(-7*x+11)"], "unfinished"),
+        "A07: đặt nhân tử chung âm trong khi đề yêu cầu hệ số dương", ["unfinished_answer"],
         unclear("Biểu thức bằng đề nhưng em chọn nhân tử chung -4, trái điều kiện hệ số dương của đề: nhắc lại điều "
                 "kiện đó và đề nghị em viết lại. Không đổi bài."))
     add(session("AP-44", P("A10", 2)).work(["x*x+9*x-1|(x+2)*(x-1);{1}"], "verified_incorrect"),
@@ -377,8 +377,8 @@ def scenarios() -> list[ScenarioDraft]:
     add(session("AP-47", P("E09", 2)).work(["1,1;(2,-3)"], "verified_incorrect"),
         "E09: đúng hệ số nhân và x, sai dấu của y", ["sign_error", "final_answer_only", "insufficient_evidence"],
         first_wrong())
-    add(session("AP-48", P("E09", 1)).work(["x=3, y=2"], "needs_clarification"),
-        "E09: chỉ ghi nghiệm, thiếu hai hệ số nhân đề yêu cầu", ["ambiguous_input", "misread_task"],
+    add(session("AP-48", P("E09", 1)).work(["x=3, y=2"], "unfinished"),
+        "E09: chỉ ghi nghiệm, thiếu hai hệ số nhân đề yêu cầu", ["unfinished_answer"],
         unclear("Đề yêu cầu nộp hai hệ số nhân m,n và cặp nghiệm theo mẫu; em chỉ ghi x, y nên chưa chấm được cách "
                 "cộng đại số: nhắc lại em cần nộp gì."))
     add(session("AP-49", P("F02", 2)).work(["R\\{10/3}"], "verified_incorrect"),

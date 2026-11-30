@@ -20,13 +20,21 @@ services:
     build:
       context: .
       dockerfile: backend/Dockerfile
+      args:
+        INSTALL_RAG: ${INSTALL_RAG:-false}
     environment: &database_environment
       PGHOST: db
       PGPORT: "5432"
       PGDATABASE: ${POSTGRES_DB:-mo_tutor_dev}
       PGUSER: ${POSTGRES_USER:-mo_dev}
       PGPASSWORD: ${POSTGRES_PASSWORD}
+      KB_MODEL_DIR: /models/kb
     command: ["python", "-m", "app.manage", "bootstrap"]
+    volumes:
+      - type: bind
+        source: ${KB_MODEL_HOST_DIR:-./artifacts/kb-model}
+        target: /models/kb
+        read_only: true
     depends_on:
       db:
         condition: service_healthy

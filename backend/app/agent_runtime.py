@@ -39,7 +39,7 @@ from functools import lru_cache
 import os
 from uuid import UUID, uuid4
 
-from app.agent.approved_content import ApprovedTools, approved_services, load_approved_content
+from app.agent.approved_content import ApprovedTools, approved_services, load_web_approved_content
 from app.agent.decide import RulePolicyProposer
 from app.agent.decision import (
     ACTION_SPECS, DecisionIntent as I, ExperimentConfiguration, PedagogicalAction as A, SkillState,
@@ -89,7 +89,7 @@ def mode(env=os.environ) -> str:
 
 @lru_cache(maxsize=1)
 def content():
-    return load_approved_content()
+    return load_web_approved_content()
 
 
 @lru_cache(maxsize=1)

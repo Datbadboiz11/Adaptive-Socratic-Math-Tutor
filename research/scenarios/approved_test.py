@@ -95,11 +95,12 @@ def scenarios() -> list[ScenarioDraft]:
 
     # ------------------------------------------------------------------ đúng giá trị nhưng chưa xong, chưa chấm được
     for sid, concept, number, answer, title, tags in [
-            ("AT-07", "A07", 5, "6*x*(4*x-6)", "đặt nhân tử chung nhưng chưa phải lớn nhất", ["ambiguous_input", "unfinished_answer"]),
-            ("AT-09", "A07", 6, "-9*x*(3*x-5)", "đặt nhân tử chung âm trong khi đề yêu cầu hệ số dương", ["condition_error", "ambiguous_input"]),
-            ("AT-21", "E09", 5, "x=1, y=2", "chỉ ghi nghiệm, thiếu hai hệ số nhân", ["ambiguous_input", "misread_task"]),
-            ("AT-39", "N08", 3, "18.4", "thiếu ký hiệu phần trăm", ["ambiguous_input", "unfinished_answer"])]:
-        add(session(sid, P(concept, number)).work([answer], "needs_clarification"), f"{concept}: {title}", tags)
+            ("AT-07", "A07", 5, "6*x*(4*x-6)", "\u0111\u1eb7t nh\u00e2n t\u1eed chung nh\u01b0ng ch\u01b0a ph\u1ea3i l\u1edbn nh\u1ea5t", ["unfinished_answer"]),
+            ("AT-09", "A07", 6, "-9*x*(3*x-5)", "\u0111\u1eb7t nh\u00e2n t\u1eed chung âm trong khi đề yêu cầu hệ số dương", ["unfinished_answer"]),
+            ("AT-21", "E09", 5, "x=1, y=2", "ch\u1ec9 ghi nghi\u1ec7m, thi\u1ebfu hai h\u1ec7 s\u1ed1 nh\u00e2n", ["unfinished_answer"])]:
+        add(session(sid, P(concept, number)).work([answer], "unfinished"), f"{concept}: {title}", tags)
+    add(session("AT-39", P("N08", 3)).work(["18.4?"], "needs_clarification"),
+        "N08: n?p 18.4? ch?a r? k? hi?u ph?n tr?m", ["ambiguous_input"])
     add(session("AT-27", P("F05", 5)).work(["x=15/(-6)"], "unfinished"),
         "F05: đúng giá trị nhưng chưa rút gọn phân số", ["unfinished_answer"])
 

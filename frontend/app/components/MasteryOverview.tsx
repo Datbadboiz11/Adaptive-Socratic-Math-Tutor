@@ -2,7 +2,7 @@ import type { SkillMastery, SkillReport } from "../lib/api-types";
 import { Icon } from "./Icon";
 import { LearningEmptyIllustration } from "./LearningEmptyIllustration";
 
-export function MasteryOverview({ mastery, skills = [], currentSkill }: { mastery: SkillMastery[]; skills?: SkillReport[]; currentSkill?: { id: string; title: string } }) {
+export function MasteryOverview({ mastery, skills = [], currentSkill }: { mastery: SkillMastery[]; skills?: Array<Pick<SkillReport, "skill_id" | "title">>; currentSkill?: { id: string; title: string } }) {
   return <section className="panel mastery-panel" aria-labelledby="mastery-heading">
     <div className="section-head"><h2 id="mastery-heading">Mức độ nắm vững</h2><Icon name="target" /></div>
     <p className="section-description">Ước lượng từ bằng chứng học tập, không phải điểm số.</p>
@@ -13,7 +13,7 @@ export function MasteryOverview({ mastery, skills = [], currentSkill }: { master
         return <div className="mastery-item" key={item.skill_id}>
           <div className="mastery-label"><span>{title}</span><strong>{value === null ? "Chưa đủ dữ liệu" : `${value}%`}</strong></div>
           {value !== null && <div className="progress-track" role="meter" aria-label={`Ước lượng ${title}`} aria-valuemin={0} aria-valuemax={100} aria-valuenow={value}><span style={{ width: `${value}%` }} /></div>}
-          <small>{item.evidence_count} lần ghi nhận bằng chứng</small>
+          <small>{value === null ? `${item.evidence_count}/3 lần ghi nhận độc lập` : `${item.evidence_count} lần ghi nhận độc lập`}</small>
         </div>;
       })}</div>}
   </section>;

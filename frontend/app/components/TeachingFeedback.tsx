@@ -3,6 +3,7 @@ import { MathText } from "./MathText";
 
 export const sourceLabel = (source: string) => ({
   reviewed_kb: "Nội dung từ kho kiến thức đã duyệt", reviewed_hint: "Gợi ý từ nội dung đã duyệt",
+  reviewed_pack: "Nội dung từ pack đã duyệt",
   assessment_feedback: "Phản hồi từ bộ chấm", gemini: "Gemini · câu trả lời thuộc danh sách cho phép",
   openai: "OpenAI · cách diễn đạt đã được kiểm tra", draft_template: "Mẫu gợi mở thử nghiệm · chưa duyệt chuyên môn",
 }[source] || "Thông báo lưu trữ");

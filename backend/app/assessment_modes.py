@@ -15,4 +15,7 @@ TASK_KINDS = frozenset({
     # Member 3 (app.member3_math)
     'linear_inequality', 'log_value', 'exp_log_equation', 'vieta', 'quadratic_monotonic', 'slope_intercept',
     'special_factoring', 'product_equation',
+    # Member 1 exact final-answer checks (implemented in authoring_extended_math).
+    'square_root', 'rational_simplify', 'rational_equation', 'linear_substitution',
+    'linear_function_sign', 'quadratic_sign',
 })

@@ -34,8 +34,8 @@
             "7/15 × 5/14"
           ],
           "worked": "Rút gọn chéo 7 với 14 và 5 với 15, rồi nhân các tử và các mẫu còn lại để được 1/6.",
-          "wrong": "1/3",
-          "hypothesis": "Có thể nhân tử với tử, mẫu với mẫu chưa chính xác.",
+          "wrong": "3/72",
+          "hypothesis": "Có thể chỉ nhân mẫu số mà giữ nguyên tử số, thay vì nhân cả tử số lẫn mẫu số.",
           "question": "Sau khi rút gọn chéo, các thừa số còn lại ở tử và mẫu là gì?"
         },
         {
@@ -148,7 +148,7 @@
             "√(169/225)"
           ],
           "worked": "√(169/225)=√169/√225=13/15 vì cả tử và mẫu đều lấy căn không âm.",
-          "wrong": "15/13",
+          "wrong": "8/7",
           "hypothesis": "Có thể đảo tử và mẫu khi lấy căn phân số.",
           "question": "Hãy lấy căn ở tử và mẫu riêng, rồi giữ đúng vị trí của chúng."
         },
@@ -830,7 +830,7 @@
             "32/56"
           ],
           "worked": "Ước chung lớn nhất của 32 và 56 là 8. Chia cả hai cho 8 được 4/7.",
-          "wrong": "14/28",
+          "wrong": "14/42",
           "hypothesis": "Có thể chỉ chia tử hoặc mẫu, làm thay đổi giá trị phân số.",
           "question": "Phép chia nào cần áp dụng như nhau cho cả tử và mẫu?"
         },
@@ -1032,8 +1032,8 @@
             "3(x+4)=42"
           ],
           "worked": "Phân phối 3 cho cả hai hạng tử trong ngoặc, sau đó dùng cùng phép biến đổi ở hai vế để cô lập x.",
-          "wrong": "x=2",
-          "hypothesis": "Có thể chỉ nhân hệ số ngoài ngoặc với một hạng tử hoặc làm sai dấu.",
+          "wrong": "x=23/4",
+          "hypothesis": "Có thể phân phối hệ số 4 cho x nhưng quên nhân hệ số đó với −3: ghi 4x−3=20.",
           "question": "Hệ số ngoài ngoặc cần nhân với từng hạng tử nào?"
         },
         {
@@ -1058,8 +1058,8 @@
             "7x−8=3x+24"
           ],
           "worked": "Trừ 3x ở hai vế để gom các hạng tử chứa ẩn, rồi cộng 8 ở hai vế và chia cho hệ số còn lại.",
-          "wrong": "x=25",
-          "hypothesis": "Có thể chuyển hạng tử chứa ẩn nhưng không thực hiện phép biến đổi tương ứng ở hai vế.",
+          "wrong": "x=18/5",
+          "hypothesis": "Có thể bỏ quên cộng 7 ở vế phải sau khi khử 4x, nên hai vế không được biến đổi tương đương.",
           "question": "Em có thể gom các hạng tử chứa ẩn về một vế bằng phép toán nào ở cả hai vế?"
         }
       ]
@@ -1143,7 +1143,7 @@
           "example": [
             "2*x*x-5*x+1 @ -2",
             "19",
-            "f(x)=2x²−5x+1 tạis x=−2"
+            "f(x)=2x²−5x+1 tại x=−2"
           ],
           "worked": "Thay x=−2: 2×4−5(−2)+1=8+10+1=19.",
           "wrong": "3",

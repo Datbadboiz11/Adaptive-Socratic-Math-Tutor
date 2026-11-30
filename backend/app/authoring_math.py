@@ -117,9 +117,22 @@ def audit_case(case):
 
 
 def first_error(problem, steps):
-    """First divergence only: later carried-forward errors are not new diagnoses."""
+    """Find the first wrong step or a final line that misses the required form.
+
+    A correct intermediate equation can be equivalent to the final solution
+    without itself being a finished answer, so enforce final form only on the
+    learner's last line.
+    """
     target = expected(problem.task)
     for index, step in enumerate(steps, 1):
         if response_value(problem.task, step) != target:
             return index
+        # Error fixtures may model a correct value that still misses a required final form
+        # (for example, 9/12 when a fraction must be fully simplified). This is authoring
+        # metadata validation only; the runtime assessment path does not call this helper.
+        if index == len(steps):
+            from app.final_answer import is_final_form
+            if not is_final_form(problem.task.kind, problem.task.expression, step,
+                                 getattr(problem, 'prompt', '')):
+                return index
     return None
