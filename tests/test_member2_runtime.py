@@ -60,6 +60,9 @@ def database():
         env.setenv('DEMO_MODE', 'true')
         env.setenv('TUTOR_ENABLED', 'true')
         env.setenv('LLM_ENABLED', 'false')
+        # Các test này kiểm policy cũ của web (bậc gợi ý, câu chẩn đoán đã duyệt); Agent có test riêng
+        # trong tests/test_agent_web_runtime.py và tests/test_stage4_teaching.py.
+        env.setenv('TUTOR_AGENT', 'off')
         env.setenv('VALIDATOR_TIMEOUT_SECONDS', '3')
         try:
             with connect() as connection:
@@ -171,7 +174,10 @@ def test_policy_ladder_pause_and_report_without_model_or_false_mastery(learner, 
     fixed_independent, _ = submit(learner, independent, [pack.problems[2].reference_answer])
     report, _ = mutate(learner, fixed_independent['session'], 'finish')
     assert (report['independent_correct'], report['assisted_correct'], report['repeat_or_near_correct']) == (1, 1, 1)
-    assert report['valid_observations'] == 0 and report['mastery'] == []
+    # Quy tắc BKT cho bài chỉ chấm đáp án cuối (lead 28/11/2026): chỉ lần nộp độc lập đầu tiên của mỗi
+    # opportunity được tính. Ở đây là lần sai đầu ở P1 và lần đúng độc lập ở P3; lượt sửa sau gợi ý và
+    # bài luyện gần không tính.
+    assert report['valid_observations'] == 2
 
 
 def test_new_approved_topics_close_when_validator_is_disabled(learner, monkeypatch):

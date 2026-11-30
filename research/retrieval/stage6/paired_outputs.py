@@ -74,10 +74,15 @@ def run_pairs(bank, snapshot_id, progress=None):
             else:
                 result = graph.invoke(state)
             elapsed = (perf_counter() - started) * 1000
-            require(result["eligibility_preview"] == {"eligible": False, "reason": "not_target_evidence"},
-                    "Canonical paired scenarios unexpectedly produced BKT evidence")
+            # Lần nộp độc lập đầu tiên của bài chỉ chấm đáp án cuối là quan sát BKT (lead 28/11/2026), nên ca
+            # nộp sai ở mức 0 có thể đủ điều kiện. Graph chỉ xem trước, không ghi DB; điều cần giữ là RAG không
+            # đổi kết luận bằng chứng (so ở dưới) và lượt xin hỗ trợ không bao giờ là quan sát.
+            require(scenario["scenario_class"] == "wrong_submission" or not result["eligibility_preview"]["eligible"],
+                    "A support request produced BKT evidence")
             if mode == "full":
-                require(result["response"]["response_source"] == "reviewed_kb", "Full did not deliver reviewed context")
+                require(result["response"]["response_source"] == "reviewed_kb",
+                        f"Full did not deliver reviewed context ({scenario['scenario_id']}: "
+                        f"{result.get('retrieval', {}).get('fallback_reason')} {result.get('retrieval', {}).get('error_class')})")
                 require(result["response"]["content_refs"], "Full lacks a delivered content reference")
             else:
                 require(not result["response"]["content_refs"] and not result["teaching_context"], "No-RAG kept context")
@@ -87,6 +92,8 @@ def run_pairs(bank, snapshot_id, progress=None):
         require(assessment_signature(variants["full"]["assessment"]) ==
                 assessment_signature(variants["no_rag"]["assessment"]), "Paired assessment facts differ")
         require(variants["full"]["policy"] == variants["no_rag"]["policy"], "Paired pedagogical policies differ")
+        require(variants["full"]["eligibility"] == variants["no_rag"]["eligibility"],
+                "Paired BKT eligibility differs")
         require(digest(common) == scenario["common_state_sha256"], "Generator mutated the common scenario")
         pairs.append({key: value for key, value in scenario.items() if key != "common_state"} | {
             "prompt": common["problem"]["prompt"], "steps": common["steps"], "action": common["action"],
