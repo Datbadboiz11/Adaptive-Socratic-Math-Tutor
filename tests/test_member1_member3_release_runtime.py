@@ -1,4 +1,5 @@
 """Member 1/3 approved releases, final-answer checks and shared runtime catalog."""
+import json
 from pathlib import Path
 import sys
 
@@ -17,13 +18,11 @@ from app.member2_runtime import (  # noqa: E402
     all_demo_catalog, approved_demo_problem, demo_catalog, demo_catalog_member1,
     demo_catalog_member3, demo_topic_ids,
 )
-from build_member1_release import _prepare as prepare_member1_release, _seed_preflight  # noqa: E402
-from build_member3_release import _prepare as prepare_member3_release  # noqa: E402
+from build_member1_release import _load_existing_release as load_member1_release, _seed_preflight  # noqa: E402
+from build_member3_release import _load_existing_release as load_member3_release  # noqa: E402
 
 M1_RELEASE = ROOT / "content/authoring/batches/member1-original.v1"
 M3_RELEASE = ROOT / "content/authoring/batches/member3-original.v1"
-M1_REVIEW = ROOT / "artifacts/member1-review-02"
-M3_REVIEW = ROOT / "artifacts/member3-review-01"
 MEMBER1_RUNTIME_KINDS = {
     "square_root", "rational_simplify", "rational_equation", "linear_substitution",
     "linear_function_sign", "quadratic_sign",
@@ -64,17 +63,18 @@ def test_member1_final_form_rules_reject_unfinished_or_malformed_shapes():
 
 
 def test_release_builders_validate_approvals_and_full_seed_preflight():
-    m1_registry, m1_bank, m1_reviews, m1_basis = prepare_member1_release(M1_REVIEW)
+    m1_registry, m1_bank = load_member1_release(M1_RELEASE)
     m1_projection = _seed_preflight(m1_registry, m1_bank)
-    assert m1_basis == "user_confirmed_approval"
-    assert len(m1_reviews) == len(m1_bank.packs) == 13
+    assert len(m1_bank.packs) == 13
     assert len(m1_projection) == 78
     assert {row[2] for row in m1_projection} == {f"TOPIC-{pack.concept_id}" for pack in m1_bank.packs}
 
-    _, m3_bank, m3_reviews, m3_projection = prepare_member3_release(M3_REVIEW)
-    assert len(m3_reviews) == len(m3_bank.packs) == 14
+    m3_registry, m3_bank = load_member3_release(M3_RELEASE)
+    m3_projection = _seed_preflight(m3_registry, m3_bank)
+    assert len(m3_bank.packs) == 14
     assert len(m3_projection) == 84
-    ids = {item["review"]["review_id"] for item in m3_reviews.values()}
+    m3_manifest = json.loads((M3_RELEASE / "manifest.json").read_text(encoding="utf-8"))
+    ids = set(m3_manifest["record_ids"].values())
     assert len(ids) == 14
 
 

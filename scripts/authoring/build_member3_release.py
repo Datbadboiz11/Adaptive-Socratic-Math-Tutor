@@ -119,6 +119,53 @@ def _prepare(review_dir: Path, basis: str = USER_CONFIRMED_BASIS):
     return release_registry, approved_bank, reviews, projected
 
 
+def _load_existing_release(path: Path):
+    """Load and validate a checked-in Member 3 release without review artifacts."""
+    manifest = load_json(path / "manifest.json")
+    if (manifest.get("basis") != USER_CONFIRMED_BASIS
+            or manifest.get("review_status") != "human_approved"):
+        raise ValueError("Existing release is not a user-confirmed approval")
+
+    raw_files = {
+        name: (path / name).read_bytes()
+        for name in ("registry-snapshot.json", "approved-bank.json")
+    }
+    if manifest.get("files_sha256") != {
+        name: hashlib.sha256(raw).hexdigest() for name, raw in raw_files.items()
+    }:
+        raise ValueError("Existing release checksum mismatch")
+
+    registry = CurriculumRegistry.model_validate_json(raw_files["registry-snapshot.json"])
+    bank = PilotBank.model_validate_json(raw_files["approved-bank.json"])
+    assignment = next(item for item in load_workboard().assignments if item.owner == "Member 3")
+    assigned = set(assignment.concept_ids)
+    record_ids = manifest.get("record_ids", {})
+    if (assignment.reviewer != "Member 1"
+            or {pack.concept_id for pack in bank.packs} != assigned
+            or set(manifest.get("packs", {})) != assigned
+            or set(record_ids) != assigned):
+        raise ValueError("Existing release is outside the Member 3 workboard scope")
+    if (manifest.get("content_version") != bank.content_version
+            or registry.content_version != bank.content_version):
+        raise ValueError("Existing release content versions do not match")
+    if len(set(record_ids.values())) != len(assigned) or any(not value for value in record_ids.values()):
+        raise ValueError("Member 3 release must preserve one distinct review ID per concept")
+
+    for pack in bank.packs:
+        concept_id = pack.concept_id
+        item = manifest["packs"][concept_id]
+        review = ContentReview.model_validate(item["review"])
+        if (pack.review.status != "human_approved"
+                or review.decision != "approved"
+                or review.review_id != record_ids[concept_id]
+                or review.reviewer != assignment.reviewer
+                or review.reviewer != pack.review.human_reviewer
+                or review.reviewed_at != pack.review.reviewed_at
+                or item.get("approved_pack_sha256") != digest(pack.model_dump(mode="json"))):
+            raise ValueError(f"Existing release approval provenance mismatch: {concept_id}")
+    return registry, bank
+
+
 def _write_new_directory(output: Path, registry: CurriculumRegistry, bank: PilotBank, reviews: dict,
                          basis: str = USER_CONFIRMED_BASIS):
     batch_root = (ROOT / "content/authoring/batches").resolve()

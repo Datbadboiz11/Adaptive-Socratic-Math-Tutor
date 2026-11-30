@@ -186,8 +186,9 @@ def _seed(projected, registry: CurriculumRegistry):
 
 def _load_existing_release(path: Path):
     manifest = load_json(path / "manifest.json")
-    if manifest.get("review_status") != "human_approved":
-        raise ValueError("Existing release is not marked human_approved")
+    if (manifest.get("basis") != USER_CONFIRMED_BASIS
+            or manifest.get("review_status") != "human_approved"):
+        raise ValueError("Existing release is not a user-confirmed approval")
     raw_files = {name: (path / name).read_bytes() for name in ("registry-snapshot.json", "approved-bank.json")}
     if manifest.get("files_sha256") != {name: hashlib.sha256(raw).hexdigest() for name, raw in raw_files.items()}:
         raise ValueError("Existing release checksum mismatch")
