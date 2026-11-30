@@ -1,6 +1,6 @@
 # Hợp đồng quyết định sư phạm của Agent, bản nháp v1
 
-**Trạng thái:** nháp của Member 3, cần chốt với Member 1 (state, assessment) và Member 2 (RAG, UI).
+**Trạng thái:** bản của Member 3; **Member 1 đã chốt xong 5 điểm §7, `MISCONCEPTION_FAMILY` và gate `M2-C03` (30/11/2026)**, còn các mục của Member 2 (RAG, UI).
 **Căn cứ:** [plan](../../planning/project-plan.md) §8.6, §9, §10, §18; [PRD](../../product/prd.md) FR-10, FR-11, §6.4.
 
 | File | Vai trò |
@@ -180,6 +180,18 @@ Không có G15: ngân sách tool (≤ 3 lần mỗi lượt) được chặn nga
 3. Có đồng ý tính `diagnose` là hỗ trợ (bảo thủ) không?
 4. Ai tính `readiness`, và ở node nào?
 5. Return stack và support state được lưu trong checkpoint LangGraph hay trong bảng session?
+
+### Kết quả chốt của Member 1 cho §7 và gate `M2-C03` (30/11/2026)
+
+1. **Thang hint (0–4 vs 0–3):** Chốt dùng thang **0–4** cho hợp đồng Agent (`TutorDecision` / node `support`), đồng thời giữ API v1 công khai (`TutorResponse`, `SessionPublic`, thang **0–3**) ở lớp cầu nối tương thích khi `AGENT_PIPELINE_ENABLED=false` như đã ghi tại [member1-runtime-bridge.v1.md](member1-runtime-bridge.v1.md).
+2. **`final_answer_only`, `error_family` và `eligibility`:**
+   - Giữ nhánh `final_answer_only` cho bài nộp chỉ có đáp án cuối không kèm bước trung gian.
+   - Xác nhận chốt giữ nguyên **24 ánh xạ `MISCONCEPTION_FAMILY`** trong [validator_analyzer.py](../../../backend/app/agent/validator_analyzer.py) (khớp 1–1 với `MISCONCEPTION_CATALOG` của `A01–A08, E01–E06` và mọi `skill_id` khác `None` đều hợp lệ trong `registry.v2.json`; ghi nhận các lỗi dấu như `M_DIST_02`, `M_DIFFSQ_01`, `M_SIGN_01`, `M_EQ_DIST_02`, `M_QUAD_02` tạm dùng `sign_error` thuộc `CARELESS_FAMILIES`, chỉ tách riêng ở pha nâng cấp nếu cần).
+   - Giữ nguyên bộ mã lý do `eligibility` trong [knowledge.py](../../../backend/app/knowledge.py): `first_independent_verified` (`eligible = true`), `already_observed`, `assisted`, `repeat`, `near_practice`, `not_verified`, `not_target_evidence`.
+3. **Tính `diagnose` là hỗ trợ bảo thủ:** Đồng ý tính `diagnose` là hỗ trợ bảo thủ cho BKT, nhưng tách riêng bộ đếm với `hint_level` để không làm nhảy bậc gợi ý.
+4. **Tính `readiness`:** Giao node `readiness` trong đồ thị Agent tính tất định bằng `compute_readiness` tại [rule_policy.py](../../../backend/app/agent/rule_policy.py).
+5. **Lưu `return stack` và `support state`:** Lưu trong bảng `sessions` (trường JSONB `agent_state`) trong cùng transaction DB làm nguồn bền vững duy nhất; checkpoint không tách đôi nguồn sự thật.
+- **Gate `M2-C03`:** Member 1 xác nhận hoàn tất phần chốt liên nhóm với Member 3 cho hợp đồng Agent (§7) và `MISCONCEPTION_FAMILY`. *(Không sửa trực tiếp [member2-workboard.v1.json](../../../content/curriculum/member2-workboard.v1.json) vì file này được khóa SHA-256 trong `member2-workboard-confirmation.v1.json`.)*
 
 **Với Member 2:**
 1. Định dạng content ID, và có trường disclosure level để gate kiểm tra G04 không?

@@ -539,13 +539,28 @@ class TutorEngine:
             raise KeyError(f"unknown session {session_id}")
         return values
 
-    def start(self, student_id: str, problem_id: str, *, session_id: UUID | None = None) -> TutorReply:
+    def start(self, student_id: str, problem_id: str, *, session_id: UUID | None = None,
+              initial_skills=None, initial_hypotheses=None, attempted_problem_ids=None,
+              connection=None) -> TutorReply:
         sv = self.services
+        if connection is not None and any(value is None for value in
+                                          (initial_skills, initial_hypotheses, attempted_problem_ids)):
+            from app.progress import load_agent_initial_progress
+            loaded = load_agent_initial_progress(connection, student_id)
+            if initial_skills is None:
+                initial_skills = loaded["skills"]
+            if initial_hypotheses is None:
+                initial_hypotheses = loaded["hypotheses"]
+            if attempted_problem_ids is None:
+                attempted_problem_ids = loaded["attempted_problem_ids"]
         ref = sv.problem_ref(problem_id)
         sid = session_id or sv.new_id()
+        attempted = list(dict.fromkeys(attempted_problem_ids or []))
         state = StudentState(student_id=student_id, session_id=sid, state_version=1, turn_id=sv.new_id(),
                              request_id=sv.new_id(), status="active", trigger="resume",
                              current=task_for(ref, sv.new_id(), "initial"), visited_concept_ids=[ref.concept_id],
+                             skills=initial_skills or [], hypotheses=initial_hypotheses or [],
+                             attempted_problem_ids=attempted,
                              readiness=Readiness(ready_to_advance=False, criteria_version=READINESS_VERSION,
                                                  unmet=["too_few_observations"]))
         prompt = sv.problem_prompt(problem_id)

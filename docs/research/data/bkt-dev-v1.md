@@ -67,3 +67,25 @@ Tiếp theo theo kế hoạch tổng:
 4. Khóa model/protocol và scripts trước thực nghiệm cuối; khi đó mới đánh giá test, bootstrap theo học sinh và công bố giới hạn.
 
 Junyi là benchmark bổ sung; FoundationalASSIST chưa được cấp không chặn phần chính. Cách chạy và vị trí tất cả đầu ra nằm trong [runbook](RUNBOOK.md).
+
+## Cập nhật dev: bootstrap CI, boundary và sensitivity (2026-11-30)
+
+Benchmark được chạy lại bằng code hiện tại trên train/dev, với 1.000 bootstrap replicate, seed `20261130`, resampling theo `student_id` có hoàn lại. `test.csv` không được mở (`test_evaluated=false`). Bảng dưới báo metric micro dev và percentile CI 95%; đây là khoảng theo người học, không phải bootstrap từng observation.
+
+| Mô hình | Log loss (95% CI) | AUC-ROC (95% CI) | Brier (95% CI) |
+|---|---:|---:|---:|
+| Pooled BKT | 0.6707 (0.6666–0.6746) | 0.6077 (0.5971–0.6184) | 0.2391 (0.2371–0.2409) |
+| Per-skill BKT | 0.6497 (0.6434–0.6562) | 0.6648 (0.6536–0.6756) | 0.2290 (0.2261–0.2319) |
+| Majority class | 0.6922 (0.6913–0.6931) | 0.5000 (0.5000–0.5000) | 0.2495 (0.2491–0.2500) |
+| Skill average | 0.6701 (0.6620–0.6780) | 0.6237 (0.6114–0.6375) | 0.2375 (0.2346–0.2402) |
+| Moving average, tối đa 5 câu trước | 2.1188 (2.0631–2.1732) | 0.6343 (0.6201–0.6472) | 0.2632 (0.2584–0.2684) |
+
+Moving average ở lần chạy này dùng tỷ lệ thô của tối đa 5 câu trước, nên có dự đoán 0/1 và log loss nhạy với các dự đoán cực trị (metric clip ở `1e-12`). Kết quả đó không được diễn giải như một baseline đã hiệu chỉnh xác suất. Artifact v1 cũ dùng code hash khác và báo moving-average metric khác; không gộp hai lần chạy thành một kết quả.
+
+Trong 75 skill được fit riêng, 35 chạm ít nhất một biên tham số. Boundary group có median 584 observations và 392 sequences/skill; nhóm không chạm biên có median 1.071 observations và 575 sequences. Median độ dài sequence ở cả hai nhóm là 1; lần lượt 30/35 và 38/40 skill có median sequence dài không quá 2. Sáu skill boundary và ba skill không boundary có support dưới hai lần ngưỡng observation; không skill nào dưới hai lần ngưỡng số sequence. Vì sequence ngắn phổ biến ở cả hai nhóm, số liệu không cho thấy boundary chỉ do sequence ngắn; boundary skills có support quan sát thấp hơn ở trung vị.
+
+Mapping được tạo từ 102 nhãn skill duy nhất đọc trực tiếp trong archive ASSISTments cục bộ; cả 85 hash skill trong artifact fit được giải khớp bằng `pseudonym("skill", raw_name)`. Bảng có 7 `high`, 11 `partial`, 22 `none`. Bộ khởi tạo gồm 15 skill tham khảo tham số skill-level và 25 skill `default_pooled`; toàn bộ F01–F10 dùng pooled theo nhóm F. `guess=0.08` và các xác suất khởi tạo nằm trong khoảng nội điểm đã quy định. Đây là khởi tạo best-effort, chưa hiệu chỉnh trên học sinh Việt Nam.
+
+Sensitivity trên các kịch bản cố định cho thấy số quan sát đầu tiên đạt `P(L) >= 0.8` thay đổi theo bộ tham số: với 5 câu đúng liên tiếp, G2 đạt sau 2, ASSISTments pooled sau 3, còn median của các skill VN là 1–2 theo nhóm. Với một câu sai rồi ba câu đúng, các median lần lượt là 3, 4 và 2–3. Trên 2.202 sequence dev có mapping rõ, tỷ lệ chuỗi chạm ngưỡng cuối là 20.3% G2, 8.9% ASSISTments pooled và 43.1% VN init. Đây chỉ là độ nhạy của latent state theo giả định tham số, không phải độ chính xác dự đoán hay bằng chứng mastery.
+
+Artifact chi tiết được lưu local trong `data/experiments/rq1a_kt_benchmark_report.json` và `data/experiments/rq1a_bkt_sensitivity_v1.json` (các file dưới `data/` không được đưa vào Git). Config có version là [mapping ASSISTments–skill Việt Nam](../../../research/config/assistments_to_vietnamese_skills.v1.json) và [bộ khởi tạo `vn-init-1.0.0`](../../../content/bkt.vietnamese_init.v1.json).

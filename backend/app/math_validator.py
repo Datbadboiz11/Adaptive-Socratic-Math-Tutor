@@ -14,7 +14,7 @@ from uuid import uuid4
 
 from app.assessment_modes import ASSESSMENT_MODE, TASK_KINDS
 
-VERSION = 'symbolic-bounded-2.2.0'
+VERSION = 'symbolic-bounded-2.3.0'
 MAX_TEXT = 160
 MAX_STEPS = 12
 MAX_NODES = 80
@@ -35,10 +35,13 @@ def normalize(text):
         ('Ã·', '/'),
         ('≠', '!='),
         ('âˆš', 'sqrt'),
+        ('−', '-'),
+        ('×', '*'),
+        ('·', '*'),
         ('√', 'sqrt'),
     ):
         text = text.replace(malformed, replacement)
-    return text.translate(str.maketrans({'−': '-', '×': '*', '·': '*', '÷': '/'})).strip()
+    return text.translate(str.maketrans({'−': '-', '×': '*', '·': '*'})).strip()
 
 
 def _normalize_detector_trace(text):
@@ -50,7 +53,11 @@ def _normalize_detector_trace(text):
     This only changes detector context; symbolic equivalence still comes
     from the parsed expressions.
     """
-    return re.sub(r'\)\s*\*\s*\(', ')(', normalize(text))
+    # Keep the division glyph as a source marker for fraction misconception
+    # rules. The bounded parser still normalizes it to `/` when parsing.
+    raw = str(text).replace('÷', '__MATH_DIV__')
+    normalized = normalize(raw).replace('__MATH_DIV__', '÷')
+    return re.sub(r'\)\s*\*\s*\(', ')(', normalized)
 
 
 class ParsedExpression:
@@ -76,11 +83,11 @@ class Parser:
             raise InputIssue()
         if re.search(r'\*\*|[<>]|\\', self.text):
             raise InputIssue('unsupported_scope')
-        if re.search(r'[^0-9A-Za-z_\s()+*/^,.-]', self.text):
+        if re.search(r'[^0-9A-Za-z_\s()+*/^,÷.-]', self.text):
             raise InputIssue()
         self.tokens = []
         at = 0
-        token_re = re.compile(r'\s*(\d+(?:\.\d+)?|[A-Za-z_]+|[()+*/^,-])')
+        token_re = re.compile(r'\s*(\d+(?:\.\d+)?|[A-Za-z_]+|[()+*/^,-]|÷)')
         while at < len(self.text):
             match = token_re.match(self.text, at)
             if not match:
@@ -143,9 +150,19 @@ class Parser:
     def term(self, depth):
         value = self.factor(depth)
         while True:
-            if self.peek() in ('*', '/'):
+            if self.peek() in ('*', '/', '÷'):
                 op = self.take()
                 right = self.factor(depth)
+                if op == '÷' and self.peek() == '/':
+                    self.take()
+                    denominator = self.factor(depth)
+                    if denominator.expr == 0:
+                        raise InputIssue()
+                    right = self.bounded(
+                        right.expr / denominator.expr,
+                        right.exclusions + denominator.exclusions + (denominator.expr,),
+                        right.variables | denominator.variables,
+                    )
             elif (
                 self.peek() in ('x', 'y', '(', 'sqrt')
                 or re.fullmatch(r'\d+(?:\.\d+)?', self.peek())
@@ -156,7 +173,7 @@ class Parser:
             else:
                 break
             exclusions = value.exclusions + right.exclusions
-            if op == '/':
+            if op in ('/', '÷'):
                 if right.expr == 0:
                     raise InputIssue()
                 denominator_num = self.sp.together(right.expr).as_numer_denom()[0]
@@ -743,6 +760,7 @@ def validate(problem, steps):
             return {'assessment': assessment('unverified', 'unsupported_scope'), 'normalization': [], 'progress': 0}
         problem = {**problem, 'equation': task['expression'], 'common_errors': []}
     normalized = [normalize(s) for s in steps]
+    detector_steps = [str(s) for s in steps]
     result = {'assessment': assessment('unverified', 'cannot_verify'),
               'normalization': [{'raw': r, 'normalized': n} for r, n in zip(steps, normalized)],
               'progress': 0}
@@ -764,11 +782,13 @@ def validate(problem, steps):
         prompt_text = (problem.get('expression', problem.get('equation')) if original['kind'] == 'expression'
                        else problem.get('equations', problem.get('system', problem.get('equation'))))
         prompt_rows = split_rows(prompt_text)
-        prompt_trace_text = '; '.join(prompt_rows)
+        prompt_trace_text = (prompt_text if isinstance(prompt_text, str)
+                             else '; '.join(str(row) for row in prompt_text))
         if len(normalized) and [re.sub(r'\s', '', row) for row in split_rows(normalized[0])] == [
             re.sub(r'\s', '', row) for row in prompt_rows
         ]:
             normalized = normalized[1:]
+            detector_steps = detector_steps[1:]
         if not normalized:
             return finish('needs_clarification', 'ambiguous_input')
 
@@ -794,7 +814,7 @@ def validate(problem, steps):
                 continue
             if not is_equivalent and first_error is None:
                 first_error, first_error_text = index, step
-                first_error_before_text = prompt_trace_text if index == 1 else normalized[index - 2]
+                first_error_before_text = prompt_trace_text if index == 1 else detector_steps[index - 2]
                 first_error_before_state = previous
                 first_error_after_state = current
             if first_error is None:

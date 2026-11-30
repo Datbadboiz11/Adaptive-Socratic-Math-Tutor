@@ -1,0 +1,807 @@
+{
+  "mapping_version": "assistments-to-vietnamese-skills-1.0.0",
+  "source_protocol_version": "assistments2017-first-original-v1",
+  "source_archive": "ASSISTments Data Mining Competition Dataset-20260917T133524Z-1-001.zip",
+  "source_archive_sha256": "ba9c4399092c76ff7832ab69d58edfc1038582b8f5d686747d095a9f5c09e785",
+  "raw_unique_skill_count": 102,
+  "fitted_skill_count": 85,
+  "raw_skills_matching_fitted_parameters": 85,
+  "unfitted_raw_skill_count": 17,
+  "assistments_skill_inventory": [
+    {
+      "assistments_raw_skill": "addition",
+      "assistments_skill_hash": "0126f32ad9f5deef82bf64b65e8a77321c179026d04b60b3c1a5307f0a8d0bb8",
+      "parameter_source": "skill_train_mle"
+    },
+    {
+      "assistments_raw_skill": "interpreting-numberline",
+      "assistments_skill_hash": "0319f39d8eab678a5564ed7524716164ee32808a4b7d5379b3139a42ee212b8b",
+      "parameter_source": "skill_train_mle"
+    },
+    {
+      "assistments_raw_skill": "percent-of",
+      "assistments_skill_hash": "076a9b1395ee02fd7a8f64f59e9b0646250714ae5362ece6074fe56b40c54eb8",
+      "parameter_source": "skill_train_mle"
+    },
+    {
+      "assistments_raw_skill": "reciprocal",
+      "assistments_skill_hash": "09e14cd6b569abd6aa2bec656cdeff15ffd9b2d3c4f6cc2d3ca4f40022dfd5d3",
+      "parameter_source": "skill_train_mle"
+    },
+    {
+      "assistments_raw_skill": "scientific-notation",
+      "assistments_skill_hash": "09e84610f9f42cb94990c0ab040ad22778e381dc867e8a3d9b99eb1057264439",
+      "parameter_source": "skill_train_mle"
+    },
+    {
+      "assistments_raw_skill": "making-sense-of-expressions-and-equations",
+      "assistments_skill_hash": "0c097948fddab621f1a7a74661318282584d6d76f72b59d7eb2c21bc3bb37664",
+      "parameter_source": "skill_train_mle"
+    },
+    {
+      "assistments_raw_skill": "rate-with-distance-and-time",
+      "assistments_skill_hash": "0c2c846b113735052ddbdb9091afbabca0f27d958df17fbb8ec74db2d5c5902f",
+      "parameter_source": "skill_train_mle"
+    },
+    {
+      "assistments_raw_skill": "equation-concept",
+      "assistments_skill_hash": "0c7ccfa3b0808c90dd1d3cf607a99cdae0d43181cca4b745a89a876eae22f256",
+      "parameter_source": "skill_train_mle"
+    },
+    {
+      "assistments_raw_skill": "integers",
+      "assistments_skill_hash": "102972561d990ae23d1b8007cc3bb3cf34f7b8542703eadfda5c9ef92e53e66e",
+      "parameter_source": "skill_train_mle"
+    },
+    {
+      "assistments_raw_skill": "circumference",
+      "assistments_skill_hash": "1241f3adeccd5c0ff62f99a715e409faa83187c052b20f8619b4e83ee0fedd4f",
+      "parameter_source": "pooled_insufficient_support"
+    },
+    {
+      "assistments_raw_skill": "exponents",
+      "assistments_skill_hash": "13cfe592f8967dbc88624621e0ae174f4de5f024380540486ac2ecb61d2dea54",
+      "parameter_source": "skill_train_mle"
+    },
+    {
+      "assistments_raw_skill": "substitution",
+      "assistments_skill_hash": "16072e2ccb644dfb09355d3d066cf3ac390ca2ac72defd06fc70e1e9dc98b3a7",
+      "parameter_source": "skill_train_mle"
+    },
+    {
+      "assistments_raw_skill": "fractions",
+      "assistments_skill_hash": "24ea3e33d493ded586f11de27437a5288e21299a903eb07ed9fe58e099b28120",
+      "parameter_source": "skill_train_mle"
+    },
+    {
+      "assistments_raw_skill": "equivalent-fractions-decimals-percents",
+      "assistments_skill_hash": "2537afa9e0eab9803205f0862db030de0f3a864588c27598563168016dcfd5b7",
+      "parameter_source": "skill_train_mle"
+    },
+    {
+      "assistments_raw_skill": "circle-graph",
+      "assistments_skill_hash": "2c04b7ee6b85c55d16c25950a810b28500ce14ad61c503be2efe940cf846f449",
+      "parameter_source": "skill_train_mle"
+    },
+    {
+      "assistments_raw_skill": "multiplying-decimals",
+      "assistments_skill_hash": "2c552f06c85c9c7d26e190e5391c5c3405d4b38df56b47820a7c46186caa3ac2",
+      "parameter_source": "skill_train_mle"
+    },
+    {
+      "assistments_raw_skill": "comparing-fractions",
+      "assistments_skill_hash": "3019be0e1e0bae1e6a175d62df49638edc78f7532713ef1e9d64a0f0df3e3baa",
+      "parameter_source": "skill_train_mle"
+    },
+    {
+      "assistments_raw_skill": "adding-decimals",
+      "assistments_skill_hash": "3e3d8a753002182efc9980e8d47d93e8e6feb5e083fc75e68e51bc14c4fe7cf4",
+      "parameter_source": "skill_train_mle"
+    },
+    {
+      "assistments_raw_skill": "m-measurement",
+      "assistments_skill_hash": "3ee010bd85630bcd9247f512cd4448e357d6471329bf219519d17ef1cdefdb44",
+      "parameter_source": "skill_train_mle"
+    },
+    {
+      "assistments_raw_skill": "pattern-finding",
+      "assistments_skill_hash": "40a9aa6bea3e816a75fc7dd5909db98c1a9c49c64f583d0517fb2cce27aa66bb",
+      "parameter_source": "skill_train_mle"
+    },
+    {
+      "assistments_raw_skill": "supplementary-angles",
+      "assistments_skill_hash": "41a76150cb12816acbb5fb0ef00f2869699c68c63f0489603659a32bcd62ea96",
+      "parameter_source": "skill_train_mle"
+    },
+    {
+      "assistments_raw_skill": "symbolization-articulation",
+      "assistments_skill_hash": "48613dd31a1bbe90719302e0d776f46c65104cc0a515cb592aa50ee409543da7",
+      "parameter_source": "skill_train_mle"
+    },
+    {
+      "assistments_raw_skill": "transformations-rotations",
+      "assistments_skill_hash": "4943868aa1f66b2a80d79ed58067f864a9cb9d9f3671f9a13f3a3a67e467592e",
+      "parameter_source": "skill_train_mle"
+    },
+    {
+      "assistments_raw_skill": "divisibility",
+      "assistments_skill_hash": "53c667b20cdb66400a4de6a0e7a877f5ff672dc3a94ffcca1bedcd506836e180",
+      "parameter_source": "skill_train_mle"
+    },
+    {
+      "assistments_raw_skill": "algebra symbolization",
+      "assistments_skill_hash": "55bf94e8745aa2e37cc25366d68a96eca4fc886660059db61949f0960b26ee06",
+      "parameter_source": "skill_train_mle"
+    },
+    {
+      "assistments_raw_skill": "division",
+      "assistments_skill_hash": "59c93928aa779dd1d245fc87297964a90ea948c6ed39d1d64b33ef57c1cbd202",
+      "parameter_source": "skill_train_mle"
+    },
+    {
+      "assistments_raw_skill": "statistics",
+      "assistments_skill_hash": "5c342142c11a59d7998a832de6c238af68c1791cf54f28c4df57875f929ee5c8",
+      "parameter_source": "skill_train_mle"
+    },
+    {
+      "assistments_raw_skill": "pythagorean-theorem",
+      "assistments_skill_hash": "5eda9f691db71c48026230b9ccdfed00eb052e2682ad53495dbdf6ca99d91af7",
+      "parameter_source": "skill_train_mle"
+    },
+    {
+      "assistments_raw_skill": "fraction-division",
+      "assistments_skill_hash": "64054f2bca633dd94875cf5a6d0730823afae591959f57bf8faf08605bb13d26",
+      "parameter_source": "skill_train_mle"
+    },
+    {
+      "assistments_raw_skill": "number-line",
+      "assistments_skill_hash": "694490ed41fb2dce5be50107333619fb48d6e917a836fc9970ec9bba3a95c784",
+      "parameter_source": "skill_train_mle"
+    },
+    {
+      "assistments_raw_skill": "n-number-sense-operations",
+      "assistments_skill_hash": "6991755c58f0641b7980e865d5fc7155f0e0e3dd4a51c8be86df73215b37dfe1",
+      "parameter_source": "skill_train_mle"
+    },
+    {
+      "assistments_raw_skill": "algebraic-manipulation",
+      "assistments_skill_hash": "6bf33a48757ab3dec2c86195cd4c7963d464d2dae447bcb56a17ac51f8cfc9cb",
+      "parameter_source": "skill_train_mle"
+    },
+    {
+      "assistments_raw_skill": "unit-conversion",
+      "assistments_skill_hash": "6d23cbf0208c3ea4cb63641ff305d6bb2977c1ad9363dd26c0d1041c25fc1484",
+      "parameter_source": "skill_train_mle"
+    },
+    {
+      "assistments_raw_skill": "combinatorics",
+      "assistments_skill_hash": "6f0e64da5167717d34ee26ec27a1f7668c5d59d48fb8cf591849ee27c22a376c",
+      "parameter_source": "skill_train_mle"
+    },
+    {
+      "assistments_raw_skill": "similar-triangles",
+      "assistments_skill_hash": "722d9065144e6ed9eba77aa133b91eb015db2cd95ad13b39a264a981a023c096",
+      "parameter_source": "pooled_insufficient_support"
+    },
+    {
+      "assistments_raw_skill": "fraction-decimals-percents",
+      "assistments_skill_hash": "75f0f550873dd6faabc18b1fa47515840c2f40f8b8e1bf87cec67cc2450ffc2e",
+      "parameter_source": "skill_train_mle"
+    },
+    {
+      "assistments_raw_skill": "sum-of-interior-angles-triangle",
+      "assistments_skill_hash": "78632ea344f9dc3c3ea82a99cb7e5f254de7a2d7137fa46362e5cef359ebbbea",
+      "parameter_source": "skill_train_mle"
+    },
+    {
+      "assistments_raw_skill": "evaluating-functions",
+      "assistments_skill_hash": "79583a2e0d92e0ab96936d8d31054c4d9d6c4bf546a893314ecb5c9914d13331",
+      "parameter_source": "skill_train_mle"
+    },
+    {
+      "assistments_raw_skill": "subtraction",
+      "assistments_skill_hash": "7a69b32fcdc2e03f6ab900ef54971467ed65aefaf276156b607c47ce92bfaab1",
+      "parameter_source": "skill_train_mle"
+    },
+    {
+      "assistments_raw_skill": "area-concept",
+      "assistments_skill_hash": "7b59c1c4d70652410d842936f5ed6cceb2c3dafa2d3da64d4ddbefe82f9ab583",
+      "parameter_source": "skill_train_mle"
+    },
+    {
+      "assistments_raw_skill": "least-common-multiple",
+      "assistments_skill_hash": "7f28bcd658093166e3e473cc2edd7984fdf07ffc5ac59d4b20c4ba3f2694b9a7",
+      "parameter_source": "skill_train_mle"
+    },
+    {
+      "assistments_raw_skill": "inequalities",
+      "assistments_skill_hash": "8004cae84b7c12ae972a34cff45bbd610a7a419c16ad9801e9d522c3b2f50770",
+      "parameter_source": "skill_train_mle"
+    },
+    {
+      "assistments_raw_skill": "prime-number",
+      "assistments_skill_hash": "86279ab4baacb56cb637201b5c9c963448722828d2077492fd077b2518fd5856",
+      "parameter_source": "skill_train_mle"
+    },
+    {
+      "assistments_raw_skill": "isosceles-triangle",
+      "assistments_skill_hash": "9016833ada38c8b7d6c5a9a2696f65f13bb5aeac57ce7b665978b8373843f6a1",
+      "parameter_source": "skill_train_mle"
+    },
+    {
+      "assistments_raw_skill": "ordering-numbers",
+      "assistments_skill_hash": "93ebf076e9e6339b7122726e5b97ee17915fb240aaee375e1938386bb2a1d7a8",
+      "parameter_source": "skill_train_mle"
+    },
+    {
+      "assistments_raw_skill": "properties-of-solids",
+      "assistments_skill_hash": "949a3e4573bce6d9bf989679a752b55d768fa8fe18a1d35ca18a23af9d97a0a7",
+      "parameter_source": "pooled_insufficient_support"
+    },
+    {
+      "assistments_raw_skill": "surface-area-and-volume",
+      "assistments_skill_hash": "96c5363bb66c44526895ba05b2d31d4eb10f6d5249ff8619a9e9434be0f41a04",
+      "parameter_source": "pooled_insufficient_support"
+    },
+    {
+      "assistments_raw_skill": "fraction-multiplication",
+      "assistments_skill_hash": "99660439a05721f81c1ba3c8ff4e198e0358491ad63d7d193205d7c11574a781",
+      "parameter_source": "skill_train_mle"
+    },
+    {
+      "assistments_raw_skill": "measurement",
+      "assistments_skill_hash": "9a1ce258019230e795ffa069e36a873e5ff02ef96c528dec9b89c2dcc3471b21",
+      "parameter_source": "pooled_insufficient_support"
+    },
+    {
+      "assistments_raw_skill": "meaning-of-pi",
+      "assistments_skill_hash": "9a51a27bd777bd343880698e28d12c93d1a6d2253758fa443fef5ef7252b2947",
+      "parameter_source": "skill_train_mle"
+    },
+    {
+      "assistments_raw_skill": "percents",
+      "assistments_skill_hash": "9da77f34cf17a9e890b05f5a8a05c80fc1b22e37a78fc923250608e95b2a2938",
+      "parameter_source": "skill_train_mle"
+    },
+    {
+      "assistments_raw_skill": "square-root",
+      "assistments_skill_hash": "a28e2a8680dbf3d037bbafff58917921a05179e06c812955debf6f6fbb61cda7",
+      "parameter_source": "skill_train_mle"
+    },
+    {
+      "assistments_raw_skill": "triangle-inequality",
+      "assistments_skill_hash": "a344a98aef2877fd0653d87ac865cf61e74b2bc71c197c0f576739ad98b8edfa",
+      "parameter_source": "skill_train_mle"
+    },
+    {
+      "assistments_raw_skill": "subtracting-decimals",
+      "assistments_skill_hash": "a987f87df122da6534f73f732506892417a88bd67a6cebaac213399bb9f35842",
+      "parameter_source": "skill_train_mle"
+    },
+    {
+      "assistments_raw_skill": "divide-decimals",
+      "assistments_skill_hash": "b023b3f2abc88da6758e31ce64a52e1c25d00266b3295c60cebd9c5a932734c3",
+      "parameter_source": "skill_train_mle"
+    },
+    {
+      "assistments_raw_skill": "inequality-solving",
+      "assistments_skill_hash": "b0b8824046aba8b05411c9232a714fb0d67bf07440a2597434e894435b574aa0",
+      "parameter_source": "skill_train_mle"
+    },
+    {
+      "assistments_raw_skill": "median",
+      "assistments_skill_hash": "b0b987c63f087db2167c725160b56caa2d5ec7a46d6430dda57020292f81ac2e",
+      "parameter_source": "skill_train_mle"
+    },
+    {
+      "assistments_raw_skill": "reading-graph",
+      "assistments_skill_hash": "b296fe654fd70d49d7aaea3e0ea12bdf93e4162a15facd40c9a3bbb148c7be92",
+      "parameter_source": "skill_train_mle"
+    },
+    {
+      "assistments_raw_skill": "graph-shape",
+      "assistments_skill_hash": "b76ec796d64b176509ff65194dcd8caadc47dd48caef1b991f56e1e44b1496d8",
+      "parameter_source": "skill_train_mle"
+    },
+    {
+      "assistments_raw_skill": "inducing-functions",
+      "assistments_skill_hash": "b7ecbbe85319f485604bf5260fb03986ca598020b45ba0e51469813e093d93ae",
+      "parameter_source": "skill_train_mle"
+    },
+    {
+      "assistments_raw_skill": "venn-diagram",
+      "assistments_skill_hash": "b8b5fff70d3a91eaa48659818493e6d35c448a1aed2a6e552e1611c5bf81992e",
+      "parameter_source": "skill_train_mle"
+    },
+    {
+      "assistments_raw_skill": "proportion",
+      "assistments_skill_hash": "ba7a616d65464e0a9885955668d760e3b9587563e69580e343e05f8458f64dc8",
+      "parameter_source": "skill_train_mle"
+    },
+    {
+      "assistments_raw_skill": "properties-of-geometric-figures",
+      "assistments_skill_hash": "bc3a208cc3191fb3f52d62d9cb9f5c036677fc6c6bae95749b4254b2b892cbcf",
+      "parameter_source": "skill_train_mle"
+    },
+    {
+      "assistments_raw_skill": "rate",
+      "assistments_skill_hash": "bc58490eaa6d8130efaffd0cff94c1c3d42ea5ccc5ed0e4ee491b18f8f8c4026",
+      "parameter_source": "skill_train_mle"
+    },
+    {
+      "assistments_raw_skill": "graph interpretation",
+      "assistments_skill_hash": "be614aa2c94cb0e2a535e7a8824f7c64ce1b0377aebce0507b2c6274e2f57a7b",
+      "parameter_source": "skill_train_mle"
+    },
+    {
+      "assistments_raw_skill": "g-geometry",
+      "assistments_skill_hash": "bea62f972d698f667e79393a60b00947fe205286ad9ec594eadfdfeea643d6b5",
+      "parameter_source": "pooled_insufficient_support"
+    },
+    {
+      "assistments_raw_skill": "congruence",
+      "assistments_skill_hash": "c13aae50e0691abcc3f7117811a405c592d90055b8b3580f5b84d9c5927d589b",
+      "parameter_source": "skill_train_mle"
+    },
+    {
+      "assistments_raw_skill": "discount",
+      "assistments_skill_hash": "c2bc4bf872dc79174bef4af6c72005aac4133b19bd840ed6be37230de4aae37f",
+      "parameter_source": "skill_train_mle"
+    },
+    {
+      "assistments_raw_skill": "mode",
+      "assistments_skill_hash": "c3f17174ded3e00903524bbcb8eb1d08ad96a97813708db83acee1ead5357d84",
+      "parameter_source": "skill_train_mle"
+    },
+    {
+      "assistments_raw_skill": "multiplication",
+      "assistments_skill_hash": "c5cb684e730440ecb34388183ef8f848cc467a0bbb724b4bd60b2b269ec5f0e2",
+      "parameter_source": "skill_train_mle"
+    },
+    {
+      "assistments_raw_skill": "order-of-operations",
+      "assistments_skill_hash": "c799c9d5fca3f1db0d8efa7a1b7ade2099835753a385af46f60ac9cb39a6904f",
+      "parameter_source": "skill_train_mle"
+    },
+    {
+      "assistments_raw_skill": "mean",
+      "assistments_skill_hash": "c965ae7c08bc8ef7c5b80bba422559405c68d18c1c61d0913b385faf58b20907",
+      "parameter_source": "skill_train_mle"
+    },
+    {
+      "assistments_raw_skill": "sum-of-interior-angles-more-than-3-sides",
+      "assistments_skill_hash": "c9869c49c6501bd68beb9482dcff8fc89ad75c6ca9eb6cf0090b01af2243bc2d",
+      "parameter_source": "skill_train_mle"
+    },
+    {
+      "assistments_raw_skill": "linear-area-volume-conversion",
+      "assistments_skill_hash": "cb080dd840a73dbd98130cd61142e33f605b3e450fe8546e67bafd2ed9e4ed30",
+      "parameter_source": "skill_train_mle"
+    },
+    {
+      "assistments_raw_skill": "equation-solving",
+      "assistments_skill_hash": "d24a9f28f8c180fe1291686a55f614707c2cec5693e9f704b24a134104971ddc",
+      "parameter_source": "skill_train_mle"
+    },
+    {
+      "assistments_raw_skill": "rounding",
+      "assistments_skill_hash": "d39b07c7b48712f81ea0d33914469aae74ef5a7e575165a144868ecc36f2d47a",
+      "parameter_source": "pooled_insufficient_support"
+    },
+    {
+      "assistments_raw_skill": "area",
+      "assistments_skill_hash": "d9cb20369ab1c60c74d8323efc48908d75cab423ab3104fda95706dd2ebac5bb",
+      "parameter_source": "skill_train_mle"
+    },
+    {
+      "assistments_raw_skill": "interpreting-linear-equations",
+      "assistments_skill_hash": "da1fcacffd4e3e5490ec529def1f56265013630935825aee39599edf68f6f033",
+      "parameter_source": "skill_train_mle"
+    },
+    {
+      "assistments_raw_skill": "slope",
+      "assistments_skill_hash": "dfa2350aafa5cfdb5896f8f550a294c7d98b0eb3312f66f356f916d97b3a1bca",
+      "parameter_source": "pooled_insufficient_support"
+    },
+    {
+      "assistments_raw_skill": "transversals",
+      "assistments_skill_hash": "e79a6ba2b492870117e4e85f3e115d9c57581a066108495f0759111fbca5331f",
+      "parameter_source": "pooled_insufficient_support"
+    },
+    {
+      "assistments_raw_skill": "p-patterns-relations-algebra",
+      "assistments_skill_hash": "f479fb301d545aeb779540b0863b07be33e035f0733ca775a16f61f3fcaf2c81",
+      "parameter_source": "pooled_insufficient_support"
+    },
+    {
+      "assistments_raw_skill": "point-plotting",
+      "assistments_skill_hash": "f61e6746fc4282c780e79cfc11ea9fad019f2da634c15abcb8376469bdbb187f",
+      "parameter_source": "skill_train_mle"
+    },
+    {
+      "assistments_raw_skill": "probability",
+      "assistments_skill_hash": "f6cad3d4d2d569a490ead83fc03d5c7c21f33b72314daabee03806ad245240a7",
+      "parameter_source": "skill_train_mle"
+    },
+    {
+      "assistments_raw_skill": "finding-percents",
+      "assistments_skill_hash": "f8170ab54dd8f7e9eb3b4e084569c3ad379b166bb1ef4c195f1b378120022226",
+      "parameter_source": "skill_train_mle"
+    },
+    {
+      "assistments_raw_skill": "area-of-circle",
+      "assistments_skill_hash": "fedd262af4c85c7677a65f20ebbeedaeaf737ed454f40328d8eeb91a36176d85",
+      "parameter_source": "skill_train_mle"
+    }
+  ],
+  "compatibility_counts": {
+    "high": 7,
+    "partial": 11,
+    "none": 22
+  },
+  "privacy_note": "Contains unique skill labels and skill hashes only; no student IDs or row-level records.",
+  "mappings": [
+    {
+      "vietnamese_concept_id": "N01",
+      "vietnamese_skill_id": "SK-N01-SIGNED-ADD",
+      "assistments_raw_skill": "integers",
+      "assistments_skill_hash": "102972561d990ae23d1b8007cc3bb3cf34f7b8542703eadfda5c9ef92e53e66e",
+      "assistments_parameter_source": "skill_train_mle",
+      "compatibility": "partial",
+      "rationale": "Nhãn số nguyên bao quát phép tính có dấu nhưng không tách riêng cộng và trừ."
+    },
+    {
+      "vietnamese_concept_id": "N02",
+      "vietnamese_skill_id": "SK-N02-SIGNED-MUL",
+      "assistments_raw_skill": null,
+      "assistments_skill_hash": null,
+      "assistments_parameter_source": null,
+      "compatibility": "none",
+      "rationale": "Không ghép ép cho Nhân chia số có dấu: các nhãn nguồn không đo trực tiếp dạng và điều kiện của concept này; dùng tham số pooled theo nhóm."
+    },
+    {
+      "vietnamese_concept_id": "N03",
+      "vietnamese_skill_id": "SK-N03-PRIMARY",
+      "assistments_raw_skill": "order-of-operations",
+      "assistments_skill_hash": "c799c9d5fca3f1db0d8efa7a1b7ade2099835753a385af46f60ac9cb39a6904f",
+      "assistments_parameter_source": "skill_train_mle",
+      "compatibility": "high",
+      "rationale": "Nhãn và mục tiêu đều kiểm tra thứ tự thực hiện phép tính."
+    },
+    {
+      "vietnamese_concept_id": "N04",
+      "vietnamese_skill_id": "SK-N04-FRACTION-VALUE",
+      "assistments_raw_skill": "fractions",
+      "assistments_skill_hash": "24ea3e33d493ded586f11de27437a5288e21299a903eb07ed9fe58e099b28120",
+      "assistments_parameter_source": "skill_train_mle",
+      "compatibility": "partial",
+      "rationale": "Nhãn phân số rộng; chỉ tham khảo cho giá trị và rút gọn, không suy rộng sang mọi phép tính."
+    },
+    {
+      "vietnamese_concept_id": "N05",
+      "vietnamese_skill_id": "SK-N05-PRIMARY",
+      "assistments_raw_skill": "comparing-fractions",
+      "assistments_skill_hash": "3019be0e1e0bae1e6a175d62df49638edc78f7532713ef1e9d64a0f0df3e3baa",
+      "assistments_parameter_source": "skill_train_mle",
+      "compatibility": "high",
+      "rationale": "Nhãn khớp trực tiếp việc so sánh phân số; khác biệt về cách dạy vẫn còn."
+    },
+    {
+      "vietnamese_concept_id": "N06",
+      "vietnamese_skill_id": "SK-N06-PRIMARY",
+      "assistments_raw_skill": null,
+      "assistments_skill_hash": null,
+      "assistments_parameter_source": null,
+      "compatibility": "none",
+      "rationale": "Không ghép ép cho Cộng trừ phân số: các nhãn nguồn không đo trực tiếp dạng và điều kiện của concept này; dùng tham số pooled theo nhóm."
+    },
+    {
+      "vietnamese_concept_id": "N07",
+      "vietnamese_skill_id": "SK-N07-PRIMARY",
+      "assistments_raw_skill": "fraction-division",
+      "assistments_skill_hash": "64054f2bca633dd94875cf5a6d0730823afae591959f57bf8faf08605bb13d26",
+      "assistments_parameter_source": "skill_train_mle",
+      "compatibility": "partial",
+      "rationale": "Chỉ bao phủ phép chia phân số trong concept nhân và chia phân số."
+    },
+    {
+      "vietnamese_concept_id": "N08",
+      "vietnamese_skill_id": "SK-N08-PRIMARY",
+      "assistments_raw_skill": "equivalent-fractions-decimals-percents",
+      "assistments_skill_hash": "2537afa9e0eab9803205f0862db030de0f3a864588c27598563168016dcfd5b7",
+      "assistments_parameter_source": "skill_train_mle",
+      "compatibility": "high",
+      "rationale": "Nhãn bao phủ biểu diễn tương đương giữa phân số, thập phân và phần trăm."
+    },
+    {
+      "vietnamese_concept_id": "N09",
+      "vietnamese_skill_id": "SK-N09-PRIMARY",
+      "assistments_raw_skill": "exponents",
+      "assistments_skill_hash": "13cfe592f8967dbc88624621e0ae174f4de5f024380540486ac2ecb61d2dea54",
+      "assistments_parameter_source": "skill_train_mle",
+      "compatibility": "partial",
+      "rationale": "Nhãn lũy thừa phù hợp một phần; không bảo đảm cùng độ phủ số mũ nguyên âm."
+    },
+    {
+      "vietnamese_concept_id": "N10",
+      "vietnamese_skill_id": "SK-N10-PRIMARY",
+      "assistments_raw_skill": "square-root",
+      "assistments_skill_hash": "a28e2a8680dbf3d037bbafff58917921a05179e06c812955debf6f6fbb61cda7",
+      "assistments_parameter_source": "skill_train_mle",
+      "compatibility": "high",
+      "rationale": "Nhãn căn bậc hai phù hợp với căn số học; điều kiện căn vẫn cần kiểm tra riêng."
+    },
+    {
+      "vietnamese_concept_id": "A01",
+      "vietnamese_skill_id": "SK-A01-EVALUATE",
+      "assistments_raw_skill": "substitution",
+      "assistments_skill_hash": "16072e2ccb644dfb09355d3d066cf3ac390ca2ac72defd06fc70e1e9dc98b3a7",
+      "assistments_parameter_source": "skill_train_mle",
+      "compatibility": "high",
+      "rationale": "Nhãn thay giá trị phù hợp trực tiếp với đánh giá biểu thức tại giá trị đã cho."
+    },
+    {
+      "vietnamese_concept_id": "A02",
+      "vietnamese_skill_id": "SK-A02-DISTRIBUTE",
+      "assistments_raw_skill": "algebraic-manipulation",
+      "assistments_skill_hash": "6bf33a48757ab3dec2c86195cd4c7963d464d2dae447bcb56a17ac51f8cfc9cb",
+      "assistments_parameter_source": "skill_train_mle",
+      "compatibility": "partial",
+      "rationale": "Nhãn biến đổi đại số rộng, không chỉ riêng quy tắc phân phối."
+    },
+    {
+      "vietnamese_concept_id": "A03",
+      "vietnamese_skill_id": "SK-A03-COLLECT",
+      "assistments_raw_skill": "making-sense-of-expressions-and-equations",
+      "assistments_skill_hash": "0c097948fddab621f1a7a74661318282584d6d76f72b59d7eb2c21bc3bb37664",
+      "assistments_parameter_source": "skill_train_mle",
+      "compatibility": "partial",
+      "rationale": "Nhãn bao quát biểu thức và phương trình, không cô lập thu gọn hạng tử đồng dạng."
+    },
+    {
+      "vietnamese_concept_id": "A04",
+      "vietnamese_skill_id": "SK-A04-PRIMARY",
+      "assistments_raw_skill": null,
+      "assistments_skill_hash": null,
+      "assistments_parameter_source": null,
+      "compatibility": "none",
+      "rationale": "Không ghép ép cho Nhân đơn thức và đa thức: các nhãn nguồn không đo trực tiếp dạng và điều kiện của concept này; dùng tham số pooled theo nhóm."
+    },
+    {
+      "vietnamese_concept_id": "A05",
+      "vietnamese_skill_id": "SK-A05-PRIMARY",
+      "assistments_raw_skill": null,
+      "assistments_skill_hash": null,
+      "assistments_parameter_source": null,
+      "compatibility": "none",
+      "rationale": "Không ghép ép cho Bình phương một tổng/hiệu: các nhãn nguồn không đo trực tiếp dạng và điều kiện của concept này; dùng tham số pooled theo nhóm."
+    },
+    {
+      "vietnamese_concept_id": "A06",
+      "vietnamese_skill_id": "SK-A06-PRIMARY",
+      "assistments_raw_skill": null,
+      "assistments_skill_hash": null,
+      "assistments_parameter_source": null,
+      "compatibility": "none",
+      "rationale": "Không ghép ép cho Hiệu hai bình phương: các nhãn nguồn không đo trực tiếp dạng và điều kiện của concept này; dùng tham số pooled theo nhóm."
+    },
+    {
+      "vietnamese_concept_id": "A07",
+      "vietnamese_skill_id": "SK-A07-PRIMARY",
+      "assistments_raw_skill": null,
+      "assistments_skill_hash": null,
+      "assistments_parameter_source": null,
+      "compatibility": "none",
+      "rationale": "Không ghép ép cho Phân tích nhân tử bằng đặt nhân tử chung: các nhãn nguồn không đo trực tiếp dạng và điều kiện của concept này; dùng tham số pooled theo nhóm."
+    },
+    {
+      "vietnamese_concept_id": "A08",
+      "vietnamese_skill_id": "SK-A08-PRIMARY",
+      "assistments_raw_skill": null,
+      "assistments_skill_hash": null,
+      "assistments_parameter_source": null,
+      "compatibility": "none",
+      "rationale": "Không ghép ép cho Phân tích nhân tử bằng hằng đẳng thức/nhóm: các nhãn nguồn không đo trực tiếp dạng và điều kiện của concept này; dùng tham số pooled theo nhóm."
+    },
+    {
+      "vietnamese_concept_id": "A09",
+      "vietnamese_skill_id": "SK-A09-PRIMARY",
+      "assistments_raw_skill": null,
+      "assistments_skill_hash": null,
+      "assistments_parameter_source": null,
+      "compatibility": "none",
+      "rationale": "Không ghép ép cho Rút gọn phân thức và điều kiện xác định: các nhãn nguồn không đo trực tiếp dạng và điều kiện của concept này; dùng tham số pooled theo nhóm."
+    },
+    {
+      "vietnamese_concept_id": "A10",
+      "vietnamese_skill_id": "SK-A10-PRIMARY",
+      "assistments_raw_skill": null,
+      "assistments_skill_hash": null,
+      "assistments_parameter_source": null,
+      "compatibility": "none",
+      "rationale": "Không ghép ép cho Cộng trừ nhân chia phân thức: các nhãn nguồn không đo trực tiếp dạng và điều kiện của concept này; dùng tham số pooled theo nhóm."
+    },
+    {
+      "vietnamese_concept_id": "E01",
+      "vietnamese_skill_id": "SK-E01-EQUIVALENCE",
+      "assistments_raw_skill": "equation-concept",
+      "assistments_skill_hash": "0c7ccfa3b0808c90dd1d3cf607a99cdae0d43181cca4b745a89a876eae22f256",
+      "assistments_parameter_source": "skill_train_mle",
+      "compatibility": "partial",
+      "rationale": "Nhãn khái niệm phương trình có liên quan nhưng không cô lập tính tương đương từng phép biến đổi."
+    },
+    {
+      "vietnamese_concept_id": "E02",
+      "vietnamese_skill_id": "SK-E02-SOLVE",
+      "assistments_raw_skill": "equation-solving",
+      "assistments_skill_hash": "d24a9f28f8c180fe1291686a55f614707c2cec5693e9f704b24a134104971ddc",
+      "assistments_parameter_source": "skill_train_mle",
+      "compatibility": "high",
+      "rationale": "Nhãn giải phương trình phù hợp với phương trình bậc nhất; vẫn khác định dạng trả lời ASSISTments."
+    },
+    {
+      "vietnamese_concept_id": "E03",
+      "vietnamese_skill_id": "SK-E03-PRIMARY",
+      "assistments_raw_skill": "interpreting-linear-equations",
+      "assistments_skill_hash": "da1fcacffd4e3e5490ec529def1f56265013630935825aee39599edf68f6f033",
+      "assistments_parameter_source": "skill_train_mle",
+      "compatibility": "partial",
+      "rationale": "Nhãn diễn giải phương trình tuyến tính liên quan nhưng không đo riêng bước lập mô hình từ lời văn."
+    },
+    {
+      "vietnamese_concept_id": "E04",
+      "vietnamese_skill_id": "SK-E04-PRIMARY",
+      "assistments_raw_skill": null,
+      "assistments_skill_hash": null,
+      "assistments_parameter_source": null,
+      "compatibility": "none",
+      "rationale": "Không ghép ép cho Phương trình tích: các nhãn nguồn không đo trực tiếp dạng và điều kiện của concept này; dùng tham số pooled theo nhóm."
+    },
+    {
+      "vietnamese_concept_id": "E05",
+      "vietnamese_skill_id": "SK-E05-PRIMARY",
+      "assistments_raw_skill": null,
+      "assistments_skill_hash": null,
+      "assistments_parameter_source": null,
+      "compatibility": "none",
+      "rationale": "Không ghép ép cho Phương trình chứa ẩn ở mẫu: các nhãn nguồn không đo trực tiếp dạng và điều kiện của concept này; dùng tham số pooled theo nhóm."
+    },
+    {
+      "vietnamese_concept_id": "E06",
+      "vietnamese_skill_id": "SK-E06-PRIMARY",
+      "assistments_raw_skill": null,
+      "assistments_skill_hash": null,
+      "assistments_parameter_source": null,
+      "compatibility": "none",
+      "rationale": "Không ghép ép cho Phương trình bậc hai và biệt thức: các nhãn nguồn không đo trực tiếp dạng và điều kiện của concept này; dùng tham số pooled theo nhóm."
+    },
+    {
+      "vietnamese_concept_id": "E07",
+      "vietnamese_skill_id": "SK-E07-PRIMARY",
+      "assistments_raw_skill": null,
+      "assistments_skill_hash": null,
+      "assistments_parameter_source": null,
+      "compatibility": "none",
+      "rationale": "Không ghép ép cho Hệ thức Viète cơ bản: các nhãn nguồn không đo trực tiếp dạng và điều kiện của concept này; dùng tham số pooled theo nhóm."
+    },
+    {
+      "vietnamese_concept_id": "E08",
+      "vietnamese_skill_id": "SK-E08-PRIMARY",
+      "assistments_raw_skill": null,
+      "assistments_skill_hash": null,
+      "assistments_parameter_source": null,
+      "compatibility": "none",
+      "rationale": "Không ghép ép cho Giải hệ bậc nhất bằng thế: các nhãn nguồn không đo trực tiếp dạng và điều kiện của concept này; dùng tham số pooled theo nhóm."
+    },
+    {
+      "vietnamese_concept_id": "E09",
+      "vietnamese_skill_id": "SK-E09-PRIMARY",
+      "assistments_raw_skill": null,
+      "assistments_skill_hash": null,
+      "assistments_parameter_source": null,
+      "compatibility": "none",
+      "rationale": "Không ghép ép cho Giải hệ bậc nhất bằng cộng đại số: các nhãn nguồn không đo trực tiếp dạng và điều kiện của concept này; dùng tham số pooled theo nhóm."
+    },
+    {
+      "vietnamese_concept_id": "E10",
+      "vietnamese_skill_id": "SK-E10-PRIMARY",
+      "assistments_raw_skill": "inequality-solving",
+      "assistments_skill_hash": "b0b8824046aba8b05411c9232a714fb0d67bf07440a2597434e894435b574aa0",
+      "assistments_parameter_source": "skill_train_mle",
+      "compatibility": "high",
+      "rationale": "Nhãn khớp giải bất phương trình một ẩn; cần lưu ý quy ước hint của nguồn."
+    },
+    {
+      "vietnamese_concept_id": "F01",
+      "vietnamese_skill_id": "SK-F01-VALUE",
+      "assistments_raw_skill": "evaluating-functions",
+      "assistments_skill_hash": "79583a2e0d92e0ab96936d8d31054c4d9d6c4bf546a893314ecb5c9914d13331",
+      "assistments_parameter_source": "skill_train_mle",
+      "compatibility": "partial",
+      "rationale": "Có tương đồng với tính giá trị hàm, nhưng không chuyển tham số sang taxonomy hàm THPT."
+    },
+    {
+      "vietnamese_concept_id": "F02",
+      "vietnamese_skill_id": "SK-F02-PRIMARY",
+      "assistments_raw_skill": null,
+      "assistments_skill_hash": null,
+      "assistments_parameter_source": null,
+      "compatibility": "none",
+      "rationale": "Không ghép ép cho Tập xác định: các nhãn nguồn không đo trực tiếp dạng và điều kiện của concept này; dùng tham số pooled theo nhóm."
+    },
+    {
+      "vietnamese_concept_id": "F03",
+      "vietnamese_skill_id": "SK-F03-PRIMARY",
+      "assistments_raw_skill": "slope",
+      "assistments_skill_hash": "dfa2350aafa5cfdb5896f8f550a294c7d98b0eb3312f66f356f916d97b3a1bca",
+      "assistments_parameter_source": "pooled_insufficient_support",
+      "compatibility": "partial",
+      "rationale": "Nhãn hệ số góc liên quan một phần; không bao phủ đầy đủ hệ số tự do."
+    },
+    {
+      "vietnamese_concept_id": "F04",
+      "vietnamese_skill_id": "SK-F04-PRIMARY",
+      "assistments_raw_skill": null,
+      "assistments_skill_hash": null,
+      "assistments_parameter_source": null,
+      "compatibility": "none",
+      "rationale": "Không ghép ép cho Nghiệm và dấu hàm bậc nhất: các nhãn nguồn không đo trực tiếp dạng và điều kiện của concept này; dùng tham số pooled theo nhóm."
+    },
+    {
+      "vietnamese_concept_id": "F05",
+      "vietnamese_skill_id": "SK-F05-VERTEX",
+      "assistments_raw_skill": "graph-shape",
+      "assistments_skill_hash": "b76ec796d64b176509ff65194dcd8caadc47dd48caef1b991f56e1e44b1496d8",
+      "assistments_parameter_source": "skill_train_mle",
+      "compatibility": "partial",
+      "rationale": "Nhãn hình dạng đồ thị chỉ liên quan một phần, không đo riêng tọa độ đỉnh và trục đối xứng."
+    },
+    {
+      "vietnamese_concept_id": "F06",
+      "vietnamese_skill_id": "SK-F06-PRIMARY",
+      "assistments_raw_skill": null,
+      "assistments_skill_hash": null,
+      "assistments_parameter_source": null,
+      "compatibility": "none",
+      "rationale": "Không ghép ép cho Khoảng đồng biến/nghịch biến của hàm bậc hai: các nhãn nguồn không đo trực tiếp dạng và điều kiện của concept này; dùng tham số pooled theo nhóm."
+    },
+    {
+      "vietnamese_concept_id": "F07",
+      "vietnamese_skill_id": "SK-F07-PRIMARY",
+      "assistments_raw_skill": null,
+      "assistments_skill_hash": null,
+      "assistments_parameter_source": null,
+      "compatibility": "none",
+      "rationale": "Không ghép ép cho Dấu tam thức bậc hai và bất phương trình bậc hai: các nhãn nguồn không đo trực tiếp dạng và điều kiện của concept này; dùng tham số pooled theo nhóm."
+    },
+    {
+      "vietnamese_concept_id": "F08",
+      "vietnamese_skill_id": "SK-F08-PRIMARY",
+      "assistments_raw_skill": null,
+      "assistments_skill_hash": null,
+      "assistments_parameter_source": null,
+      "compatibility": "none",
+      "rationale": "Không ghép ép cho Hàm số mũ và quy tắc lũy thừa với điều kiện áp dụng: các nhãn nguồn không đo trực tiếp dạng và điều kiện của concept này; dùng tham số pooled theo nhóm."
+    },
+    {
+      "vietnamese_concept_id": "F09",
+      "vietnamese_skill_id": "SK-F09-PRIMARY",
+      "assistments_raw_skill": null,
+      "assistments_skill_hash": null,
+      "assistments_parameter_source": null,
+      "compatibility": "none",
+      "rationale": "Không ghép ép cho Logarit và quy tắc logarit: các nhãn nguồn không đo trực tiếp dạng và điều kiện của concept này; dùng tham số pooled theo nhóm."
+    },
+    {
+      "vietnamese_concept_id": "F10",
+      "vietnamese_skill_id": "SK-F10-PRIMARY",
+      "assistments_raw_skill": null,
+      "assistments_skill_hash": null,
+      "assistments_parameter_source": null,
+      "compatibility": "none",
+      "rationale": "Không ghép ép cho Phương trình mũ/logarit cơ bản: các nhãn nguồn không đo trực tiếp dạng và điều kiện của concept này; dùng tham số pooled theo nhóm."
+    }
+  ],
+  "parameter_artifact_sha256": "852cb19e3f925fdc8a87f1df15f0efef2b0ed2e5f00fe9d349bdd0f98a45a19d",
+  "registry_sha256": "e9c4e5e4f60b5281fc55809040f4021df6b94de3c7757bc23018a769bf57d6a1"
+}

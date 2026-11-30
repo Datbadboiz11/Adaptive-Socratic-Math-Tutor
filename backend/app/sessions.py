@@ -481,7 +481,8 @@ def skill_reports(connection,row,turns):
             evidence_count_before=before,evidence_count_after=after,
             other_session_observations=max(0,after-before-len(evidence)) if evidence else 0,
             parameter_version=last['parameter_version'] if last else None,
-            parameter_source=parameter_source(last['parameter_version'],PARAMETERS) if evidence else None,
+            parameter_source=parameter_source(last['parameter_version'],PARAMETERS,
+                                              connection=connection,skill_id=skill) if evidence else None,
             updated_at=last['created_at'] if last else None,
             review_reason='Em có thể thử thêm một bài ở họ khác để kiểm tra cách làm, vì phiên này có bài chưa đúng.' if wrong else None,
             evidence_turn_ids=[t['turn_id'] for t in wrong], diagnoses=diagnoses(own_turns,own)))
