@@ -36,7 +36,7 @@ from research.scenarios.build import grouped_splits  # noqa: E402
 from research.scenarios.contracts import ScenarioDataset, ScenarioDraft  # noqa: E402
 
 OUT = ROOT / "contracts" / "scenarios" / "approved.test.v1.json"
-DATASET_VERSION = "adaptive-approved-test-0.2.0"
+DATASET_VERSION = "adaptive-approved-test-0.3.0"
 SOURCE = ("AI-built test situations under Member 3 on the 78 human-approved Member 2 problems (member2-v2), "
           "using only the problem families reserved for test. Every submission graded by the system validator. "
           "No strategy labels: two independent raters label these before adjudication.")

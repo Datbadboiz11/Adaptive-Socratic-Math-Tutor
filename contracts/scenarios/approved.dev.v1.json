@@ -1,6 +1,6 @@
 {
   "schema_version": "adaptive-scenarios-2.1.0",
-  "dataset_version": "adaptive-approved-dev-0.3.0",
+  "dataset_version": "adaptive-approved-dev-0.4.0",
   "parameters": {
     "SK-A01-EVALUATE": {
       "parameter_version": "scenario-demo-0.1.0",
@@ -132,7 +132,7 @@
       },
       "original_problem_id": "GROUP-A01-M2-ORIG01-1",
       "prompt": "Tính giá trị 7*x-11 tại x = -4.",
-      "target_evidence": false
+      "target_evidence": true
     },
     {
       "problem": {
@@ -145,7 +145,7 @@
       },
       "original_problem_id": "GROUP-A01-M2-ORIG01-1",
       "prompt": "Tính giá trị -9*x+13 tại x = -6.",
-      "target_evidence": false
+      "target_evidence": true
     },
     {
       "problem": {
@@ -158,7 +158,7 @@
       },
       "original_problem_id": "GROUP-A01-M2-ORIG01-2",
       "prompt": "Tính giá trị 3*x*x-5*x-2 tại x = -2.",
-      "target_evidence": false
+      "target_evidence": true
     },
     {
       "problem": {
@@ -171,7 +171,7 @@
       },
       "original_problem_id": "GROUP-A01-M2-ORIG01-2",
       "prompt": "Tính giá trị -2*x*x+7*x+5 tại x = 4.",
-      "target_evidence": false
+      "target_evidence": true
     },
     {
       "problem": {
@@ -184,7 +184,7 @@
       },
       "original_problem_id": "GROUP-A01-M2-ORIG01-3",
       "prompt": "Tính giá trị 9*x-4 tại x = 2/3. Ghi kết quả chính xác.",
-      "target_evidence": false
+      "target_evidence": true
     },
     {
       "problem": {
@@ -197,7 +197,7 @@
       },
       "original_problem_id": "GROUP-A01-M2-ORIG01-3",
       "prompt": "Tính giá trị 8*x*x-3*x+2 tại x = -1/4. Ghi kết quả chính xác.",
-      "target_evidence": false
+      "target_evidence": true
     },
     {
       "problem": {
@@ -210,7 +210,7 @@
       },
       "original_problem_id": "GROUP-A04-M2-ORIG01-1",
       "prompt": "Khai triển rồi thu gọn 4*x*(3*x-7).",
-      "target_evidence": false
+      "target_evidence": true
     },
     {
       "problem": {
@@ -223,7 +223,7 @@
       },
       "original_problem_id": "GROUP-A04-M2-ORIG01-1",
       "prompt": "Khai triển rồi thu gọn -3*x*(5*x+2).",
-      "target_evidence": false
+      "target_evidence": true
     },
     {
       "problem": {
@@ -236,7 +236,7 @@
       },
       "original_problem_id": "GROUP-A04-M2-ORIG01-2",
       "prompt": "Khai triển rồi thu gọn -6*(2*x*x-3*x+7).",
-      "target_evidence": false
+      "target_evidence": true
     },
     {
       "problem": {
@@ -249,7 +249,7 @@
       },
       "original_problem_id": "GROUP-A04-M2-ORIG01-2",
       "prompt": "Khai triển rồi thu gọn 5*(4*x*x-6*x-11).",
-      "target_evidence": false
+      "target_evidence": true
     },
     {
       "problem": {
@@ -262,7 +262,7 @@
       },
       "original_problem_id": "GROUP-A04-M2-ORIG01-3",
       "prompt": "Khai triển rồi thu gọn (3*x-4)*(2*x+9).",
-      "target_evidence": false
+      "target_evidence": true
     },
     {
       "problem": {
@@ -275,7 +275,7 @@
       },
       "original_problem_id": "GROUP-A04-M2-ORIG01-3",
       "prompt": "Khai triển rồi thu gọn (5*x+2)*(x-8).",
-      "target_evidence": false
+      "target_evidence": true
     },
     {
       "problem": {
@@ -288,7 +288,7 @@
       },
       "original_problem_id": "GROUP-A07-M2-ORIG01-1",
       "prompt": "Đặt nhân tử chung lớn nhất của 18*x+30, chọn hệ số của nhân tử chung dương. Nộp kết quả ở dạng tích.",
-      "target_evidence": false
+      "target_evidence": true
     },
     {
       "problem": {
@@ -301,7 +301,7 @@
       },
       "original_problem_id": "GROUP-A07-M2-ORIG01-1",
       "prompt": "Đặt nhân tử chung lớn nhất của 28*x-44, chọn hệ số của nhân tử chung dương. Nộp kết quả ở dạng tích.",
-      "target_evidence": false
+      "target_evidence": true
     },
     {
       "problem": {
@@ -314,7 +314,7 @@
       },
       "original_problem_id": "GROUP-A07-M2-ORIG01-2",
       "prompt": "Đặt nhân tử chung lớn nhất của 7*x*x+11*x, chọn hệ số của nhân tử chung dương. Nộp kết quả ở dạng tích.",
-      "target_evidence": false
+      "target_evidence": true
     },
     {
       "problem": {
@@ -327,7 +327,7 @@
       },
       "original_problem_id": "GROUP-A07-M2-ORIG01-2",
       "prompt": "Đặt nhân tử chung lớn nhất của 13*x*x-8*x, chọn hệ số của nhân tử chung dương. Nộp kết quả ở dạng tích.",
-      "target_evidence": false
+      "target_evidence": true
     },
     {
       "problem": {
@@ -340,7 +340,7 @@
       },
       "original_problem_id": "GROUP-A07-M2-ORIG01-3",
       "prompt": "Đặt nhân tử chung lớn nhất của 24*x*x-36*x, chọn hệ số của nhân tử chung dương. Nộp kết quả ở dạng tích.",
-      "target_evidence": false
+      "target_evidence": true
     },
     {
       "problem": {
@@ -353,7 +353,7 @@
       },
       "original_problem_id": "GROUP-A07-M2-ORIG01-3",
       "prompt": "Đặt nhân tử chung lớn nhất của -27*x*x+45*x, chọn hệ số của nhân tử chung dương. Nộp kết quả ở dạng tích.",
-      "target_evidence": false
+      "target_evidence": true
     },
     {
       "problem": {
@@ -366,7 +366,7 @@
       },
       "original_problem_id": "GROUP-A10-M2-ORIG01-1",
       "prompt": "Thực hiện phép cộng hoặc trừ đã cho trong +; 2*x+5|x-3; x-2|x-3. Dấu | ngăn tử và mẫu. Nộp phân thức rút gọn và tập giá trị loại, ngăn bằng dấu chấm phẩy.",
-      "target_evidence": false
+      "target_evidence": true
     },
     {
       "problem": {
@@ -379,7 +379,7 @@
       },
       "original_problem_id": "GROUP-A10-M2-ORIG01-1",
       "prompt": "Thực hiện phép cộng hoặc trừ đã cho trong -; 2*x+9|x+2; x-4|x-1. Dấu | ngăn tử và mẫu. Nộp phân thức rút gọn và tập giá trị loại, ngăn bằng dấu chấm phẩy.",
-      "target_evidence": false
+      "target_evidence": true
     },
     {
       "problem": {
@@ -392,7 +392,7 @@
       },
       "original_problem_id": "GROUP-A10-M2-ORIG01-2",
       "prompt": "Thực hiện phép nhân hai phân thức *; x-2|x+4; x+4|x-5. Dấu | ngăn tử và mẫu. Nộp phân thức rút gọn và tập giá trị loại, ngăn bằng dấu chấm phẩy.",
-      "target_evidence": false
+      "target_evidence": true
     },
     {
       "problem": {
@@ -405,7 +405,7 @@
       },
       "original_problem_id": "GROUP-A10-M2-ORIG01-2",
       "prompt": "Thực hiện phép nhân hai phân thức *; x+6|x-1; x-1|x+8. Dấu | ngăn tử và mẫu. Nộp phân thức rút gọn và tập giá trị loại, ngăn bằng dấu chấm phẩy.",
-      "target_evidence": false
+      "target_evidence": true
     },
     {
       "problem": {
@@ -418,7 +418,7 @@
       },
       "original_problem_id": "GROUP-A10-M2-ORIG01-3",
       "prompt": "Chia phân thức thứ nhất cho phân thức thứ hai trong /; x+1|x-7; x+1|x+3. Dấu | ngăn tử và mẫu. Nộp phân thức rút gọn và tập giá trị loại.",
-      "target_evidence": false
+      "target_evidence": true
     },
     {
       "problem": {
@@ -431,7 +431,7 @@
       },
       "original_problem_id": "GROUP-A10-M2-ORIG01-3",
       "prompt": "Chia phân thức thứ nhất cho phân thức thứ hai trong /; x-6|x+2; x-6|x-9. Dấu | ngăn tử và mẫu. Nộp phân thức rút gọn và tập giá trị loại.",
-      "target_evidence": false
+      "target_evidence": true
     },
     {
       "problem": {
@@ -444,7 +444,7 @@
       },
       "original_problem_id": "GROUP-E03-M2-ORIG01-1",
       "prompt": "Bốn ngăn có cùng số quyển vở, thêm 7 quyển ở ngoài thì có tổng 39 quyển. Đặt x là số món trong mỗi nhóm rồi lập phương trình theo dữ kiện. Nộp theo mẫu x; đơn vị; nguyên dương; phương trình.",
-      "target_evidence": false
+      "target_evidence": true
     },
     {
       "problem": {
@@ -457,7 +457,7 @@
       },
       "original_problem_id": "GROUP-E03-M2-ORIG01-1",
       "prompt": "Sáu hộp có cùng số bút, thêm 5 bút rời thì có tổng 59 bút. Đặt x là số món trong mỗi nhóm rồi lập phương trình theo dữ kiện. Nộp theo mẫu x; đơn vị; nguyên dương; phương trình.",
-      "target_evidence": false
+      "target_evidence": true
     },
     {
       "problem": {
@@ -470,7 +470,7 @@
       },
       "original_problem_id": "GROUP-E03-M2-ORIG01-2",
       "prompt": "Hai hàng có tổng 43 cây. Hàng thứ hai hơn hàng thứ nhất 7 cây. Đặt x là số lượng ít hơn rồi lập phương trình theo dữ kiện. Nộp theo mẫu x; đơn vị; nguyên dương; phương trình.",
-      "target_evidence": false
+      "target_evidence": true
     },
     {
       "problem": {
@@ -483,7 +483,7 @@
       },
       "original_problem_id": "GROUP-E03-M2-ORIG01-2",
       "prompt": "Hai bạn có tổng 61 nhãn. Bạn thứ hai nhiều hơn bạn thứ nhất 9 nhãn. Đặt x là số lượng ít hơn rồi lập phương trình theo dữ kiện. Nộp theo mẫu x; đơn vị; nguyên dương; phương trình.",
-      "target_evidence": false
+      "target_evidence": true
     },
     {
       "problem": {
@@ -496,7 +496,7 @@
       },
       "original_problem_id": "GROUP-E03-M2-ORIG01-3",
       "prompt": "Kho có 58 lọ, lấy đều trong 4 lượt thì còn 26 lọ. Đặt x là số món lấy mỗi lượt rồi lập phương trình theo dữ kiện. Nộp theo mẫu x; đơn vị; nguyên dương; phương trình.",
-      "target_evidence": false
+      "target_evidence": true
     },
     {
       "problem": {
@@ -509,7 +509,7 @@
       },
       "original_problem_id": "GROUP-E03-M2-ORIG01-3",
       "prompt": "Có 73 thẻ, phát cùng số thẻ ở mỗi lượt trong 5 lượt thì còn 38 thẻ. Đặt x là số món lấy mỗi lượt rồi lập phương trình theo dữ kiện. Nộp theo mẫu x; đơn vị; nguyên dương; phương trình.",
-      "target_evidence": false
+      "target_evidence": true
     },
     {
       "problem": {
@@ -522,7 +522,7 @@
       },
       "original_problem_id": "GROUP-E06-M2-ORIG01-1",
       "prompt": "Tính biệt thức rồi giải 2*x*x-7*x+3 = 0. Nộp biệt thức và tập nghiệm, ngăn bằng dấu chấm phẩy. Dùng sqrt(n) cho căn chính xác nếu cần.",
-      "target_evidence": false
+      "target_evidence": true
     },
     {
       "problem": {
@@ -535,7 +535,7 @@
       },
       "original_problem_id": "GROUP-E06-M2-ORIG01-1",
       "prompt": "Tính biệt thức rồi giải 2*x*x+2*x-1 = 0. Nộp biệt thức và tập nghiệm, ngăn bằng dấu chấm phẩy. Dùng sqrt(n) cho căn chính xác nếu cần.",
-      "target_evidence": false
+      "target_evidence": true
     },
     {
       "problem": {
@@ -548,7 +548,7 @@
       },
       "original_problem_id": "GROUP-E06-M2-ORIG01-2",
       "prompt": "Tính biệt thức rồi giải 9*x*x+30*x+25 = 0. Nộp biệt thức và tập nghiệm, ngăn bằng dấu chấm phẩy.",
-      "target_evidence": false
+      "target_evidence": true
     },
     {
       "problem": {
@@ -561,7 +561,7 @@
       },
       "original_problem_id": "GROUP-E06-M2-ORIG01-2",
       "prompt": "Tính biệt thức rồi giải 16*x*x-56*x+49 = 0. Nộp biệt thức và tập nghiệm, ngăn bằng dấu chấm phẩy.",
-      "target_evidence": false
+      "target_evidence": true
     },
     {
       "problem": {
@@ -574,7 +574,7 @@
       },
       "original_problem_id": "GROUP-E06-M2-ORIG01-3",
       "prompt": "Tính biệt thức rồi giải 3*x*x-2*x+5 = 0 trên số thực. Nộp biệt thức và tập nghiệm, ngăn bằng dấu chấm phẩy.",
-      "target_evidence": false
+      "target_evidence": true
     },
     {
       "problem": {
@@ -587,7 +587,7 @@
       },
       "original_problem_id": "GROUP-E06-M2-ORIG01-3",
       "prompt": "Tính biệt thức rồi giải 2*x*x+6*x+7 = 0 trên số thực. Nộp biệt thức và tập nghiệm, ngăn bằng dấu chấm phẩy.",
-      "target_evidence": false
+      "target_evidence": true
     },
     {
       "problem": {
@@ -600,7 +600,7 @@
       },
       "original_problem_id": "GROUP-E09-M2-ORIG01-1",
       "prompt": "Giải hệ 2*x+1*y=8;1*x-1*y=1 bằng cộng đại số. Nộp hai hệ số nhân m,n và cặp nghiệm (x,y), ngăn bằng dấu chấm phẩy.",
-      "target_evidence": false
+      "target_evidence": true
     },
     {
       "problem": {
@@ -613,7 +613,7 @@
       },
       "original_problem_id": "GROUP-E09-M2-ORIG01-1",
       "prompt": "Giải hệ 3*x-2*y=0;4*x+2*y=14 bằng cộng đại số. Nộp hai hệ số nhân m,n và cặp nghiệm (x,y), ngăn bằng dấu chấm phẩy.",
-      "target_evidence": false
+      "target_evidence": true
     },
     {
       "problem": {
@@ -626,7 +626,7 @@
       },
       "original_problem_id": "GROUP-E09-M2-ORIG01-2",
       "prompt": "Giải hệ 3*x+2*y=14;3*x-1*y=2 bằng cộng đại số. Nộp hai hệ số nhân m,n và nghiệm (x,y). Dùng hệ số âm để biểu diễn phép trừ.",
-      "target_evidence": false
+      "target_evidence": true
     },
     {
       "problem": {
@@ -639,7 +639,7 @@
       },
       "original_problem_id": "GROUP-E09-M2-ORIG01-2",
       "prompt": "Giải hệ 4*x+1*y=10;4*x+3*y=6 bằng cộng đại số. Nộp hai hệ số nhân m,n và nghiệm (x,y). Dùng hệ số âm để biểu diễn phép trừ.",
-      "target_evidence": false
+      "target_evidence": true
     },
     {
       "problem": {
@@ -652,7 +652,7 @@
       },
       "original_problem_id": "GROUP-E09-M2-ORIG01-3",
       "prompt": "Giải hệ 2*x+3*y=8;3*x+4*y=11 bằng cộng đại số. Nộp hai hệ số nhân m,n và cặp nghiệm (x,y), ngăn bằng dấu chấm phẩy.",
-      "target_evidence": false
+      "target_evidence": true
     },
     {
       "problem": {
@@ -665,7 +665,7 @@
       },
       "original_problem_id": "GROUP-E09-M2-ORIG01-3",
       "prompt": "Giải hệ 2*x-3*y=7;5*x+1*y=9 bằng cộng đại số. Nộp hai hệ số nhân m,n và cặp nghiệm (x,y), ngăn bằng dấu chấm phẩy.",
-      "target_evidence": false
+      "target_evidence": true
     },
     {
       "problem": {
@@ -678,7 +678,7 @@
       },
       "original_problem_id": "GROUP-F02-M2-ORIG01-1",
       "prompt": "Tìm tập xác định thực của f(x)=1/(x−19). Viết R∖{giá trị loại}.",
-      "target_evidence": false
+      "target_evidence": true
     },
     {
       "problem": {
@@ -691,7 +691,7 @@
       },
       "original_problem_id": "GROUP-F02-M2-ORIG01-1",
       "prompt": "Tìm tập xác định thực của f(x)=1/(3x+10). Viết R∖{giá trị loại}.",
-      "target_evidence": false
+      "target_evidence": true
     },
     {
       "problem": {
@@ -704,7 +704,7 @@
       },
       "original_problem_id": "GROUP-F02-M2-ORIG01-2",
       "prompt": "Tìm tập xác định thực của f(x)=√(2x+14). Viết dưới dạng khoảng.",
-      "target_evidence": false
+      "target_evidence": true
     },
     {
       "problem": {
@@ -717,7 +717,7 @@
       },
       "original_problem_id": "GROUP-F02-M2-ORIG01-2",
       "prompt": "Tìm tập xác định thực của f(x)=√(5x−18). Viết dưới dạng khoảng.",
-      "target_evidence": false
+      "target_evidence": true
     },
     {
       "problem": {
@@ -730,7 +730,7 @@
       },
       "original_problem_id": "GROUP-F02-M2-ORIG01-3",
       "prompt": "Tìm tập xác định thực của f(x)=√(31−4x). Viết dưới dạng khoảng.",
-      "target_evidence": false
+      "target_evidence": true
     },
     {
       "problem": {
@@ -743,7 +743,7 @@
       },
       "original_problem_id": "GROUP-F02-M2-ORIG01-3",
       "prompt": "Tìm tập xác định thực của f(x)=√(−9−5x). Viết dưới dạng khoảng.",
-      "target_evidence": false
+      "target_evidence": true
     },
     {
       "problem": {
@@ -756,7 +756,7 @@
       },
       "original_problem_id": "GROUP-F05-M2-ORIG01-1",
       "prompt": "Tìm tọa độ đỉnh của y = 3*x*x-18*x+7. Nộp cặp (hoành độ,tung độ).",
-      "target_evidence": false
+      "target_evidence": true
     },
     {
       "problem": {
@@ -769,7 +769,7 @@
       },
       "original_problem_id": "GROUP-F05-M2-ORIG01-1",
       "prompt": "Tìm tọa độ đỉnh của y = 2*(x+3)*(x+3)-27. Nộp cặp (hoành độ,tung độ).",
-      "target_evidence": false
+      "target_evidence": true
     },
     {
       "problem": {
@@ -782,7 +782,7 @@
       },
       "original_problem_id": "GROUP-F05-M2-ORIG01-2",
       "prompt": "Tìm phương trình trục đối xứng của y = 4*x*x-12*x+11. Nộp phương trình dạng x = số.",
-      "target_evidence": false
+      "target_evidence": true
     },
     {
       "problem": {
@@ -795,7 +795,7 @@
       },
       "original_problem_id": "GROUP-F05-M2-ORIG01-2",
       "prompt": "Tìm phương trình trục đối xứng của y = 5*x*x+30*x+17. Nộp phương trình dạng x = số.",
-      "target_evidence": false
+      "target_evidence": true
     },
     {
       "problem": {
@@ -808,7 +808,7 @@
       },
       "original_problem_id": "GROUP-F05-M2-ORIG01-3",
       "prompt": "Tìm phương trình trục đối xứng của y = -3*x*x-15*x+8. Nộp phương trình dạng x = số.",
-      "target_evidence": false
+      "target_evidence": true
     },
     {
       "problem": {
@@ -821,7 +821,7 @@
       },
       "original_problem_id": "GROUP-F05-M2-ORIG01-3",
       "prompt": "Tìm phương trình trục đối xứng của y = -7*x*x+21*x+4. Nộp phương trình dạng x = số.",
-      "target_evidence": false
+      "target_evidence": true
     },
     {
       "problem": {
@@ -834,7 +834,7 @@
       },
       "original_problem_id": "GROUP-F08-M2-ORIG01-1",
       "prompt": "Rút gọn 3⁻² · 3⁵ thành một lũy thừa, tính chính xác và ghi tập xác định của hàm y = a^x với cùng cơ số. Nộp dạng cơ số^số mũ = giá trị; tập xác định.",
-      "target_evidence": false
+      "target_evidence": true
     },
     {
       "problem": {
@@ -847,7 +847,7 @@
       },
       "original_problem_id": "GROUP-F08-M2-ORIG01-1",
       "prompt": "Rút gọn 2⁻⁵ · 2³ thành một lũy thừa, tính chính xác và ghi tập xác định của hàm y = a^x với cùng cơ số. Nộp dạng cơ số^số mũ = giá trị; tập xác định.",
-      "target_evidence": false
+      "target_evidence": true
     },
     {
       "problem": {
@@ -860,7 +860,7 @@
       },
       "original_problem_id": "GROUP-F08-M2-ORIG01-2",
       "prompt": "Rút gọn 5¹ / 5³ thành một lũy thừa, tính chính xác và ghi tập xác định của hàm y = a^x với cùng cơ số. Nộp dạng cơ số^số mũ = giá trị; tập xác định.",
-      "target_evidence": false
+      "target_evidence": true
     },
     {
       "problem": {
@@ -873,7 +873,7 @@
       },
       "original_problem_id": "GROUP-F08-M2-ORIG01-2",
       "prompt": "Rút gọn 3² / 3⁻² thành một lũy thừa, tính chính xác và ghi tập xác định của hàm y = a^x với cùng cơ số. Nộp dạng cơ số^số mũ = giá trị; tập xác định.",
-      "target_evidence": false
+      "target_evidence": true
     },
     {
       "problem": {
@@ -886,7 +886,7 @@
       },
       "original_problem_id": "GROUP-F08-M2-ORIG01-3",
       "prompt": "Rút gọn (2⁻²)³ và ghi tập xác định của hàm y = 2^x. Nộp dạng cơ số^số mũ = giá trị; tập xác định.",
-      "target_evidence": false
+      "target_evidence": true
     },
     {
       "problem": {
@@ -899,7 +899,7 @@
       },
       "original_problem_id": "GROUP-F08-M2-ORIG01-3",
       "prompt": "Xét y = 1^x theo định nghĩa hàm số mũ đang học. Ghi tập xác định nếu là hàm số mũ, hoặc ghi ‘không phải hàm số mũ’.",
-      "target_evidence": false
+      "target_evidence": true
     },
     {
       "problem": {
@@ -912,7 +912,7 @@
       },
       "original_problem_id": "GROUP-N02-M2-ORIG01-1",
       "prompt": "Tính (-13)*(-4) và giải thích dấu của tích.",
-      "target_evidence": false
+      "target_evidence": true
     },
     {
       "problem": {
@@ -925,7 +925,7 @@
       },
       "original_problem_id": "GROUP-N02-M2-ORIG01-1",
       "prompt": "Tính (-17)*(-3) và giải thích dấu của tích.",
-      "target_evidence": false
+      "target_evidence": true
     },
     {
       "problem": {
@@ -938,7 +938,7 @@
       },
       "original_problem_id": "GROUP-N02-M2-ORIG01-2",
       "prompt": "Tính 104/(-8) và giải thích dấu của thương.",
-      "target_evidence": false
+      "target_evidence": true
     },
     {
       "problem": {
@@ -951,7 +951,7 @@
       },
       "original_problem_id": "GROUP-N02-M2-ORIG01-2",
       "prompt": "Tính (-119)/7 và giải thích dấu của thương.",
-      "target_evidence": false
+      "target_evidence": true
     },
     {
       "problem": {
@@ -964,7 +964,7 @@
       },
       "original_problem_id": "GROUP-N02-M2-ORIG01-3",
       "prompt": "Tính ((-9)*6)/(-3), nêu kết quả trong ngoặc trước.",
-      "target_evidence": false
+      "target_evidence": true
     },
     {
       "problem": {
@@ -977,7 +977,7 @@
       },
       "original_problem_id": "GROUP-N02-M2-ORIG01-3",
       "prompt": "Tính (84/(-7))*(-2), nêu kết quả trong ngoặc trước.",
-      "target_evidence": false
+      "target_evidence": true
     },
     {
       "problem": {
@@ -990,7 +990,7 @@
       },
       "original_problem_id": "GROUP-N05-M2-ORIG01-1",
       "prompt": "Quy đồng rồi thay dấu hỏi trong 5/14 ? 7/18. Ghi cả hai phân số có cùng mẫu.",
-      "target_evidence": false
+      "target_evidence": true
     },
     {
       "problem": {
@@ -1003,7 +1003,7 @@
       },
       "original_problem_id": "GROUP-N05-M2-ORIG01-1",
       "prompt": "Quy đồng rồi thay dấu hỏi trong 11/24 ? 10/21. Ghi cả hai phân số có cùng mẫu.",
-      "target_evidence": false
+      "target_evidence": true
     },
     {
       "problem": {
@@ -1016,7 +1016,7 @@
       },
       "original_problem_id": "GROUP-N05-M2-ORIG01-2",
       "prompt": "Quy đồng rồi thay dấu hỏi trong -3/11 ? -5/16. Ghi cả hai phân số có cùng mẫu.",
-      "target_evidence": false
+      "target_evidence": true
     },
     {
       "problem": {
@@ -1029,7 +1029,7 @@
       },
       "original_problem_id": "GROUP-N05-M2-ORIG01-2",
       "prompt": "Quy đồng rồi thay dấu hỏi trong -7/18 ? -11/24. Ghi cả hai phân số có cùng mẫu.",
-      "target_evidence": false
+      "target_evidence": true
     },
     {
       "problem": {
@@ -1042,7 +1042,7 @@
       },
       "original_problem_id": "GROUP-N05-M2-ORIG01-3",
       "prompt": "Quy đồng rồi thay dấu hỏi trong 9/21 ? 15/35. Ghi cả hai phân số có cùng mẫu.",
-      "target_evidence": false
+      "target_evidence": true
     },
     {
       "problem": {
@@ -1055,7 +1055,7 @@
       },
       "original_problem_id": "GROUP-N05-M2-ORIG01-3",
       "prompt": "Quy đồng rồi thay dấu hỏi trong 14/22 ? 21/33. Ghi cả hai phân số có cùng mẫu.",
-      "target_evidence": false
+      "target_evidence": true
     },
     {
       "problem": {
@@ -1068,7 +1068,7 @@
       },
       "original_problem_id": "GROUP-N08-M2-ORIG01-1",
       "prompt": "Đổi theo yêu cầu 13/40 thành số thập phân. Viết kết quả bằng dấu chấm thập phân.",
-      "target_evidence": false
+      "target_evidence": true
     },
     {
       "problem": {
@@ -1081,7 +1081,7 @@
       },
       "original_problem_id": "GROUP-N08-M2-ORIG01-1",
       "prompt": "Đổi theo yêu cầu 19/80 thành số thập phân. Viết kết quả bằng dấu chấm thập phân.",
-      "target_evidence": false
+      "target_evidence": true
     },
     {
       "problem": {
@@ -1094,7 +1094,7 @@
       },
       "original_problem_id": "GROUP-N08-M2-ORIG01-2",
       "prompt": "Đổi theo yêu cầu 0,184 thành phần trăm. Ghi kèm ký hiệu %.",
-      "target_evidence": false
+      "target_evidence": true
     },
     {
       "problem": {
@@ -1107,7 +1107,7 @@
       },
       "original_problem_id": "GROUP-N08-M2-ORIG01-2",
       "prompt": "Đổi theo yêu cầu 1,087 thành phần trăm. Ghi kèm ký hiệu %.",
-      "target_evidence": false
+      "target_evidence": true
     },
     {
       "problem": {
@@ -1120,7 +1120,7 @@
       },
       "original_problem_id": "GROUP-N08-M2-ORIG01-3",
       "prompt": "Đổi theo yêu cầu 6,25% thành phân số. Ghi phân số tối giản.",
-      "target_evidence": false
+      "target_evidence": true
     },
     {
       "problem": {
@@ -1133,7 +1133,7 @@
       },
       "original_problem_id": "GROUP-N08-M2-ORIG01-3",
       "prompt": "Đổi theo yêu cầu 145% thành phân số. Ghi phân số tối giản.",
-      "target_evidence": false
+      "target_evidence": true
     }
   ],
   "scenarios": [

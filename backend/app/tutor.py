@@ -10,7 +10,7 @@ from app.math_validator import validate_bounded, assessment
 from app.member2_runtime import ASSESSMENT_MODE
 from app.knowledge import eligibility
 from app.checkpoints import PostgresCheckpoints
-from app import teaching_runtime
+from app import agent_runtime, teaching_runtime
 
 PIPELINE_VERSION='socratic-1.1.0'
 POLICY_VERSION='g2-policy-1.0.0'
@@ -35,11 +35,13 @@ class State(TypedDict, total=False):
     retrieval: dict
     teaching_context: list[dict]
     selected_chunk: dict
+    agent_context: dict
 
 
 def outcome_eligibility(problem, assessment_result, opportunity, observed, near):
-    if problem.get('assessment_mode') == ASSESSMENT_MODE:
-        return {'eligible': False, 'reason': 'not_target_evidence'}
+    """Same evidence rule for every problem. Final-answer packs (Member 2) count too: only the first
+    independent, unassisted, verified submission of an opportunity is an observation (lead decision
+    28/11/2026); the trace records that the evidence came from the final line only."""
     return eligibility(assessment_result, opportunity, observed, near)
 
 
@@ -96,6 +98,12 @@ def choose_policy(s):
             'candidates':[message, 'Cùng tiếp tục nhé. '+message]}
 
 
+def agent_decided(s):
+    """The Member 3 Agent chose this turn (``agent_runtime``), as opposed to the web rule or a fallback."""
+    agent = s['policy'].get('agent') or {}
+    return bool(agent.get('decision_id')) and not agent.get('error')
+
+
 def member2_feedback(policy):
     source = 'reviewed_hint' if policy['action'] == 'hint' else 'assessment_feedback'
     return {'message': policy['message'], 'response_source': source}
@@ -117,6 +125,9 @@ def model_wording(s):
     grounded = teaching_runtime.grounded_candidate(s)
     if grounded:
         return grounded
+    if agent_decided(s):
+        # The Agent already wrote and verified this message (answer-leak verifier with the private key).
+        return {'message':s['policy']['message'],'response_source':s['policy']['agent']['response_source']}
     if s['problem'].get('assessment_mode') == ASSESSMENT_MODE:
         return member2_fallback(s)
     fallback={'message':s['policy']['message'],'response_source':'draft_template','fallback_reason':'llm_disabled'}
@@ -161,8 +172,11 @@ def guard(s):
     candidate=s['candidate']; policy=s['policy']
     final_answer = s['problem'].get('assessment_mode') == ASSESSMENT_MODE
     grounded = teaching_runtime.validate_grounded_candidate(s,candidate)
+    agent = policy.get('agent') if agent_decided(s) else None
     if grounded:
         candidate={'message':candidate['message'],'response_source':'reviewed_kb'}
+    elif agent:
+        candidate={'message':policy['message'],'response_source':agent['response_source']}
     elif final_answer:
         candidate = member2_fallback(s)
     elif set(candidate).difference({'message','response_source','fallback_reason','model','model_response_id','usage'}) or candidate.get('message') not in policy['candidates']:
@@ -171,13 +185,20 @@ def guard(s):
     refs=[teaching_runtime.delivery_receipt(s)] if grounded else []
     receipt={**s.get('retrieval',{}),'delivered_refs':[{
         'content_id':ref['content_id'],'content_version':ref['content_version']} for ref in refs]}
-    help_delivered = grounded or (policy['action']=='hint' and candidate['message']==policy['message'])
+    help_delivered = grounded or (policy['action']=='hint' and candidate['message']==policy['message']) or bool(
+        agent and policy['hint_level']>s['opportunity']['assistance_level'])
     level=max(policy['hint_level'],s['selected_chunk']['hint_level']) if grounded else policy['hint_level']
     if not help_delivered and policy['action']=='hint': level=s['opportunity']['assistance_level']
-    return {'retrieval':receipt,'response':{**candidate,'action':policy['action'],'hint_level':level,
+    if agent:
+        policy_version, prompt_version = agent['policy_version'], agent['prompt_version']
+    else:
+        policy_version = MEMBER2_POLICY_VERSION if final_answer else POLICY_VERSION
+        prompt_version = None if final_answer else PROMPT_VERSION
+    extra = {'decision_id':agent['decision_id'],'recommended_problem_id':agent['recommended_problem_id']} if agent else {}
+    return {'retrieval':receipt,'response':{**candidate,**extra,'action':policy['action'],'hint_level':level,
         'counts_as_assistance':help_delivered,'content_refs':refs,
-        'policy_version':teaching_runtime.VERSION if grounded else MEMBER2_POLICY_VERSION if final_answer else POLICY_VERSION,
-        'prompt_version':None if final_answer else PROMPT_VERSION,
+        'policy_version':teaching_runtime.VERSION if grounded else policy_version,
+        'prompt_version':prompt_version,
         'content_review_status':'human_approved' if grounded else s['problem']['review']['status'],
         'next_actions':['pause','next_problem','finish'] if policy['action']=='offer_pause' else ['submit','request_hint','next_problem','pause','finish']}}
 
@@ -187,7 +208,7 @@ def build_graph(checkpointer=None):
     graph.add_node('validate', validate_turn)
     graph.add_node('eligibility',lambda s:{'eligibility_preview':outcome_eligibility(
         s['problem'],s['validation']['assessment'],s['opportunity'],s['observed'],s['near'])})
-    graph.add_node('policy',lambda s:{'policy':choose_policy(s)})
+    graph.add_node('policy',lambda s:{'policy':agent_runtime.decide(s,choose_policy(s))})
     graph.add_node('retrieve',teaching_runtime.retrieve_context)
     graph.add_node('respond',lambda s:{'candidate':model_wording(s)})
     graph.add_node('guard',guard)

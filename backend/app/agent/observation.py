@@ -120,16 +120,23 @@ class ObservationTrace:
 
 def observe_submission(state: StudentState, ledger: ObservationLedger,
                        parameters: ParametersFor = bootstrap_parameters, *,
-                       target_evidence: bool = True) -> tuple[ObservationResult, ObservationTrace]:
+                       target_evidence: bool = True,
+                       verdict: dict | None = None) -> tuple[ObservationResult, ObservationTrace]:
     """Quyết định lần nộp vừa chấm có được ghi observation không và cập nhật BKT của skill đích.
 
-    ``target_evidence=False``: bài chỉ chấm đáp án cuối (chế độ của Member 2), web trả
-    ``not_target_evidence`` và không tạo observation (``tutor.outcome_eligibility``). Agent làm giống hệt:
-    vẫn giữ kết quả chấm và lịch sử làm bài, nhưng không cập nhật BKT."""
+    ``verdict``: kết luận đủ điều kiện có sẵn (``{"eligible", "reason"}``) thay cho luật tính trên ledger.
+
+    ``target_evidence=False``: bài không được dùng làm bằng chứng (``not_target_evidence``); vẫn giữ kết quả
+    chấm và lịch sử làm bài, nhưng không cập nhật BKT. Bài chỉ chấm đáp án cuối (Member 2) vẫn là bằng chứng
+    từ 28/11/2026, như web (``tutor.outcome_eligibility``)."""
     task, a = state.current, state.latest_assessment
     opportunity = str(task.opportunity_id)
     if not target_evidence:
         verdict = {"eligible": False, "reason": "not_target_evidence"}
+    elif verdict is not None:
+        # Kết luận đã có từ nơi sẽ lưu observation (web: ``tutor.outcome_eligibility`` trên DB, xét cả phiên
+        # khác và nội dung đã giao); Agent dùng đúng kết luận đó để mastery của hai bên không lệch.
+        verdict = {"eligible": bool(verdict["eligible"]), "reason": verdict["reason"]}
     else:
         verdict = knowledge.eligibility(
             a.model_dump(),
@@ -178,7 +185,7 @@ def observe_submission(state: StudentState, ledger: ObservationLedger,
 @dataclass(frozen=True)
 class KnowledgeObserver:
     """Observer cho graph. ``counts_as_evidence(problem_id)`` cho biết bài có được dùng làm bằng chứng BKT
-    không (mặc định: có); bài chỉ chấm đáp án cuối thì không, như web."""
+    không (mặc định: có)."""
     parameters: ParametersFor = bootstrap_parameters
     counts_as_evidence: Callable[[str], bool] | None = None
 
