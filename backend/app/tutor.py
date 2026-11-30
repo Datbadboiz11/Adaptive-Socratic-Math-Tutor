@@ -35,10 +35,12 @@ class State(TypedDict, total=False):
     retrieval: dict
     teaching_context: list[dict]
     selected_chunk: dict
+    pack_fallback: dict
 
 
 def outcome_eligibility(problem, assessment_result, opportunity, observed, near):
-    if problem.get('assessment_mode') == ASSESSMENT_MODE:
+    if (problem.get('assessment_mode') == ASSESSMENT_MODE
+            and assessment_result.get('validator_version') != 'g2-v1'):
         return {'eligible': False, 'reason': 'not_target_evidence'}
     return eligibility(assessment_result, opportunity, observed, near)
 
@@ -49,7 +51,7 @@ def validate_turn(state):
         return {'validation': validate_bounded(problem, state['steps'])}
     checked = assessment('unverified', 'cannot_verify')
     if problem.get('assessment_mode') == ASSESSMENT_MODE:
-        checked['validator_version'] = ASSESSMENT_MODE
+        checked['validator_version'] = 'g2-v1'
     return {'validation': {'assessment': checked, 'normalization': [], 'progress': 0}}
 
 
@@ -57,7 +59,8 @@ def choose_policy(s):
     a=s['validation']['assessment']; op=s['opportunity']; p=s['problem']
     level=op['assistance_level']; count=op['no_progress_count']
     progress=s['validation']['progress']
-    final_answer = p.get('assessment_mode') == ASSESSMENT_MODE
+    final_answer = (p.get('assessment_mode') == ASSESSMENT_MODE
+                    and a.get('validator_version') != 'g2-v1')
     if a['assessment_status']=='verified_correct':
         action='confirm'; count=0
         message = ('Dòng kết quả cuối của em đã được xác minh đúng. Em có thể thử bài tiếp theo.' if final_answer
@@ -71,7 +74,8 @@ def choose_policy(s):
             action='offer_pause'; message='Mình đã thử vài gợi ý rồi. Em có thể tạm dừng một chút hoặc chuyển sang bài khác, rồi quay lại phiên từ lịch sử.'
         else:
             action='hint'; level+=1
-            if final_answer or s['action']=='request_hint' or a['error_family']:
+            if (final_answer or p.get('assessment_mode') == ASSESSMENT_MODE
+                    or s['action']=='request_hint' or a['error_family']):
                 message=p['hint_ladder'][level-1]
                 if p['problem_id']=='LIN-006' and level==1 and op['best_progress']==0 and progress==0:
                     message='Em muốn gom các số hạng chứa x về vế nào? Hãy viết phép toán giống nhau ở cả hai vế trước khi thu gọn nhé.'
@@ -101,14 +105,66 @@ def member2_feedback(policy):
     return {'message': policy['message'], 'response_source': source}
 
 
+def _approved_pack_content(state):
+    teaching = state.get('teaching', {})
+    problem = state.get('problem', {})
+    receipt = state.get('retrieval', {})
+    if (teaching.get('mode') != 'full'
+            or receipt.get('fallback_reason') not in ('snapshot_unavailable', 'no_eligible_content')
+            or state.get('action') == 'submit'):
+        return None
+    approved = problem.get('_approved_teaching')
+    if (not approved or approved.get('review_status') != 'human_approved'
+            or approved.get('concept_id') != teaching.get('concept_id')
+            or approved.get('pack_version') != teaching.get('content_version')):
+        return None
+    if state.get('action') == 'request_explanation' and state['policy']['action'] == 'explanation':
+        message = approved.get('explanation')
+        return {'message': message, 'response_source': 'reviewed_pack',
+                'fallback_reason': receipt['fallback_reason']} if isinstance(message, str) and message.strip() else None
+    if state.get('action') == 'request_example' and state['policy']['action'] == 'different_example':
+        excluded = {teaching.get('family_id'), teaching.get('source_group')}
+        examples = [item for item in approved.get('examples', [])
+                    if item.get('family_id') not in excluded
+                    and item.get('source_group') not in excluded
+                    and not set(item.get('lineage_ids', [])).intersection(excluded)
+                    and isinstance(item.get('text'), str) and item['text'].strip()]
+        if examples:
+            example = sorted(examples, key=lambda item: item['content_id'])[0]
+            return {'message': example['text'], 'response_source': 'reviewed_pack',
+                    'fallback_reason': receipt['fallback_reason']}
+    return None
+
+
 def member2_fallback(state):
     trusted=state.get('teaching',{})
-    if (trusted.get('mode')=='full' and trusted.get('snapshot_id')
-            and state['policy']['action'] in ('hint','explanation','different_example')
+    policy=state['policy']
+    support_actions=('hint','explanation','different_example')
+    if trusted.get('mode') != 'full' or policy['action'] not in support_actions:
+        return member2_feedback(policy)
+    reason = state.get('retrieval', {}).get('fallback_reason')
+    if reason == 'withdrawn_pack_version':
+        return {'message':'Nội dung hỗ trợ đã được rút duyệt. Bài làm vẫn được lưu; em có thể tiếp tục hoặc tạm dừng.',
+                'response_source':'assessment_feedback','fallback_reason':reason}
+    if (state.get('action') == 'submit' and policy['action'] == 'hint'
+            and reason in ('snapshot_unavailable', 'no_eligible_content')):
+        return {'message':policy['message'],'response_source':'reviewed_hint',
+                'fallback_reason':reason}
+    if state.get('action') == 'submit' and policy['action'] == 'hint':
+        return {'message':'Bộ chấm đã kiểm tra bài làm. Nội dung hỗ trợ hiện chưa khả dụng; em có thể tiếp tục hoặc thử lại.',
+                'response_source':'assessment_feedback','fallback_reason':reason or 'no_eligible_content'}
+    if (state.get('action') == 'request_hint' and state['policy']['action'] == 'hint'
+            and reason in ('snapshot_unavailable', 'no_eligible_content')):
+        return {'message':state['policy']['message'],'response_source':'reviewed_hint',
+                'fallback_reason':reason}
+    fallback = _approved_pack_content(state)
+    if fallback:
+        return fallback
+    if (state['policy']['action'] in ('hint','explanation','different_example')
             and not state.get('teaching_context')):
         return {'message':'Nội dung hỗ trợ hiện chưa khả dụng. Bài làm vẫn được lưu; em có thể tiếp tục, thử lại hoặc tạm dừng.',
                 'response_source':'assessment_feedback',
-                'fallback_reason':state.get('retrieval',{}).get('fallback_reason','no_eligible_content')}
+                'fallback_reason':reason or 'no_eligible_content'}
     return member2_feedback(state['policy'])
 
 
@@ -171,15 +227,26 @@ def guard(s):
     refs=[teaching_runtime.delivery_receipt(s)] if grounded else []
     receipt={**s.get('retrieval',{}),'delivered_refs':[{
         'content_id':ref['content_id'],'content_version':ref['content_version']} for ref in refs]}
-    help_delivered = grounded or (policy['action']=='hint' and candidate['message']==policy['message'])
+    pack_fallback = ((candidate.get('response_source') == 'reviewed_pack'
+                      or (candidate.get('response_source') == 'reviewed_hint'
+                          and s.get('teaching', {}).get('mode') == 'full'
+                          and s.get('retrieval', {}).get('fallback_reason') in
+                          ('snapshot_unavailable', 'no_eligible_content'))) and {
+        'concept_id':s['teaching']['concept_id'], 'pack_version':s['teaching']['content_version']}) or None
+    help_delivered = (grounded or candidate.get('response_source') == 'reviewed_pack'
+                      or (policy['action']=='hint' and candidate['message']==policy['message']))
     level=max(policy['hint_level'],s['selected_chunk']['hint_level']) if grounded else policy['hint_level']
     if not help_delivered and policy['action']=='hint': level=s['opportunity']['assistance_level']
-    return {'retrieval':receipt,'response':{**candidate,'action':policy['action'],'hint_level':level,
+    response={**candidate,'action':policy['action'],'hint_level':level,
         'counts_as_assistance':help_delivered,'content_refs':refs,
-        'policy_version':teaching_runtime.VERSION if grounded else MEMBER2_POLICY_VERSION if final_answer else POLICY_VERSION,
+        'policy_version':teaching_runtime.VERSION if grounded or pack_fallback else MEMBER2_POLICY_VERSION if final_answer else POLICY_VERSION,
         'prompt_version':None if final_answer else PROMPT_VERSION,
-        'content_review_status':'human_approved' if grounded else s['problem']['review']['status'],
-        'next_actions':['pause','next_problem','finish'] if policy['action']=='offer_pause' else ['submit','request_hint','next_problem','pause','finish']}}
+        'content_review_status':'human_approved' if grounded or pack_fallback else s['problem']['review']['status'],
+        'next_actions':['pause','next_problem','finish'] if policy['action']=='offer_pause' else ['submit','request_hint','next_problem','pause','finish']}
+    result={'retrieval':receipt,'response':response}
+    if pack_fallback:
+        result['pack_fallback']=pack_fallback
+    return result
 
 
 def build_graph(checkpointer=None):

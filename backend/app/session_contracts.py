@@ -2,8 +2,9 @@ from typing import Literal
 from uuid import UUID
 from pydantic import ConfigDict, Field, AwareDatetime, model_validator
 from app.contracts import Contract, Identifier, ProblemPublic, SessionPublic, Assessment, Eligibility, TurnRequest
-from app.curriculum import AuthoringTaskKind
+from app.curriculum import DraftTaskKind
 from app.member2_problem_contract import PublicProblemV3
+from app.runtime_demo_contract import RuntimeDemoProblem
 
 
 class DemoLogin(Contract):
@@ -24,7 +25,7 @@ class TopicView(Contract):
     tutoring_ready: bool
     internal_demo_available: bool
     validator_available: bool
-    validator_task_kinds: list[AuthoringTaskKind]
+    validator_task_kinds: list[DraftTaskKind]
     reason: str
 
 
@@ -87,7 +88,7 @@ class TurnPublic(Contract):
 
 class SessionView(SessionPublic):
     model_config = ConfigDict(extra='forbid', str_strip_whitespace=False)
-    problem: ProblemPublic | PublicProblemV3
+    problem: ProblemPublic | PublicProblemV3 | RuntimeDemoProblem
     mode: Literal['internal_demo'] = 'internal_demo'
     review_status: str
     tutoring_enabled: bool = False
@@ -105,7 +106,7 @@ class TurnResult(Contract):
     assessment: Assessment
     eligibility: Eligibility
     message: str
-    response_source: Literal['system_unavailable','openai','gemini','draft_template','reviewed_hint','reviewed_kb','assessment_feedback'] = 'system_unavailable'
+    response_source: Literal['system_unavailable','openai','gemini','draft_template','reviewed_hint','reviewed_kb','reviewed_pack','assessment_feedback'] = 'system_unavailable'
     tutor: TutorResponseView | None = None
     observation: dict | None = None
 
@@ -123,6 +124,31 @@ class SkillMastery(Contract):
         if isinstance(value, dict) and 'status' not in value:
             return {**value, 'status': 'estimated' if value.get('evidence_count', 0) >= 3 else 'insufficient_data'}
         return value
+
+
+class ProgressSkill(Contract):
+    concept_id: str
+    skill_id: Identifier
+    title: str
+    mastery: float | None
+    evidence_count: int
+    independent_observations: int
+    recent_independent: list[bool] = Field(default_factory=list)
+    assisted_correct: int = 0
+    parameter_version: str | None = None
+    source_description: str | None = None
+    status: Literal['estimated', 'insufficient_data']
+
+
+class ProgressSummary(Contract):
+    student_id: Identifier
+    session_count: int
+    problems_attempted: int
+    independent_observations: int
+    independent_correct: int
+    assisted_correct: int
+    skills: list[ProgressSkill] = Field(default_factory=list)
+    hypotheses: list[dict] = Field(default_factory=list)
 
 
 class DiagnosisEvidence(Contract):

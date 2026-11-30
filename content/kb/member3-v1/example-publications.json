@@ -1,0 +1,842 @@
+[
+  {
+    "case_id": "D-N03-M3-ORIG01-EX-01",
+    "content_version": "0.1.1-member3-kb-examples",
+    "difficulty": null,
+    "family_id": "FAM-N03-M3-ORIG01-1",
+    "lineage_ids": [
+      "GROUP-N03-M3-ORIG01-1",
+      "FAM-N03-M3-ORIG01-1"
+    ],
+    "pack_hash": "99358772b2c27c460adc5e7c9a478592c9c25528dfcebf46eef654da61683b5d",
+    "review": {
+      "author": "Claude assisted authoring (Member 3)",
+      "human_reviewer": "Member 1",
+      "reviewed_at": "2026-11-30T02:17:18+07:00",
+      "source": "AI-assisted authoring draft; source IDs: SRC-MATH-2018",
+      "status": "human_approved"
+    },
+    "source_group": "EXAMPLE-M3-ORIG01-N03-1",
+    "teaching_text": "Tính 23 + 7 · 9, ghi rõ phép tính được làm trước.\n\nPhép nhân được làm trước phép cộng: 7 · 9 = 63. Sau đó cộng: 23 + 63 = 86."
+  },
+  {
+    "case_id": "D-N03-M3-ORIG01-EX-02",
+    "content_version": "0.1.1-member3-kb-examples",
+    "difficulty": null,
+    "family_id": "FAM-N03-M3-ORIG01-2",
+    "lineage_ids": [
+      "GROUP-N03-M3-ORIG01-2",
+      "FAM-N03-M3-ORIG01-2"
+    ],
+    "pack_hash": "99358772b2c27c460adc5e7c9a478592c9c25528dfcebf46eef654da61683b5d",
+    "review": {
+      "author": "Claude assisted authoring (Member 3)",
+      "human_reviewer": "Member 1",
+      "reviewed_at": "2026-11-30T02:17:18+07:00",
+      "source": "AI-assisted authoring draft; source IDs: SRC-MATH-2018",
+      "status": "human_approved"
+    },
+    "source_group": "EXAMPLE-M3-ORIG01-N03-2",
+    "teaching_text": "Tính 72 : 6 · 2, làm các phép tính cùng cấp theo đúng thứ tự.\n\nChia và nhân cùng cấp nên làm từ trái sang phải: 72 : 6 = 12, rồi 12 · 2 = 24. Nếu nhân trước sẽ ra 72 : 12 = 6, là sai."
+  },
+  {
+    "case_id": "D-N03-M3-ORIG01-EX-03",
+    "content_version": "0.1.1-member3-kb-examples",
+    "difficulty": null,
+    "family_id": "FAM-N03-M3-ORIG01-3",
+    "lineage_ids": [
+      "GROUP-N03-M3-ORIG01-3",
+      "FAM-N03-M3-ORIG01-3"
+    ],
+    "pack_hash": "99358772b2c27c460adc5e7c9a478592c9c25528dfcebf46eef654da61683b5d",
+    "review": {
+      "author": "Claude assisted authoring (Member 3)",
+      "human_reviewer": "Member 1",
+      "reviewed_at": "2026-11-30T02:17:18+07:00",
+      "source": "AI-assisted authoring draft; source IDs: SRC-MATH-2018",
+      "status": "human_approved"
+    },
+    "source_group": "EXAMPLE-M3-ORIG01-N03-3",
+    "teaching_text": "Tính (20 − 8) · 3 − 45 : (2 + 3), ghi kết quả của từng ngoặc trước.\n\nTính các ngoặc: 20 − 8 = 12 và 2 + 3 = 5. Biểu thức thành 12 · 3 − 45 : 5. Nhân và chia trước: 36 − 9. Kết quả là 27."
+  },
+  {
+    "case_id": "D-N06-M3-ORIG01-EX-01",
+    "content_version": "0.1.1-member3-kb-examples",
+    "difficulty": null,
+    "family_id": "FAM-N06-M3-ORIG01-1",
+    "lineage_ids": [
+      "GROUP-N06-M3-ORIG01-1",
+      "FAM-N06-M3-ORIG01-1"
+    ],
+    "pack_hash": "df986113539e130e649b45bc9bbe1f2d3f7b57c44e2bc4e79b246a96e01038a5",
+    "review": {
+      "author": "Claude assisted authoring (Member 3)",
+      "human_reviewer": "Member 1",
+      "reviewed_at": "2026-11-30T02:17:18+07:00",
+      "source": "AI-assisted authoring draft; source IDs: SRC-MATH-2018",
+      "status": "human_approved"
+    },
+    "source_group": "EXAMPLE-M3-ORIG01-N06-1",
+    "teaching_text": "Tính 7/20 + 5/12. Viết kết quả là phân số tối giản.\n\nMẫu chung nhỏ nhất của 20 và 12 là 60. 7/20 = 21/60 và 5/12 = 25/60. Cộng tử: 46/60. Rút gọn cho 2: 23/30."
+  },
+  {
+    "case_id": "D-N06-M3-ORIG01-EX-02",
+    "content_version": "0.1.1-member3-kb-examples",
+    "difficulty": null,
+    "family_id": "FAM-N06-M3-ORIG01-2",
+    "lineage_ids": [
+      "GROUP-N06-M3-ORIG01-2",
+      "FAM-N06-M3-ORIG01-2"
+    ],
+    "pack_hash": "df986113539e130e649b45bc9bbe1f2d3f7b57c44e2bc4e79b246a96e01038a5",
+    "review": {
+      "author": "Claude assisted authoring (Member 3)",
+      "human_reviewer": "Member 1",
+      "reviewed_at": "2026-11-30T02:17:18+07:00",
+      "source": "AI-assisted authoring draft; source IDs: SRC-MATH-2018",
+      "status": "human_approved"
+    },
+    "source_group": "EXAMPLE-M3-ORIG01-N06-2",
+    "teaching_text": "Tính 3/10 − 5/6. Viết kết quả là phân số tối giản, giữ đúng dấu.\n\nMẫu chung nhỏ nhất là 30: 3/10 = 9/30 và 5/6 = 25/30. 9 − 25 = −16 nên kết quả là −16/30. Rút gọn cho 2: −8/15."
+  },
+  {
+    "case_id": "D-N06-M3-ORIG01-EX-03",
+    "content_version": "0.1.1-member3-kb-examples",
+    "difficulty": null,
+    "family_id": "FAM-N06-M3-ORIG01-3",
+    "lineage_ids": [
+      "GROUP-N06-M3-ORIG01-3",
+      "FAM-N06-M3-ORIG01-3"
+    ],
+    "pack_hash": "df986113539e130e649b45bc9bbe1f2d3f7b57c44e2bc4e79b246a96e01038a5",
+    "review": {
+      "author": "Claude assisted authoring (Member 3)",
+      "human_reviewer": "Member 1",
+      "reviewed_at": "2026-11-30T02:17:18+07:00",
+      "source": "AI-assisted authoring draft; source IDs: SRC-MATH-2018",
+      "status": "human_approved"
+    },
+    "source_group": "EXAMPLE-M3-ORIG01-N06-3",
+    "teaching_text": "Tính −5/6 + 3/8 − (−1/4). Viết kết quả là phân số tối giản.\n\nTrừ một số âm là cộng số đối: −(−1/4) = +1/4. Mẫu chung là 24: −20/24 + 9/24 + 6/24 = −5/24."
+  },
+  {
+    "case_id": "D-N09-M3-ORIG01-EX-01",
+    "content_version": "0.1.1-member3-kb-examples",
+    "difficulty": null,
+    "family_id": "FAM-N09-M3-ORIG01-1",
+    "lineage_ids": [
+      "GROUP-N09-M3-ORIG01-1",
+      "FAM-N09-M3-ORIG01-1"
+    ],
+    "pack_hash": "76c8ff063c36dfdf9fd023101ec14c7d058891fd15c0cd8ef9a5aff2a54f6012",
+    "review": {
+      "author": "Claude assisted authoring (Member 3)",
+      "human_reviewer": "Member 1",
+      "reviewed_at": "2026-11-30T02:17:18+07:00",
+      "source": "AI-assisted authoring draft; source IDs: SRC-MATH-2018",
+      "status": "human_approved"
+    },
+    "source_group": "EXAMPLE-M3-ORIG01-N09-1",
+    "teaching_text": "Viết 7⁻³ · 7² dưới dạng một lũy thừa rồi tính chính xác. Nộp dạng cơ số^số mũ = giá trị.\n\nCùng cơ số 7 nên cộng số mũ: −3 + 2 = −1. Vậy tích bằng 7⁻¹ = 1/7."
+  },
+  {
+    "case_id": "D-N09-M3-ORIG01-EX-02",
+    "content_version": "0.1.1-member3-kb-examples",
+    "difficulty": null,
+    "family_id": "FAM-N09-M3-ORIG01-2",
+    "lineage_ids": [
+      "GROUP-N09-M3-ORIG01-2",
+      "FAM-N09-M3-ORIG01-2"
+    ],
+    "pack_hash": "76c8ff063c36dfdf9fd023101ec14c7d058891fd15c0cd8ef9a5aff2a54f6012",
+    "review": {
+      "author": "Claude assisted authoring (Member 3)",
+      "human_reviewer": "Member 1",
+      "reviewed_at": "2026-11-30T02:17:18+07:00",
+      "source": "AI-assisted authoring draft; source IDs: SRC-MATH-2018",
+      "status": "human_approved"
+    },
+    "source_group": "EXAMPLE-M3-ORIG01-N09-2",
+    "teaching_text": "Viết 3⁻¹ : 3² dưới dạng một lũy thừa rồi tính chính xác. Nộp dạng cơ số^số mũ = giá trị.\n\nCùng cơ số 3 nên trừ số mũ: −1 − 2 = −3. Vậy thương bằng 3⁻³ = 1/27."
+  },
+  {
+    "case_id": "D-N09-M3-ORIG01-EX-03",
+    "content_version": "0.1.1-member3-kb-examples",
+    "difficulty": null,
+    "family_id": "FAM-N09-M3-ORIG01-3",
+    "lineage_ids": [
+      "GROUP-N09-M3-ORIG01-3",
+      "FAM-N09-M3-ORIG01-3"
+    ],
+    "pack_hash": "76c8ff063c36dfdf9fd023101ec14c7d058891fd15c0cd8ef9a5aff2a54f6012",
+    "review": {
+      "author": "Claude assisted authoring (Member 3)",
+      "human_reviewer": "Member 1",
+      "reviewed_at": "2026-11-30T02:17:18+07:00",
+      "source": "AI-assisted authoring draft; source IDs: SRC-MATH-2018",
+      "status": "human_approved"
+    },
+    "source_group": "EXAMPLE-M3-ORIG01-N09-3",
+    "teaching_text": "Viết ((3/4)⁻¹)² dưới dạng một lũy thừa rồi tính chính xác. Nộp dạng (cơ số)^số mũ = giá trị, cơ số phân số đặt trong ngoặc.\n\nLũy thừa của lũy thừa nên nhân số mũ: (−1) · 2 = −2. (3/4)⁻² là nghịch đảo của (3/4)² = 9/16, nên bằng 16/9."
+  },
+  {
+    "case_id": "D-A02-M3-ORIG01-EX-01",
+    "content_version": "0.1.1-member3-kb-examples",
+    "difficulty": null,
+    "family_id": "FAM-A02-M3-ORIG01-1",
+    "lineage_ids": [
+      "GROUP-A02-M3-ORIG01-1",
+      "FAM-A02-M3-ORIG01-1"
+    ],
+    "pack_hash": "6c87f54d3957c5726c1d3f40b040c8b4e91cff75e38163ad174686726caf179e",
+    "review": {
+      "author": "Claude assisted authoring (Member 3)",
+      "human_reviewer": "Member 1",
+      "reviewed_at": "2026-11-30T02:17:18+07:00",
+      "source": "AI-assisted authoring draft; source IDs: SRC-MATH-2018",
+      "status": "human_approved"
+    },
+    "source_group": "EXAMPLE-M3-ORIG01-A02-1",
+    "teaching_text": "Khai triển 8(3x − 5).\n\nNhân 8 với từng hạng tử: 8 · 3x = 24x và 8 · (−5) = −40. Vậy 8(3x − 5) = 24x − 40."
+  },
+  {
+    "case_id": "D-A02-M3-ORIG01-EX-02",
+    "content_version": "0.1.1-member3-kb-examples",
+    "difficulty": null,
+    "family_id": "FAM-A02-M3-ORIG01-2",
+    "lineage_ids": [
+      "GROUP-A02-M3-ORIG01-2",
+      "FAM-A02-M3-ORIG01-2"
+    ],
+    "pack_hash": "6c87f54d3957c5726c1d3f40b040c8b4e91cff75e38163ad174686726caf179e",
+    "review": {
+      "author": "Claude assisted authoring (Member 3)",
+      "human_reviewer": "Member 1",
+      "reviewed_at": "2026-11-30T02:17:18+07:00",
+      "source": "AI-assisted authoring draft; source IDs: SRC-MATH-2018",
+      "status": "human_approved"
+    },
+    "source_group": "EXAMPLE-M3-ORIG01-A02-2",
+    "teaching_text": "Bỏ ngoặc và khai triển −(6x + 5).\n\nDấu trừ trước ngoặc đổi dấu mọi hạng tử: 6x thành −6x và +5 thành −5. Vậy −(6x + 5) = −6x − 5."
+  },
+  {
+    "case_id": "D-A02-M3-ORIG01-EX-03",
+    "content_version": "0.1.1-member3-kb-examples",
+    "difficulty": null,
+    "family_id": "FAM-A02-M3-ORIG01-3",
+    "lineage_ids": [
+      "GROUP-A02-M3-ORIG01-3",
+      "FAM-A02-M3-ORIG01-3"
+    ],
+    "pack_hash": "6c87f54d3957c5726c1d3f40b040c8b4e91cff75e38163ad174686726caf179e",
+    "review": {
+      "author": "Claude assisted authoring (Member 3)",
+      "human_reviewer": "Member 1",
+      "reviewed_at": "2026-11-30T02:17:18+07:00",
+      "source": "AI-assisted authoring draft; source IDs: SRC-MATH-2018",
+      "status": "human_approved"
+    },
+    "source_group": "EXAMPLE-M3-ORIG01-A02-3",
+    "teaching_text": "Khai triển rồi thu gọn 4(3x − 1) − 3(2x + 5).\n\nKhai triển: 4(3x − 1) = 12x − 4 và −3(2x + 5) = −6x − 15. Gom lại: 12x − 6x = 6x và −4 − 15 = −19. Kết quả là 6x − 19."
+  },
+  {
+    "case_id": "D-A05-M3-ORIG01-EX-01",
+    "content_version": "0.1.1-member3-kb-examples",
+    "difficulty": null,
+    "family_id": "FAM-A05-M3-ORIG01-1",
+    "lineage_ids": [
+      "GROUP-A05-M3-ORIG01-1",
+      "FAM-A05-M3-ORIG01-1"
+    ],
+    "pack_hash": "e71a876c085dda5d90d33a7aabdb9a694c13898171eb2a870d274ee242b442af",
+    "review": {
+      "author": "Claude assisted authoring (Member 3)",
+      "human_reviewer": "Member 1",
+      "reviewed_at": "2026-11-30T02:17:18+07:00",
+      "source": "AI-assisted authoring draft; source IDs: SRC-MATH-2018",
+      "status": "human_approved"
+    },
+    "source_group": "EXAMPLE-M3-ORIG01-A05-1",
+    "teaching_text": "Dùng hằng đẳng thức để khai triển (x + 7)². Viết kết quả đã thu gọn.\n\nVới a = x và b = 7: a² = x², 2ab = 2 · x · 7 = 14x, b² = 49. Vậy (x + 7)² = x² + 14x + 49."
+  },
+  {
+    "case_id": "D-A05-M3-ORIG01-EX-02",
+    "content_version": "0.1.1-member3-kb-examples",
+    "difficulty": null,
+    "family_id": "FAM-A05-M3-ORIG01-2",
+    "lineage_ids": [
+      "GROUP-A05-M3-ORIG01-2",
+      "FAM-A05-M3-ORIG01-2"
+    ],
+    "pack_hash": "e71a876c085dda5d90d33a7aabdb9a694c13898171eb2a870d274ee242b442af",
+    "review": {
+      "author": "Claude assisted authoring (Member 3)",
+      "human_reviewer": "Member 1",
+      "reviewed_at": "2026-11-30T02:17:18+07:00",
+      "source": "AI-assisted authoring draft; source IDs: SRC-MATH-2018",
+      "status": "human_approved"
+    },
+    "source_group": "EXAMPLE-M3-ORIG01-A05-2",
+    "teaching_text": "Dùng hằng đẳng thức để khai triển (x − 5)². Viết kết quả đã thu gọn.\n\nVới a = x và b = 5: a² = x², 2ab = 10x mang dấu trừ, b² = 25. Vậy (x − 5)² = x² − 10x + 25."
+  },
+  {
+    "case_id": "D-A05-M3-ORIG01-EX-03",
+    "content_version": "0.1.1-member3-kb-examples",
+    "difficulty": null,
+    "family_id": "FAM-A05-M3-ORIG01-3",
+    "lineage_ids": [
+      "GROUP-A05-M3-ORIG01-3",
+      "FAM-A05-M3-ORIG01-3"
+    ],
+    "pack_hash": "e71a876c085dda5d90d33a7aabdb9a694c13898171eb2a870d274ee242b442af",
+    "review": {
+      "author": "Claude assisted authoring (Member 3)",
+      "human_reviewer": "Member 1",
+      "reviewed_at": "2026-11-30T02:17:18+07:00",
+      "source": "AI-assisted authoring draft; source IDs: SRC-MATH-2018",
+      "status": "human_approved"
+    },
+    "source_group": "EXAMPLE-M3-ORIG01-A05-3",
+    "teaching_text": "Dùng hằng đẳng thức để khai triển (6 − x)². Viết kết quả đã thu gọn.\n\nVới a = 6 và b = x: a² = 36, 2ab = 12x mang dấu trừ, b² = x². Vậy (6 − x)² = x² − 12x + 36."
+  },
+  {
+    "case_id": "D-A08-M3-ORIG01-EX-01",
+    "content_version": "0.1.1-member3-kb-examples",
+    "difficulty": null,
+    "family_id": "FAM-A08-M3-ORIG01-1",
+    "lineage_ids": [
+      "GROUP-A08-M3-ORIG01-1",
+      "FAM-A08-M3-ORIG01-1"
+    ],
+    "pack_hash": "b711e6390a781c8cb6cf7f2cb26e6fbd0446f25137caef7b3998e94bb389e427",
+    "review": {
+      "author": "Claude assisted authoring (Member 3)",
+      "human_reviewer": "Member 1",
+      "reviewed_at": "2026-11-30T02:17:18+07:00",
+      "source": "AI-assisted authoring draft; source IDs: SRC-MATH-2018",
+      "status": "human_approved"
+    },
+    "source_group": "EXAMPLE-M3-ORIG01-A08-1",
+    "teaching_text": "Phân tích x² − 64 thành nhân tử. Nộp dạng tích của các nhân tử bậc nhất.\n\nx² − 64 = x² − 8² nên áp dụng a² − b² = (a − b)(a + b) với a = x, b = 8: kết quả (x − 8)(x + 8)."
+  },
+  {
+    "case_id": "D-A08-M3-ORIG01-EX-02",
+    "content_version": "0.1.1-member3-kb-examples",
+    "difficulty": null,
+    "family_id": "FAM-A08-M3-ORIG01-2",
+    "lineage_ids": [
+      "GROUP-A08-M3-ORIG01-2",
+      "FAM-A08-M3-ORIG01-2"
+    ],
+    "pack_hash": "b711e6390a781c8cb6cf7f2cb26e6fbd0446f25137caef7b3998e94bb389e427",
+    "review": {
+      "author": "Claude assisted authoring (Member 3)",
+      "human_reviewer": "Member 1",
+      "reviewed_at": "2026-11-30T02:17:18+07:00",
+      "source": "AI-assisted authoring draft; source IDs: SRC-MATH-2018",
+      "status": "human_approved"
+    },
+    "source_group": "EXAMPLE-M3-ORIG01-A08-2",
+    "teaching_text": "Phân tích x² − 14x + 49 thành nhân tử. Nộp dạng tích của các nhân tử bậc nhất.\n\nx² = x · x, 49 = 7 · 7 và 14x = 2 · x · 7 mang dấu trừ. Vậy x² − 14x + 49 = (x − 7)², tức (x − 7)(x − 7)."
+  },
+  {
+    "case_id": "D-A08-M3-ORIG01-EX-03",
+    "content_version": "0.1.1-member3-kb-examples",
+    "difficulty": null,
+    "family_id": "FAM-A08-M3-ORIG01-3",
+    "lineage_ids": [
+      "GROUP-A08-M3-ORIG01-3",
+      "FAM-A08-M3-ORIG01-3"
+    ],
+    "pack_hash": "b711e6390a781c8cb6cf7f2cb26e6fbd0446f25137caef7b3998e94bb389e427",
+    "review": {
+      "author": "Claude assisted authoring (Member 3)",
+      "human_reviewer": "Member 1",
+      "reviewed_at": "2026-11-30T02:17:18+07:00",
+      "source": "AI-assisted authoring draft; source IDs: SRC-MATH-2018",
+      "status": "human_approved"
+    },
+    "source_group": "EXAMPLE-M3-ORIG01-A08-3",
+    "teaching_text": "Nhóm các hạng tử để phân tích x² + 4x − 2x − 8 thành nhân tử. Nộp dạng tích của các nhân tử bậc nhất.\n\nNhóm (x² + 4x) − (2x + 8) = x(x + 4) − 2(x + 4). Hai nhóm có chung (x + 4) nên kết quả là (x + 4)(x − 2)."
+  },
+  {
+    "case_id": "D-E01-M3-ORIG01-EX-01",
+    "content_version": "0.1.1-member3-kb-examples",
+    "difficulty": null,
+    "family_id": "FAM-E01-M3-ORIG01-1",
+    "lineage_ids": [
+      "GROUP-E01-M3-ORIG01-1",
+      "FAM-E01-M3-ORIG01-1"
+    ],
+    "pack_hash": "7b8adacbac9fba75777a4228fee922795c7a501c882598f17e729529c0fc907a",
+    "review": {
+      "author": "Claude assisted authoring (Member 3)",
+      "human_reviewer": "Member 1",
+      "reviewed_at": "2026-11-30T02:17:18+07:00",
+      "source": "AI-assisted authoring draft; source IDs: SRC-MATH-2018",
+      "status": "human_approved"
+    },
+    "source_group": "EXAMPLE-M3-ORIG01-E01-1",
+    "teaching_text": "Giải phương trình x/4 − 2 = 3 trên số thực, ghi phép biến đổi tương đương ở từng bước.\n\nCộng 2 vào hai vế: x/4 = 5. Nhân hai vế với 4, là số khác 0: x = 20. Thử lại: 20/4 − 2 = 3."
+  },
+  {
+    "case_id": "D-E01-M3-ORIG01-EX-02",
+    "content_version": "0.1.1-member3-kb-examples",
+    "difficulty": null,
+    "family_id": "FAM-E01-M3-ORIG01-2",
+    "lineage_ids": [
+      "GROUP-E01-M3-ORIG01-2",
+      "FAM-E01-M3-ORIG01-2"
+    ],
+    "pack_hash": "7b8adacbac9fba75777a4228fee922795c7a501c882598f17e729529c0fc907a",
+    "review": {
+      "author": "Claude assisted authoring (Member 3)",
+      "human_reviewer": "Member 1",
+      "reviewed_at": "2026-11-30T02:17:18+07:00",
+      "source": "AI-assisted authoring draft; source IDs: SRC-MATH-2018",
+      "status": "human_approved"
+    },
+    "source_group": "EXAMPLE-M3-ORIG01-E01-2",
+    "teaching_text": "Giải phương trình 9x − 5 = 4x + 20 trên số thực, ghi phép biến đổi tương đương ở từng bước.\n\nTrừ 4x ở hai vế: 5x − 5 = 20. Cộng 5 vào hai vế: 5x = 25. Chia hai vế cho 5: x = 5."
+  },
+  {
+    "case_id": "D-E01-M3-ORIG01-EX-03",
+    "content_version": "0.1.1-member3-kb-examples",
+    "difficulty": null,
+    "family_id": "FAM-E01-M3-ORIG01-3",
+    "lineage_ids": [
+      "GROUP-E01-M3-ORIG01-3",
+      "FAM-E01-M3-ORIG01-3"
+    ],
+    "pack_hash": "7b8adacbac9fba75777a4228fee922795c7a501c882598f17e729529c0fc907a",
+    "review": {
+      "author": "Claude assisted authoring (Member 3)",
+      "human_reviewer": "Member 1",
+      "reviewed_at": "2026-11-30T02:17:18+07:00",
+      "source": "AI-assisted authoring draft; source IDs: SRC-MATH-2018",
+      "status": "human_approved"
+    },
+    "source_group": "EXAMPLE-M3-ORIG01-E01-3",
+    "teaching_text": "Trước khi biến đổi phương trình 4/(3x − 7) = 1, tìm điều kiện xác định. Viết R∖{giá trị bị loại}.\n\nMẫu 3x − 7 phải khác 0. 3x − 7 = 0 khi x = 7/3, nên điều kiện là x ≠ 7/3, tức tập R∖{7/3}."
+  },
+  {
+    "case_id": "D-E04-M3-ORIG01-EX-01",
+    "content_version": "0.1.1-member3-kb-examples",
+    "difficulty": null,
+    "family_id": "FAM-E04-M3-ORIG01-1",
+    "lineage_ids": [
+      "GROUP-E04-M3-ORIG01-1",
+      "FAM-E04-M3-ORIG01-1"
+    ],
+    "pack_hash": "b4bc8d73631416992dac8b3e1704c9839b3db8a190900f75bf1278ca4ff4d0c2",
+    "review": {
+      "author": "Claude assisted authoring (Member 3)",
+      "human_reviewer": "Member 1",
+      "reviewed_at": "2026-11-30T02:17:18+07:00",
+      "source": "AI-assisted authoring draft; source IDs: SRC-MATH-2018",
+      "status": "human_approved"
+    },
+    "source_group": "EXAMPLE-M3-ORIG01-E04-1",
+    "teaching_text": "Giải phương trình (x − 3)(x + 8) = 0. Nộp tập nghiệm dạng {nghiệm 1; nghiệm 2}.\n\nTích bằng 0 nên x − 3 = 0 hoặc x + 8 = 0. Từ đó x = 3 hoặc x = −8. Tập nghiệm {3; −8}."
+  },
+  {
+    "case_id": "D-E04-M3-ORIG01-EX-02",
+    "content_version": "0.1.1-member3-kb-examples",
+    "difficulty": null,
+    "family_id": "FAM-E04-M3-ORIG01-2",
+    "lineage_ids": [
+      "GROUP-E04-M3-ORIG01-2",
+      "FAM-E04-M3-ORIG01-2"
+    ],
+    "pack_hash": "b4bc8d73631416992dac8b3e1704c9839b3db8a190900f75bf1278ca4ff4d0c2",
+    "review": {
+      "author": "Claude assisted authoring (Member 3)",
+      "human_reviewer": "Member 1",
+      "reviewed_at": "2026-11-30T02:17:18+07:00",
+      "source": "AI-assisted authoring draft; source IDs: SRC-MATH-2018",
+      "status": "human_approved"
+    },
+    "source_group": "EXAMPLE-M3-ORIG01-E04-2",
+    "teaching_text": "Giải phương trình (4x − 1)(2x + 5) = 0. Nộp tập nghiệm dạng {nghiệm 1; nghiệm 2}.\n\n4x − 1 = 0 cho 4x = 1, x = 1/4. 2x + 5 = 0 cho 2x = −5, x = −5/2. Tập nghiệm {1/4; −5/2}."
+  },
+  {
+    "case_id": "D-E04-M3-ORIG01-EX-03",
+    "content_version": "0.1.1-member3-kb-examples",
+    "difficulty": null,
+    "family_id": "FAM-E04-M3-ORIG01-3",
+    "lineage_ids": [
+      "GROUP-E04-M3-ORIG01-3",
+      "FAM-E04-M3-ORIG01-3"
+    ],
+    "pack_hash": "b4bc8d73631416992dac8b3e1704c9839b3db8a190900f75bf1278ca4ff4d0c2",
+    "review": {
+      "author": "Claude assisted authoring (Member 3)",
+      "human_reviewer": "Member 1",
+      "reviewed_at": "2026-11-30T02:17:18+07:00",
+      "source": "AI-assisted authoring draft; source IDs: SRC-MATH-2018",
+      "status": "human_approved"
+    },
+    "source_group": "EXAMPLE-M3-ORIG01-E04-3",
+    "teaching_text": "Giải phương trình x(x + 5) = 2(x + 5). Nộp tập nghiệm dạng {nghiệm 1; nghiệm 2}.\n\nChuyển vế: x(x + 5) − 2(x + 5) = 0, đặt nhân tử chung: (x + 5)(x − 2) = 0. Vậy x = −5 hoặc x = 2."
+  },
+  {
+    "case_id": "D-E07-M3-ORIG01-EX-01",
+    "content_version": "0.1.1-member3-kb-examples",
+    "difficulty": null,
+    "family_id": "FAM-E07-M3-ORIG01-1",
+    "lineage_ids": [
+      "GROUP-E07-M3-ORIG01-1",
+      "FAM-E07-M3-ORIG01-1"
+    ],
+    "pack_hash": "6d1f3d0dafc9beba46a198de376c329591afc243029e62984cb19b2cfdebb1aa",
+    "review": {
+      "author": "Claude assisted authoring (Member 3)",
+      "human_reviewer": "Member 1",
+      "reviewed_at": "2026-11-30T02:17:18+07:00",
+      "source": "AI-assisted authoring draft; source IDs: SRC-MATH-2018",
+      "status": "human_approved"
+    },
+    "source_group": "EXAMPLE-M3-ORIG01-E07-1",
+    "teaching_text": "Không giải phương trình 3x² − 8x + 2 = 0. Kiểm tra phương trình có nghiệm, rồi dùng hệ thức Viète tính tổng S và tích P của hai nghiệm. Nộp dạng S=...; P=....\n\na = 3, b = −8, c = 2. Biệt thức 64 − 24 = 40 > 0 nên có hai nghiệm. S = −b/a = 8/3 và P = c/a = 2/3."
+  },
+  {
+    "case_id": "D-E07-M3-ORIG01-EX-02",
+    "content_version": "0.1.1-member3-kb-examples",
+    "difficulty": null,
+    "family_id": "FAM-E07-M3-ORIG01-2",
+    "lineage_ids": [
+      "GROUP-E07-M3-ORIG01-2",
+      "FAM-E07-M3-ORIG01-2"
+    ],
+    "pack_hash": "6d1f3d0dafc9beba46a198de376c329591afc243029e62984cb19b2cfdebb1aa",
+    "review": {
+      "author": "Claude assisted authoring (Member 3)",
+      "human_reviewer": "Member 1",
+      "reviewed_at": "2026-11-30T02:17:18+07:00",
+      "source": "AI-assisted authoring draft; source IDs: SRC-MATH-2018",
+      "status": "human_approved"
+    },
+    "source_group": "EXAMPLE-M3-ORIG01-E07-2",
+    "teaching_text": "Phương trình 2x² − 7x + 3 = 0 có một nghiệm x = 3. Dùng hệ thức Viète tìm nghiệm còn lại. Nộp dạng x=....\n\nTổng hai nghiệm là −b/a = 7/2. Một nghiệm là 3 nên nghiệm còn lại là 7/2 − 3 = 1/2. Kiểm tra tích: 3 · 1/2 = 3/2 = c/a."
+  },
+  {
+    "case_id": "D-E07-M3-ORIG01-EX-03",
+    "content_version": "0.1.1-member3-kb-examples",
+    "difficulty": null,
+    "family_id": "FAM-E07-M3-ORIG01-3",
+    "lineage_ids": [
+      "GROUP-E07-M3-ORIG01-3",
+      "FAM-E07-M3-ORIG01-3"
+    ],
+    "pack_hash": "6d1f3d0dafc9beba46a198de376c329591afc243029e62984cb19b2cfdebb1aa",
+    "review": {
+      "author": "Claude assisted authoring (Member 3)",
+      "human_reviewer": "Member 1",
+      "reviewed_at": "2026-11-30T02:17:18+07:00",
+      "source": "AI-assisted authoring draft; source IDs: SRC-MATH-2018",
+      "status": "human_approved"
+    },
+    "source_group": "EXAMPLE-M3-ORIG01-E07-3",
+    "teaching_text": "Lập phương trình bậc hai có hai nghiệm với tổng S = 5 và tích P = 6. Nộp dạng x^2 + bx + c = 0.\n\nS² − 4P = 25 − 24 = 1 ≥ 0 nên hai số tồn tại. Chúng là nghiệm của x² − Sx + P = 0, tức x² − 5x + 6 = 0."
+  },
+  {
+    "case_id": "D-E10-M3-ORIG01-EX-01",
+    "content_version": "0.1.1-member3-kb-examples",
+    "difficulty": null,
+    "family_id": "FAM-E10-M3-ORIG01-1",
+    "lineage_ids": [
+      "GROUP-E10-M3-ORIG01-1",
+      "FAM-E10-M3-ORIG01-1"
+    ],
+    "pack_hash": "22319e5ff103450a3dfa27af54e88ce7b0351bf923208bd4cb5265546ba44d01",
+    "review": {
+      "author": "Claude assisted authoring (Member 3)",
+      "human_reviewer": "Member 1",
+      "reviewed_at": "2026-11-30T02:17:18+07:00",
+      "source": "AI-assisted authoring draft; source IDs: SRC-MATH-2018",
+      "status": "human_approved"
+    },
+    "source_group": "EXAMPLE-M3-ORIG01-E10-1",
+    "teaching_text": "Giải bất phương trình 3x + 4 > 19. Nộp nghiệm dạng x < số, x > số, x <= số hoặc x >= số.\n\nTrừ 4 ở hai vế: 3x > 15. Chia hai vế cho 3 là số dương nên giữ chiều: x > 5."
+  },
+  {
+    "case_id": "D-E10-M3-ORIG01-EX-02",
+    "content_version": "0.1.1-member3-kb-examples",
+    "difficulty": null,
+    "family_id": "FAM-E10-M3-ORIG01-2",
+    "lineage_ids": [
+      "GROUP-E10-M3-ORIG01-2",
+      "FAM-E10-M3-ORIG01-2"
+    ],
+    "pack_hash": "22319e5ff103450a3dfa27af54e88ce7b0351bf923208bd4cb5265546ba44d01",
+    "review": {
+      "author": "Claude assisted authoring (Member 3)",
+      "human_reviewer": "Member 1",
+      "reviewed_at": "2026-11-30T02:17:18+07:00",
+      "source": "AI-assisted authoring draft; source IDs: SRC-MATH-2018",
+      "status": "human_approved"
+    },
+    "source_group": "EXAMPLE-M3-ORIG01-E10-2",
+    "teaching_text": "Giải bất phương trình −2x + 5 > 11. Nộp nghiệm dạng x < số, x > số, x <= số hoặc x >= số.\n\nTrừ 5 ở hai vế: −2x > 6. Chia hai vế cho −2 là số âm nên đổi chiều: x < −3."
+  },
+  {
+    "case_id": "D-E10-M3-ORIG01-EX-03",
+    "content_version": "0.1.1-member3-kb-examples",
+    "difficulty": null,
+    "family_id": "FAM-E10-M3-ORIG01-3",
+    "lineage_ids": [
+      "GROUP-E10-M3-ORIG01-3",
+      "FAM-E10-M3-ORIG01-3"
+    ],
+    "pack_hash": "22319e5ff103450a3dfa27af54e88ce7b0351bf923208bd4cb5265546ba44d01",
+    "review": {
+      "author": "Claude assisted authoring (Member 3)",
+      "human_reviewer": "Member 1",
+      "reviewed_at": "2026-11-30T02:17:18+07:00",
+      "source": "AI-assisted authoring draft; source IDs: SRC-MATH-2018",
+      "status": "human_approved"
+    },
+    "source_group": "EXAMPLE-M3-ORIG01-E10-3",
+    "teaching_text": "Giải bất phương trình 3(x + 2) ≤ 5x − 4. Nộp nghiệm dạng x < số, x > số, x <= số hoặc x >= số.\n\nKhai triển: 3x + 6 ≤ 5x − 4. Gom về vế trái: −2x ≤ −10. Chia cho −2 và đổi chiều: x ≥ 5."
+  },
+  {
+    "case_id": "D-F03-M3-ORIG01-EX-01",
+    "content_version": "0.1.1-member3-kb-examples",
+    "difficulty": null,
+    "family_id": "FAM-F03-M3-ORIG01-1",
+    "lineage_ids": [
+      "GROUP-F03-M3-ORIG01-1",
+      "FAM-F03-M3-ORIG01-1"
+    ],
+    "pack_hash": "72c0fa6a514bfeb733d29481780c7ee9df9bfe51fccb954b9f6c3863b7c34869",
+    "review": {
+      "author": "Claude assisted authoring (Member 3)",
+      "human_reviewer": "Member 1",
+      "reviewed_at": "2026-11-30T02:17:18+07:00",
+      "source": "AI-assisted authoring draft; source IDs: SRC-MATH-2018",
+      "status": "human_approved"
+    },
+    "source_group": "EXAMPLE-M3-ORIG01-F03-1",
+    "teaching_text": "Cho hàm số y = 4 − 3x. Xác định hệ số góc a và giá trị ban đầu b. Nộp dạng a=...; b=....\n\nViết lại theo thứ tự y = −3x + 4. Số nhân với x là −3 nên a = −3; khi x = 0 thì y = 4 nên b = 4."
+  },
+  {
+    "case_id": "D-F03-M3-ORIG01-EX-02",
+    "content_version": "0.1.1-member3-kb-examples",
+    "difficulty": null,
+    "family_id": "FAM-F03-M3-ORIG01-2",
+    "lineage_ids": [
+      "GROUP-F03-M3-ORIG01-2",
+      "FAM-F03-M3-ORIG01-2"
+    ],
+    "pack_hash": "72c0fa6a514bfeb733d29481780c7ee9df9bfe51fccb954b9f6c3863b7c34869",
+    "review": {
+      "author": "Claude assisted authoring (Member 3)",
+      "human_reviewer": "Member 1",
+      "reviewed_at": "2026-11-30T02:17:18+07:00",
+      "source": "AI-assisted authoring draft; source IDs: SRC-MATH-2018",
+      "status": "human_approved"
+    },
+    "source_group": "EXAMPLE-M3-ORIG01-F03-2",
+    "teaching_text": "Hàm số y = ax + b có hệ số góc 4 và đồ thị đi qua điểm (1; 7). Tìm a và b. Nộp dạng a=...; b=....\n\na = 4. Thay x = 1, y = 7 vào y = 4x + b: 7 = 4 + b nên b = 3."
+  },
+  {
+    "case_id": "D-F03-M3-ORIG01-EX-03",
+    "content_version": "0.1.1-member3-kb-examples",
+    "difficulty": null,
+    "family_id": "FAM-F03-M3-ORIG01-3",
+    "lineage_ids": [
+      "GROUP-F03-M3-ORIG01-3",
+      "FAM-F03-M3-ORIG01-3"
+    ],
+    "pack_hash": "72c0fa6a514bfeb733d29481780c7ee9df9bfe51fccb954b9f6c3863b7c34869",
+    "review": {
+      "author": "Claude assisted authoring (Member 3)",
+      "human_reviewer": "Member 1",
+      "reviewed_at": "2026-11-30T02:17:18+07:00",
+      "source": "AI-assisted authoring draft; source IDs: SRC-MATH-2018",
+      "status": "human_approved"
+    },
+    "source_group": "EXAMPLE-M3-ORIG01-F03-3",
+    "teaching_text": "Hàm số y = ax + b có đồ thị đi qua hai điểm (0; −5) và (4; 3). Tìm a và b. Nộp dạng a=...; b=....\n\na = (3 − (−5)) : (4 − 0) = 8 : 4 = 2. Điểm (0; −5) nằm trên trục tung nên b = −5."
+  },
+  {
+    "case_id": "D-F06-M3-ORIG01-EX-01",
+    "content_version": "0.1.1-member3-kb-examples",
+    "difficulty": null,
+    "family_id": "FAM-F06-M3-ORIG01-1",
+    "lineage_ids": [
+      "GROUP-F06-M3-ORIG01-1",
+      "FAM-F06-M3-ORIG01-1"
+    ],
+    "pack_hash": "3742b786b5a7f4be6fe054c47b16b8124035c220226143741a0f5594a69c9383",
+    "review": {
+      "author": "Claude assisted authoring (Member 3)",
+      "human_reviewer": "Member 1",
+      "reviewed_at": "2026-11-30T02:17:18+07:00",
+      "source": "AI-assisted authoring draft; source IDs: SRC-MATH-2018",
+      "status": "human_approved"
+    },
+    "source_group": "EXAMPLE-M3-ORIG01-F06-1",
+    "teaching_text": "Tìm khoảng đồng biến và nghịch biến của hàm số y = x² − 2x − 3. Nộp dạng: nghịch biến trên (-inf; h), đồng biến trên (h; +inf), hoặc ngược lại.\n\na = 1 > 0, đỉnh tại h = −(−2)/(2 · 1) = 1. Parabol quay lên nên hàm nghịch biến trên (−∞; 1) và đồng biến trên (1; +∞)."
+  },
+  {
+    "case_id": "D-F06-M3-ORIG01-EX-02",
+    "content_version": "0.1.1-member3-kb-examples",
+    "difficulty": null,
+    "family_id": "FAM-F06-M3-ORIG01-2",
+    "lineage_ids": [
+      "GROUP-F06-M3-ORIG01-2",
+      "FAM-F06-M3-ORIG01-2"
+    ],
+    "pack_hash": "3742b786b5a7f4be6fe054c47b16b8124035c220226143741a0f5594a69c9383",
+    "review": {
+      "author": "Claude assisted authoring (Member 3)",
+      "human_reviewer": "Member 1",
+      "reviewed_at": "2026-11-30T02:17:18+07:00",
+      "source": "AI-assisted authoring draft; source IDs: SRC-MATH-2018",
+      "status": "human_approved"
+    },
+    "source_group": "EXAMPLE-M3-ORIG01-F06-2",
+    "teaching_text": "Tìm khoảng đồng biến và nghịch biến của hàm số y = −x² − 8x. Nộp dạng: nghịch biến trên (-inf; h), đồng biến trên (h; +inf), hoặc ngược lại.\n\na = −1 < 0, đỉnh tại h = −(−8)/(2 · (−1)) = −4. Parabol quay xuống nên hàm đồng biến trên (−∞; −4) và nghịch biến trên (−4; +∞)."
+  },
+  {
+    "case_id": "D-F06-M3-ORIG01-EX-03",
+    "content_version": "0.1.1-member3-kb-examples",
+    "difficulty": null,
+    "family_id": "FAM-F06-M3-ORIG01-3",
+    "lineage_ids": [
+      "GROUP-F06-M3-ORIG01-3",
+      "FAM-F06-M3-ORIG01-3"
+    ],
+    "pack_hash": "3742b786b5a7f4be6fe054c47b16b8124035c220226143741a0f5594a69c9383",
+    "review": {
+      "author": "Claude assisted authoring (Member 3)",
+      "human_reviewer": "Member 1",
+      "reviewed_at": "2026-11-30T02:17:18+07:00",
+      "source": "AI-assisted authoring draft; source IDs: SRC-MATH-2018",
+      "status": "human_approved"
+    },
+    "source_group": "EXAMPLE-M3-ORIG01-F06-3",
+    "teaching_text": "Tìm khoảng đồng biến và nghịch biến của hàm số y = 2x² + 5x − 1. Nộp dạng: nghịch biến trên (-inf; h), đồng biến trên (h; +inf), hoặc ngược lại.\n\na = 2 > 0, h = −5/(2 · 2) = −5/4. Hàm nghịch biến trên (−∞; −5/4) và đồng biến trên (−5/4; +∞)."
+  },
+  {
+    "case_id": "D-F09-M3-ORIG01-EX-01",
+    "content_version": "0.1.1-member3-kb-examples",
+    "difficulty": null,
+    "family_id": "FAM-F09-M3-ORIG01-1",
+    "lineage_ids": [
+      "GROUP-F09-M3-ORIG01-1",
+      "FAM-F09-M3-ORIG01-1"
+    ],
+    "pack_hash": "9dd521f2f6ccf518bb80be7ee5e038739645c6c85f94b866f0c3408785161723",
+    "review": {
+      "author": "Claude assisted authoring (Member 3)",
+      "human_reviewer": "Member 1",
+      "reviewed_at": "2026-11-30T02:17:18+07:00",
+      "source": "AI-assisted authoring draft; source IDs: SRC-MATH-2018",
+      "status": "human_approved"
+    },
+    "source_group": "EXAMPLE-M3-ORIG01-F09-1",
+    "teaching_text": "Tính chính xác log₅ 125. Nộp một số.\n\n125 = 5 · 5 · 5 = 5³ nên log₅ 125 = 3."
+  },
+  {
+    "case_id": "D-F09-M3-ORIG01-EX-02",
+    "content_version": "0.1.1-member3-kb-examples",
+    "difficulty": null,
+    "family_id": "FAM-F09-M3-ORIG01-2",
+    "lineage_ids": [
+      "GROUP-F09-M3-ORIG01-2",
+      "FAM-F09-M3-ORIG01-2"
+    ],
+    "pack_hash": "9dd521f2f6ccf518bb80be7ee5e038739645c6c85f94b866f0c3408785161723",
+    "review": {
+      "author": "Claude assisted authoring (Member 3)",
+      "human_reviewer": "Member 1",
+      "reviewed_at": "2026-11-30T02:17:18+07:00",
+      "source": "AI-assisted authoring draft; source IDs: SRC-MATH-2018",
+      "status": "human_approved"
+    },
+    "source_group": "EXAMPLE-M3-ORIG01-F09-2",
+    "teaching_text": "Tính chính xác log₃ 6 + log₃ (9/2). Nộp một số.\n\nGộp thành log₃ (6 · 9/2) = log₃ 27. Vì 27 = 3³ nên kết quả là 3."
+  },
+  {
+    "case_id": "D-F09-M3-ORIG01-EX-03",
+    "content_version": "0.1.1-member3-kb-examples",
+    "difficulty": null,
+    "family_id": "FAM-F09-M3-ORIG01-3",
+    "lineage_ids": [
+      "GROUP-F09-M3-ORIG01-3",
+      "FAM-F09-M3-ORIG01-3"
+    ],
+    "pack_hash": "9dd521f2f6ccf518bb80be7ee5e038739645c6c85f94b866f0c3408785161723",
+    "review": {
+      "author": "Claude assisted authoring (Member 3)",
+      "human_reviewer": "Member 1",
+      "reviewed_at": "2026-11-30T02:17:18+07:00",
+      "source": "AI-assisted authoring draft; source IDs: SRC-MATH-2018",
+      "status": "human_approved"
+    },
+    "source_group": "EXAMPLE-M3-ORIG01-F09-3",
+    "teaching_text": "Tính chính xác log₂ 48 − log₂ 3. Nộp một số.\n\nGộp thành log₂ (48 : 3) = log₂ 16. Vì 16 = 2⁴ nên kết quả là 4."
+  },
+  {
+    "case_id": "D-F10-M3-ORIG01-EX-01",
+    "content_version": "0.1.1-member3-kb-examples",
+    "difficulty": null,
+    "family_id": "FAM-F10-M3-ORIG01-1",
+    "lineage_ids": [
+      "GROUP-F10-M3-ORIG01-1",
+      "FAM-F10-M3-ORIG01-1"
+    ],
+    "pack_hash": "a3d12bae459367a0456544a2372298663737cb4c4da4f76116c7ca82b94c869d",
+    "review": {
+      "author": "Claude assisted authoring (Member 3)",
+      "human_reviewer": "Member 1",
+      "reviewed_at": "2026-11-30T02:17:18+07:00",
+      "source": "AI-assisted authoring draft; source IDs: SRC-MATH-2018",
+      "status": "human_approved"
+    },
+    "source_group": "EXAMPLE-M3-ORIG01-F10-1",
+    "teaching_text": "Giải phương trình 5^(x − 2) = 125. Nộp dạng x=....\n\n125 = 5³ nên 5^(x − 2) = 5³. Hai số mũ bằng nhau: x − 2 = 3, vậy x = 5."
+  },
+  {
+    "case_id": "D-F10-M3-ORIG01-EX-02",
+    "content_version": "0.1.1-member3-kb-examples",
+    "difficulty": null,
+    "family_id": "FAM-F10-M3-ORIG01-2",
+    "lineage_ids": [
+      "GROUP-F10-M3-ORIG01-2",
+      "FAM-F10-M3-ORIG01-2"
+    ],
+    "pack_hash": "a3d12bae459367a0456544a2372298663737cb4c4da4f76116c7ca82b94c869d",
+    "review": {
+      "author": "Claude assisted authoring (Member 3)",
+      "human_reviewer": "Member 1",
+      "reviewed_at": "2026-11-30T02:17:18+07:00",
+      "source": "AI-assisted authoring draft; source IDs: SRC-MATH-2018",
+      "status": "human_approved"
+    },
+    "source_group": "EXAMPLE-M3-ORIG01-F10-2",
+    "teaching_text": "Giải phương trình 8^x = 16. Nộp dạng x=....\n\n8 = 2³ và 16 = 2⁴ nên 2^(3x) = 2⁴. Vậy 3x = 4, x = 4/3."
+  },
+  {
+    "case_id": "D-F10-M3-ORIG01-EX-03",
+    "content_version": "0.1.1-member3-kb-examples",
+    "difficulty": null,
+    "family_id": "FAM-F10-M3-ORIG01-3",
+    "lineage_ids": [
+      "GROUP-F10-M3-ORIG01-3",
+      "FAM-F10-M3-ORIG01-3"
+    ],
+    "pack_hash": "a3d12bae459367a0456544a2372298663737cb4c4da4f76116c7ca82b94c869d",
+    "review": {
+      "author": "Claude assisted authoring (Member 3)",
+      "human_reviewer": "Member 1",
+      "reviewed_at": "2026-11-30T02:17:18+07:00",
+      "source": "AI-assisted authoring draft; source IDs: SRC-MATH-2018",
+      "status": "human_approved"
+    },
+    "source_group": "EXAMPLE-M3-ORIG01-F10-3",
+    "teaching_text": "Giải phương trình log₅(3x + 1) = 2. Nộp dạng x=....\n\nTheo định nghĩa: 3x + 1 = 5² = 25, nên 3x = 24, x = 8. Khi đó 3x + 1 = 25 > 0 nên thỏa điều kiện."
+  }
+]

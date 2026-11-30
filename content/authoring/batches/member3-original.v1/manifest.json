@@ -1,0 +1,309 @@
+{
+  "basis": "user_confirmed_approval",
+  "content_version": "0.1.0-member3-draft",
+  "files_sha256": {
+    "approved-bank.json": "bca1208e51236201bbe2cedd332028309a0feb3fb25456fc5302436338f51952",
+    "registry-snapshot.json": "9935d33e6d2731f7740aca07b5919d1af7d751c415b08f9657150dc9fed3ee07"
+  },
+  "packs": {
+    "A02": {
+      "approved_pack_sha256": "6c87f54d3957c5726c1d3f40b040c8b4e91cff75e38163ad174686726caf179e",
+      "review": {
+        "checklist": {
+          "curriculum_scope": "pass",
+          "disclosure": "pass",
+          "mathematics": "pass",
+          "pedagogy_language": "pass",
+          "source_rights": "pass"
+        },
+        "comments": "Người dùng (Member 1) xác nhận duyệt A02 theo ủy quyền: đã rà đủ 6 bài tập, 3 ví dụ + lời giải, 3 mẫu lỗi, 3 mức hint (không lộ đáp án), checker đạt 0 lỗi, đúng phạm vi registry.v2.json và nguồn SRC-MATH-2018.",
+        "decision": "approved",
+        "pack_sha256": "619d2ed9da400ac881b6b719e1836718345a78a563a2c1253814fbda01962752",
+        "protocol_version": "authoring-1.0.0",
+        "review_id": "M3-ORIG01-A02-M1-USER-20261130",
+        "reviewed_at": "2026-11-30T02:17:18+07:00",
+        "reviewer": "Member 1"
+      },
+      "review_material_sha256": "c6b95193509a64bfba8c69318cdb92eff6e7eac81b4ad7e5bdd2a531d4f040ff"
+    },
+    "A05": {
+      "approved_pack_sha256": "e71a876c085dda5d90d33a7aabdb9a694c13898171eb2a870d274ee242b442af",
+      "review": {
+        "checklist": {
+          "curriculum_scope": "pass",
+          "disclosure": "pass",
+          "mathematics": "pass",
+          "pedagogy_language": "pass",
+          "source_rights": "pass"
+        },
+        "comments": "Người dùng (Member 1) xác nhận duyệt A05 theo ủy quyền: đã rà đủ 6 bài tập, 3 ví dụ + lời giải, 3 mẫu lỗi, 3 mức hint (không lộ đáp án), checker đạt 0 lỗi, đúng phạm vi registry.v2.json và nguồn SRC-MATH-2018.",
+        "decision": "approved",
+        "pack_sha256": "b37a52d84b9fee4399e3b67472fbf56a151a63e045bb4808f8f27750f5abb64b",
+        "protocol_version": "authoring-1.0.0",
+        "review_id": "M3-ORIG01-A05-M1-USER-20261130",
+        "reviewed_at": "2026-11-30T02:17:18+07:00",
+        "reviewer": "Member 1"
+      },
+      "review_material_sha256": "768e2f7999ebd3c9c4c2490d9a914d6ea57af5d7f70021a56789a37072c8d069"
+    },
+    "A08": {
+      "approved_pack_sha256": "b711e6390a781c8cb6cf7f2cb26e6fbd0446f25137caef7b3998e94bb389e427",
+      "review": {
+        "checklist": {
+          "curriculum_scope": "pass",
+          "disclosure": "pass",
+          "mathematics": "pass",
+          "pedagogy_language": "pass",
+          "source_rights": "pass"
+        },
+        "comments": "Người dùng (Member 1) xác nhận duyệt A08 theo ủy quyền: đã rà đủ 6 bài tập, 3 ví dụ + lời giải, 3 mẫu lỗi, 3 mức hint (không lộ đáp án), checker đạt 0 lỗi, đúng phạm vi registry.v2.json và nguồn SRC-MATH-2018.",
+        "decision": "approved",
+        "pack_sha256": "0839ab8ed7b45b7f596a5a665bb15c6581276804c926484d9bca967f5e214978",
+        "protocol_version": "authoring-1.0.0",
+        "review_id": "M3-ORIG01-A08-M1-USER-20261130",
+        "reviewed_at": "2026-11-30T02:17:18+07:00",
+        "reviewer": "Member 1"
+      },
+      "review_material_sha256": "20ebc00741719c28e0505a03ab17e569383f2b303cb7a8dcd58be779169a02ec"
+    },
+    "E01": {
+      "approved_pack_sha256": "7b8adacbac9fba75777a4228fee922795c7a501c882598f17e729529c0fc907a",
+      "review": {
+        "checklist": {
+          "curriculum_scope": "pass",
+          "disclosure": "pass",
+          "mathematics": "pass",
+          "pedagogy_language": "pass",
+          "source_rights": "pass"
+        },
+        "comments": "Người dùng (Member 1) xác nhận duyệt E01 theo ủy quyền: đã rà đủ 6 bài tập, 3 ví dụ + lời giải, 3 mẫu lỗi, 3 mức hint (không lộ đáp án), checker đạt 0 lỗi, đúng phạm vi registry.v2.json và nguồn SRC-MATH-2018.",
+        "decision": "approved",
+        "pack_sha256": "7bb93779fbff5f05d128e636853a54700f59a5abd9d06331ef9f2b3a0e8020b9",
+        "protocol_version": "authoring-1.0.0",
+        "review_id": "M3-ORIG01-E01-M1-USER-20261130",
+        "reviewed_at": "2026-11-30T02:17:18+07:00",
+        "reviewer": "Member 1"
+      },
+      "review_material_sha256": "4d352ff35c05c011aeef9832ed7413ec0036510c71d0ac4cf2364cf3067bb576"
+    },
+    "E04": {
+      "approved_pack_sha256": "b4bc8d73631416992dac8b3e1704c9839b3db8a190900f75bf1278ca4ff4d0c2",
+      "review": {
+        "checklist": {
+          "curriculum_scope": "pass",
+          "disclosure": "pass",
+          "mathematics": "pass",
+          "pedagogy_language": "pass",
+          "source_rights": "pass"
+        },
+        "comments": "Người dùng (Member 1) xác nhận duyệt E04 theo ủy quyền: đã rà đủ 6 bài tập, 3 ví dụ + lời giải, 3 mẫu lỗi, 3 mức hint (không lộ đáp án), checker đạt 0 lỗi, đúng phạm vi registry.v2.json và nguồn SRC-MATH-2018.",
+        "decision": "approved",
+        "pack_sha256": "7889a40388da3ae34ad6a7b0391a3482748f7b4c823d1f462112b7f2a9c64ef1",
+        "protocol_version": "authoring-1.0.0",
+        "review_id": "M3-ORIG01-E04-M1-USER-20261130",
+        "reviewed_at": "2026-11-30T02:17:18+07:00",
+        "reviewer": "Member 1"
+      },
+      "review_material_sha256": "a60ec1cfbacc967c7007eb4f2d57a2166a31b9e76f10600fb6881073c4789f13"
+    },
+    "E07": {
+      "approved_pack_sha256": "6d1f3d0dafc9beba46a198de376c329591afc243029e62984cb19b2cfdebb1aa",
+      "review": {
+        "checklist": {
+          "curriculum_scope": "pass",
+          "disclosure": "pass",
+          "mathematics": "pass",
+          "pedagogy_language": "pass",
+          "source_rights": "pass"
+        },
+        "comments": "Người dùng (Member 1) xác nhận duyệt E07 theo ủy quyền: đã rà đủ 6 bài tập, 3 ví dụ + lời giải, 3 mẫu lỗi, 3 mức hint (không lộ đáp án), checker đạt 0 lỗi, đúng phạm vi registry.v2.json và nguồn SRC-MATH-2018.",
+        "decision": "approved",
+        "pack_sha256": "07570056978240753c6398950399a42d896c8e312483c5cfb53ea66666af8129",
+        "protocol_version": "authoring-1.0.0",
+        "review_id": "M3-ORIG01-E07-M1-USER-20261130",
+        "reviewed_at": "2026-11-30T02:17:18+07:00",
+        "reviewer": "Member 1"
+      },
+      "review_material_sha256": "4d8388bbc84cbdff4f377dc5a702230e860c7c25ff4d2ac702306f6a11e2faf9"
+    },
+    "E10": {
+      "approved_pack_sha256": "22319e5ff103450a3dfa27af54e88ce7b0351bf923208bd4cb5265546ba44d01",
+      "review": {
+        "checklist": {
+          "curriculum_scope": "pass",
+          "disclosure": "pass",
+          "mathematics": "pass",
+          "pedagogy_language": "pass",
+          "source_rights": "pass"
+        },
+        "comments": "Người dùng (Member 1) xác nhận duyệt E10 theo ủy quyền: đã rà đủ 6 bài tập, 3 ví dụ + lời giải, 3 mẫu lỗi, 3 mức hint (không lộ đáp án), checker đạt 0 lỗi, đúng phạm vi registry.v2.json và nguồn SRC-MATH-2018.",
+        "decision": "approved",
+        "pack_sha256": "0ec8b5a0324f0d416532a70aa5a80713580b8db27bdc3fee43c1880bf616ceaa",
+        "protocol_version": "authoring-1.0.0",
+        "review_id": "M3-ORIG01-E10-M1-USER-20261130",
+        "reviewed_at": "2026-11-30T02:17:18+07:00",
+        "reviewer": "Member 1"
+      },
+      "review_material_sha256": "da258c137f6b8e60c5f94748b49a3c53f87d7590afddfa2086d3a0c95cbbc8d0"
+    },
+    "F03": {
+      "approved_pack_sha256": "72c0fa6a514bfeb733d29481780c7ee9df9bfe51fccb954b9f6c3863b7c34869",
+      "review": {
+        "checklist": {
+          "curriculum_scope": "pass",
+          "disclosure": "pass",
+          "mathematics": "pass",
+          "pedagogy_language": "pass",
+          "source_rights": "pass"
+        },
+        "comments": "Người dùng (Member 1) xác nhận duyệt F03 theo ủy quyền: đã rà đủ 6 bài tập, 3 ví dụ + lời giải, 3 mẫu lỗi, 3 mức hint (không lộ đáp án), checker đạt 0 lỗi, đúng phạm vi registry.v2.json và nguồn SRC-MATH-2018.",
+        "decision": "approved",
+        "pack_sha256": "d79425c5613bb487c849ec97aac907bae96edf22864c07a08f046d42c00de671",
+        "protocol_version": "authoring-1.0.0",
+        "review_id": "M3-ORIG01-F03-M1-USER-20261130",
+        "reviewed_at": "2026-11-30T02:17:18+07:00",
+        "reviewer": "Member 1"
+      },
+      "review_material_sha256": "45e6206bdbaf348482edce4d308b3792844b6e72d6dd1612a7259113b934bc93"
+    },
+    "F06": {
+      "approved_pack_sha256": "3742b786b5a7f4be6fe054c47b16b8124035c220226143741a0f5594a69c9383",
+      "review": {
+        "checklist": {
+          "curriculum_scope": "pass",
+          "disclosure": "pass",
+          "mathematics": "pass",
+          "pedagogy_language": "pass",
+          "source_rights": "pass"
+        },
+        "comments": "Người dùng (Member 1) xác nhận duyệt F06 theo ủy quyền: đã rà đủ 6 bài tập, 3 ví dụ + lời giải, 3 mẫu lỗi, 3 mức hint (không lộ đáp án), checker đạt 0 lỗi, đúng phạm vi registry.v2.json và nguồn SRC-MATH-2018.",
+        "decision": "approved",
+        "pack_sha256": "21fb4ee59df499eb5777500076ed9bdeb0f45d37d27d3523bf44c66e88b3cf3c",
+        "protocol_version": "authoring-1.0.0",
+        "review_id": "M3-ORIG01-F06-M1-USER-20261130",
+        "reviewed_at": "2026-11-30T02:17:18+07:00",
+        "reviewer": "Member 1"
+      },
+      "review_material_sha256": "e80c07f3849d12f7b46536837447a041c08de2ce1cd02784f0b972bee8a68052"
+    },
+    "F09": {
+      "approved_pack_sha256": "9dd521f2f6ccf518bb80be7ee5e038739645c6c85f94b866f0c3408785161723",
+      "review": {
+        "checklist": {
+          "curriculum_scope": "pass",
+          "disclosure": "pass",
+          "mathematics": "pass",
+          "pedagogy_language": "pass",
+          "source_rights": "pass"
+        },
+        "comments": "Người dùng (Member 1) xác nhận duyệt F09 theo ủy quyền: đã rà đủ 6 bài tập, 3 ví dụ + lời giải, 3 mẫu lỗi, 3 mức hint (không lộ đáp án), checker đạt 0 lỗi, đúng phạm vi registry.v2.json và nguồn SRC-MATH-2018.",
+        "decision": "approved",
+        "pack_sha256": "c7c66b529f6f83f619a9ce855835fa4418118d0ab2916bf8b3bdf1a0d3a32609",
+        "protocol_version": "authoring-1.0.0",
+        "review_id": "M3-ORIG01-F09-M1-USER-20261130",
+        "reviewed_at": "2026-11-30T02:17:18+07:00",
+        "reviewer": "Member 1"
+      },
+      "review_material_sha256": "c361ff1b91bbfeaf3294e504b465e128375947a76d5ce0265bb254f6b574d2a6"
+    },
+    "F10": {
+      "approved_pack_sha256": "a3d12bae459367a0456544a2372298663737cb4c4da4f76116c7ca82b94c869d",
+      "review": {
+        "checklist": {
+          "curriculum_scope": "pass",
+          "disclosure": "pass",
+          "mathematics": "pass",
+          "pedagogy_language": "pass",
+          "source_rights": "pass"
+        },
+        "comments": "Người dùng (Member 1) xác nhận duyệt F10 theo ủy quyền: đã rà đủ 6 bài tập, 3 ví dụ + lời giải, 3 mẫu lỗi, 3 mức hint (không lộ đáp án), checker đạt 0 lỗi, đúng phạm vi registry.v2.json và nguồn SRC-MATH-2018.",
+        "decision": "approved",
+        "pack_sha256": "7aa3a573661ff7385481713f8e09de9bc9b68de37cf730b159f7596680c1f313",
+        "protocol_version": "authoring-1.0.0",
+        "review_id": "M3-ORIG01-F10-M1-USER-20261130",
+        "reviewed_at": "2026-11-30T02:17:18+07:00",
+        "reviewer": "Member 1"
+      },
+      "review_material_sha256": "974aed137610ab528c11e3e257ae17ae49af8d142dab0d83cab4aa99935c3a08"
+    },
+    "N03": {
+      "approved_pack_sha256": "99358772b2c27c460adc5e7c9a478592c9c25528dfcebf46eef654da61683b5d",
+      "review": {
+        "checklist": {
+          "curriculum_scope": "pass",
+          "disclosure": "pass",
+          "mathematics": "pass",
+          "pedagogy_language": "pass",
+          "source_rights": "pass"
+        },
+        "comments": "Người dùng (Member 1) xác nhận duyệt N03 theo ủy quyền: đã rà đủ 6 bài tập, 3 ví dụ + lời giải, 3 mẫu lỗi, 3 mức hint (không lộ đáp án), checker đạt 0 lỗi, đúng phạm vi registry.v2.json và nguồn SRC-MATH-2018.",
+        "decision": "approved",
+        "pack_sha256": "620bc40675c63a780e2a893c739da8172b3a9a5169d0feb3c87ed780540ef97b",
+        "protocol_version": "authoring-1.0.0",
+        "review_id": "M3-ORIG01-N03-M1-USER-20261130",
+        "reviewed_at": "2026-11-30T02:17:18+07:00",
+        "reviewer": "Member 1"
+      },
+      "review_material_sha256": "8bdac69cdd21aa7d17eb699ce844af27ec253caf03a8e7336cf812c77c4da6f0"
+    },
+    "N06": {
+      "approved_pack_sha256": "df986113539e130e649b45bc9bbe1f2d3f7b57c44e2bc4e79b246a96e01038a5",
+      "review": {
+        "checklist": {
+          "curriculum_scope": "pass",
+          "disclosure": "pass",
+          "mathematics": "pass",
+          "pedagogy_language": "pass",
+          "source_rights": "pass"
+        },
+        "comments": "Người dùng (Member 1) xác nhận duyệt N06 theo ủy quyền: đã rà đủ 6 bài tập, 3 ví dụ + lời giải, 3 mẫu lỗi, 3 mức hint (không lộ đáp án), checker đạt 0 lỗi, đúng phạm vi registry.v2.json và nguồn SRC-MATH-2018.",
+        "decision": "approved",
+        "pack_sha256": "79a2c3006fda6fd5998cb6ead15e378c92f4fed45fb1f0cf83adea81d6e9de23",
+        "protocol_version": "authoring-1.0.0",
+        "review_id": "M3-ORIG01-N06-M1-USER-20261130",
+        "reviewed_at": "2026-11-30T02:17:18+07:00",
+        "reviewer": "Member 1"
+      },
+      "review_material_sha256": "b541657ff9d4979a2d9938d026f52c2acc988e4b2bccae6822249b4567ada91c"
+    },
+    "N09": {
+      "approved_pack_sha256": "76c8ff063c36dfdf9fd023101ec14c7d058891fd15c0cd8ef9a5aff2a54f6012",
+      "review": {
+        "checklist": {
+          "curriculum_scope": "pass",
+          "disclosure": "pass",
+          "mathematics": "pass",
+          "pedagogy_language": "pass",
+          "source_rights": "pass"
+        },
+        "comments": "Người dùng (Member 1) xác nhận duyệt N09 theo ủy quyền: đã rà đủ 6 bài tập, 3 ví dụ + lời giải, 3 mẫu lỗi, 3 mức hint (không lộ đáp án), checker đạt 0 lỗi, đúng phạm vi registry.v2.json và nguồn SRC-MATH-2018.",
+        "decision": "approved",
+        "pack_sha256": "fa7efa21f3e75da48d6f8c8af11365541dbfd73fbf96841aaa38eaa681437745",
+        "protocol_version": "authoring-1.0.0",
+        "review_id": "M3-ORIG01-N09-M1-USER-20261130",
+        "reviewed_at": "2026-11-30T02:17:18+07:00",
+        "reviewer": "Member 1"
+      },
+      "review_material_sha256": "0bbfb8c8592ba6050cd62964a13fb0befb08eb1ab9cb5dcf9fb4bb02a4ebac68"
+    }
+  },
+  "record_ids": {
+    "A02": "M3-ORIG01-A02-M1-USER-20261130",
+    "A05": "M3-ORIG01-A05-M1-USER-20261130",
+    "A08": "M3-ORIG01-A08-M1-USER-20261130",
+    "E01": "M3-ORIG01-E01-M1-USER-20261130",
+    "E04": "M3-ORIG01-E04-M1-USER-20261130",
+    "E07": "M3-ORIG01-E07-M1-USER-20261130",
+    "E10": "M3-ORIG01-E10-M1-USER-20261130",
+    "F03": "M3-ORIG01-F03-M1-USER-20261130",
+    "F06": "M3-ORIG01-F06-M1-USER-20261130",
+    "F09": "M3-ORIG01-F09-M1-USER-20261130",
+    "F10": "M3-ORIG01-F10-M1-USER-20261130",
+    "N03": "M3-ORIG01-N03-M1-USER-20261130",
+    "N06": "M3-ORIG01-N06-M1-USER-20261130",
+    "N09": "M3-ORIG01-N09-M1-USER-20261130"
+  },
+  "review_status": "human_approved",
+  "revision": "member3-original.v1",
+  "runtime_publication": false
+}

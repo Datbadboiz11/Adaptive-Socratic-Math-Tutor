@@ -5,7 +5,9 @@ import logging
 import secrets
 import os
 from datetime import datetime, timedelta, timezone
+from functools import lru_cache
 from itertools import groupby
+from pathlib import Path
 from uuid import UUID, uuid4
 
 from fastapi import APIRouter, Depends, Header
@@ -13,11 +15,13 @@ from fastapi.encoders import jsonable_encoder
 from psycopg.types.json import Jsonb
 
 from app.db import connect, demo_enabled
+from app import progress
 from app.manage import digest
 from app.contracts import CreateSession, TurnRequest, Assessment
 from app.member2_problem_contract import demo_validator_task
 from app.member2_runtime import approved_demo_problem, demo_topic_ids
-from app.session_contracts import DemoLogin, Mutation, SaveDraft, SessionView, TurnResult, Report, ApiErrorBody, TopicView, TeachingTurnRequest
+from app.session_contracts import (DemoLogin, Mutation, SaveDraft, SessionView, TurnResult, Report,
+    ApiErrorBody, TopicView, TeachingTurnRequest, ProgressSummary)
 
 router = APIRouter(prefix='/api/v1', responses={status: {'model': ApiErrorBody} for status in (401, 403, 404, 409, 422, 503)})
 log = logging.getLogger('mo.sessions')
@@ -111,7 +115,7 @@ def topics(student=Depends(principal)):
         approved_demo = topic_id in demo_topic_ids()
         reason = 'Chủ đề chưa có bộ chấm khả dụng trong demo nội bộ.'
         if kinds:
-            reason = ('Pack đã duyệt. Bộ chấm kiểm tra dòng kết quả cuối.' if approved_demo
+            reason = ('Pack đã duyệt. Bộ chấm xác minh tuần tự các bước.' if approved_demo
                       else 'Có bộ chấm phương trình bậc nhất trong demo nội bộ.')
         results.append(TopicView(topic_id=topic_id, title=title, problem_count=len(problems),
             tutoring_ready=approved_demo and bool(kinds), internal_demo_available=bool(kinds if approved_demo else problems),
@@ -155,8 +159,32 @@ def view(connection, row):
         assistance_received=current['assistance_received'],rag_mode=row['rag_mode'],
         tutoring_enabled=row['tutoring_enabled'],
         mastery=connection.execute('SELECT skill_id,mastery,evidence_count,parameter_version FROM knowledge_states WHERE student_id=%s', (row['student_id'],)).fetchall()
-            if row['tutoring_enabled'] and row['topic_id'] not in demo_topic_ids() else [],
+            if row['tutoring_enabled'] else [],
     ).model_dump(mode='json')
+
+
+@lru_cache(maxsize=1)
+def _progress_skill_labels():
+    path = Path(__file__).resolve().parents[2] / 'content' / 'curriculum' / 'registry.v2.json'
+    registry = json.loads(path.read_text(encoding='utf-8'))
+    return {
+        skill['skill_id']: {'concept_id': concept['concept_id'], 'title': concept['title']}
+        for concept in registry.get('concepts', [])
+        for skill in concept.get('skills', [])
+    }
+
+
+@router.get('/progress', response_model=ProgressSummary)
+def progress_summary(student=Depends(principal)):
+    with connect() as connection:
+        summary = progress.student_progress_summary(connection, student)
+    labels = _progress_skill_labels()
+    for skill in summary['skills']:
+        label = labels.get(skill['skill_id'], {})
+        skill['concept_id'] = label.get('concept_id', skill['skill_id'].split('-', 2)[1])
+        skill['title'] = label.get('title', f"Kỹ năng {skill['skill_id']}")
+        skill['evidence_count'] = skill['independent_observations']
+    return summary
 
 
 def mutation(student, scope, body, operation):
@@ -408,7 +436,11 @@ def report(connection, row):
     canonical = row['topic_id'] in demo_topic_ids()
     repeated = counts['repeated']
     limitations = ['Phiên cũ chỉ lưu trữ; tạo phiên mới để thử bộ chấm và gia sư.']
-    if canonical:
+    if canonical and row['tutoring_enabled']:
+        limitations = ['Bộ chấm xác minh tuần tự từng bước của bài làm đã duyệt.',
+                       'BKT dùng tham số khởi tạo theo kỹ năng; chưa hiệu chỉnh trên dữ liệu người học Việt Nam.',
+                       'Chỉ lượt xác minh đầu tiên, độc lập và chưa nhận hỗ trợ mới tạo bằng chứng BKT.']
+    elif canonical:
         limitations = ['Bộ chấm xác minh dòng kết quả cuối theo dạng bài. Các dòng trước được lưu trong nhật ký.',
                        'Kết quả của phiên này chưa dùng để ước lượng mức độ thành thạo BKT.']
     elif row['tutoring_enabled']:
@@ -416,13 +448,13 @@ def report(connection, row):
                        'BKT là ước lượng với tham số khởi tạo, chưa fit dataset hay hiệu chỉnh cho người học Việt Nam.',
                        'Chỉ theo dõi kỹ năng giải phương trình trong phạm vi hỗ trợ; chưa đủ bằng chứng cho các kỹ năng con.']
     return Report(session_id=row['session_id'], status=row['status'], independent_correct=counts['independent'] - repeated,
-                  repeat_or_near_correct=repeated, assessment_scope='final_answer' if canonical else 'solution_steps',
+                  repeat_or_near_correct=repeated, assessment_scope='solution_steps' if row['tutoring_enabled'] else 'final_answer',
                   assisted_correct=counts['assisted'], valid_observations=observations,
                   unverified_submissions=sum(t['action']=='submit' and t['assessment']['assessment_status'] in ('unverified','needs_clarification') for t in turns),
                   submitted_turns=sum(t['action']=='submit' for t in turns), requested_hints=sum(t['action']=='request_hint' for t in turns),
                   problems_viewed=counts['viewed'], completed_at=row['completed_at'], timeline=turns,
                   tutoring_enabled=row['tutoring_enabled'],
-                  mastery=[] if canonical else connection.execute('''WITH session_skills AS (
+                  mastery=connection.execute('''WITH session_skills AS (
                       SELECT DISTINCT target_skill_id AS skill_id FROM opportunities WHERE session_id=%s
                   ), session_evidence AS (
                       SELECT DISTINCT ON (e.skill_id) e.skill_id,e.mastery_after AS mastery,
@@ -434,7 +466,7 @@ def report(connection, row):
                   SELECT s.skill_id,e.mastery,COALESCE(e.evidence_count,0)::int AS evidence_count,e.parameter_version,
                       CASE WHEN COALESCE(e.evidence_count,0)<3 THEN 'insufficient_data' ELSE 'estimated' END AS status
                   FROM session_skills s LEFT JOIN session_evidence e USING(skill_id) ORDER BY s.skill_id''',
-                      (row['session_id'],row['session_id'])).fetchall(),
+                      (row['session_id'],row['session_id'])).fetchall() if row['tutoring_enabled'] else [],
                   skills=skill_reports(connection,row,turns),limitations=limitations).model_dump(mode='json')
 
 

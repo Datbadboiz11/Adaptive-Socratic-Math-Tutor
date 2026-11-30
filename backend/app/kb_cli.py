@@ -10,7 +10,8 @@ from app.curriculum import CurriculumRegistry, PilotBank
 from app.db import connect
 from app.embeddings import LocalEmbedder
 from app.kb_contracts import ExamplePublication, Namespace
-from app.kb_projection import ROOT, load_example_publications, load_profile, load_source, project
+from app.kb_projection import (ROOT, load_approved_batches, load_example_publications,
+                               load_profile, load_source, project, project_all)
 from app.kb_sync import activate_snapshot, plan_sync, sync_projection, withdraw_pack
 
 
@@ -25,7 +26,7 @@ def main():
     parser.add_argument("--namespace", default="runtime")
     sub = parser.add_subparsers(dest="command", required=True)
     sync = sub.add_parser("sync")
-    sync.add_argument("--source", choices=["member2-v2","curriculum"], default="member2-v2")
+    sync.add_argument("--source", choices=["all","member1-v1","member2-v2","member3-v1","curriculum"], default="member2-v2")
     sync.add_argument("--registry", type=Path)
     sync.add_argument("--bank", type=Path)
     sync.add_argument("--examples", type=Path)
@@ -58,12 +59,16 @@ def main():
                 registry = CurriculumRegistry.model_validate_json(args.registry.read_text(encoding="utf-8"))
                 bank = PilotBank.model_validate_json(args.bank.read_text(encoding="utf-8"))
                 origin = args.bank.name
+            elif args.source == "all":
+                registry = bank = origin = None
             else:
                 registry,bank,origin = load_source(args.source)
             examples = (TypeAdapter(list[ExamplePublication]).validate_json(args.examples.read_text(encoding="utf-8"))
                         if args.examples else load_example_publications(args.source) if not args.registry else [])
             profile = load_profile(args.profile)
-            p = project(registry,bank,profile,namespace=namespace,origin=origin,examples=examples)
+            p = (project_all(load_approved_batches(), profile, namespace=namespace, examples=examples)
+                 if args.source == "all" and not args.registry
+                 else project(registry,bank,profile,namespace=namespace,origin=origin,examples=examples))
             if args.dry_run:
                 _,result = plan_sync(p)
                 result = {**result,"dry_run":True,"database_writes":0,"embedding_calls":0,"activated":False}

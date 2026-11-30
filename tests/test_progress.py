@@ -42,6 +42,19 @@ def test_parameter_set_rejects_guess_that_overlaps_slip(monkeypatch):
         knowledge.load_parameter_set(Path("invalid-parameters.json"))
 
 
+def test_vietnamese_initialization_has_a_valid_row_for_each_registered_concept_skill():
+    parameter_path = ROOT / "content" / "bkt.vietnamese_init.v1.json"
+    registry_path = ROOT / "content" / "curriculum" / "registry.v2.json"
+    parameters = knowledge.load_parameter_set(parameter_path)
+    registry = json.loads(registry_path.read_text(encoding="utf-8"))
+    skills = {skill["skill_id"] for concept in registry["concepts"] for skill in concept["skills"]}
+    assert parameters["parameter_version"] == knowledge.VIETNAMESE_INIT_VERSION
+    assert set(parameters["skills"]) == skills
+    assert len(parameters["skills"]) == 40
+    assert all(knowledge.parameters_for(skill, parameters)["parameter_version"] == knowledge.VIETNAMESE_INIT_VERSION
+               for skill in skills)
+
+
 def test_bkt_update_applies_optional_forgetting_transition():
     params = {"learn": .2, "guess": .2, "slip": .1, "forget": .2}
     result = knowledge.update(.5, True, params)
@@ -79,7 +92,7 @@ def isolated_database():
             assert seed(connection)["bkt_parameter_rows_inserted"] == 0
             assert connection.execute(
                 "SELECT count(*) AS n FROM bkt_parameter_versions"
-            ).fetchone()["n"] == 1
+            ).fetchone()["n"] == 41
         yield
     finally:
         for key, value in original.items():

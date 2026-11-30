@@ -157,6 +157,111 @@ class Rules:
         match = re.fullmatch(r'\(?([^()^]+)\)?\^([+-]?\d+)=(.+)', power)
         return bool(match) and self.number(match[1]) and self.number(match[3])
 
+    def square_root(self, text):
+        if self.number(text):
+            return True
+        match = re.fullmatch(r'sqrt\((\d+)\)', text)
+        if not match:
+            return False
+        value = int(match[1])
+        return value > 1 and _squarefree(value)
+
+    def rational_simplify(self, text):
+        from app.authoring_extended_math import fields, parse_set, rational_parts
+        try:
+            fraction, domain = fields(text, ';', 2)
+            numerator, denominator, _ = rational_parts(fraction)
+            if numerator.degree() == denominator.degree() == 0:
+                left, right = fraction.split('|')
+                a, b = self.number(left), self.number(right)
+                if not a or not b:
+                    return False
+                from app.authoring_math import scalar
+                from math import gcd
+                top, bottom = scalar(left), scalar(right)
+                excluded = domain[1:-1].split(',') if domain != '{}' else []
+                return (bottom > 0 and gcd(top.numerator * bottom.denominator,
+                                          top.denominator * bottom.numerator) == 1
+                        and self.numbers(excluded) and parse_set(domain) is not None)
+            import sympy as sp
+            excluded = domain[1:-1].split(',') if domain != '{}' else []
+            return (sp.gcd(numerator, denominator).degree() == 0
+                    and self.numbers(excluded) and parse_set(domain) is not None)
+        except (ValueError, SyntaxError, ZeroDivisionError):
+            return False
+
+    def rational_equation(self, text):
+        from app.authoring_extended_math import fields, parse_set
+        try:
+            restrictions, solutions = fields(text, ';', 2)
+            if not restrictions.startswith('x!=') or not solutions.startswith('S='):
+                return False
+            excluded = restrictions[3:]
+            if excluded not in ('none', '{}') and not self.numbers(excluded.split(',')):
+                return False
+            raw_solutions = solutions[2:]
+            if not raw_solutions.startswith('{') or not raw_solutions.endswith('}'):
+                return False
+            values = raw_solutions[1:-1].split(',') if raw_solutions != '{}' else []
+            parse_set(raw_solutions)
+            return self.numbers(values)
+        except (ValueError, SyntaxError, ZeroDivisionError):
+            return False
+
+    def linear_substitution(self, text):
+        from app.authoring_extended_math import fields
+        from app.authoring_math import pair
+        try:
+            variable, row, coordinates = fields(text, ';', 3)
+            if variable not in ('x', 'y') or row not in ('1', '2'):
+                return False
+            if not re.fullmatch(r'\([^(),]+,[^(),]+\)', coordinates):
+                return False
+            values = coordinates[1:-1].split(',')
+            return self.numbers(values) and len(pair(coordinates)) == 2
+        except (ValueError, SyntaxError, ZeroDivisionError):
+            return False
+
+    def linear_function_sign(self, text):
+        match = re.fullmatch(
+            r'x=([^;]+);positive:x([<>])([^;]+);negative:x([<>])([^;]+)', text,
+        )
+        if not match:
+            return False
+        root, positive_direction, positive_root, negative_direction, negative_root = match.groups()
+        if not self.numbers((root, positive_root, negative_root)) or positive_direction == negative_direction:
+            return False
+        from app.authoring_math import scalar
+        try:
+            return scalar(root) == scalar(positive_root) == scalar(negative_root)
+        except (ValueError, SyntaxError, ZeroDivisionError):
+            return False
+
+    def quadratic_sign(self, text):
+        from app.authoring_extended_math import fields, parse_interval_solution, parse_set
+        try:
+            operator = self.expression.partition(';')[0].strip()
+            expected_fields = 2 if operator == 'sign' else 3
+            parts = fields(text, ';', expected_fields)
+            if not parts[0].startswith('roots=') or not parts[1].startswith('signs='):
+                return False
+            raw_roots = parts[0][6:]
+            if not raw_roots.startswith('{') or not raw_roots.endswith('}'):
+                return False
+            root_values = raw_roots[1:-1].split(',') if raw_roots != '{}' else []
+            if not self.numbers(root_values) or parse_set(raw_roots) is None:
+                return False
+            signs = parts[1][6:].split(',')
+            if len(signs) != 2 * len(parse_set(raw_roots)) + 1 or any(s not in ('+', '-', '0') for s in signs):
+                return False
+            if expected_fields == 3:
+                if not parts[2].startswith('solution='):
+                    return False
+                parse_interval_solution(parts[2][9:])
+            return True
+        except (ValueError, SyntaxError, ZeroDivisionError):
+            return False
+
     def vieta(self, text):
         mode = self.expression.partition(';')[0].strip()
         if mode == 'sum_product':
@@ -199,6 +304,12 @@ RULES = {
     'linear_inequality': Rules.inequality,
     'product_equation': Rules.set,
     'quadratic_monotonic': Rules.interval_ends,
+    'square_root': Rules.square_root,
+    'rational_simplify': Rules.rational_simplify,
+    'rational_equation': Rules.rational_equation,
+    'linear_substitution': Rules.linear_substitution,
+    'linear_function_sign': Rules.linear_function_sign,
+    'quadratic_sign': Rules.quadratic_sign,
 }
 
 

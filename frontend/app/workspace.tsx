@@ -36,12 +36,26 @@ const answerFormats: Record<string, string> = {
   function_domain: "Dùng ký hiệu khoảng, chẳng hạn [a,+∞), hoặc viết R∖{a} khi loại a.",
   quadratic_vertex: "Nhập cặp (hoành độ,tung độ).", quadratic_axis: "Nhập phương trình trục theo mẫu x = số.",
   exponent_numeric: "Nhập cơ số^số mũ = giá trị; tập xác định. Dùng R cho tập số thực.",
+  square_root: "Nhập căn bậc hai số học đã rút gọn, chẳng hạn 7/8 hoặc sqrt(2).",
+  rational_simplify: "Nhập tử|mẫu; {các giá trị bị loại}, chẳng hạn 2|1; {-5}.",
+  rational_equation: "Nhập x!=các giá trị bị loại; S={các nghiệm}. Dùng x!=none nếu không có giá trị bị loại.",
+  linear_substitution: "Nhập biến; số phương trình dùng để thế; cặp nghiệm (x,y), chẳng hạn x; 1; (2,3).",
+  linear_function_sign: "Nhập x=nghiệm; positive:x>nghiệm; negative:x<nghiệm. Chọn chiều dấu theo đề.",
+  quadratic_sign: "Nhập roots={nghiệm}; signs=dãy dấu; solution=khoảng nghiệm nếu đề hỏi bất phương trình.",
+  special_factoring: "Nhập biểu thức đã phân tích thành nhân tử, dùng dấu * và ngoặc.",
+  product_equation: "Nhập tập nghiệm trong ngoặc nhọn, phân cách bằng dấu phẩy hoặc chấm phẩy; dùng {} nếu vô nghiệm.",
+  vieta: "Nhập S=...; P=..., x=..., hoặc phương trình đã khai triển bằng 0 theo yêu cầu đề.",
+  quadratic_monotonic: "Nhập khoảng đồng biến và nghịch biến theo dạng khoảng trong đề.",
+  slope_intercept: "Nhập a=hệ số góc; b=tung độ gốc, theo mẫu a=-1/2; b=5.",
+  linear_inequality: "Nhập bất đẳng thức nghiệm, chẳng hạn x<6 hoặc -4>=x.",
+  log_value: "Nhập giá trị logarit đã tính ở dạng số hoặc phân số tối giản.",
+  exp_log_equation: "Nhập nghiệm dạng x=..., hoặc biểu thức mũ/logarit bằng giá trị theo yêu cầu đề.",
 };
 function answerHelp(problem: Problem) {
   if (!("task" in problem)) return "Viết một phương trình mỗi dòng. Nhấn Ctrl + Enter để gửi bài.";
   const format = problem.task.kind === "exponent_numeric" && problem.task.expression.startsWith("base;")
     ? "Nhập R hoặc ‘không phải hàm số mũ’ theo yêu cầu của đề." : answerFormats[problem.task.kind];
-  return `Bộ chấm kiểm tra dòng cuối. ${format || "Nhập theo định dạng trong đề."} Nhấn Ctrl + Enter để gửi bài.`;
+  return `Bộ chấm xác minh tuần tự từng dòng. ${format || "Nhập theo định dạng trong đề."} Nhấn Ctrl + Enter để gửi bài.`;
 }
 function sessionMastery(session: SessionView | null): SkillMastery[] {
   return (session?.mastery || []).flatMap(item => {
@@ -54,7 +68,7 @@ function sessionMastery(session: SessionView | null): SkillMastery[] {
 }
 export default function Workspace({ initialReady }: { initialReady: boolean }) {
   const { profiles, topics, selectedTopic, setSelectedTopic, selectedTopicData, profile, history,
-    session, draft, setDraft, report, busy, error, notice, conflict, pending, ready, dirty, locked,
+    session, draft, setDraft, report, progressSummary, busy, error, notice, conflict, pending, ready, dirty, locked,
     feedbackRef, retry, reconcile, selectProfile, startSession, openSession, submitTurn, saveThen, saveDraft, resume,
   } = useTutorSession(initialReady);
   const [view, setView] = useState<View>("overview");
@@ -90,7 +104,8 @@ export default function Workspace({ initialReady }: { initialReady: boolean }) {
   const approvedExercise = Boolean(session && "task" in session.problem);
   const exerciseTitle = session && ("equation" in session.problem ? "Phương trình bậc nhất" :
     topics.find(topic => topic.topic_id === `TOPIC-${session.problem.concept_id}`)?.title || `Bài luyện ${session.problem.concept_id}`);
-  const mastery = report?.mastery || sessionMastery(session);
+  const mastery = progressSummary ? progressSummary.skills : (report?.mastery || sessionMastery(session));
+  const masterySkills = progressSummary?.skills.length ? progressSummary.skills : report?.skills;
   const completed = history.filter(item => item.status === "completed").length;
   const active = history.filter(item => item.status !== "completed").length;
   const topicResults = topics.filter(topic => topic.title.toLocaleLowerCase("vi").includes(search.toLocaleLowerCase("vi")));
@@ -146,7 +161,7 @@ export default function Workspace({ initialReady }: { initialReady: boolean }) {
             ["check", completed, "Phiên đã hoàn thành", "Từng bước tiến về phía trước"],
             ["book", active, "Phiên có thể tiếp tục", "Trở lại bất cứ lúc nào"],
           ] as const).map(([icon, value, label, detail]) => <div className="stat" key={label}><span className="stat-label">{label}</span><span className="stat-icon"><Icon name={icon} /></span><strong>{value}</strong><small>{detail}</small></div>)}</div>
-          <div className="dashboard-columns"><section className="panel recent-panel"><div className="section-head"><h2>Gần đây em đã học</h2><button className="text-button" onClick={() => navigate("history")}>Xem tất cả<Icon name="arrow" size={16} /></button></div><p className="section-description">Bài đang làm và những phiên học đã lưu.</p>{historyPanel(3)}</section><MasteryOverview mastery={mastery} skills={report?.skills} currentSkill={session && exerciseTitle ? { id: session.problem.primary_skill_id, title: exerciseTitle } : undefined} /></div>
+          <div className="dashboard-columns"><section className="panel recent-panel"><div className="section-head"><h2>Gần đây em đã học</h2><button className="text-button" onClick={() => navigate("history")}>Xem tất cả<Icon name="arrow" size={16} /></button></div><p className="section-description">Bài đang làm và những phiên học đã lưu.</p>{historyPanel(3)}</section><MasteryOverview mastery={mastery} skills={masterySkills} currentSkill={session && exerciseTitle ? { id: session.problem.primary_skill_id, title: exerciseTitle } : undefined} /></div>
           <div className="learning-principle"><Icon name="message" /><p><strong>Một gợi ý đúng lúc, một cách nghĩ mới.</strong> Em có thể xin gợi ý, lưu bài đang làm và tiếp tục khi sẵn sàng.</p></div>
         </>}
 
@@ -165,7 +180,7 @@ export default function Workspace({ initialReady }: { initialReady: boolean }) {
 
         {view === "progress" && <>
           <div className="page-heading"><div><p className="greeting">Hiểu hơn về quá trình học</p><h1>Tiến độ của em</h1><p>Xem bằng chứng học tập và những kỹ năng cần tiếp tục khám phá.</p></div><button onClick={() => navigate("learn")}><Icon name="book" size={18} />Trở lại học tập</button></div>
-          <MasteryOverview mastery={mastery} skills={report?.skills} currentSkill={session && exerciseTitle ? { id: session.problem.primary_skill_id, title: exerciseTitle } : undefined} />
+          <MasteryOverview mastery={mastery} skills={masterySkills} currentSkill={session && exerciseTitle ? { id: session.problem.primary_skill_id, title: exerciseTitle } : undefined} />
           {report ? <LearningReport report={report} /> : <section className="panel"><div className="section-head"><h2>Báo cáo phiên học</h2><Icon name="chart" /></div><div className="empty-state compact"><h3>{session ? "Báo cáo sẽ sẵn sàng khi kết thúc phiên" : "Chưa có báo cáo được mở"}</h3><p>{session ? "Tiếp tục làm bài rồi chọn “Kết thúc & xem báo cáo” để nhìn lại từng bước." : "Mở một phiên đã kết thúc từ lịch sử để xem kết quả và bằng chứng theo kỹ năng."}</p><button onClick={() => navigate(session ? "learn" : "history")}>{session ? "Tiếp tục học" : "Xem lịch sử"}<Icon name="arrow" size={17} /></button></div></section>}
         </>}
 

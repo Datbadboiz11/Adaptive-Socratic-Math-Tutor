@@ -15,7 +15,7 @@ Namespace = Annotated[str, Field(pattern=r"^(runtime|fixture-[A-Za-z0-9-]{1,50})
 
 class EmbeddingProfile(Contract):
     version: Literal["embedding-1.0.0"] = "embedding-1.0.0"
-    provider: Literal["fastembed", "synthetic_fixture"]
+    provider: Literal["fastembed", "deterministic_bootstrap", "synthetic_fixture"]
     model_name: Annotated[str, Field(min_length=1, max_length=160)]
     revision: Identifier
     dimension: Annotated[int, Field(strict=True, ge=1, le=4096)]
@@ -32,6 +32,9 @@ class EmbeddingProfile(Contract):
             expected = {"config.json", "model_optimized.onnx", "special_tokens_map.json", "tokenizer.json", "tokenizer_config.json"}
             if set(self.files_sha256) != expected or not self.runtime_versions:
                 raise ValueError("Local model requires pinned files and inference runtime versions")
+        elif self.provider == "deterministic_bootstrap":
+            if self.files_sha256 or self.runtime_versions:
+                raise ValueError("Deterministic bootstrap profiles cannot claim external model files")
         return self
 
     @property

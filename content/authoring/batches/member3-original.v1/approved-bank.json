@@ -1,0 +1,3190 @@
+{
+  "content_version": "0.1.0-member3-draft",
+  "packs": [
+    {
+      "concept_id": "N03",
+      "content_version": "0.1.0-member3-draft",
+      "errors": [
+        {
+          "diagnosis_status": "suspected",
+          "diagnostic_question": "Trong 17 + 6 · 8, phép nhân hay phép cộng được làm trước?",
+          "error_id": "D-N03-M3-ORIG01-ERR-01",
+          "family": "Nhân chia trước, cộng trừ sau",
+          "first_error_step": 1,
+          "hypothesis": "Có thể đã làm phép cộng trước rồi mới nhân, tức là tính theo thứ tự từ trái sang phải.",
+          "problem_id": "D-N03-M3-ORIG01-P-01",
+          "response_steps": [
+            "184"
+          ]
+        },
+        {
+          "diagnosis_status": "suspected",
+          "diagnostic_question": "Phép chia và phép nhân cùng cấp thì em làm theo thứ tự nào?",
+          "error_id": "D-N03-M3-ORIG01-ERR-02",
+          "family": "Phép tính cùng cấp: từ trái sang phải",
+          "first_error_step": 1,
+          "hypothesis": "Có thể đã làm phép nhân trước phép chia dù hai phép tính cùng cấp.",
+          "problem_id": "D-N03-M3-ORIG01-P-03",
+          "response_steps": [
+            "4"
+          ]
+        },
+        {
+          "diagnosis_status": "suspected",
+          "diagnostic_question": "Phần nào phải tính xong trước khi nhân với 4?",
+          "error_id": "D-N03-M3-ORIG01-ERR-03",
+          "family": "Biểu thức có ngoặc",
+          "first_error_step": 1,
+          "hypothesis": "Có thể đã bỏ qua dấu ngoặc và tính như biểu thức không có ngoặc.",
+          "problem_id": "D-N03-M3-ORIG01-P-05",
+          "response_steps": [
+            "12"
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "case_id": "D-N03-M3-ORIG01-EX-01",
+          "reference_answer": "86",
+          "reference_steps": [
+            "86"
+          ],
+          "task": {
+            "expression": "23+7*9",
+            "kind": "numeric",
+            "variable_value": null
+          }
+        },
+        {
+          "case_id": "D-N03-M3-ORIG01-EX-02",
+          "reference_answer": "24",
+          "reference_steps": [
+            "24"
+          ],
+          "task": {
+            "expression": "72/6*2",
+            "kind": "numeric",
+            "variable_value": null
+          }
+        },
+        {
+          "case_id": "D-N03-M3-ORIG01-EX-03",
+          "reference_answer": "27",
+          "reference_steps": [
+            "27"
+          ],
+          "task": {
+            "expression": "(20-8)*3-45/(2+3)",
+            "kind": "numeric",
+            "variable_value": null
+          }
+        }
+      ],
+      "explanation": "Trong một biểu thức, phần trong ngoặc được tính trước. Sau đó làm nhân và chia, rồi mới đến cộng và trừ. Các phép tính cùng cấp được làm lần lượt từ trái sang phải.",
+      "hints": [
+        {
+          "disclosure": "conceptual",
+          "level": 1,
+          "text": "Biểu thức có dấu ngoặc không, và phép tính nào được ưu tiên cao nhất?"
+        },
+        {
+          "disclosure": "strategy",
+          "level": 2,
+          "text": "Tính phần trong ngoặc trước, rồi đến nhân và chia, sau cùng mới cộng và trừ."
+        },
+        {
+          "disclosure": "scaffold",
+          "level": 3,
+          "text": "Với các phép tính cùng cấp, làm lần lượt từ trái sang phải và ghi kết quả của từng bước."
+        }
+      ],
+      "problems": [
+        {
+          "case_id": "D-N03-M3-ORIG01-P-01",
+          "concept_id": "N03",
+          "difficulty": "introductory",
+          "family_id": "FAM-N03-M3-ORIG01-1",
+          "origin": "Bài tự biên soạn cho pilot Chặng 2. Nguồn chương trình chỉ dùng để định phạm vi.",
+          "primary_skill_id": "SK-N03-PRIMARY",
+          "prompt": "Tính 17 + 6 · 8, ghi rõ phép tính được làm trước.",
+          "reference_answer": "65",
+          "reference_steps": [
+            "65"
+          ],
+          "source_group": "GROUP-N03-M3-ORIG01-1",
+          "split": "authoring_dev",
+          "task": {
+            "expression": "17+6*8",
+            "kind": "numeric",
+            "variable_value": null
+          }
+        },
+        {
+          "case_id": "D-N03-M3-ORIG01-P-02",
+          "concept_id": "N03",
+          "difficulty": "standard",
+          "family_id": "FAM-N03-M3-ORIG01-1",
+          "origin": "Bài tự biên soạn cho pilot Chặng 2. Nguồn chương trình chỉ dùng để định phạm vi.",
+          "primary_skill_id": "SK-N03-PRIMARY",
+          "prompt": "Tính 94 − 45 : 9, ghi rõ phép tính được làm trước.",
+          "reference_answer": "89",
+          "reference_steps": [
+            "89"
+          ],
+          "source_group": "GROUP-N03-M3-ORIG01-1",
+          "split": "authoring_dev",
+          "task": {
+            "expression": "94-45/9",
+            "kind": "numeric",
+            "variable_value": null
+          }
+        },
+        {
+          "case_id": "D-N03-M3-ORIG01-P-03",
+          "concept_id": "N03",
+          "difficulty": "introductory",
+          "family_id": "FAM-N03-M3-ORIG01-2",
+          "origin": "Bài tự biên soạn cho pilot Chặng 2. Nguồn chương trình chỉ dùng để định phạm vi.",
+          "primary_skill_id": "SK-N03-PRIMARY",
+          "prompt": "Tính 96 : 8 · 3, làm các phép tính cùng cấp theo đúng thứ tự.",
+          "reference_answer": "36",
+          "reference_steps": [
+            "36"
+          ],
+          "source_group": "GROUP-N03-M3-ORIG01-2",
+          "split": "authoring_dev",
+          "task": {
+            "expression": "96/8*3",
+            "kind": "numeric",
+            "variable_value": null
+          }
+        },
+        {
+          "case_id": "D-N03-M3-ORIG01-P-04",
+          "concept_id": "N03",
+          "difficulty": "standard",
+          "family_id": "FAM-N03-M3-ORIG01-2",
+          "origin": "Bài tự biên soạn cho pilot Chặng 2. Nguồn chương trình chỉ dùng để định phạm vi.",
+          "primary_skill_id": "SK-N03-PRIMARY",
+          "prompt": "Tính 50 − 18 + 7, làm các phép tính cùng cấp theo đúng thứ tự.",
+          "reference_answer": "39",
+          "reference_steps": [
+            "39"
+          ],
+          "source_group": "GROUP-N03-M3-ORIG01-2",
+          "split": "authoring_dev",
+          "task": {
+            "expression": "50-18+7",
+            "kind": "numeric",
+            "variable_value": null
+          }
+        },
+        {
+          "case_id": "D-N03-M3-ORIG01-P-05",
+          "concept_id": "N03",
+          "difficulty": "introductory",
+          "family_id": "FAM-N03-M3-ORIG01-3",
+          "origin": "Bài tự biên soạn cho pilot Chặng 2. Nguồn chương trình chỉ dùng để định phạm vi.",
+          "primary_skill_id": "SK-N03-PRIMARY",
+          "prompt": "Tính (15 − 7) · 4 + 36 : (2 + 7), ghi kết quả của từng ngoặc trước.",
+          "reference_answer": "36",
+          "reference_steps": [
+            "36"
+          ],
+          "source_group": "GROUP-N03-M3-ORIG01-3",
+          "split": "authoring_dev",
+          "task": {
+            "expression": "(15-7)*4+36/(2+7)",
+            "kind": "numeric",
+            "variable_value": null
+          }
+        },
+        {
+          "case_id": "D-N03-M3-ORIG01-P-06",
+          "concept_id": "N03",
+          "difficulty": "standard",
+          "family_id": "FAM-N03-M3-ORIG01-3",
+          "origin": "Bài tự biên soạn cho pilot Chặng 2. Nguồn chương trình chỉ dùng để định phạm vi.",
+          "primary_skill_id": "SK-N03-PRIMARY",
+          "prompt": "Tính 120 : (4 + 11) − 3 · (9 − 6), ghi kết quả của từng ngoặc trước.",
+          "reference_answer": "-1",
+          "reference_steps": [
+            "-1"
+          ],
+          "source_group": "GROUP-N03-M3-ORIG01-3",
+          "split": "authoring_dev",
+          "task": {
+            "expression": "120/(4+11)-3*(9-6)",
+            "kind": "numeric",
+            "variable_value": null
+          }
+        }
+      ],
+      "review": {
+        "author": "Claude assisted authoring (Member 3)",
+        "human_reviewer": "Member 1",
+        "reviewed_at": "2026-11-30T02:17:18+07:00",
+        "source": "AI-assisted authoring draft; source IDs: SRC-MATH-2018",
+        "status": "human_approved"
+      }
+    },
+    {
+      "concept_id": "N06",
+      "content_version": "0.1.0-member3-draft",
+      "errors": [
+        {
+          "diagnosis_status": "suspected",
+          "diagnostic_question": "Hai phân số 5/12 và 7/18 đã có cùng mẫu chưa? Nếu chưa thì mẫu chung là bao nhiêu?",
+          "error_id": "D-N06-M3-ORIG01-ERR-01",
+          "family": "Cộng hai phân số khác mẫu",
+          "first_error_step": 1,
+          "hypothesis": "Có thể đã cộng tử với tử và mẫu với mẫu.",
+          "problem_id": "D-N06-M3-ORIG01-P-01",
+          "response_steps": [
+            "12/30"
+          ]
+        },
+        {
+          "diagnosis_status": "suspected",
+          "diagnostic_question": "Sau khi quy đồng, tử của số bị trừ lớn hơn hay nhỏ hơn tử của số trừ?",
+          "error_id": "D-N06-M3-ORIG01-ERR-02",
+          "family": "Trừ phân số, kết quả âm",
+          "first_error_step": 1,
+          "hypothesis": "Có thể đã lấy tử lớn trừ tử bé nên mất dấu âm.",
+          "problem_id": "D-N06-M3-ORIG01-P-03",
+          "response_steps": [
+            "7/24"
+          ]
+        },
+        {
+          "diagnosis_status": "suspected",
+          "diagnostic_question": "Phân số đầu tiên mang dấu gì khi đổi sang mẫu 12?",
+          "error_id": "D-N06-M3-ORIG01-ERR-03",
+          "family": "Phân số âm trong dãy cộng trừ",
+          "first_error_step": 1,
+          "hypothesis": "Có thể đã bỏ dấu âm của phân số đầu tiên.",
+          "problem_id": "D-N06-M3-ORIG01-P-05",
+          "response_steps": [
+            "5/4"
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "case_id": "D-N06-M3-ORIG01-EX-01",
+          "reference_answer": "23/30",
+          "reference_steps": [
+            "23/30"
+          ],
+          "task": {
+            "expression": "7/20+5/12",
+            "kind": "numeric",
+            "variable_value": null
+          }
+        },
+        {
+          "case_id": "D-N06-M3-ORIG01-EX-02",
+          "reference_answer": "-8/15",
+          "reference_steps": [
+            "-8/15"
+          ],
+          "task": {
+            "expression": "3/10-5/6",
+            "kind": "numeric",
+            "variable_value": null
+          }
+        },
+        {
+          "case_id": "D-N06-M3-ORIG01-EX-03",
+          "reference_answer": "-5/24",
+          "reference_steps": [
+            "-5/24"
+          ],
+          "task": {
+            "expression": "-5/6+3/8-(-1/4)",
+            "kind": "numeric",
+            "variable_value": null
+          }
+        }
+      ],
+      "explanation": "Chỉ cộng hoặc trừ các tử số khi hai phân số đã có cùng một mẫu dương. Muốn vậy, quy đồng mẫu bằng một mẫu chung, thường là bội chung nhỏ nhất của các mẫu. Cộng hoặc trừ các tử, giữ mẫu chung, rồi rút gọn kết quả.",
+      "hints": [
+        {
+          "disclosure": "conceptual",
+          "level": 1,
+          "text": "Các mẫu số đã bằng nhau chưa?"
+        },
+        {
+          "disclosure": "strategy",
+          "level": 2,
+          "text": "Tìm một mẫu chung chia hết cho mọi mẫu, rồi nhân cả tử và mẫu của từng phân số với cùng một số."
+        },
+        {
+          "disclosure": "scaffold",
+          "level": 3,
+          "text": "Khi đã cùng mẫu, chỉ cộng hoặc trừ các tử, giữ nguyên mẫu, chú ý dấu và rút gọn nếu được."
+        }
+      ],
+      "problems": [
+        {
+          "case_id": "D-N06-M3-ORIG01-P-01",
+          "concept_id": "N06",
+          "difficulty": "introductory",
+          "family_id": "FAM-N06-M3-ORIG01-1",
+          "origin": "Bài tự biên soạn cho pilot Chặng 2. Nguồn chương trình chỉ dùng để định phạm vi.",
+          "primary_skill_id": "SK-N06-PRIMARY",
+          "prompt": "Tính 5/12 + 7/18. Viết kết quả là phân số tối giản.",
+          "reference_answer": "29/36",
+          "reference_steps": [
+            "29/36"
+          ],
+          "source_group": "GROUP-N06-M3-ORIG01-1",
+          "split": "authoring_dev",
+          "task": {
+            "expression": "5/12+7/18",
+            "kind": "numeric",
+            "variable_value": null
+          }
+        },
+        {
+          "case_id": "D-N06-M3-ORIG01-P-02",
+          "concept_id": "N06",
+          "difficulty": "standard",
+          "family_id": "FAM-N06-M3-ORIG01-1",
+          "origin": "Bài tự biên soạn cho pilot Chặng 2. Nguồn chương trình chỉ dùng để định phạm vi.",
+          "primary_skill_id": "SK-N06-PRIMARY",
+          "prompt": "Tính 3/10 + 4/15. Viết kết quả là phân số tối giản.",
+          "reference_answer": "17/30",
+          "reference_steps": [
+            "17/30"
+          ],
+          "source_group": "GROUP-N06-M3-ORIG01-1",
+          "split": "authoring_dev",
+          "task": {
+            "expression": "3/10+4/15",
+            "kind": "numeric",
+            "variable_value": null
+          }
+        },
+        {
+          "case_id": "D-N06-M3-ORIG01-P-03",
+          "concept_id": "N06",
+          "difficulty": "introductory",
+          "family_id": "FAM-N06-M3-ORIG01-2",
+          "origin": "Bài tự biên soạn cho pilot Chặng 2. Nguồn chương trình chỉ dùng để định phạm vi.",
+          "primary_skill_id": "SK-N06-PRIMARY",
+          "prompt": "Tính 5/8 − 11/12. Viết kết quả là phân số tối giản, giữ đúng dấu.",
+          "reference_answer": "-7/24",
+          "reference_steps": [
+            "-7/24"
+          ],
+          "source_group": "GROUP-N06-M3-ORIG01-2",
+          "split": "authoring_dev",
+          "task": {
+            "expression": "5/8-11/12",
+            "kind": "numeric",
+            "variable_value": null
+          }
+        },
+        {
+          "case_id": "D-N06-M3-ORIG01-P-04",
+          "concept_id": "N06",
+          "difficulty": "standard",
+          "family_id": "FAM-N06-M3-ORIG01-2",
+          "origin": "Bài tự biên soạn cho pilot Chặng 2. Nguồn chương trình chỉ dùng để định phạm vi.",
+          "primary_skill_id": "SK-N06-PRIMARY",
+          "prompt": "Tính 2/9 − 7/15. Viết kết quả là phân số tối giản, giữ đúng dấu.",
+          "reference_answer": "-11/45",
+          "reference_steps": [
+            "-11/45"
+          ],
+          "source_group": "GROUP-N06-M3-ORIG01-2",
+          "split": "authoring_dev",
+          "task": {
+            "expression": "2/9-7/15",
+            "kind": "numeric",
+            "variable_value": null
+          }
+        },
+        {
+          "case_id": "D-N06-M3-ORIG01-P-05",
+          "concept_id": "N06",
+          "difficulty": "introductory",
+          "family_id": "FAM-N06-M3-ORIG01-3",
+          "origin": "Bài tự biên soạn cho pilot Chặng 2. Nguồn chương trình chỉ dùng để định phạm vi.",
+          "primary_skill_id": "SK-N06-PRIMARY",
+          "prompt": "Tính −3/4 + 5/6 − 1/3. Viết kết quả là phân số tối giản.",
+          "reference_answer": "-1/4",
+          "reference_steps": [
+            "-1/4"
+          ],
+          "source_group": "GROUP-N06-M3-ORIG01-3",
+          "split": "authoring_dev",
+          "task": {
+            "expression": "-3/4+5/6-1/3",
+            "kind": "numeric",
+            "variable_value": null
+          }
+        },
+        {
+          "case_id": "D-N06-M3-ORIG01-P-06",
+          "concept_id": "N06",
+          "difficulty": "standard",
+          "family_id": "FAM-N06-M3-ORIG01-3",
+          "origin": "Bài tự biên soạn cho pilot Chặng 2. Nguồn chương trình chỉ dùng để định phạm vi.",
+          "primary_skill_id": "SK-N06-PRIMARY",
+          "prompt": "Tính (−2/5) − (−7/10) + 1/4. Viết kết quả là phân số tối giản.",
+          "reference_answer": "11/20",
+          "reference_steps": [
+            "11/20"
+          ],
+          "source_group": "GROUP-N06-M3-ORIG01-3",
+          "split": "authoring_dev",
+          "task": {
+            "expression": "(-2/5)-(-7/10)+1/4",
+            "kind": "numeric",
+            "variable_value": null
+          }
+        }
+      ],
+      "review": {
+        "author": "Claude assisted authoring (Member 3)",
+        "human_reviewer": "Member 1",
+        "reviewed_at": "2026-11-30T02:17:18+07:00",
+        "source": "AI-assisted authoring draft; source IDs: SRC-MATH-2018",
+        "status": "human_approved"
+      }
+    },
+    {
+      "concept_id": "N09",
+      "content_version": "0.1.0-member3-draft",
+      "errors": [
+        {
+          "diagnosis_status": "suspected",
+          "diagnostic_question": "Khi nhân hai lũy thừa cùng cơ số, số mũ mới tạo từ hai số mũ bằng phép tính nào?",
+          "error_id": "D-N09-M3-ORIG01-ERR-01",
+          "family": "Tích lũy thừa có số mũ âm",
+          "first_error_step": 1,
+          "hypothesis": "Có thể đã nhân các số mũ thay vì cộng.",
+          "problem_id": "D-N09-M3-ORIG01-P-01",
+          "response_steps": [
+            "4^-3=1/64"
+          ]
+        },
+        {
+          "diagnosis_status": "suspected",
+          "diagnostic_question": "Chia hai lũy thừa cùng cơ số thì số mũ mới bằng tổng hay hiệu của hai số mũ?",
+          "error_id": "D-N09-M3-ORIG01-ERR-02",
+          "family": "Thương lũy thừa có số mũ âm",
+          "first_error_step": 1,
+          "hypothesis": "Có thể đã cộng các số mũ khi chia.",
+          "problem_id": "D-N09-M3-ORIG01-P-03",
+          "response_steps": [
+            "2^-1=1/2"
+          ]
+        },
+        {
+          "diagnosis_status": "suspected",
+          "diagnostic_question": "(1/2)⁻¹ bằng bao nhiêu, và giá trị đó lớn hơn hay nhỏ hơn 1?",
+          "error_id": "D-N09-M3-ORIG01-ERR-03",
+          "family": "Lũy thừa của lũy thừa với cơ số phân số",
+          "first_error_step": 1,
+          "hypothesis": "Có thể nghĩ số mũ âm luôn cho kết quả nhỏ hơn 1, quên rằng cơ số là phân số.",
+          "problem_id": "D-N09-M3-ORIG01-P-05",
+          "response_steps": [
+            "(1/2)^-4=1/16"
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "case_id": "D-N09-M3-ORIG01-EX-01",
+          "reference_answer": "7^-1=1/7",
+          "reference_steps": [
+            "7^-1=1/7"
+          ],
+          "task": {
+            "expression": "product; 7; -3; 2",
+            "kind": "exponent_numeric",
+            "variable_value": null
+          }
+        },
+        {
+          "case_id": "D-N09-M3-ORIG01-EX-02",
+          "reference_answer": "3^-3=1/27",
+          "reference_steps": [
+            "3^-3=1/27"
+          ],
+          "task": {
+            "expression": "quotient; 3; -1; 2",
+            "kind": "exponent_numeric",
+            "variable_value": null
+          }
+        },
+        {
+          "case_id": "D-N09-M3-ORIG01-EX-03",
+          "reference_answer": "(3/4)^-2=16/9",
+          "reference_steps": [
+            "(3/4)^-2=16/9"
+          ],
+          "task": {
+            "expression": "power; 3/4; -1; 2",
+            "kind": "exponent_numeric",
+            "variable_value": null
+          }
+        }
+      ],
+      "explanation": "Với cơ số khác 0, a mũ âm n bằng 1 chia a mũ n. Các quy tắc của số mũ tự nhiên vẫn đúng với số mũ nguyên: nhân hai lũy thừa cùng cơ số thì cộng số mũ, chia thì trừ số mũ, lũy thừa của lũy thừa thì nhân các số mũ.",
+      "hints": [
+        {
+          "disclosure": "conceptual",
+          "level": 1,
+          "text": "Các lũy thừa có cùng cơ số không, và đây là phép nhân, phép chia hay lũy thừa của lũy thừa?"
+        },
+        {
+          "disclosure": "strategy",
+          "level": 2,
+          "text": "Giữ nguyên cơ số, rồi cộng, trừ hoặc nhân các số mũ theo đúng phép tính, chú ý dấu của số mũ âm."
+        },
+        {
+          "disclosure": "scaffold",
+          "level": 3,
+          "text": "Nếu số mũ cuối cùng âm, đổi sang một chia cho lũy thừa có số mũ dương để tính giá trị."
+        }
+      ],
+      "problems": [
+        {
+          "case_id": "D-N09-M3-ORIG01-P-01",
+          "concept_id": "N09",
+          "difficulty": "introductory",
+          "family_id": "FAM-N09-M3-ORIG01-1",
+          "origin": "Bài tự biên soạn cho pilot Chặng 2. Nguồn chương trình chỉ dùng để định phạm vi.",
+          "primary_skill_id": "SK-N09-PRIMARY",
+          "prompt": "Viết 4⁻³ · 4¹ dưới dạng một lũy thừa rồi tính chính xác. Nộp dạng cơ số^số mũ = giá trị.",
+          "reference_answer": "4^-2=1/16",
+          "reference_steps": [
+            "4^-2=1/16"
+          ],
+          "source_group": "GROUP-N09-M3-ORIG01-1",
+          "split": "authoring_dev",
+          "task": {
+            "expression": "product; 4; -3; 1",
+            "kind": "exponent_numeric",
+            "variable_value": null
+          }
+        },
+        {
+          "case_id": "D-N09-M3-ORIG01-P-02",
+          "concept_id": "N09",
+          "difficulty": "standard",
+          "family_id": "FAM-N09-M3-ORIG01-1",
+          "origin": "Bài tự biên soạn cho pilot Chặng 2. Nguồn chương trình chỉ dùng để định phạm vi.",
+          "primary_skill_id": "SK-N09-PRIMARY",
+          "prompt": "Viết 6² · 6⁻⁴ dưới dạng một lũy thừa rồi tính chính xác. Nộp dạng cơ số^số mũ = giá trị.",
+          "reference_answer": "6^-2=1/36",
+          "reference_steps": [
+            "6^-2=1/36"
+          ],
+          "source_group": "GROUP-N09-M3-ORIG01-1",
+          "split": "authoring_dev",
+          "task": {
+            "expression": "product; 6; 2; -4",
+            "kind": "exponent_numeric",
+            "variable_value": null
+          }
+        },
+        {
+          "case_id": "D-N09-M3-ORIG01-P-03",
+          "concept_id": "N09",
+          "difficulty": "introductory",
+          "family_id": "FAM-N09-M3-ORIG01-2",
+          "origin": "Bài tự biên soạn cho pilot Chặng 2. Nguồn chương trình chỉ dùng để định phạm vi.",
+          "primary_skill_id": "SK-N09-PRIMARY",
+          "prompt": "Viết 2⁻³ : 2² dưới dạng một lũy thừa rồi tính chính xác. Nộp dạng cơ số^số mũ = giá trị.",
+          "reference_answer": "2^-5=1/32",
+          "reference_steps": [
+            "2^-5=1/32"
+          ],
+          "source_group": "GROUP-N09-M3-ORIG01-2",
+          "split": "authoring_dev",
+          "task": {
+            "expression": "quotient; 2; -3; 2",
+            "kind": "exponent_numeric",
+            "variable_value": null
+          }
+        },
+        {
+          "case_id": "D-N09-M3-ORIG01-P-04",
+          "concept_id": "N09",
+          "difficulty": "standard",
+          "family_id": "FAM-N09-M3-ORIG01-2",
+          "origin": "Bài tự biên soạn cho pilot Chặng 2. Nguồn chương trình chỉ dùng để định phạm vi.",
+          "primary_skill_id": "SK-N09-PRIMARY",
+          "prompt": "Viết 10⁻¹ : 10⁻³ dưới dạng một lũy thừa rồi tính chính xác. Nộp dạng cơ số^số mũ = giá trị.",
+          "reference_answer": "10^2=100",
+          "reference_steps": [
+            "10^2=100"
+          ],
+          "source_group": "GROUP-N09-M3-ORIG01-2",
+          "split": "authoring_dev",
+          "task": {
+            "expression": "quotient; 10; -1; -3",
+            "kind": "exponent_numeric",
+            "variable_value": null
+          }
+        },
+        {
+          "case_id": "D-N09-M3-ORIG01-P-05",
+          "concept_id": "N09",
+          "difficulty": "introductory",
+          "family_id": "FAM-N09-M3-ORIG01-3",
+          "origin": "Bài tự biên soạn cho pilot Chặng 2. Nguồn chương trình chỉ dùng để định phạm vi.",
+          "primary_skill_id": "SK-N09-PRIMARY",
+          "prompt": "Viết ((1/2)⁻²)² dưới dạng một lũy thừa rồi tính chính xác. Nộp dạng (cơ số)^số mũ = giá trị, cơ số phân số đặt trong ngoặc.",
+          "reference_answer": "(1/2)^-4=16",
+          "reference_steps": [
+            "(1/2)^-4=16"
+          ],
+          "source_group": "GROUP-N09-M3-ORIG01-3",
+          "split": "authoring_dev",
+          "task": {
+            "expression": "power; 1/2; -2; 2",
+            "kind": "exponent_numeric",
+            "variable_value": null
+          }
+        },
+        {
+          "case_id": "D-N09-M3-ORIG01-P-06",
+          "concept_id": "N09",
+          "difficulty": "standard",
+          "family_id": "FAM-N09-M3-ORIG01-3",
+          "origin": "Bài tự biên soạn cho pilot Chặng 2. Nguồn chương trình chỉ dùng để định phạm vi.",
+          "primary_skill_id": "SK-N09-PRIMARY",
+          "prompt": "Viết ((2/3)⁻¹)² dưới dạng một lũy thừa rồi tính chính xác. Nộp dạng (cơ số)^số mũ = giá trị, cơ số phân số đặt trong ngoặc.",
+          "reference_answer": "(2/3)^-2=9/4",
+          "reference_steps": [
+            "(2/3)^-2=9/4"
+          ],
+          "source_group": "GROUP-N09-M3-ORIG01-3",
+          "split": "authoring_dev",
+          "task": {
+            "expression": "power; 2/3; -1; 2",
+            "kind": "exponent_numeric",
+            "variable_value": null
+          }
+        }
+      ],
+      "review": {
+        "author": "Claude assisted authoring (Member 3)",
+        "human_reviewer": "Member 1",
+        "reviewed_at": "2026-11-30T02:17:18+07:00",
+        "source": "AI-assisted authoring draft; source IDs: SRC-MATH-2018",
+        "status": "human_approved"
+      }
+    },
+    {
+      "concept_id": "A02",
+      "content_version": "0.1.0-member3-draft",
+      "errors": [
+        {
+          "diagnosis_status": "suspected",
+          "diagnostic_question": "Trong ngoặc có mấy hạng tử, và 6 đã được nhân với những hạng tử nào?",
+          "error_id": "D-A02-M3-ORIG01-ERR-01",
+          "family": "Số dương nhân với tổng hoặc hiệu",
+          "first_error_step": 1,
+          "hypothesis": "Có thể chỉ nhân 6 với hạng tử đầu tiên trong ngoặc.",
+          "problem_id": "D-A02-M3-ORIG01-P-01",
+          "response_steps": [
+            "30*x+4"
+          ]
+        },
+        {
+          "diagnosis_status": "suspected",
+          "diagnostic_question": "Dấu trừ trước ngoặc tác động lên mấy hạng tử trong ngoặc?",
+          "error_id": "D-A02-M3-ORIG01-ERR-02",
+          "family": "Dấu trừ hoặc số âm trước ngoặc",
+          "first_error_step": 1,
+          "hypothesis": "Có thể chỉ đổi dấu hạng tử đầu tiên khi bỏ ngoặc có dấu trừ.",
+          "problem_id": "D-A02-M3-ORIG01-P-03",
+          "response_steps": [
+            "-4*x-9"
+          ]
+        },
+        {
+          "diagnosis_status": "suspected",
+          "diagnostic_question": "Tích của −4 và −2 mang dấu gì?",
+          "error_id": "D-A02-M3-ORIG01-ERR-03",
+          "family": "Phân phối hai lần rồi thu gọn",
+          "first_error_step": 1,
+          "hypothesis": "Có thể đã tính (−4) · (−2) thành −8.",
+          "problem_id": "D-A02-M3-ORIG01-P-05",
+          "response_steps": [
+            "2*x+7"
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "case_id": "D-A02-M3-ORIG01-EX-01",
+          "reference_answer": "24*x-40",
+          "reference_steps": [
+            "24*x-40"
+          ],
+          "task": {
+            "expression": "8*(3*x-5)",
+            "kind": "polynomial",
+            "variable_value": null
+          }
+        },
+        {
+          "case_id": "D-A02-M3-ORIG01-EX-02",
+          "reference_answer": "-6*x-5",
+          "reference_steps": [
+            "-6*x-5"
+          ],
+          "task": {
+            "expression": "-(6*x+5)",
+            "kind": "polynomial",
+            "variable_value": null
+          }
+        },
+        {
+          "case_id": "D-A02-M3-ORIG01-EX-03",
+          "reference_answer": "6*x-19",
+          "reference_steps": [
+            "6*x-19"
+          ],
+          "task": {
+            "expression": "4*(3*x-1)-3*(2*x+5)",
+            "kind": "polynomial",
+            "variable_value": null
+          }
+        }
+      ],
+      "explanation": "Muốn nhân một số với một tổng hoặc hiệu, nhân số đó với từng hạng tử trong ngoặc và giữ đúng dấu của từng tích. Dấu trừ trước ngoặc làm đổi dấu mọi hạng tử trong ngoặc. Khai triển xong thì thu gọn các hạng tử đồng dạng.",
+      "hints": [
+        {
+          "disclosure": "conceptual",
+          "level": 1,
+          "text": "Trong ngoặc có mấy hạng tử, và số đứng trước ngoặc mang dấu gì?"
+        },
+        {
+          "disclosure": "strategy",
+          "level": 2,
+          "text": "Viết riêng một tích cho mỗi hạng tử trong ngoặc trước khi bỏ ngoặc."
+        },
+        {
+          "disclosure": "scaffold",
+          "level": 3,
+          "text": "Xét dấu của từng tích, rồi gom các hạng tử chứa x với nhau và các số với nhau."
+        }
+      ],
+      "problems": [
+        {
+          "case_id": "D-A02-M3-ORIG01-P-01",
+          "concept_id": "A02",
+          "difficulty": "introductory",
+          "family_id": "FAM-A02-M3-ORIG01-1",
+          "origin": "Bài tự biên soạn cho pilot Chặng 2. Nguồn chương trình chỉ dùng để định phạm vi.",
+          "primary_skill_id": "SK-A02-DISTRIBUTE",
+          "prompt": "Khai triển 6(5x + 4).",
+          "reference_answer": "30*x+24",
+          "reference_steps": [
+            "30*x+24"
+          ],
+          "source_group": "GROUP-A02-M3-ORIG01-1",
+          "split": "authoring_dev",
+          "task": {
+            "expression": "6*(5*x+4)",
+            "kind": "polynomial",
+            "variable_value": null
+          }
+        },
+        {
+          "case_id": "D-A02-M3-ORIG01-P-02",
+          "concept_id": "A02",
+          "difficulty": "standard",
+          "family_id": "FAM-A02-M3-ORIG01-1",
+          "origin": "Bài tự biên soạn cho pilot Chặng 2. Nguồn chương trình chỉ dùng để định phạm vi.",
+          "primary_skill_id": "SK-A02-DISTRIBUTE",
+          "prompt": "Khai triển 9(7 − 2x).",
+          "reference_answer": "-18*x+63",
+          "reference_steps": [
+            "-18*x+63"
+          ],
+          "source_group": "GROUP-A02-M3-ORIG01-1",
+          "split": "authoring_dev",
+          "task": {
+            "expression": "9*(7-2*x)",
+            "kind": "polynomial",
+            "variable_value": null
+          }
+        },
+        {
+          "case_id": "D-A02-M3-ORIG01-P-03",
+          "concept_id": "A02",
+          "difficulty": "introductory",
+          "family_id": "FAM-A02-M3-ORIG01-2",
+          "origin": "Bài tự biên soạn cho pilot Chặng 2. Nguồn chương trình chỉ dùng để định phạm vi.",
+          "primary_skill_id": "SK-A02-DISTRIBUTE",
+          "prompt": "Bỏ ngoặc và khai triển −(4x − 9).",
+          "reference_answer": "-4*x+9",
+          "reference_steps": [
+            "-4*x+9"
+          ],
+          "source_group": "GROUP-A02-M3-ORIG01-2",
+          "split": "authoring_dev",
+          "task": {
+            "expression": "-(4*x-9)",
+            "kind": "polynomial",
+            "variable_value": null
+          }
+        },
+        {
+          "case_id": "D-A02-M3-ORIG01-P-04",
+          "concept_id": "A02",
+          "difficulty": "standard",
+          "family_id": "FAM-A02-M3-ORIG01-2",
+          "origin": "Bài tự biên soạn cho pilot Chặng 2. Nguồn chương trình chỉ dùng để định phạm vi.",
+          "primary_skill_id": "SK-A02-DISTRIBUTE",
+          "prompt": "Bỏ ngoặc và khai triển −7(2x − 3).",
+          "reference_answer": "-14*x+21",
+          "reference_steps": [
+            "-14*x+21"
+          ],
+          "source_group": "GROUP-A02-M3-ORIG01-2",
+          "split": "authoring_dev",
+          "task": {
+            "expression": "-7*(2*x-3)",
+            "kind": "polynomial",
+            "variable_value": null
+          }
+        },
+        {
+          "case_id": "D-A02-M3-ORIG01-P-05",
+          "concept_id": "A02",
+          "difficulty": "introductory",
+          "family_id": "FAM-A02-M3-ORIG01-3",
+          "origin": "Bài tự biên soạn cho pilot Chặng 2. Nguồn chương trình chỉ dùng để định phạm vi.",
+          "primary_skill_id": "SK-A02-DISTRIBUTE",
+          "prompt": "Khai triển rồi thu gọn 3(2x + 5) − 4(x − 2).",
+          "reference_answer": "2*x+23",
+          "reference_steps": [
+            "2*x+23"
+          ],
+          "source_group": "GROUP-A02-M3-ORIG01-3",
+          "split": "authoring_dev",
+          "task": {
+            "expression": "3*(2*x+5)-4*(x-2)",
+            "kind": "polynomial",
+            "variable_value": null
+          }
+        },
+        {
+          "case_id": "D-A02-M3-ORIG01-P-06",
+          "concept_id": "A02",
+          "difficulty": "standard",
+          "family_id": "FAM-A02-M3-ORIG01-3",
+          "origin": "Bài tự biên soạn cho pilot Chặng 2. Nguồn chương trình chỉ dùng để định phạm vi.",
+          "primary_skill_id": "SK-A02-DISTRIBUTE",
+          "prompt": "Khai triển rồi thu gọn 5(x − 3) − 2(3x − 4).",
+          "reference_answer": "-x-7",
+          "reference_steps": [
+            "-x-7"
+          ],
+          "source_group": "GROUP-A02-M3-ORIG01-3",
+          "split": "authoring_dev",
+          "task": {
+            "expression": "5*(x-3)-2*(3*x-4)",
+            "kind": "polynomial",
+            "variable_value": null
+          }
+        }
+      ],
+      "review": {
+        "author": "Claude assisted authoring (Member 3)",
+        "human_reviewer": "Member 1",
+        "reviewed_at": "2026-11-30T02:17:18+07:00",
+        "source": "AI-assisted authoring draft; source IDs: SRC-MATH-2018",
+        "status": "human_approved"
+      }
+    },
+    {
+      "concept_id": "A05",
+      "content_version": "0.1.0-member3-draft",
+      "errors": [
+        {
+          "diagnosis_status": "suspected",
+          "diagnostic_question": "Nhân (x + 6)(x + 6) thành bốn tích, có những tích nào chứa x đúng một lần?",
+          "error_id": "D-A05-M3-ORIG01-ERR-01",
+          "family": "Bình phương một tổng",
+          "first_error_step": 1,
+          "hypothesis": "Có thể nghĩ (a + b)² = a² + b², quên hạng tử 2ab.",
+          "problem_id": "D-A05-M3-ORIG01-P-01",
+          "response_steps": [
+            "x*x+36"
+          ]
+        },
+        {
+          "diagnosis_status": "suspected",
+          "diagnostic_question": "(−9) · (−9) bằng bao nhiêu?",
+          "error_id": "D-A05-M3-ORIG01-ERR-02",
+          "family": "Bình phương một hiệu",
+          "first_error_step": 1,
+          "hypothesis": "Có thể nghĩ bình phương của −9 mang dấu âm.",
+          "problem_id": "D-A05-M3-ORIG01-P-03",
+          "response_steps": [
+            "x*x-18*x-81"
+          ]
+        },
+        {
+          "diagnosis_status": "suspected",
+          "diagnostic_question": "Hạng tử giữa của (a + b)² bằng ab hay 2ab?",
+          "error_id": "D-A05-M3-ORIG01-ERR-03",
+          "family": "Hai lần tích khi hệ số lớn hoặc số đứng trước",
+          "first_error_step": 1,
+          "hypothesis": "Có thể đã tính tích ab mà quên nhân 2.",
+          "problem_id": "D-A05-M3-ORIG01-P-05",
+          "response_steps": [
+            "25*x*x+10*x+4"
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "case_id": "D-A05-M3-ORIG01-EX-01",
+          "reference_answer": "x*x+14*x+49",
+          "reference_steps": [
+            "x*x+14*x+49"
+          ],
+          "task": {
+            "expression": "(x+7)*(x+7)",
+            "kind": "polynomial",
+            "variable_value": null
+          }
+        },
+        {
+          "case_id": "D-A05-M3-ORIG01-EX-02",
+          "reference_answer": "x*x-10*x+25",
+          "reference_steps": [
+            "x*x-10*x+25"
+          ],
+          "task": {
+            "expression": "(x-5)*(x-5)",
+            "kind": "polynomial",
+            "variable_value": null
+          }
+        },
+        {
+          "case_id": "D-A05-M3-ORIG01-EX-03",
+          "reference_answer": "x*x-12*x+36",
+          "reference_steps": [
+            "x*x-12*x+36"
+          ],
+          "task": {
+            "expression": "(6-x)*(6-x)",
+            "kind": "polynomial",
+            "variable_value": null
+          }
+        }
+      ],
+      "explanation": "Bình phương một tổng: (a + b)² = a² + 2ab + b². Bình phương một hiệu: (a − b)² = a² − 2ab + b². Hạng tử giữa là hai lần tích của hai số hạng, và bình phương của một số luôn không âm.",
+      "hints": [
+        {
+          "disclosure": "conceptual",
+          "level": 1,
+          "text": "Biểu thức là bình phương của một tổng hay của một hiệu, và hai số hạng a, b là gì?"
+        },
+        {
+          "disclosure": "strategy",
+          "level": 2,
+          "text": "Tính lần lượt a², hai lần tích 2ab và b², chú ý dấu của hạng tử giữa."
+        },
+        {
+          "disclosure": "scaffold",
+          "level": 3,
+          "text": "Kiểm tra lại bằng cách nhân hai thừa số giống nhau và đếm đủ bốn tích."
+        }
+      ],
+      "problems": [
+        {
+          "case_id": "D-A05-M3-ORIG01-P-01",
+          "concept_id": "A05",
+          "difficulty": "introductory",
+          "family_id": "FAM-A05-M3-ORIG01-1",
+          "origin": "Bài tự biên soạn cho pilot Chặng 2. Nguồn chương trình chỉ dùng để định phạm vi.",
+          "primary_skill_id": "SK-A05-PRIMARY",
+          "prompt": "Dùng hằng đẳng thức để khai triển (x + 6)². Viết kết quả đã thu gọn.",
+          "reference_answer": "x*x+12*x+36",
+          "reference_steps": [
+            "x*x+12*x+36"
+          ],
+          "source_group": "GROUP-A05-M3-ORIG01-1",
+          "split": "authoring_dev",
+          "task": {
+            "expression": "(x+6)*(x+6)",
+            "kind": "polynomial",
+            "variable_value": null
+          }
+        },
+        {
+          "case_id": "D-A05-M3-ORIG01-P-02",
+          "concept_id": "A05",
+          "difficulty": "standard",
+          "family_id": "FAM-A05-M3-ORIG01-1",
+          "origin": "Bài tự biên soạn cho pilot Chặng 2. Nguồn chương trình chỉ dùng để định phạm vi.",
+          "primary_skill_id": "SK-A05-PRIMARY",
+          "prompt": "Dùng hằng đẳng thức để khai triển (2x + 3)². Viết kết quả đã thu gọn.",
+          "reference_answer": "4*x*x+12*x+9",
+          "reference_steps": [
+            "4*x*x+12*x+9"
+          ],
+          "source_group": "GROUP-A05-M3-ORIG01-1",
+          "split": "authoring_dev",
+          "task": {
+            "expression": "(2*x+3)*(2*x+3)",
+            "kind": "polynomial",
+            "variable_value": null
+          }
+        },
+        {
+          "case_id": "D-A05-M3-ORIG01-P-03",
+          "concept_id": "A05",
+          "difficulty": "introductory",
+          "family_id": "FAM-A05-M3-ORIG01-2",
+          "origin": "Bài tự biên soạn cho pilot Chặng 2. Nguồn chương trình chỉ dùng để định phạm vi.",
+          "primary_skill_id": "SK-A05-PRIMARY",
+          "prompt": "Dùng hằng đẳng thức để khai triển (x − 9)². Viết kết quả đã thu gọn.",
+          "reference_answer": "x*x-18*x+81",
+          "reference_steps": [
+            "x*x-18*x+81"
+          ],
+          "source_group": "GROUP-A05-M3-ORIG01-2",
+          "split": "authoring_dev",
+          "task": {
+            "expression": "(x-9)*(x-9)",
+            "kind": "polynomial",
+            "variable_value": null
+          }
+        },
+        {
+          "case_id": "D-A05-M3-ORIG01-P-04",
+          "concept_id": "A05",
+          "difficulty": "standard",
+          "family_id": "FAM-A05-M3-ORIG01-2",
+          "origin": "Bài tự biên soạn cho pilot Chặng 2. Nguồn chương trình chỉ dùng để định phạm vi.",
+          "primary_skill_id": "SK-A05-PRIMARY",
+          "prompt": "Dùng hằng đẳng thức để khai triển (3x − 4)². Viết kết quả đã thu gọn.",
+          "reference_answer": "9*x*x-24*x+16",
+          "reference_steps": [
+            "9*x*x-24*x+16"
+          ],
+          "source_group": "GROUP-A05-M3-ORIG01-2",
+          "split": "authoring_dev",
+          "task": {
+            "expression": "(3*x-4)*(3*x-4)",
+            "kind": "polynomial",
+            "variable_value": null
+          }
+        },
+        {
+          "case_id": "D-A05-M3-ORIG01-P-05",
+          "concept_id": "A05",
+          "difficulty": "introductory",
+          "family_id": "FAM-A05-M3-ORIG01-3",
+          "origin": "Bài tự biên soạn cho pilot Chặng 2. Nguồn chương trình chỉ dùng để định phạm vi.",
+          "primary_skill_id": "SK-A05-PRIMARY",
+          "prompt": "Dùng hằng đẳng thức để khai triển (5x + 2)². Viết kết quả đã thu gọn.",
+          "reference_answer": "25*x*x+20*x+4",
+          "reference_steps": [
+            "25*x*x+20*x+4"
+          ],
+          "source_group": "GROUP-A05-M3-ORIG01-3",
+          "split": "authoring_dev",
+          "task": {
+            "expression": "(5*x+2)*(5*x+2)",
+            "kind": "polynomial",
+            "variable_value": null
+          }
+        },
+        {
+          "case_id": "D-A05-M3-ORIG01-P-06",
+          "concept_id": "A05",
+          "difficulty": "standard",
+          "family_id": "FAM-A05-M3-ORIG01-3",
+          "origin": "Bài tự biên soạn cho pilot Chặng 2. Nguồn chương trình chỉ dùng để định phạm vi.",
+          "primary_skill_id": "SK-A05-PRIMARY",
+          "prompt": "Dùng hằng đẳng thức để khai triển (7 − 3x)². Viết kết quả đã thu gọn.",
+          "reference_answer": "9*x*x-42*x+49",
+          "reference_steps": [
+            "9*x*x-42*x+49"
+          ],
+          "source_group": "GROUP-A05-M3-ORIG01-3",
+          "split": "authoring_dev",
+          "task": {
+            "expression": "(7-3*x)*(7-3*x)",
+            "kind": "polynomial",
+            "variable_value": null
+          }
+        }
+      ],
+      "review": {
+        "author": "Claude assisted authoring (Member 3)",
+        "human_reviewer": "Member 1",
+        "reviewed_at": "2026-11-30T02:17:18+07:00",
+        "source": "AI-assisted authoring draft; source IDs: SRC-MATH-2018",
+        "status": "human_approved"
+      }
+    },
+    {
+      "concept_id": "A08",
+      "content_version": "0.1.0-member3-draft",
+      "errors": [
+        {
+          "diagnosis_status": "suspected",
+          "diagnostic_question": "Nhân (x − 7)(x − 7) ra thì còn hạng tử chứa x không, trong khi x² − 49 không có hạng tử đó?",
+          "error_id": "D-A08-M3-ORIG01-ERR-01",
+          "family": "Hiệu hai bình phương",
+          "first_error_step": 1,
+          "hypothesis": "Có thể nhầm hiệu hai bình phương với bình phương một hiệu.",
+          "problem_id": "D-A08-M3-ORIG01-P-01",
+          "response_steps": [
+            "(x-7)*(x-7)"
+          ]
+        },
+        {
+          "diagnosis_status": "suspected",
+          "diagnostic_question": "Hạng tử giữa 10x có bằng 2 · x · 5 không, và biểu thức là tổng hay hiệu của hai bình phương?",
+          "error_id": "D-A08-M3-ORIG01-ERR-02",
+          "family": "Bình phương một tổng hoặc hiệu",
+          "first_error_step": 1,
+          "hypothesis": "Có thể thấy x² và 25 là hai bình phương nên dùng hiệu hai bình phương, bỏ qua hạng tử 10x.",
+          "problem_id": "D-A08-M3-ORIG01-P-03",
+          "response_steps": [
+            "(x+5)*(x-5)"
+          ]
+        },
+        {
+          "diagnosis_status": "suspected",
+          "diagnostic_question": "Đặt 3 ra ngoài từ 3x − 15 thì trong ngoặc còn gì, và dấu trước 3 là gì?",
+          "error_id": "D-A08-M3-ORIG01-ERR-03",
+          "family": "Nhóm bốn hạng tử",
+          "first_error_step": 1,
+          "hypothesis": "Có thể đặt nhân tử chung ở nhóm sau sai dấu.",
+          "problem_id": "D-A08-M3-ORIG01-P-05",
+          "response_steps": [
+            "(x-5)*(x-3)"
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "case_id": "D-A08-M3-ORIG01-EX-01",
+          "reference_answer": "(x-8)*(x+8)",
+          "reference_steps": [
+            "(x-8)*(x+8)"
+          ],
+          "task": {
+            "expression": "x*x-64",
+            "kind": "special_factoring",
+            "variable_value": null
+          }
+        },
+        {
+          "case_id": "D-A08-M3-ORIG01-EX-02",
+          "reference_answer": "(x-7)*(x-7)",
+          "reference_steps": [
+            "(x-7)*(x-7)"
+          ],
+          "task": {
+            "expression": "x*x-14*x+49",
+            "kind": "special_factoring",
+            "variable_value": null
+          }
+        },
+        {
+          "case_id": "D-A08-M3-ORIG01-EX-03",
+          "reference_answer": "(x+4)*(x-2)",
+          "reference_steps": [
+            "(x+4)*(x-2)"
+          ],
+          "task": {
+            "expression": "x*x+4*x-2*x-8",
+            "kind": "special_factoring",
+            "variable_value": null
+          }
+        }
+      ],
+      "explanation": "Hiệu hai bình phương: a² − b² = (a − b)(a + b). Bình phương một tổng hoặc hiệu: a² ± 2ab + b² = (a ± b)². Với bốn hạng tử, nhóm hai cặp sao cho mỗi cặp có nhân tử chung và phần còn lại trong ngoặc giống nhau, rồi đặt ngoặc đó ra ngoài.",
+      "hints": [
+        {
+          "disclosure": "conceptual",
+          "level": 1,
+          "text": "Biểu thức có dạng hiệu hai bình phương, bình phương một tổng hoặc hiệu, hay có bốn hạng tử để nhóm?"
+        },
+        {
+          "disclosure": "strategy",
+          "level": 2,
+          "text": "Xác định a và b, rồi kiểm tra hạng tử giữa có bằng hai lần tích của a và b không; với bốn hạng tử, đặt nhân tử chung trong từng cặp."
+        },
+        {
+          "disclosure": "scaffold",
+          "level": 3,
+          "text": "Nhân ngược các nhân tử vừa tìm để kiểm tra có ra đúng biểu thức ban đầu không, chú ý dấu."
+        }
+      ],
+      "problems": [
+        {
+          "case_id": "D-A08-M3-ORIG01-P-01",
+          "concept_id": "A08",
+          "difficulty": "introductory",
+          "family_id": "FAM-A08-M3-ORIG01-1",
+          "origin": "Bài tự biên soạn cho pilot Chặng 2. Nguồn chương trình chỉ dùng để định phạm vi.",
+          "primary_skill_id": "SK-A08-PRIMARY",
+          "prompt": "Phân tích x² − 49 thành nhân tử. Nộp dạng tích của các nhân tử bậc nhất.",
+          "reference_answer": "(x-7)*(x+7)",
+          "reference_steps": [
+            "(x-7)*(x+7)"
+          ],
+          "source_group": "GROUP-A08-M3-ORIG01-1",
+          "split": "authoring_dev",
+          "task": {
+            "expression": "x*x-49",
+            "kind": "special_factoring",
+            "variable_value": null
+          }
+        },
+        {
+          "case_id": "D-A08-M3-ORIG01-P-02",
+          "concept_id": "A08",
+          "difficulty": "standard",
+          "family_id": "FAM-A08-M3-ORIG01-1",
+          "origin": "Bài tự biên soạn cho pilot Chặng 2. Nguồn chương trình chỉ dùng để định phạm vi.",
+          "primary_skill_id": "SK-A08-PRIMARY",
+          "prompt": "Phân tích 9x² − 16 thành nhân tử. Nộp dạng tích của các nhân tử bậc nhất.",
+          "reference_answer": "(3*x-4)*(3*x+4)",
+          "reference_steps": [
+            "(3*x-4)*(3*x+4)"
+          ],
+          "source_group": "GROUP-A08-M3-ORIG01-1",
+          "split": "authoring_dev",
+          "task": {
+            "expression": "9*x*x-16",
+            "kind": "special_factoring",
+            "variable_value": null
+          }
+        },
+        {
+          "case_id": "D-A08-M3-ORIG01-P-03",
+          "concept_id": "A08",
+          "difficulty": "introductory",
+          "family_id": "FAM-A08-M3-ORIG01-2",
+          "origin": "Bài tự biên soạn cho pilot Chặng 2. Nguồn chương trình chỉ dùng để định phạm vi.",
+          "primary_skill_id": "SK-A08-PRIMARY",
+          "prompt": "Phân tích x² + 10x + 25 thành nhân tử. Nộp dạng tích của các nhân tử bậc nhất.",
+          "reference_answer": "(x+5)*(x+5)",
+          "reference_steps": [
+            "(x+5)*(x+5)"
+          ],
+          "source_group": "GROUP-A08-M3-ORIG01-2",
+          "split": "authoring_dev",
+          "task": {
+            "expression": "x*x+10*x+25",
+            "kind": "special_factoring",
+            "variable_value": null
+          }
+        },
+        {
+          "case_id": "D-A08-M3-ORIG01-P-04",
+          "concept_id": "A08",
+          "difficulty": "standard",
+          "family_id": "FAM-A08-M3-ORIG01-2",
+          "origin": "Bài tự biên soạn cho pilot Chặng 2. Nguồn chương trình chỉ dùng để định phạm vi.",
+          "primary_skill_id": "SK-A08-PRIMARY",
+          "prompt": "Phân tích 4x² − 12x + 9 thành nhân tử. Nộp dạng tích của các nhân tử bậc nhất.",
+          "reference_answer": "(2*x-3)*(2*x-3)",
+          "reference_steps": [
+            "(2*x-3)*(2*x-3)"
+          ],
+          "source_group": "GROUP-A08-M3-ORIG01-2",
+          "split": "authoring_dev",
+          "task": {
+            "expression": "4*x*x-12*x+9",
+            "kind": "special_factoring",
+            "variable_value": null
+          }
+        },
+        {
+          "case_id": "D-A08-M3-ORIG01-P-05",
+          "concept_id": "A08",
+          "difficulty": "introductory",
+          "family_id": "FAM-A08-M3-ORIG01-3",
+          "origin": "Bài tự biên soạn cho pilot Chặng 2. Nguồn chương trình chỉ dùng để định phạm vi.",
+          "primary_skill_id": "SK-A08-PRIMARY",
+          "prompt": "Nhóm các hạng tử để phân tích x² − 5x + 3x − 15 thành nhân tử. Nộp dạng tích của các nhân tử bậc nhất.",
+          "reference_answer": "(x-5)*(x+3)",
+          "reference_steps": [
+            "(x-5)*(x+3)"
+          ],
+          "source_group": "GROUP-A08-M3-ORIG01-3",
+          "split": "authoring_dev",
+          "task": {
+            "expression": "x*x-5*x+3*x-15",
+            "kind": "special_factoring",
+            "variable_value": null
+          }
+        },
+        {
+          "case_id": "D-A08-M3-ORIG01-P-06",
+          "concept_id": "A08",
+          "difficulty": "standard",
+          "family_id": "FAM-A08-M3-ORIG01-3",
+          "origin": "Bài tự biên soạn cho pilot Chặng 2. Nguồn chương trình chỉ dùng để định phạm vi.",
+          "primary_skill_id": "SK-A08-PRIMARY",
+          "prompt": "Nhóm các hạng tử để phân tích 2x² + 6x − x − 3 thành nhân tử. Nộp dạng tích của các nhân tử bậc nhất.",
+          "reference_answer": "(x+3)*(2*x-1)",
+          "reference_steps": [
+            "(x+3)*(2*x-1)"
+          ],
+          "source_group": "GROUP-A08-M3-ORIG01-3",
+          "split": "authoring_dev",
+          "task": {
+            "expression": "2*x*x+6*x-x-3",
+            "kind": "special_factoring",
+            "variable_value": null
+          }
+        }
+      ],
+      "review": {
+        "author": "Claude assisted authoring (Member 3)",
+        "human_reviewer": "Member 1",
+        "reviewed_at": "2026-11-30T02:17:18+07:00",
+        "source": "AI-assisted authoring draft; source IDs: SRC-MATH-2018",
+        "status": "human_approved"
+      }
+    },
+    {
+      "concept_id": "E01",
+      "content_version": "0.1.0-member3-draft",
+      "errors": [
+        {
+          "diagnosis_status": "suspected",
+          "diagnostic_question": "Để bỏ phép chia cho 3 ở vế trái, em cần làm phép tính nào ở cả hai vế?",
+          "error_id": "D-E01-M3-ORIG01-ERR-01",
+          "family": "Nhân hai vế để khử mẫu số",
+          "first_error_step": 1,
+          "hypothesis": "Có thể đã chia hai vế cho 3 thay vì nhân với 3.",
+          "problem_id": "D-E01-M3-ORIG01-P-01",
+          "response_steps": [
+            "x=4/3"
+          ]
+        },
+        {
+          "diagnosis_status": "suspected",
+          "diagnostic_question": "Khi chuyển +12 từ vế trái sang vế phải, hạng tử đó trở thành gì?",
+          "error_id": "D-E01-M3-ORIG01-ERR-02",
+          "family": "Chuyển vế và đổi dấu",
+          "first_error_step": 1,
+          "hypothesis": "Có thể đã chuyển 12 sang vế phải mà không đổi dấu.",
+          "problem_id": "D-E01-M3-ORIG01-P-03",
+          "response_steps": [
+            "x=1"
+          ]
+        },
+        {
+          "diagnosis_status": "suspected",
+          "diagnostic_question": "Với x bằng bao nhiêu thì x − 6 bằng 0?",
+          "error_id": "D-E01-M3-ORIG01-ERR-03",
+          "family": "Điều kiện xác định khi ẩn ở mẫu",
+          "first_error_step": 1,
+          "hypothesis": "Có thể đã lấy số đối của giá trị làm mẫu bằng 0.",
+          "problem_id": "D-E01-M3-ORIG01-P-05",
+          "response_steps": [
+            "R\\{-6}"
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "case_id": "D-E01-M3-ORIG01-EX-01",
+          "reference_answer": "x=20",
+          "reference_steps": [
+            "1/4*x=5",
+            "x=20"
+          ],
+          "task": {
+            "expression": "x/4-2=3",
+            "kind": "linear_equation",
+            "variable_value": null
+          }
+        },
+        {
+          "case_id": "D-E01-M3-ORIG01-EX-02",
+          "reference_answer": "x=5",
+          "reference_steps": [
+            "5*x=25",
+            "x=5"
+          ],
+          "task": {
+            "expression": "9*x-5=4*x+20",
+            "kind": "linear_equation",
+            "variable_value": null
+          }
+        },
+        {
+          "case_id": "D-E01-M3-ORIG01-EX-03",
+          "reference_answer": "R\\{7/3}",
+          "reference_steps": [
+            "R\\{7/3}"
+          ],
+          "task": {
+            "expression": "den; 3*x-7",
+            "kind": "function_domain",
+            "variable_value": null
+          }
+        }
+      ],
+      "explanation": "Hai phương trình tương đương khi có cùng tập nghiệm. Cộng hoặc trừ cùng một biểu thức ở hai vế, hoặc nhân, chia hai vế cho cùng một số khác 0, cho phương trình tương đương. Khi ẩn nằm ở mẫu, cần tìm điều kiện xác định trước khi biến đổi.",
+      "hints": [
+        {
+          "disclosure": "conceptual",
+          "level": 1,
+          "text": "Em định làm phép biến đổi nào, và có làm giống nhau ở cả hai vế không?"
+        },
+        {
+          "disclosure": "strategy",
+          "level": 2,
+          "text": "Khi chuyển một hạng tử sang vế kia thì đổi dấu nó; khi nhân hoặc chia hai vế thì dùng số khác 0."
+        },
+        {
+          "disclosure": "scaffold",
+          "level": 3,
+          "text": "Nếu ẩn nằm ở mẫu, tìm giá trị làm mẫu bằng 0 và loại giá trị đó trước khi giải."
+        }
+      ],
+      "problems": [
+        {
+          "case_id": "D-E01-M3-ORIG01-P-01",
+          "concept_id": "E01",
+          "difficulty": "introductory",
+          "family_id": "FAM-E01-M3-ORIG01-1",
+          "origin": "Bài tự biên soạn cho pilot Chặng 2. Nguồn chương trình chỉ dùng để định phạm vi.",
+          "primary_skill_id": "SK-E01-EQUIVALENCE",
+          "prompt": "Giải phương trình x/3 + 5 = 9 trên số thực, ghi phép biến đổi tương đương ở từng bước.",
+          "reference_answer": "x=12",
+          "reference_steps": [
+            "1/3*x=4",
+            "x=12"
+          ],
+          "source_group": "GROUP-E01-M3-ORIG01-1",
+          "split": "authoring_dev",
+          "task": {
+            "expression": "x/3+5=9",
+            "kind": "linear_equation",
+            "variable_value": null
+          }
+        },
+        {
+          "case_id": "D-E01-M3-ORIG01-P-02",
+          "concept_id": "E01",
+          "difficulty": "standard",
+          "family_id": "FAM-E01-M3-ORIG01-1",
+          "origin": "Bài tự biên soạn cho pilot Chặng 2. Nguồn chương trình chỉ dùng để định phạm vi.",
+          "primary_skill_id": "SK-E01-EQUIVALENCE",
+          "prompt": "Giải phương trình (2x − 1)/5 = 3 trên số thực, ghi phép biến đổi tương đương ở từng bước.",
+          "reference_answer": "x=8",
+          "reference_steps": [
+            "2/5*x=16/5",
+            "x=8"
+          ],
+          "source_group": "GROUP-E01-M3-ORIG01-1",
+          "split": "authoring_dev",
+          "task": {
+            "expression": "(2*x-1)/5=3",
+            "kind": "linear_equation",
+            "variable_value": null
+          }
+        },
+        {
+          "case_id": "D-E01-M3-ORIG01-P-03",
+          "concept_id": "E01",
+          "difficulty": "introductory",
+          "family_id": "FAM-E01-M3-ORIG01-2",
+          "origin": "Bài tự biên soạn cho pilot Chặng 2. Nguồn chương trình chỉ dùng để định phạm vi.",
+          "primary_skill_id": "SK-E01-EQUIVALENCE",
+          "prompt": "Giải phương trình 7x + 12 = 3x − 8 trên số thực, ghi phép biến đổi tương đương ở từng bước.",
+          "reference_answer": "x=-5",
+          "reference_steps": [
+            "4*x=-20",
+            "x=-5"
+          ],
+          "source_group": "GROUP-E01-M3-ORIG01-2",
+          "split": "authoring_dev",
+          "task": {
+            "expression": "7*x+12=3*x-8",
+            "kind": "linear_equation",
+            "variable_value": null
+          }
+        },
+        {
+          "case_id": "D-E01-M3-ORIG01-P-04",
+          "concept_id": "E01",
+          "difficulty": "standard",
+          "family_id": "FAM-E01-M3-ORIG01-2",
+          "origin": "Bài tự biên soạn cho pilot Chặng 2. Nguồn chương trình chỉ dùng để định phạm vi.",
+          "primary_skill_id": "SK-E01-EQUIVALENCE",
+          "prompt": "Giải phương trình 15 − 4x = 2x + 33 trên số thực, ghi phép biến đổi tương đương ở từng bước.",
+          "reference_answer": "x=-3",
+          "reference_steps": [
+            "-6*x=18",
+            "x=-3"
+          ],
+          "source_group": "GROUP-E01-M3-ORIG01-2",
+          "split": "authoring_dev",
+          "task": {
+            "expression": "15-4*x=2*x+33",
+            "kind": "linear_equation",
+            "variable_value": null
+          }
+        },
+        {
+          "case_id": "D-E01-M3-ORIG01-P-05",
+          "concept_id": "E01",
+          "difficulty": "introductory",
+          "family_id": "FAM-E01-M3-ORIG01-3",
+          "origin": "Bài tự biên soạn cho pilot Chặng 2. Nguồn chương trình chỉ dùng để định phạm vi.",
+          "primary_skill_id": "SK-E01-EQUIVALENCE",
+          "prompt": "Trước khi biến đổi phương trình 5/(x − 6) = 2, tìm điều kiện xác định. Viết R∖{giá trị bị loại}.",
+          "reference_answer": "R\\{6}",
+          "reference_steps": [
+            "R\\{6}"
+          ],
+          "source_group": "GROUP-E01-M3-ORIG01-3",
+          "split": "authoring_dev",
+          "task": {
+            "expression": "den; x-6",
+            "kind": "function_domain",
+            "variable_value": null
+          }
+        },
+        {
+          "case_id": "D-E01-M3-ORIG01-P-06",
+          "concept_id": "E01",
+          "difficulty": "standard",
+          "family_id": "FAM-E01-M3-ORIG01-3",
+          "origin": "Bài tự biên soạn cho pilot Chặng 2. Nguồn chương trình chỉ dùng để định phạm vi.",
+          "primary_skill_id": "SK-E01-EQUIVALENCE",
+          "prompt": "Trước khi biến đổi phương trình (x + 1)/(2x + 9) = 4, tìm điều kiện xác định. Viết R∖{giá trị bị loại}.",
+          "reference_answer": "R\\{-9/2}",
+          "reference_steps": [
+            "R\\{-9/2}"
+          ],
+          "source_group": "GROUP-E01-M3-ORIG01-3",
+          "split": "authoring_dev",
+          "task": {
+            "expression": "den; 2*x+9",
+            "kind": "function_domain",
+            "variable_value": null
+          }
+        }
+      ],
+      "review": {
+        "author": "Claude assisted authoring (Member 3)",
+        "human_reviewer": "Member 1",
+        "reviewed_at": "2026-11-30T02:17:18+07:00",
+        "source": "AI-assisted authoring draft; source IDs: SRC-MATH-2018",
+        "status": "human_approved"
+      }
+    },
+    {
+      "concept_id": "E04",
+      "content_version": "0.1.0-member3-draft",
+      "errors": [
+        {
+          "diagnosis_status": "suspected",
+          "diagnostic_question": "x bằng bao nhiêu thì x − 6 bằng 0?",
+          "error_id": "D-E04-M3-ORIG01-ERR-01",
+          "family": "Nhân tử dạng x cộng trừ một số",
+          "first_error_step": 1,
+          "hypothesis": "Có thể đã lấy luôn số trong ngoặc làm nghiệm mà không giải từng phương trình.",
+          "problem_id": "D-E04-M3-ORIG01-P-01",
+          "response_steps": [
+            "{-6; 4}"
+          ]
+        },
+        {
+          "diagnosis_status": "suspected",
+          "diagnostic_question": "Từ 2x − 3 = 0, sau khi chuyển vế em còn phải làm gì để tìm x?",
+          "error_id": "D-E04-M3-ORIG01-ERR-02",
+          "family": "Nhân tử có hệ số khác 1",
+          "first_error_step": 1,
+          "hypothesis": "Có thể quên chia cho hệ số của x khi giải từng nhân tử.",
+          "problem_id": "D-E04-M3-ORIG01-P-03",
+          "response_steps": [
+            "{3; -4}"
+          ]
+        },
+        {
+          "diagnosis_status": "suspected",
+          "diagnostic_question": "Được chia hai vế cho x − 4 không, nếu x − 4 có thể bằng 0?",
+          "error_id": "D-E04-M3-ORIG01-ERR-03",
+          "family": "Chuyển vế rồi đặt nhân tử chung",
+          "first_error_step": 1,
+          "hypothesis": "Có thể đã chia hai vế cho x − 4 nên mất nghiệm làm x − 4 bằng 0.",
+          "problem_id": "D-E04-M3-ORIG01-P-05",
+          "response_steps": [
+            "{3}"
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "case_id": "D-E04-M3-ORIG01-EX-01",
+          "reference_answer": "{3; -8}",
+          "reference_steps": [
+            "{3; -8}"
+          ],
+          "task": {
+            "expression": "(x-3)*(x+8)",
+            "kind": "product_equation",
+            "variable_value": null
+          }
+        },
+        {
+          "case_id": "D-E04-M3-ORIG01-EX-02",
+          "reference_answer": "{1/4; -5/2}",
+          "reference_steps": [
+            "{1/4; -5/2}"
+          ],
+          "task": {
+            "expression": "(4*x-1)*(2*x+5)",
+            "kind": "product_equation",
+            "variable_value": null
+          }
+        },
+        {
+          "case_id": "D-E04-M3-ORIG01-EX-03",
+          "reference_answer": "{-5; 2}",
+          "reference_steps": [
+            "{-5; 2}"
+          ],
+          "task": {
+            "expression": "x*(x+5)=2*(x+5)",
+            "kind": "product_equation",
+            "variable_value": null
+          }
+        }
+      ],
+      "explanation": "Một tích bằng 0 khi và chỉ khi ít nhất một thừa số bằng 0. Vì vậy phương trình A · B = 0 tương đương với A = 0 hoặc B = 0. Nếu hai vế còn chung một nhân tử, chuyển hết về một vế rồi đặt nhân tử chung, không chia hai vế cho biểu thức chứa ẩn vì có thể mất nghiệm.",
+      "hints": [
+        {
+          "disclosure": "conceptual",
+          "level": 1,
+          "text": "Phương trình đã có dạng một tích bằng 0 chưa?"
+        },
+        {
+          "disclosure": "strategy",
+          "level": 2,
+          "text": "Nếu chưa, chuyển mọi hạng tử về một vế và đặt nhân tử chung; không chia hai vế cho biểu thức chứa x."
+        },
+        {
+          "disclosure": "scaffold",
+          "level": 3,
+          "text": "Cho từng nhân tử bằng 0, giải từng phương trình bậc nhất rồi gộp các nghiệm vào một tập."
+        }
+      ],
+      "problems": [
+        {
+          "case_id": "D-E04-M3-ORIG01-P-01",
+          "concept_id": "E04",
+          "difficulty": "introductory",
+          "family_id": "FAM-E04-M3-ORIG01-1",
+          "origin": "Bài tự biên soạn cho pilot Chặng 2. Nguồn chương trình chỉ dùng để định phạm vi.",
+          "primary_skill_id": "SK-E04-PRIMARY",
+          "prompt": "Giải phương trình (x − 6)(x + 4) = 0. Nộp tập nghiệm dạng {nghiệm 1; nghiệm 2}.",
+          "reference_answer": "{6; -4}",
+          "reference_steps": [
+            "{6; -4}"
+          ],
+          "source_group": "GROUP-E04-M3-ORIG01-1",
+          "split": "authoring_dev",
+          "task": {
+            "expression": "(x-6)*(x+4)",
+            "kind": "product_equation",
+            "variable_value": null
+          }
+        },
+        {
+          "case_id": "D-E04-M3-ORIG01-P-02",
+          "concept_id": "E04",
+          "difficulty": "standard",
+          "family_id": "FAM-E04-M3-ORIG01-1",
+          "origin": "Bài tự biên soạn cho pilot Chặng 2. Nguồn chương trình chỉ dùng để định phạm vi.",
+          "primary_skill_id": "SK-E04-PRIMARY",
+          "prompt": "Giải phương trình (x + 9)(x − 2) = 0. Nộp tập nghiệm dạng {nghiệm 1; nghiệm 2}.",
+          "reference_answer": "{-9; 2}",
+          "reference_steps": [
+            "{-9; 2}"
+          ],
+          "source_group": "GROUP-E04-M3-ORIG01-1",
+          "split": "authoring_dev",
+          "task": {
+            "expression": "(x+9)*(x-2)",
+            "kind": "product_equation",
+            "variable_value": null
+          }
+        },
+        {
+          "case_id": "D-E04-M3-ORIG01-P-03",
+          "concept_id": "E04",
+          "difficulty": "introductory",
+          "family_id": "FAM-E04-M3-ORIG01-2",
+          "origin": "Bài tự biên soạn cho pilot Chặng 2. Nguồn chương trình chỉ dùng để định phạm vi.",
+          "primary_skill_id": "SK-E04-PRIMARY",
+          "prompt": "Giải phương trình (2x − 3)(3x + 4) = 0. Nộp tập nghiệm dạng {nghiệm 1; nghiệm 2}.",
+          "reference_answer": "{3/2; -4/3}",
+          "reference_steps": [
+            "{3/2; -4/3}"
+          ],
+          "source_group": "GROUP-E04-M3-ORIG01-2",
+          "split": "authoring_dev",
+          "task": {
+            "expression": "(2*x-3)*(3*x+4)",
+            "kind": "product_equation",
+            "variable_value": null
+          }
+        },
+        {
+          "case_id": "D-E04-M3-ORIG01-P-04",
+          "concept_id": "E04",
+          "difficulty": "standard",
+          "family_id": "FAM-E04-M3-ORIG01-2",
+          "origin": "Bài tự biên soạn cho pilot Chặng 2. Nguồn chương trình chỉ dùng để định phạm vi.",
+          "primary_skill_id": "SK-E04-PRIMARY",
+          "prompt": "Giải phương trình (5x + 2)(x − 7) = 0. Nộp tập nghiệm dạng {nghiệm 1; nghiệm 2}.",
+          "reference_answer": "{-2/5; 7}",
+          "reference_steps": [
+            "{-2/5; 7}"
+          ],
+          "source_group": "GROUP-E04-M3-ORIG01-2",
+          "split": "authoring_dev",
+          "task": {
+            "expression": "(5*x+2)*(x-7)",
+            "kind": "product_equation",
+            "variable_value": null
+          }
+        },
+        {
+          "case_id": "D-E04-M3-ORIG01-P-05",
+          "concept_id": "E04",
+          "difficulty": "introductory",
+          "family_id": "FAM-E04-M3-ORIG01-3",
+          "origin": "Bài tự biên soạn cho pilot Chặng 2. Nguồn chương trình chỉ dùng để định phạm vi.",
+          "primary_skill_id": "SK-E04-PRIMARY",
+          "prompt": "Giải phương trình x(x − 4) = 3(x − 4). Nộp tập nghiệm dạng {nghiệm 1; nghiệm 2}.",
+          "reference_answer": "{3; 4}",
+          "reference_steps": [
+            "{3; 4}"
+          ],
+          "source_group": "GROUP-E04-M3-ORIG01-3",
+          "split": "authoring_dev",
+          "task": {
+            "expression": "x*(x-4)=3*(x-4)",
+            "kind": "product_equation",
+            "variable_value": null
+          }
+        },
+        {
+          "case_id": "D-E04-M3-ORIG01-P-06",
+          "concept_id": "E04",
+          "difficulty": "standard",
+          "family_id": "FAM-E04-M3-ORIG01-3",
+          "origin": "Bài tự biên soạn cho pilot Chặng 2. Nguồn chương trình chỉ dùng để định phạm vi.",
+          "primary_skill_id": "SK-E04-PRIMARY",
+          "prompt": "Giải phương trình (x + 2)(2x − 1) = 5(x + 2). Nộp tập nghiệm dạng {nghiệm 1; nghiệm 2}.",
+          "reference_answer": "{-2; 3}",
+          "reference_steps": [
+            "{-2; 3}"
+          ],
+          "source_group": "GROUP-E04-M3-ORIG01-3",
+          "split": "authoring_dev",
+          "task": {
+            "expression": "(x+2)*(2*x-1)=5*(x+2)",
+            "kind": "product_equation",
+            "variable_value": null
+          }
+        }
+      ],
+      "review": {
+        "author": "Claude assisted authoring (Member 3)",
+        "human_reviewer": "Member 1",
+        "reviewed_at": "2026-11-30T02:17:18+07:00",
+        "source": "AI-assisted authoring draft; source IDs: SRC-MATH-2018",
+        "status": "human_approved"
+      }
+    },
+    {
+      "concept_id": "E07",
+      "content_version": "0.1.0-member3-draft",
+      "errors": [
+        {
+          "diagnosis_status": "suspected",
+          "diagnostic_question": "Với ax² + bx + c = 0, tổng hai nghiệm bằng b/a hay −b/a?",
+          "error_id": "D-E07-M3-ORIG01-ERR-01",
+          "family": "Tính tổng và tích hai nghiệm",
+          "first_error_step": 1,
+          "hypothesis": "Có thể quên dấu trừ trong công thức tổng S = −b/a.",
+          "problem_id": "D-E07-M3-ORIG01-P-01",
+          "response_steps": [
+            "S=-9; P=14"
+          ]
+        },
+        {
+          "diagnosis_status": "suspected",
+          "diagnostic_question": "Tổng hai nghiệm của x² − 11x + 18 = 0 bằng bao nhiêu?",
+          "error_id": "D-E07-M3-ORIG01-ERR-02",
+          "family": "Biết một nghiệm, tìm nghiệm còn lại",
+          "first_error_step": 1,
+          "hypothesis": "Có thể lấy tổng hai nghiệm bằng b/a, tức sai dấu.",
+          "problem_id": "D-E07-M3-ORIG01-P-03",
+          "response_steps": [
+            "x=-13"
+          ]
+        },
+        {
+          "diagnosis_status": "suspected",
+          "diagnostic_question": "Hai số có tổng S và tích P là nghiệm của x² − Sx + P = 0 hay x² + Sx + P = 0?",
+          "error_id": "D-E07-M3-ORIG01-ERR-03",
+          "family": "Lập phương trình từ tổng và tích",
+          "first_error_step": 1,
+          "hypothesis": "Có thể viết x² + Sx + P = 0, sai dấu hạng tử giữa.",
+          "problem_id": "D-E07-M3-ORIG01-P-05",
+          "response_steps": [
+            "x*x+9*x+20=0"
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "case_id": "D-E07-M3-ORIG01-EX-01",
+          "reference_answer": "S=8/3; P=2/3",
+          "reference_steps": [
+            "S=8/3; P=2/3"
+          ],
+          "task": {
+            "expression": "sum_product; 3*x*x-8*x+2",
+            "kind": "vieta",
+            "variable_value": null
+          }
+        },
+        {
+          "case_id": "D-E07-M3-ORIG01-EX-02",
+          "reference_answer": "x=1/2",
+          "reference_steps": [
+            "x=1/2"
+          ],
+          "task": {
+            "expression": "other_root; 2*x*x-7*x+3; 3",
+            "kind": "vieta",
+            "variable_value": null
+          }
+        },
+        {
+          "case_id": "D-E07-M3-ORIG01-EX-03",
+          "reference_answer": "x*x-5*x+6=0",
+          "reference_steps": [
+            "x*x-5*x+6=0"
+          ],
+          "task": {
+            "expression": "from_sum_product; 5; 6",
+            "kind": "vieta",
+            "variable_value": null
+          }
+        }
+      ],
+      "explanation": "Nếu phương trình ax² + bx + c = 0 (a ≠ 0) có hai nghiệm, tức biệt thức không âm, thì tổng hai nghiệm S = −b/a và tích P = c/a. Ngược lại, hai số có tổng S và tích P là nghiệm của x² − Sx + P = 0, khi S² − 4P không âm.",
+      "hints": [
+        {
+          "disclosure": "conceptual",
+          "level": 1,
+          "text": "Phương trình có nghiệm không? Hãy kiểm tra biệt thức trước khi dùng hệ thức Viète."
+        },
+        {
+          "disclosure": "strategy",
+          "level": 2,
+          "text": "Xác định đúng a, b, c kèm dấu, rồi dùng tổng bằng −b/a và tích bằng c/a."
+        },
+        {
+          "disclosure": "scaffold",
+          "level": 3,
+          "text": "Khi đã biết một nghiệm, lấy tổng trừ nghiệm đó hoặc lấy tích chia cho nghiệm đó để tìm nghiệm còn lại."
+        }
+      ],
+      "problems": [
+        {
+          "case_id": "D-E07-M3-ORIG01-P-01",
+          "concept_id": "E07",
+          "difficulty": "introductory",
+          "family_id": "FAM-E07-M3-ORIG01-1",
+          "origin": "Bài tự biên soạn cho pilot Chặng 2. Nguồn chương trình chỉ dùng để định phạm vi.",
+          "primary_skill_id": "SK-E07-PRIMARY",
+          "prompt": "Không giải phương trình x² − 9x + 14 = 0. Kiểm tra phương trình có nghiệm, rồi dùng hệ thức Viète tính tổng S và tích P của hai nghiệm. Nộp dạng S=...; P=....",
+          "reference_answer": "S=9; P=14",
+          "reference_steps": [
+            "S=9; P=14"
+          ],
+          "source_group": "GROUP-E07-M3-ORIG01-1",
+          "split": "authoring_dev",
+          "task": {
+            "expression": "sum_product; x*x-9*x+14",
+            "kind": "vieta",
+            "variable_value": null
+          }
+        },
+        {
+          "case_id": "D-E07-M3-ORIG01-P-02",
+          "concept_id": "E07",
+          "difficulty": "standard",
+          "family_id": "FAM-E07-M3-ORIG01-1",
+          "origin": "Bài tự biên soạn cho pilot Chặng 2. Nguồn chương trình chỉ dùng để định phạm vi.",
+          "primary_skill_id": "SK-E07-PRIMARY",
+          "prompt": "Không giải phương trình 2x² + 5x − 3 = 0. Kiểm tra phương trình có nghiệm, rồi dùng hệ thức Viète tính tổng S và tích P của hai nghiệm. Nộp dạng S=...; P=....",
+          "reference_answer": "S=-5/2; P=-3/2",
+          "reference_steps": [
+            "S=-5/2; P=-3/2"
+          ],
+          "source_group": "GROUP-E07-M3-ORIG01-1",
+          "split": "authoring_dev",
+          "task": {
+            "expression": "sum_product; 2*x*x+5*x-3",
+            "kind": "vieta",
+            "variable_value": null
+          }
+        },
+        {
+          "case_id": "D-E07-M3-ORIG01-P-03",
+          "concept_id": "E07",
+          "difficulty": "introductory",
+          "family_id": "FAM-E07-M3-ORIG01-2",
+          "origin": "Bài tự biên soạn cho pilot Chặng 2. Nguồn chương trình chỉ dùng để định phạm vi.",
+          "primary_skill_id": "SK-E07-PRIMARY",
+          "prompt": "Phương trình x² − 11x + 18 = 0 có một nghiệm x = 2. Dùng hệ thức Viète tìm nghiệm còn lại. Nộp dạng x=....",
+          "reference_answer": "x=9",
+          "reference_steps": [
+            "x=9"
+          ],
+          "source_group": "GROUP-E07-M3-ORIG01-2",
+          "split": "authoring_dev",
+          "task": {
+            "expression": "other_root; x*x-11*x+18; 2",
+            "kind": "vieta",
+            "variable_value": null
+          }
+        },
+        {
+          "case_id": "D-E07-M3-ORIG01-P-04",
+          "concept_id": "E07",
+          "difficulty": "standard",
+          "family_id": "FAM-E07-M3-ORIG01-2",
+          "origin": "Bài tự biên soạn cho pilot Chặng 2. Nguồn chương trình chỉ dùng để định phạm vi.",
+          "primary_skill_id": "SK-E07-PRIMARY",
+          "prompt": "Phương trình 3x² + 7x − 6 = 0 có một nghiệm x = −3. Dùng hệ thức Viète tìm nghiệm còn lại. Nộp dạng x=....",
+          "reference_answer": "x=2/3",
+          "reference_steps": [
+            "x=2/3"
+          ],
+          "source_group": "GROUP-E07-M3-ORIG01-2",
+          "split": "authoring_dev",
+          "task": {
+            "expression": "other_root; 3*x*x+7*x-6; -3",
+            "kind": "vieta",
+            "variable_value": null
+          }
+        },
+        {
+          "case_id": "D-E07-M3-ORIG01-P-05",
+          "concept_id": "E07",
+          "difficulty": "introductory",
+          "family_id": "FAM-E07-M3-ORIG01-3",
+          "origin": "Bài tự biên soạn cho pilot Chặng 2. Nguồn chương trình chỉ dùng để định phạm vi.",
+          "primary_skill_id": "SK-E07-PRIMARY",
+          "prompt": "Lập phương trình bậc hai có hai nghiệm với tổng S = 9 và tích P = 20. Nộp dạng x^2 + bx + c = 0.",
+          "reference_answer": "x*x-9*x+20=0",
+          "reference_steps": [
+            "x*x-9*x+20=0"
+          ],
+          "source_group": "GROUP-E07-M3-ORIG01-3",
+          "split": "authoring_dev",
+          "task": {
+            "expression": "from_sum_product; 9; 20",
+            "kind": "vieta",
+            "variable_value": null
+          }
+        },
+        {
+          "case_id": "D-E07-M3-ORIG01-P-06",
+          "concept_id": "E07",
+          "difficulty": "standard",
+          "family_id": "FAM-E07-M3-ORIG01-3",
+          "origin": "Bài tự biên soạn cho pilot Chặng 2. Nguồn chương trình chỉ dùng để định phạm vi.",
+          "primary_skill_id": "SK-E07-PRIMARY",
+          "prompt": "Lập phương trình bậc hai có hai nghiệm với tổng S = −3 và tích P = −10. Nộp dạng x^2 + bx + c = 0.",
+          "reference_answer": "x*x+3*x-10=0",
+          "reference_steps": [
+            "x*x+3*x-10=0"
+          ],
+          "source_group": "GROUP-E07-M3-ORIG01-3",
+          "split": "authoring_dev",
+          "task": {
+            "expression": "from_sum_product; -3; -10",
+            "kind": "vieta",
+            "variable_value": null
+          }
+        }
+      ],
+      "review": {
+        "author": "Claude assisted authoring (Member 3)",
+        "human_reviewer": "Member 1",
+        "reviewed_at": "2026-11-30T02:17:18+07:00",
+        "source": "AI-assisted authoring draft; source IDs: SRC-MATH-2018",
+        "status": "human_approved"
+      }
+    },
+    {
+      "concept_id": "E10",
+      "content_version": "0.1.0-member3-draft",
+      "errors": [
+        {
+          "diagnosis_status": "suspected",
+          "diagnostic_question": "Chuyển −7 từ vế trái sang vế phải thì nó trở thành gì?",
+          "error_id": "D-E10-M3-ORIG01-ERR-01",
+          "family": "Hệ số của x dương",
+          "first_error_step": 1,
+          "hypothesis": "Có thể chuyển −7 sang vế phải mà không đổi dấu.",
+          "problem_id": "D-E10-M3-ORIG01-P-01",
+          "response_steps": [
+            "x<-1"
+          ]
+        },
+        {
+          "diagnosis_status": "suspected",
+          "diagnostic_question": "Khi chia hai vế cho một số âm, chiều của bất phương trình thay đổi thế nào?",
+          "error_id": "D-E10-M3-ORIG01-ERR-02",
+          "family": "Chia cho số âm thì đổi chiều",
+          "first_error_step": 1,
+          "hypothesis": "Có thể đã chia hai vế cho −3 mà không đổi chiều bất phương trình.",
+          "problem_id": "D-E10-M3-ORIG01-P-03",
+          "response_steps": [
+            "x<-5"
+          ]
+        },
+        {
+          "diagnosis_status": "suspected",
+          "diagnostic_question": "Sau khi gom các hạng tử chứa x về vế trái, hệ số của x mang dấu gì?",
+          "error_id": "D-E10-M3-ORIG01-ERR-03",
+          "family": "Ẩn ở hai vế",
+          "first_error_step": 1,
+          "hypothesis": "Có thể gom ẩn về một vế được hệ số âm rồi chia mà quên đổi chiều.",
+          "problem_id": "D-E10-M3-ORIG01-P-05",
+          "response_steps": [
+            "x<=3"
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "case_id": "D-E10-M3-ORIG01-EX-01",
+          "reference_answer": "x>5",
+          "reference_steps": [
+            "x>5"
+          ],
+          "task": {
+            "expression": "3*x+4>19",
+            "kind": "linear_inequality",
+            "variable_value": null
+          }
+        },
+        {
+          "case_id": "D-E10-M3-ORIG01-EX-02",
+          "reference_answer": "x<-3",
+          "reference_steps": [
+            "x<-3"
+          ],
+          "task": {
+            "expression": "-2*x+5>11",
+            "kind": "linear_inequality",
+            "variable_value": null
+          }
+        },
+        {
+          "case_id": "D-E10-M3-ORIG01-EX-03",
+          "reference_answer": "x>=5",
+          "reference_steps": [
+            "x>=5"
+          ],
+          "task": {
+            "expression": "3*(x+2)<=5*x-4",
+            "kind": "linear_inequality",
+            "variable_value": null
+          }
+        }
+      ],
+      "explanation": "Giải bất phương trình bậc nhất giống giải phương trình: chuyển vế thì đổi dấu hạng tử, cộng trừ cùng một số ở hai vế. Khác biệt: khi nhân hoặc chia hai vế cho một số âm, phải đổi chiều bất phương trình; với số dương thì giữ nguyên chiều.",
+      "hints": [
+        {
+          "disclosure": "conceptual",
+          "level": 1,
+          "text": "Sau khi gom các hạng tử chứa x về một vế, hệ số của x là số dương hay số âm?"
+        },
+        {
+          "disclosure": "strategy",
+          "level": 2,
+          "text": "Chuyển vế thì đổi dấu hạng tử; chia hai vế cho hệ số của x, và nếu hệ số âm thì đổi chiều dấu bất phương trình."
+        },
+        {
+          "disclosure": "scaffold",
+          "level": 3,
+          "text": "Thử lại bằng một giá trị cụ thể thuộc tập nghiệm em vừa tìm."
+        }
+      ],
+      "problems": [
+        {
+          "case_id": "D-E10-M3-ORIG01-P-01",
+          "concept_id": "E10",
+          "difficulty": "introductory",
+          "family_id": "FAM-E10-M3-ORIG01-1",
+          "origin": "Bài tự biên soạn cho pilot Chặng 2. Nguồn chương trình chỉ dùng để định phạm vi.",
+          "primary_skill_id": "SK-E10-PRIMARY",
+          "prompt": "Giải bất phương trình 2x − 7 < 5. Nộp nghiệm dạng x < số, x > số, x <= số hoặc x >= số.",
+          "reference_answer": "x<6",
+          "reference_steps": [
+            "x<6"
+          ],
+          "source_group": "GROUP-E10-M3-ORIG01-1",
+          "split": "authoring_dev",
+          "task": {
+            "expression": "2*x-7<5",
+            "kind": "linear_inequality",
+            "variable_value": null
+          }
+        },
+        {
+          "case_id": "D-E10-M3-ORIG01-P-02",
+          "concept_id": "E10",
+          "difficulty": "standard",
+          "family_id": "FAM-E10-M3-ORIG01-1",
+          "origin": "Bài tự biên soạn cho pilot Chặng 2. Nguồn chương trình chỉ dùng để định phạm vi.",
+          "primary_skill_id": "SK-E10-PRIMARY",
+          "prompt": "Giải bất phương trình 5x + 3 ≥ 2x + 18. Nộp nghiệm dạng x < số, x > số, x <= số hoặc x >= số.",
+          "reference_answer": "x>=5",
+          "reference_steps": [
+            "x>=5"
+          ],
+          "source_group": "GROUP-E10-M3-ORIG01-1",
+          "split": "authoring_dev",
+          "task": {
+            "expression": "5*x+3>=2*x+18",
+            "kind": "linear_inequality",
+            "variable_value": null
+          }
+        },
+        {
+          "case_id": "D-E10-M3-ORIG01-P-03",
+          "concept_id": "E10",
+          "difficulty": "introductory",
+          "family_id": "FAM-E10-M3-ORIG01-2",
+          "origin": "Bài tự biên soạn cho pilot Chặng 2. Nguồn chương trình chỉ dùng để định phạm vi.",
+          "primary_skill_id": "SK-E10-PRIMARY",
+          "prompt": "Giải bất phương trình −3x + 4 < 19. Nộp nghiệm dạng x < số, x > số, x <= số hoặc x >= số.",
+          "reference_answer": "x>-5",
+          "reference_steps": [
+            "x>-5"
+          ],
+          "source_group": "GROUP-E10-M3-ORIG01-2",
+          "split": "authoring_dev",
+          "task": {
+            "expression": "-3*x+4<19",
+            "kind": "linear_inequality",
+            "variable_value": null
+          }
+        },
+        {
+          "case_id": "D-E10-M3-ORIG01-P-04",
+          "concept_id": "E10",
+          "difficulty": "standard",
+          "family_id": "FAM-E10-M3-ORIG01-2",
+          "origin": "Bài tự biên soạn cho pilot Chặng 2. Nguồn chương trình chỉ dùng để định phạm vi.",
+          "primary_skill_id": "SK-E10-PRIMARY",
+          "prompt": "Giải bất phương trình −4x − 6 ≥ 10. Nộp nghiệm dạng x < số, x > số, x <= số hoặc x >= số.",
+          "reference_answer": "x<=-4",
+          "reference_steps": [
+            "x<=-4"
+          ],
+          "source_group": "GROUP-E10-M3-ORIG01-2",
+          "split": "authoring_dev",
+          "task": {
+            "expression": "-4*x-6>=10",
+            "kind": "linear_inequality",
+            "variable_value": null
+          }
+        },
+        {
+          "case_id": "D-E10-M3-ORIG01-P-05",
+          "concept_id": "E10",
+          "difficulty": "introductory",
+          "family_id": "FAM-E10-M3-ORIG01-3",
+          "origin": "Bài tự biên soạn cho pilot Chặng 2. Nguồn chương trình chỉ dùng để định phạm vi.",
+          "primary_skill_id": "SK-E10-PRIMARY",
+          "prompt": "Giải bất phương trình 7 − 2x ≤ 3x − 8. Nộp nghiệm dạng x < số, x > số, x <= số hoặc x >= số.",
+          "reference_answer": "x>=3",
+          "reference_steps": [
+            "x>=3"
+          ],
+          "source_group": "GROUP-E10-M3-ORIG01-3",
+          "split": "authoring_dev",
+          "task": {
+            "expression": "7-2*x<=3*x-8",
+            "kind": "linear_inequality",
+            "variable_value": null
+          }
+        },
+        {
+          "case_id": "D-E10-M3-ORIG01-P-06",
+          "concept_id": "E10",
+          "difficulty": "standard",
+          "family_id": "FAM-E10-M3-ORIG01-3",
+          "origin": "Bài tự biên soạn cho pilot Chặng 2. Nguồn chương trình chỉ dùng để định phạm vi.",
+          "primary_skill_id": "SK-E10-PRIMARY",
+          "prompt": "Giải bất phương trình 4(x − 1) > 6x + 2. Nộp nghiệm dạng x < số, x > số, x <= số hoặc x >= số.",
+          "reference_answer": "x<-3",
+          "reference_steps": [
+            "x<-3"
+          ],
+          "source_group": "GROUP-E10-M3-ORIG01-3",
+          "split": "authoring_dev",
+          "task": {
+            "expression": "4*(x-1)>6*x+2",
+            "kind": "linear_inequality",
+            "variable_value": null
+          }
+        }
+      ],
+      "review": {
+        "author": "Claude assisted authoring (Member 3)",
+        "human_reviewer": "Member 1",
+        "reviewed_at": "2026-11-30T02:17:18+07:00",
+        "source": "AI-assisted authoring draft; source IDs: SRC-MATH-2018",
+        "status": "human_approved"
+      }
+    },
+    {
+      "concept_id": "F03",
+      "content_version": "0.1.0-member3-draft",
+      "errors": [
+        {
+          "diagnosis_status": "suspected",
+          "diagnostic_question": "Trong y = 7 − 2x, số nào nhân với x?",
+          "error_id": "D-F03-M3-ORIG01-ERR-01",
+          "family": "Đọc hệ số từ công thức",
+          "first_error_step": 1,
+          "hypothesis": "Có thể lấy số đứng đầu làm hệ số góc mà không xét hạng tử chứa x.",
+          "problem_id": "D-F03-M3-ORIG01-P-01",
+          "response_steps": [
+            "a=7; b=-2"
+          ]
+        },
+        {
+          "diagnosis_status": "suspected",
+          "diagnostic_question": "Điểm (2; 5) có nằm trên trục tung không?",
+          "error_id": "D-F03-M3-ORIG01-ERR-02",
+          "family": "Biết hệ số góc và một điểm",
+          "first_error_step": 1,
+          "hypothesis": "Có thể lấy tung độ của điểm làm b, trong khi b là giá trị của y tại x = 0.",
+          "problem_id": "D-F03-M3-ORIG01-P-03",
+          "response_steps": [
+            "a=3; b=5"
+          ]
+        },
+        {
+          "diagnosis_status": "suspected",
+          "diagnostic_question": "Hệ số góc cho biết y thay đổi bao nhiêu khi x tăng 1, vậy phải chia cho độ chênh của biến nào?",
+          "error_id": "D-F03-M3-ORIG01-ERR-03",
+          "family": "Biết hai điểm",
+          "first_error_step": 1,
+          "hypothesis": "Có thể lấy độ chênh của x chia độ chênh của y.",
+          "problem_id": "D-F03-M3-ORIG01-P-05",
+          "response_steps": [
+            "a=1/3; b=11/3"
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "case_id": "D-F03-M3-ORIG01-EX-01",
+          "reference_answer": "a=-3; b=4",
+          "reference_steps": [
+            "a=-3; b=4"
+          ],
+          "task": {
+            "expression": "linear; 4-3*x",
+            "kind": "slope_intercept",
+            "variable_value": null
+          }
+        },
+        {
+          "case_id": "D-F03-M3-ORIG01-EX-02",
+          "reference_answer": "a=4; b=3",
+          "reference_steps": [
+            "a=4; b=3"
+          ],
+          "task": {
+            "expression": "point; 4; 1; 7",
+            "kind": "slope_intercept",
+            "variable_value": null
+          }
+        },
+        {
+          "case_id": "D-F03-M3-ORIG01-EX-03",
+          "reference_answer": "a=2; b=-5",
+          "reference_steps": [
+            "a=2; b=-5"
+          ],
+          "task": {
+            "expression": "points; 0,-5; 4,3",
+            "kind": "slope_intercept",
+            "variable_value": null
+          }
+        }
+      ],
+      "explanation": "Hàm bậc nhất y = ax + b (a ≠ 0) có hệ số góc a: khi x tăng 1 đơn vị thì y thay đổi a đơn vị. Giá trị ban đầu b là giá trị của y khi x = 0, cũng là tung độ giao điểm của đồ thị với trục tung. Biết hai điểm thì a bằng độ chênh của y chia độ chênh của x.",
+      "hints": [
+        {
+          "disclosure": "conceptual",
+          "level": 1,
+          "text": "Số nào nhân với x, và số nào là giá trị của y khi x = 0?"
+        },
+        {
+          "disclosure": "strategy",
+          "level": 2,
+          "text": "Viết lại hàm số theo đúng thứ tự y = ax + b trước khi đọc hệ số; khi biết điểm, thay tọa độ vào để tìm hệ số còn thiếu."
+        },
+        {
+          "disclosure": "scaffold",
+          "level": 3,
+          "text": "Với hai điểm, tính độ chênh của y chia độ chênh của x theo cùng một thứ tự điểm, rồi thay một điểm để tìm b."
+        }
+      ],
+      "problems": [
+        {
+          "case_id": "D-F03-M3-ORIG01-P-01",
+          "concept_id": "F03",
+          "difficulty": "introductory",
+          "family_id": "FAM-F03-M3-ORIG01-1",
+          "origin": "Bài tự biên soạn cho pilot Chặng 2. Nguồn chương trình chỉ dùng để định phạm vi.",
+          "primary_skill_id": "SK-F03-PRIMARY",
+          "prompt": "Cho hàm số y = 7 − 2x. Xác định hệ số góc a và giá trị ban đầu b. Nộp dạng a=...; b=....",
+          "reference_answer": "a=-2; b=7",
+          "reference_steps": [
+            "a=-2; b=7"
+          ],
+          "source_group": "GROUP-F03-M3-ORIG01-1",
+          "split": "authoring_dev",
+          "task": {
+            "expression": "linear; 7-2*x",
+            "kind": "slope_intercept",
+            "variable_value": null
+          }
+        },
+        {
+          "case_id": "D-F03-M3-ORIG01-P-02",
+          "concept_id": "F03",
+          "difficulty": "standard",
+          "family_id": "FAM-F03-M3-ORIG01-1",
+          "origin": "Bài tự biên soạn cho pilot Chặng 2. Nguồn chương trình chỉ dùng để định phạm vi.",
+          "primary_skill_id": "SK-F03-PRIMARY",
+          "prompt": "Cho hàm số y = 5 − x/2. Xác định hệ số góc a và giá trị ban đầu b. Nộp dạng a=...; b=....",
+          "reference_answer": "a=-1/2; b=5",
+          "reference_steps": [
+            "a=-1/2; b=5"
+          ],
+          "source_group": "GROUP-F03-M3-ORIG01-1",
+          "split": "authoring_dev",
+          "task": {
+            "expression": "linear; 5-x/2",
+            "kind": "slope_intercept",
+            "variable_value": null
+          }
+        },
+        {
+          "case_id": "D-F03-M3-ORIG01-P-03",
+          "concept_id": "F03",
+          "difficulty": "introductory",
+          "family_id": "FAM-F03-M3-ORIG01-2",
+          "origin": "Bài tự biên soạn cho pilot Chặng 2. Nguồn chương trình chỉ dùng để định phạm vi.",
+          "primary_skill_id": "SK-F03-PRIMARY",
+          "prompt": "Hàm số y = ax + b có hệ số góc 3 và đồ thị đi qua điểm (2; 5). Tìm a và b. Nộp dạng a=...; b=....",
+          "reference_answer": "a=3; b=-1",
+          "reference_steps": [
+            "a=3; b=-1"
+          ],
+          "source_group": "GROUP-F03-M3-ORIG01-2",
+          "split": "authoring_dev",
+          "task": {
+            "expression": "point; 3; 2; 5",
+            "kind": "slope_intercept",
+            "variable_value": null
+          }
+        },
+        {
+          "case_id": "D-F03-M3-ORIG01-P-04",
+          "concept_id": "F03",
+          "difficulty": "standard",
+          "family_id": "FAM-F03-M3-ORIG01-2",
+          "origin": "Bài tự biên soạn cho pilot Chặng 2. Nguồn chương trình chỉ dùng để định phạm vi.",
+          "primary_skill_id": "SK-F03-PRIMARY",
+          "prompt": "Hàm số y = ax + b có hệ số góc −2 và đồ thị đi qua điểm (−3; 4). Tìm a và b. Nộp dạng a=...; b=....",
+          "reference_answer": "a=-2; b=-2",
+          "reference_steps": [
+            "a=-2; b=-2"
+          ],
+          "source_group": "GROUP-F03-M3-ORIG01-2",
+          "split": "authoring_dev",
+          "task": {
+            "expression": "point; -2; -3; 4",
+            "kind": "slope_intercept",
+            "variable_value": null
+          }
+        },
+        {
+          "case_id": "D-F03-M3-ORIG01-P-05",
+          "concept_id": "F03",
+          "difficulty": "introductory",
+          "family_id": "FAM-F03-M3-ORIG01-3",
+          "origin": "Bài tự biên soạn cho pilot Chặng 2. Nguồn chương trình chỉ dùng để định phạm vi.",
+          "primary_skill_id": "SK-F03-PRIMARY",
+          "prompt": "Hàm số y = ax + b có đồ thị đi qua hai điểm (1; 4) và (3; 10). Tìm a và b. Nộp dạng a=...; b=....",
+          "reference_answer": "a=3; b=1",
+          "reference_steps": [
+            "a=3; b=1"
+          ],
+          "source_group": "GROUP-F03-M3-ORIG01-3",
+          "split": "authoring_dev",
+          "task": {
+            "expression": "points; 1,4; 3,10",
+            "kind": "slope_intercept",
+            "variable_value": null
+          }
+        },
+        {
+          "case_id": "D-F03-M3-ORIG01-P-06",
+          "concept_id": "F03",
+          "difficulty": "standard",
+          "family_id": "FAM-F03-M3-ORIG01-3",
+          "origin": "Bài tự biên soạn cho pilot Chặng 2. Nguồn chương trình chỉ dùng để định phạm vi.",
+          "primary_skill_id": "SK-F03-PRIMARY",
+          "prompt": "Hàm số y = ax + b có đồ thị đi qua hai điểm (−2; 7) và (2; −1). Tìm a và b. Nộp dạng a=...; b=....",
+          "reference_answer": "a=-2; b=3",
+          "reference_steps": [
+            "a=-2; b=3"
+          ],
+          "source_group": "GROUP-F03-M3-ORIG01-3",
+          "split": "authoring_dev",
+          "task": {
+            "expression": "points; -2,7; 2,-1",
+            "kind": "slope_intercept",
+            "variable_value": null
+          }
+        }
+      ],
+      "review": {
+        "author": "Claude assisted authoring (Member 3)",
+        "human_reviewer": "Member 1",
+        "reviewed_at": "2026-11-30T02:17:18+07:00",
+        "source": "AI-assisted authoring draft; source IDs: SRC-MATH-2018",
+        "status": "human_approved"
+      }
+    },
+    {
+      "concept_id": "F06",
+      "content_version": "0.1.0-member3-draft",
+      "errors": [
+        {
+          "diagnosis_status": "suspected",
+          "diagnostic_question": "Với a > 0, bên trái đỉnh đồ thị đi xuống hay đi lên?",
+          "error_id": "D-F06-M3-ORIG01-ERR-01",
+          "family": "Hệ số a dương",
+          "first_error_step": 1,
+          "hypothesis": "Có thể nhầm chiều biến thiên khi hệ số a dương.",
+          "problem_id": "D-F06-M3-ORIG01-P-01",
+          "response_steps": [
+            "đồng biến trên (-inf; 3), nghịch biến trên (3; +inf)"
+          ]
+        },
+        {
+          "diagnosis_status": "suspected",
+          "diagnostic_question": "Khi a < 0, đỉnh là điểm cao nhất hay thấp nhất của parabol?",
+          "error_id": "D-F06-M3-ORIG01-ERR-02",
+          "family": "Hệ số a âm",
+          "first_error_step": 1,
+          "hypothesis": "Có thể áp dụng chiều của trường hợp a > 0 khi a âm.",
+          "problem_id": "D-F06-M3-ORIG01-P-03",
+          "response_steps": [
+            "nghịch biến trên (-inf; 2), đồng biến trên (2; +inf)"
+          ]
+        },
+        {
+          "diagnosis_status": "suspected",
+          "diagnostic_question": "Hoành độ đỉnh của y = ax² + bx + c là −b/a hay −b/(2a)?",
+          "error_id": "D-F06-M3-ORIG01-ERR-03",
+          "family": "Hoành độ đỉnh là phân số",
+          "first_error_step": 1,
+          "hypothesis": "Có thể tính hoành độ đỉnh bằng −b/a, quên chia cho 2a.",
+          "problem_id": "D-F06-M3-ORIG01-P-05",
+          "response_steps": [
+            "nghịch biến trên (-inf; 3), đồng biến trên (3; +inf)"
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "case_id": "D-F06-M3-ORIG01-EX-01",
+          "reference_answer": "nghịch biến trên (-inf; 1), đồng biến trên (1; +inf)",
+          "reference_steps": [
+            "nghịch biến trên (-inf; 1), đồng biến trên (1; +inf)"
+          ],
+          "task": {
+            "expression": "x*x-2*x-3",
+            "kind": "quadratic_monotonic",
+            "variable_value": null
+          }
+        },
+        {
+          "case_id": "D-F06-M3-ORIG01-EX-02",
+          "reference_answer": "đồng biến trên (-inf; -4), nghịch biến trên (-4; +inf)",
+          "reference_steps": [
+            "đồng biến trên (-inf; -4), nghịch biến trên (-4; +inf)"
+          ],
+          "task": {
+            "expression": "-x*x-8*x",
+            "kind": "quadratic_monotonic",
+            "variable_value": null
+          }
+        },
+        {
+          "case_id": "D-F06-M3-ORIG01-EX-03",
+          "reference_answer": "nghịch biến trên (-inf; -5/4), đồng biến trên (-5/4; +inf)",
+          "reference_steps": [
+            "nghịch biến trên (-inf; -5/4), đồng biến trên (-5/4; +inf)"
+          ],
+          "task": {
+            "expression": "2*x*x+5*x-1",
+            "kind": "quadratic_monotonic",
+            "variable_value": null
+          }
+        }
+      ],
+      "explanation": "Hàm số y = ax² + bx + c có đỉnh tại hoành độ h = −b/(2a). Nếu a > 0, hàm nghịch biến trên (−∞; h) và đồng biến trên (h; +∞). Nếu a < 0 thì ngược lại: đồng biến trên (−∞; h) và nghịch biến trên (h; +∞).",
+      "hints": [
+        {
+          "disclosure": "conceptual",
+          "level": 1,
+          "text": "Hệ số a dương hay âm, và parabol quay bề lõm lên hay xuống?"
+        },
+        {
+          "disclosure": "strategy",
+          "level": 2,
+          "text": "Tính hoành độ đỉnh bằng −b chia cho 2a, chú ý dấu của b."
+        },
+        {
+          "disclosure": "scaffold",
+          "level": 3,
+          "text": "Chia trục số tại hoành độ đỉnh, rồi dựa vào dấu của a để biết bên nào tăng, bên nào giảm."
+        }
+      ],
+      "problems": [
+        {
+          "case_id": "D-F06-M3-ORIG01-P-01",
+          "concept_id": "F06",
+          "difficulty": "introductory",
+          "family_id": "FAM-F06-M3-ORIG01-1",
+          "origin": "Bài tự biên soạn cho pilot Chặng 2. Nguồn chương trình chỉ dùng để định phạm vi.",
+          "primary_skill_id": "SK-F06-PRIMARY",
+          "prompt": "Tìm khoảng đồng biến và nghịch biến của hàm số y = x² − 6x + 5. Nộp dạng: nghịch biến trên (-inf; h), đồng biến trên (h; +inf), hoặc ngược lại.",
+          "reference_answer": "nghịch biến trên (-inf; 3), đồng biến trên (3; +inf)",
+          "reference_steps": [
+            "nghịch biến trên (-inf; 3), đồng biến trên (3; +inf)"
+          ],
+          "source_group": "GROUP-F06-M3-ORIG01-1",
+          "split": "authoring_dev",
+          "task": {
+            "expression": "x*x-6*x+5",
+            "kind": "quadratic_monotonic",
+            "variable_value": null
+          }
+        },
+        {
+          "case_id": "D-F06-M3-ORIG01-P-02",
+          "concept_id": "F06",
+          "difficulty": "standard",
+          "family_id": "FAM-F06-M3-ORIG01-1",
+          "origin": "Bài tự biên soạn cho pilot Chặng 2. Nguồn chương trình chỉ dùng để định phạm vi.",
+          "primary_skill_id": "SK-F06-PRIMARY",
+          "prompt": "Tìm khoảng đồng biến và nghịch biến của hàm số y = 2x² + 8x − 1. Nộp dạng: nghịch biến trên (-inf; h), đồng biến trên (h; +inf), hoặc ngược lại.",
+          "reference_answer": "nghịch biến trên (-inf; -2), đồng biến trên (-2; +inf)",
+          "reference_steps": [
+            "nghịch biến trên (-inf; -2), đồng biến trên (-2; +inf)"
+          ],
+          "source_group": "GROUP-F06-M3-ORIG01-1",
+          "split": "authoring_dev",
+          "task": {
+            "expression": "2*x*x+8*x-1",
+            "kind": "quadratic_monotonic",
+            "variable_value": null
+          }
+        },
+        {
+          "case_id": "D-F06-M3-ORIG01-P-03",
+          "concept_id": "F06",
+          "difficulty": "introductory",
+          "family_id": "FAM-F06-M3-ORIG01-2",
+          "origin": "Bài tự biên soạn cho pilot Chặng 2. Nguồn chương trình chỉ dùng để định phạm vi.",
+          "primary_skill_id": "SK-F06-PRIMARY",
+          "prompt": "Tìm khoảng đồng biến và nghịch biến của hàm số y = −x² + 4x + 1. Nộp dạng: nghịch biến trên (-inf; h), đồng biến trên (h; +inf), hoặc ngược lại.",
+          "reference_answer": "đồng biến trên (-inf; 2), nghịch biến trên (2; +inf)",
+          "reference_steps": [
+            "đồng biến trên (-inf; 2), nghịch biến trên (2; +inf)"
+          ],
+          "source_group": "GROUP-F06-M3-ORIG01-2",
+          "split": "authoring_dev",
+          "task": {
+            "expression": "-x*x+4*x+1",
+            "kind": "quadratic_monotonic",
+            "variable_value": null
+          }
+        },
+        {
+          "case_id": "D-F06-M3-ORIG01-P-04",
+          "concept_id": "F06",
+          "difficulty": "standard",
+          "family_id": "FAM-F06-M3-ORIG01-2",
+          "origin": "Bài tự biên soạn cho pilot Chặng 2. Nguồn chương trình chỉ dùng để định phạm vi.",
+          "primary_skill_id": "SK-F06-PRIMARY",
+          "prompt": "Tìm khoảng đồng biến và nghịch biến của hàm số y = −3x² − 6x + 2. Nộp dạng: nghịch biến trên (-inf; h), đồng biến trên (h; +inf), hoặc ngược lại.",
+          "reference_answer": "đồng biến trên (-inf; -1), nghịch biến trên (-1; +inf)",
+          "reference_steps": [
+            "đồng biến trên (-inf; -1), nghịch biến trên (-1; +inf)"
+          ],
+          "source_group": "GROUP-F06-M3-ORIG01-2",
+          "split": "authoring_dev",
+          "task": {
+            "expression": "-3*x*x-6*x+2",
+            "kind": "quadratic_monotonic",
+            "variable_value": null
+          }
+        },
+        {
+          "case_id": "D-F06-M3-ORIG01-P-05",
+          "concept_id": "F06",
+          "difficulty": "introductory",
+          "family_id": "FAM-F06-M3-ORIG01-3",
+          "origin": "Bài tự biên soạn cho pilot Chặng 2. Nguồn chương trình chỉ dùng để định phạm vi.",
+          "primary_skill_id": "SK-F06-PRIMARY",
+          "prompt": "Tìm khoảng đồng biến và nghịch biến của hàm số y = 2x² − 6x + 1. Nộp dạng: nghịch biến trên (-inf; h), đồng biến trên (h; +inf), hoặc ngược lại.",
+          "reference_answer": "nghịch biến trên (-inf; 3/2), đồng biến trên (3/2; +inf)",
+          "reference_steps": [
+            "nghịch biến trên (-inf; 3/2), đồng biến trên (3/2; +inf)"
+          ],
+          "source_group": "GROUP-F06-M3-ORIG01-3",
+          "split": "authoring_dev",
+          "task": {
+            "expression": "2*x*x-6*x+1",
+            "kind": "quadratic_monotonic",
+            "variable_value": null
+          }
+        },
+        {
+          "case_id": "D-F06-M3-ORIG01-P-06",
+          "concept_id": "F06",
+          "difficulty": "standard",
+          "family_id": "FAM-F06-M3-ORIG01-3",
+          "origin": "Bài tự biên soạn cho pilot Chặng 2. Nguồn chương trình chỉ dùng để định phạm vi.",
+          "primary_skill_id": "SK-F06-PRIMARY",
+          "prompt": "Tìm khoảng đồng biến và nghịch biến của hàm số y = −4x² + 2x + 3. Nộp dạng: nghịch biến trên (-inf; h), đồng biến trên (h; +inf), hoặc ngược lại.",
+          "reference_answer": "đồng biến trên (-inf; 1/4), nghịch biến trên (1/4; +inf)",
+          "reference_steps": [
+            "đồng biến trên (-inf; 1/4), nghịch biến trên (1/4; +inf)"
+          ],
+          "source_group": "GROUP-F06-M3-ORIG01-3",
+          "split": "authoring_dev",
+          "task": {
+            "expression": "-4*x*x+2*x+3",
+            "kind": "quadratic_monotonic",
+            "variable_value": null
+          }
+        }
+      ],
+      "review": {
+        "author": "Claude assisted authoring (Member 3)",
+        "human_reviewer": "Member 1",
+        "reviewed_at": "2026-11-30T02:17:18+07:00",
+        "source": "AI-assisted authoring draft; source IDs: SRC-MATH-2018",
+        "status": "human_approved"
+      }
+    },
+    {
+      "concept_id": "F09",
+      "content_version": "0.1.0-member3-draft",
+      "errors": [
+        {
+          "diagnosis_status": "suspected",
+          "diagnostic_question": "2 mũ bao nhiêu thì bằng 64?",
+          "error_id": "D-F09-M3-ORIG01-ERR-01",
+          "family": "Tính bằng định nghĩa",
+          "first_error_step": 1,
+          "hypothesis": "Có thể đã chia 64 cho 2 thay vì tìm số mũ.",
+          "problem_id": "D-F09-M3-ORIG01-P-01",
+          "response_steps": [
+            "32"
+          ]
+        },
+        {
+          "diagnosis_status": "suspected",
+          "diagnostic_question": "6 mũ bao nhiêu thì bằng 36?",
+          "error_id": "D-F09-M3-ORIG01-ERR-02",
+          "family": "Quy tắc logarit của tích",
+          "first_error_step": 1,
+          "hypothesis": "Có thể đã nhân 4 · 9 = 36 rồi chia 36 cho 6 thay vì tìm số mũ.",
+          "problem_id": "D-F09-M3-ORIG01-P-03",
+          "response_steps": [
+            "6"
+          ]
+        },
+        {
+          "diagnosis_status": "suspected",
+          "diagnostic_question": "Sau khi gộp thành log₃ 27, em cần tìm số mũ của 3 để được bao nhiêu?",
+          "error_id": "D-F09-M3-ORIG01-ERR-03",
+          "family": "Quy tắc logarit của thương",
+          "first_error_step": 1,
+          "hypothesis": "Có thể dừng ở 54 : 2 = 27 mà quên lấy logarit cơ số 3.",
+          "problem_id": "D-F09-M3-ORIG01-P-05",
+          "response_steps": [
+            "27"
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "case_id": "D-F09-M3-ORIG01-EX-01",
+          "reference_answer": "3",
+          "reference_steps": [
+            "3"
+          ],
+          "task": {
+            "expression": "log; 5; 125",
+            "kind": "log_value",
+            "variable_value": null
+          }
+        },
+        {
+          "case_id": "D-F09-M3-ORIG01-EX-02",
+          "reference_answer": "3",
+          "reference_steps": [
+            "3"
+          ],
+          "task": {
+            "expression": "sum; 3; 6; 9/2",
+            "kind": "log_value",
+            "variable_value": null
+          }
+        },
+        {
+          "case_id": "D-F09-M3-ORIG01-EX-03",
+          "reference_answer": "4",
+          "reference_steps": [
+            "4"
+          ],
+          "task": {
+            "expression": "difference; 2; 48; 3",
+            "kind": "log_value",
+            "variable_value": null
+          }
+        }
+      ],
+      "explanation": "Với a > 0, a ≠ 1 và b > 0, log_a b là số mũ c sao cho a^c = b. Với các số dương M, N: log_a M + log_a N = log_a (MN) và log_a M − log_a N = log_a (M/N). Logarit chỉ xác định khi cơ số dương khác 1 và biểu thức dưới logarit dương.",
+      "hints": [
+        {
+          "disclosure": "conceptual",
+          "level": 1,
+          "text": "Cơ số là bao nhiêu, và các số dưới logarit có dương không?"
+        },
+        {
+          "disclosure": "strategy",
+          "level": 2,
+          "text": "Với tổng hoặc hiệu hai logarit cùng cơ số, gộp thành logarit của tích hoặc của thương trước khi tính."
+        },
+        {
+          "disclosure": "scaffold",
+          "level": 3,
+          "text": "Viết số dưới logarit thành một lũy thừa của cơ số; số mũ đó là giá trị cần tìm."
+        }
+      ],
+      "problems": [
+        {
+          "case_id": "D-F09-M3-ORIG01-P-01",
+          "concept_id": "F09",
+          "difficulty": "introductory",
+          "family_id": "FAM-F09-M3-ORIG01-1",
+          "origin": "Bài tự biên soạn cho pilot Chặng 2. Nguồn chương trình chỉ dùng để định phạm vi.",
+          "primary_skill_id": "SK-F09-PRIMARY",
+          "prompt": "Tính chính xác log₂ 64. Nộp một số.",
+          "reference_answer": "6",
+          "reference_steps": [
+            "6"
+          ],
+          "source_group": "GROUP-F09-M3-ORIG01-1",
+          "split": "authoring_dev",
+          "task": {
+            "expression": "log; 2; 64",
+            "kind": "log_value",
+            "variable_value": null
+          }
+        },
+        {
+          "case_id": "D-F09-M3-ORIG01-P-02",
+          "concept_id": "F09",
+          "difficulty": "standard",
+          "family_id": "FAM-F09-M3-ORIG01-1",
+          "origin": "Bài tự biên soạn cho pilot Chặng 2. Nguồn chương trình chỉ dùng để định phạm vi.",
+          "primary_skill_id": "SK-F09-PRIMARY",
+          "prompt": "Tính chính xác log₃ (1/27). Nộp một số.",
+          "reference_answer": "-3",
+          "reference_steps": [
+            "-3"
+          ],
+          "source_group": "GROUP-F09-M3-ORIG01-1",
+          "split": "authoring_dev",
+          "task": {
+            "expression": "log; 3; 1/27",
+            "kind": "log_value",
+            "variable_value": null
+          }
+        },
+        {
+          "case_id": "D-F09-M3-ORIG01-P-03",
+          "concept_id": "F09",
+          "difficulty": "introductory",
+          "family_id": "FAM-F09-M3-ORIG01-2",
+          "origin": "Bài tự biên soạn cho pilot Chặng 2. Nguồn chương trình chỉ dùng để định phạm vi.",
+          "primary_skill_id": "SK-F09-PRIMARY",
+          "prompt": "Tính chính xác log₆ 4 + log₆ 9. Nộp một số.",
+          "reference_answer": "2",
+          "reference_steps": [
+            "2"
+          ],
+          "source_group": "GROUP-F09-M3-ORIG01-2",
+          "split": "authoring_dev",
+          "task": {
+            "expression": "sum; 6; 4; 9",
+            "kind": "log_value",
+            "variable_value": null
+          }
+        },
+        {
+          "case_id": "D-F09-M3-ORIG01-P-04",
+          "concept_id": "F09",
+          "difficulty": "standard",
+          "family_id": "FAM-F09-M3-ORIG01-2",
+          "origin": "Bài tự biên soạn cho pilot Chặng 2. Nguồn chương trình chỉ dùng để định phạm vi.",
+          "primary_skill_id": "SK-F09-PRIMARY",
+          "prompt": "Tính chính xác log 25 + log 4 (logarit thập phân). Nộp một số.",
+          "reference_answer": "2",
+          "reference_steps": [
+            "2"
+          ],
+          "source_group": "GROUP-F09-M3-ORIG01-2",
+          "split": "authoring_dev",
+          "task": {
+            "expression": "sum; 10; 25; 4",
+            "kind": "log_value",
+            "variable_value": null
+          }
+        },
+        {
+          "case_id": "D-F09-M3-ORIG01-P-05",
+          "concept_id": "F09",
+          "difficulty": "introductory",
+          "family_id": "FAM-F09-M3-ORIG01-3",
+          "origin": "Bài tự biên soạn cho pilot Chặng 2. Nguồn chương trình chỉ dùng để định phạm vi.",
+          "primary_skill_id": "SK-F09-PRIMARY",
+          "prompt": "Tính chính xác log₃ 54 − log₃ 2. Nộp một số.",
+          "reference_answer": "3",
+          "reference_steps": [
+            "3"
+          ],
+          "source_group": "GROUP-F09-M3-ORIG01-3",
+          "split": "authoring_dev",
+          "task": {
+            "expression": "difference; 3; 54; 2",
+            "kind": "log_value",
+            "variable_value": null
+          }
+        },
+        {
+          "case_id": "D-F09-M3-ORIG01-P-06",
+          "concept_id": "F09",
+          "difficulty": "standard",
+          "family_id": "FAM-F09-M3-ORIG01-3",
+          "origin": "Bài tự biên soạn cho pilot Chặng 2. Nguồn chương trình chỉ dùng để định phạm vi.",
+          "primary_skill_id": "SK-F09-PRIMARY",
+          "prompt": "Tính chính xác log₅ 50 − log₅ 2. Nộp một số.",
+          "reference_answer": "2",
+          "reference_steps": [
+            "2"
+          ],
+          "source_group": "GROUP-F09-M3-ORIG01-3",
+          "split": "authoring_dev",
+          "task": {
+            "expression": "difference; 5; 50; 2",
+            "kind": "log_value",
+            "variable_value": null
+          }
+        }
+      ],
+      "review": {
+        "author": "Claude assisted authoring (Member 3)",
+        "human_reviewer": "Member 1",
+        "reviewed_at": "2026-11-30T02:17:18+07:00",
+        "source": "AI-assisted authoring draft; source IDs: SRC-MATH-2018",
+        "status": "human_approved"
+      }
+    },
+    {
+      "concept_id": "F10",
+      "content_version": "0.1.0-member3-draft",
+      "errors": [
+        {
+          "diagnosis_status": "suspected",
+          "diagnostic_question": "32 bằng 2 mũ mấy?",
+          "error_id": "D-F10-M3-ORIG01-ERR-01",
+          "family": "Đưa về cùng cơ số",
+          "first_error_step": 1,
+          "hypothesis": "Có thể đã trừ 3 trực tiếp từ 32 thay vì viết 32 thành lũy thừa của 2.",
+          "problem_id": "D-F10-M3-ORIG01-P-01",
+          "response_steps": [
+            "x=29"
+          ]
+        },
+        {
+          "diagnosis_status": "suspected",
+          "diagnostic_question": "Viết 4 và 8 thành lũy thừa của 2 thì được gì?",
+          "error_id": "D-F10-M3-ORIG01-ERR-02",
+          "family": "Hai cơ số cùng là lũy thừa của một số",
+          "first_error_step": 1,
+          "hypothesis": "Có thể đã chia 8 cho 4 thay vì đưa hai vế về cùng cơ số 2.",
+          "problem_id": "D-F10-M3-ORIG01-P-03",
+          "response_steps": [
+            "x=2"
+          ]
+        },
+        {
+          "diagnosis_status": "suspected",
+          "diagnostic_question": "log₃ A = 2 nghĩa là A bằng 3 nhân 2 hay 3 mũ 2?",
+          "error_id": "D-F10-M3-ORIG01-ERR-03",
+          "family": "Dùng định nghĩa logarit",
+          "first_error_step": 1,
+          "hypothesis": "Có thể nghĩ log₃(2x − 1) = 2 nghĩa là 2x − 1 = 3 · 2.",
+          "problem_id": "D-F10-M3-ORIG01-P-05",
+          "response_steps": [
+            "x=7/2"
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "case_id": "D-F10-M3-ORIG01-EX-01",
+          "reference_answer": "x=5",
+          "reference_steps": [
+            "x=5"
+          ],
+          "task": {
+            "expression": "exp; 5; x-2; 125",
+            "kind": "exp_log_equation",
+            "variable_value": null
+          }
+        },
+        {
+          "case_id": "D-F10-M3-ORIG01-EX-02",
+          "reference_answer": "x=4/3",
+          "reference_steps": [
+            "x=4/3"
+          ],
+          "task": {
+            "expression": "exp; 8; x; 16",
+            "kind": "exp_log_equation",
+            "variable_value": null
+          }
+        },
+        {
+          "case_id": "D-F10-M3-ORIG01-EX-03",
+          "reference_answer": "x=8",
+          "reference_steps": [
+            "x=8"
+          ],
+          "task": {
+            "expression": "log; 5; 3*x+1; 2",
+            "kind": "exp_log_equation",
+            "variable_value": null
+          }
+        }
+      ],
+      "explanation": "Phương trình mũ cơ bản: viết hai vế thành lũy thừa cùng một cơ số a (a > 0, a ≠ 1), rồi cho hai số mũ bằng nhau. Phương trình log_a A = c tương đương A = a^c; biểu thức A khi đó bằng a^c nên luôn dương, thỏa điều kiện xác định.",
+      "hints": [
+        {
+          "disclosure": "conceptual",
+          "level": 1,
+          "text": "Hai vế có viết được thành lũy thừa của cùng một cơ số không, hay phương trình có dạng logarit bằng một số?"
+        },
+        {
+          "disclosure": "strategy",
+          "level": 2,
+          "text": "Đưa về cùng cơ số rồi cho hai số mũ bằng nhau; với logarit, dùng định nghĩa để bỏ logarit."
+        },
+        {
+          "disclosure": "scaffold",
+          "level": 3,
+          "text": "Giải phương trình bậc nhất vừa nhận được, rồi thay nghiệm vào phương trình ban đầu để kiểm tra."
+        }
+      ],
+      "problems": [
+        {
+          "case_id": "D-F10-M3-ORIG01-P-01",
+          "concept_id": "F10",
+          "difficulty": "introductory",
+          "family_id": "FAM-F10-M3-ORIG01-1",
+          "origin": "Bài tự biên soạn cho pilot Chặng 2. Nguồn chương trình chỉ dùng để định phạm vi.",
+          "primary_skill_id": "SK-F10-PRIMARY",
+          "prompt": "Giải phương trình 2^(x + 3) = 32. Nộp dạng x=....",
+          "reference_answer": "x=2",
+          "reference_steps": [
+            "x=2"
+          ],
+          "source_group": "GROUP-F10-M3-ORIG01-1",
+          "split": "authoring_dev",
+          "task": {
+            "expression": "exp; 2; x+3; 32",
+            "kind": "exp_log_equation",
+            "variable_value": null
+          }
+        },
+        {
+          "case_id": "D-F10-M3-ORIG01-P-02",
+          "concept_id": "F10",
+          "difficulty": "standard",
+          "family_id": "FAM-F10-M3-ORIG01-1",
+          "origin": "Bài tự biên soạn cho pilot Chặng 2. Nguồn chương trình chỉ dùng để định phạm vi.",
+          "primary_skill_id": "SK-F10-PRIMARY",
+          "prompt": "Giải phương trình 3^(2x − 1) = 1/27. Nộp dạng x=....",
+          "reference_answer": "x=-1",
+          "reference_steps": [
+            "x=-1"
+          ],
+          "source_group": "GROUP-F10-M3-ORIG01-1",
+          "split": "authoring_dev",
+          "task": {
+            "expression": "exp; 3; 2*x-1; 1/27",
+            "kind": "exp_log_equation",
+            "variable_value": null
+          }
+        },
+        {
+          "case_id": "D-F10-M3-ORIG01-P-03",
+          "concept_id": "F10",
+          "difficulty": "introductory",
+          "family_id": "FAM-F10-M3-ORIG01-2",
+          "origin": "Bài tự biên soạn cho pilot Chặng 2. Nguồn chương trình chỉ dùng để định phạm vi.",
+          "primary_skill_id": "SK-F10-PRIMARY",
+          "prompt": "Giải phương trình 4^x = 8. Nộp dạng x=....",
+          "reference_answer": "x=3/2",
+          "reference_steps": [
+            "x=3/2"
+          ],
+          "source_group": "GROUP-F10-M3-ORIG01-2",
+          "split": "authoring_dev",
+          "task": {
+            "expression": "exp; 4; x; 8",
+            "kind": "exp_log_equation",
+            "variable_value": null
+          }
+        },
+        {
+          "case_id": "D-F10-M3-ORIG01-P-04",
+          "concept_id": "F10",
+          "difficulty": "standard",
+          "family_id": "FAM-F10-M3-ORIG01-2",
+          "origin": "Bài tự biên soạn cho pilot Chặng 2. Nguồn chương trình chỉ dùng để định phạm vi.",
+          "primary_skill_id": "SK-F10-PRIMARY",
+          "prompt": "Giải phương trình 9^(x + 1) = 27. Nộp dạng x=....",
+          "reference_answer": "x=1/2",
+          "reference_steps": [
+            "x=1/2"
+          ],
+          "source_group": "GROUP-F10-M3-ORIG01-2",
+          "split": "authoring_dev",
+          "task": {
+            "expression": "exp; 9; x+1; 27",
+            "kind": "exp_log_equation",
+            "variable_value": null
+          }
+        },
+        {
+          "case_id": "D-F10-M3-ORIG01-P-05",
+          "concept_id": "F10",
+          "difficulty": "introductory",
+          "family_id": "FAM-F10-M3-ORIG01-3",
+          "origin": "Bài tự biên soạn cho pilot Chặng 2. Nguồn chương trình chỉ dùng để định phạm vi.",
+          "primary_skill_id": "SK-F10-PRIMARY",
+          "prompt": "Giải phương trình log₃(2x − 1) = 2. Nộp dạng x=....",
+          "reference_answer": "x=5",
+          "reference_steps": [
+            "x=5"
+          ],
+          "source_group": "GROUP-F10-M3-ORIG01-3",
+          "split": "authoring_dev",
+          "task": {
+            "expression": "log; 3; 2*x-1; 2",
+            "kind": "exp_log_equation",
+            "variable_value": null
+          }
+        },
+        {
+          "case_id": "D-F10-M3-ORIG01-P-06",
+          "concept_id": "F10",
+          "difficulty": "standard",
+          "family_id": "FAM-F10-M3-ORIG01-3",
+          "origin": "Bài tự biên soạn cho pilot Chặng 2. Nguồn chương trình chỉ dùng để định phạm vi.",
+          "primary_skill_id": "SK-F10-PRIMARY",
+          "prompt": "Giải phương trình log₂(x + 5) = −1. Nộp dạng x=....",
+          "reference_answer": "x=-9/2",
+          "reference_steps": [
+            "x=-9/2"
+          ],
+          "source_group": "GROUP-F10-M3-ORIG01-3",
+          "split": "authoring_dev",
+          "task": {
+            "expression": "log; 2; x+5; -1",
+            "kind": "exp_log_equation",
+            "variable_value": null
+          }
+        }
+      ],
+      "review": {
+        "author": "Claude assisted authoring (Member 3)",
+        "human_reviewer": "Member 1",
+        "reviewed_at": "2026-11-30T02:17:18+07:00",
+        "source": "AI-assisted authoring draft; source IDs: SRC-MATH-2018",
+        "status": "human_approved"
+      }
+    }
+  ],
+  "schema_version": "1.0.0"
+}
