@@ -6,6 +6,7 @@ from collections.abc import Mapping
 
 PARAMETERS = json.loads((Path(__file__).resolve().parents[2] / 'content/bkt.bootstrap.v1.json').read_text(encoding='utf-8'))
 VERSION = PARAMETERS['parameter_version']
+VIETNAMESE_INIT_VERSION = 'vn-init-1.0.0'
 PARAMETER_FIELDS = ('prior', 'learn', 'guess', 'slip', 'forget')
 
 
@@ -54,6 +55,30 @@ def load_parameter_set(path=None):
     rows = data.get('parameters_by_skill', data.get('skills'))
     if rows is None:
         rows = {'__default__': data}
+    elif isinstance(rows, list):
+        # The Vietnamese initialization artifact stores reviewed source and
+        # compatibility metadata alongside each skill row.
+        indexed = {}
+        for item in rows:
+            if not isinstance(item, Mapping):
+                raise ValueError('Every skill parameter entry must be an object')
+            skill_id = item.get('vietnamese_skill_id', item.get('skill_id'))
+            values = item.get('parameters')
+            if not isinstance(skill_id, str) or not skill_id or not isinstance(values, Mapping):
+                raise ValueError('Each skill parameter entry needs a skill_id and parameters object')
+            if skill_id in indexed:
+                raise ValueError(f'Duplicate skill_id in BKT parameter set: {skill_id}')
+            indexed[skill_id] = {
+                **values,
+                'source_type': item.get('source'),
+                'source_description': item.get('rationale') or data.get('source_mapping_version', ''),
+                'metadata': {key: item.get(key) for key in (
+                    'vietnamese_concept_id', 'source_parameter_basis', 'assistments_raw_skill',
+                    'compatibility', 'rationale',
+                )},
+                'limitations': data.get('limitations', []),
+            }
+        rows = indexed
     if not isinstance(rows, dict) or not rows:
         raise ValueError('Expected a non-empty skill parameter map')
     result = {'parameter_version': version, 'source': data.get('source'), 'skills': {}}

@@ -9,9 +9,10 @@ import re
 import sympy as sp
 
 CONCEPT_IDS = frozenset(
-    [f'A0{i}' for i in range(1, 10)]
-    + [f'E0{i}' for i in range(1, 7)] + ['E08']
-    + ['N01', 'N07', 'F01']
+    [f'A{i:02d}' for i in range(1, 11)]
+    + [f'E{i:02d}' for i in range(1, 11)]
+    + [f'N{i:02d}' for i in range(1, 11)]
+    + [f'F{i:02d}' for i in range(1, 11)]
 )
 
 
@@ -959,6 +960,65 @@ def _misconception(
     }
 
 
+def _g2_verified_mismatch(context):
+    """A rule-based fallback for a reviewed task already proven wrong by g2-v1.
+
+    The validator passes this marker only after a task-specific or symbolic
+    comparison has proven that the submitted line does not preserve the goal.
+    The local parser branch also makes the detector independently testable on
+    simple algebra traces.
+    """
+    state = context.after_state
+    if isinstance(state, dict) and state.get('g2_goal_equivalent') is False:
+        return state.get('candidate_state') is not None or state.get('g2_recognized') is True
+    from .assessment_modes import ASSESSMENT_MODE
+    if context.problem.get('assessment_mode') != ASSESSMENT_MODE:
+        return False
+    try:
+        before = _parsed_side_rows(context.before_text, context.before_state)
+        after = _parsed_side_rows(context.after_text, context.after_state)
+        if before is None or after is None or len(before) != len(after):
+            return False
+        for left, right in zip(before, after):
+            if left[1] is None and right[1] is None:
+                if not _sympy_equal(left[0], right[0]):
+                    return True
+            elif left[1] is None or right[1] is None:
+                return True
+            elif not _sympy_equal(left[0] - left[1], right[0] - right[1]):
+                return True
+        return False
+    except Exception:
+        return False
+
+
+def _g2_sign_mismatch(context):
+    """Detect a sign reversal in a scalar result, or fall through to g2's marker."""
+    state = context.after_state
+    if not (isinstance(state, dict) and state.get('g2_goal_equivalent') is False):
+        return False
+    if isinstance(state, dict):
+        candidate = state.get('candidate_state')
+        if isinstance(candidate, dict) and candidate.get('kind') in ('answer', 'scalar'):
+            try:
+                expected = sp.sympify(state.get('expected_value'))
+                observed = sp.sympify(candidate.get('value'))
+                if expected.is_number and observed.is_number:
+                    return expected != 0 and sp.simplify(expected + observed) == 0
+            except Exception:
+                return False
+    try:
+        before = _parsed_side_rows(context.before_text, context.before_state)
+        after = _parsed_side_rows(context.after_text, context.after_state)
+        if before and after and len(before) == len(after) == 1:
+            left, right = before[0], after[0]
+            if left[1] is None and right[1] is None:
+                return sp.simplify(left[0] + right[0]) == 0 and left[0] != 0
+    except Exception:
+        pass
+    return False
+
+
 MISCONCEPTION_CATALOG = {
     'A01': (
         _misconception('A01', 'M_SUB_01', 'Bỏ dấu âm của giá trị khi thay vào biểu thức.',
@@ -1151,6 +1211,48 @@ MISCONCEPTION_CATALOG = {
                        examples=(('y=3*x+2; x=-4', 'y=-2; x=-4'),), rule=_function_coefficient_dropped),
     ),
 }
+
+
+_G2_CONCEPT_DESCRIPTIONS = {
+    'N02': ('integer_sign_error', 'Quy tắc dấu khi nhân hoặc chia số nguyên.'),
+    'N03': ('order_of_operations_error', 'Thứ tự thực hiện phép tính.'),
+    'N04': ('fraction_simplification_error', 'Giá trị và dạng tối giản của phân số.'),
+    'N05': ('fraction_comparison_error', 'So sánh phân số và dấu quan hệ.'),
+    'N06': ('fraction_operation_error', 'Quy đồng và cộng trừ phân số.'),
+    'N08': ('number_conversion_error', 'Chuyển đổi phân số, số thập phân và phần trăm.'),
+    'N09': ('exponent_error', 'Quy tắc số mũ nguyên.'),
+    'N10': ('square_root_error', 'Giá trị và dấu của căn bậc hai.'),
+    'A10': ('rational_simplification_error', 'Phép toán phân thức và điều kiện xác định.'),
+    'E07': ('vieta_error', 'Dấu trong các hệ thức Viète.'),
+    'E09': ('system_constraint_error', 'Biến đổi và bảo toàn ràng buộc của hệ.'),
+    'E10': ('inequality_operation_error', 'Biến đổi bất phương trình và chiều dấu.'),
+    'F02': ('condition_error', 'Điều kiện xác định và miền giá trị.'),
+    'F03': ('function_coefficient_error', 'Hệ số góc và tung độ gốc.'),
+    'F04': ('sign_error', 'Chiều dấu của hàm số bậc nhất.'),
+    'F05': ('vertex_error', 'Tọa độ đỉnh và trục đối xứng.'),
+    'F06': ('monotonicity_error', 'Khoảng đồng biến và nghịch biến.'),
+    'F07': ('sign_error', 'Bảng dấu và tập nghiệm của tam thức.'),
+    'F08': ('exponent_error', 'Lũy thừa với số mũ nguyên.'),
+    'F09': ('logarithm_error', 'Giá trị logarit và cơ số.'),
+    'F10': ('exponential_equation_error', 'Giải phương trình mũ hoặc logarit.'),
+}
+
+
+for _concept_id in CONCEPT_IDS:
+    _family, _description = _G2_CONCEPT_DESCRIPTIONS.get(
+        _concept_id, ('mathematical_transformation_error', 'Biến đổi chưa bảo toàn kết quả của bài đã duyệt.'),
+    )
+    _entries = list(MISCONCEPTION_CATALOG.get(_concept_id, ()))
+    if _concept_id in _G2_CONCEPT_DESCRIPTIONS:
+        _entries.append(_misconception(
+            _concept_id, f'M_{_concept_id}_SIGN', f'Có thể nhầm dấu: {_description}',
+            examples=(('-3', '3'),), rule=_g2_sign_mismatch,
+        ))
+    _entries.append(_misconception(
+        _concept_id, f'M_{_concept_id}_G2', _description,
+        examples=(('1+1', '1'),), rule=_g2_verified_mismatch,
+    ))
+    MISCONCEPTION_CATALOG[_concept_id] = tuple(_entries)
 
 
 def resolve_concept_id(problem):

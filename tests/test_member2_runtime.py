@@ -24,15 +24,19 @@ def test_all_78_approved_answers_and_authored_errors(pack):
         item = demo_catalog()[(problem.case_id, pack.content_version)]
         assert set(item.public).isdisjoint({'reference_answer', 'hint_ladder', 'reference_steps', 'source_group', 'review'})
         assert item.public['concept_id'] == pack.concept_id
-        result = validate(item.private, ['First line is saved for the journal.', problem.reference_answer])['assessment']
+        result = validate(item.private, problem.reference_steps)['assessment']
         assert result['assessment_status'] == 'verified_correct', (problem.case_id, result)
         assert result['primary_skill_id'] == problem.primary_skill_id
-        assert result['validator_version'] == ASSESSMENT_MODE and result['first_error_step'] is None
-        assert result['evidence'] == ['task:final_answer_only']
+        assert result['validator_version'] == 'g2-v1' and result['first_error_step'] is None
+        assert result['evidence'] == ['task:all_steps_equivalent', 'task:final_form']
         if problem.case_id in errors:
             wrong = validate(item.private, errors[problem.case_id].response_steps)['assessment']
-            assert wrong['assessment_status'] == 'verified_incorrect', (problem.case_id, wrong)
-            assert wrong['first_error_step'] is None and wrong['diagnosis_status'] == 'unknown'
+            if problem.case_id == 'D-N04-M1-ORIG02-P-06':
+                assert wrong['assessment_status'] == 'unverified' and wrong['reason_code'] == 'valid_partial'
+            else:
+                assert wrong['assessment_status'] == 'verified_incorrect', (problem.case_id, wrong)
+                assert wrong['first_error_step'] == errors[problem.case_id].first_error_step
+                assert wrong['diagnosis_status'] == 'suspected'
         malformed = validate(item.private, ['?'])['assessment']
         assert malformed['assessment_status'] == 'needs_clarification'
 
@@ -42,8 +46,9 @@ def test_expansion_accepts_common_notation_but_requires_expanded_form():
     problem = pack.problems[0]
     private = demo_catalog()[(problem.case_id, pack.content_version)].private
     assert validate(private, ['12x² − 28x'])['assessment']['assessment_status'] == 'verified_correct'
-    assert validate(private, [problem.task.expression])['assessment']['assessment_status'] == 'needs_clarification'
-    # Giá trị sai thì chấm sai dù chưa gộp số hạng (12x-28x cho 4x(3x-7)), không hỏi lại "viết rõ hơn".
+    result = validate(private, [problem.task.expression])['assessment']
+    assert result['assessment_status'] == 'unverified' and result['reason_code'] == 'valid_partial'
+    # Giá trị sai thì chấm sai dù chưa gộp số hạng, không hỏi lại "viết rõ hơn".
     wrong = validate(private, ['12x-28x'])['assessment']
     assert (wrong['assessment_status'], wrong['reason_code']) == ('verified_incorrect', 'wrong_final_answer')
 
@@ -127,9 +132,9 @@ def test_every_approved_topic_has_full_working_session(learner, pack):
     replay = client.post(f"/api/v1/sessions/{session['session_id']}/turns", headers=headers, json=body)
     assert replay.json() == solved
     report, _ = mutate(learner, solved['session'], 'finish')
-    assert report['assessment_scope'] == 'final_answer'
+    assert report['assessment_scope'] == 'solution_steps'
     assert (report['independent_correct'], report['assisted_correct'], report['valid_observations']) == (0, 1, 0)
-    assert not report['mastery']
+    assert len(report['mastery']) == 1 and report['mastery'][0]['status'] == 'insufficient_data'
 
 
 def test_policy_ladder_pause_and_report_without_model_or_false_mastery(learner, monkeypatch):
@@ -138,6 +143,7 @@ def test_policy_ladder_pause_and_report_without_model_or_false_mastery(learner, 
     def reject_external(*args, **kwargs):
         raise AssertionError('Reviewed demo policy must not contact a model')
 
+    monkeypatch.setenv('TUTOR_AGENT', 'off')
     monkeypatch.setenv('LLM_ENABLED', 'true')
     monkeypatch.setenv('LLM_PROVIDER', 'gemini')
     monkeypatch.setenv('GEMINI_API_KEY', 'synthetic-test-token')
@@ -158,7 +164,10 @@ def test_policy_ladder_pause_and_report_without_model_or_false_mastery(learner, 
     for level in (2, 3):
         hinted, _ = submit(learner, session, [], 'request_hint')
         assert hinted['message'] == pack.hints[level - 1].text
-        assert hinted['tutor']['policy_version'] == tutor.MEMBER2_POLICY_VERSION
+        expected_policy_version = (tutor.teaching_runtime.VERSION
+                                   if hinted['response_source'] == 'reviewed_hint'
+                                   else tutor.MEMBER2_POLICY_VERSION)
+        assert hinted['tutor']['policy_version'] == expected_policy_version
         session = hinted['session']
         assert session['hint_level'] == level
     capped, _ = submit(learner, session, [], 'request_hint')
@@ -174,10 +183,12 @@ def test_policy_ladder_pause_and_report_without_model_or_false_mastery(learner, 
     fixed_independent, _ = submit(learner, independent, [pack.problems[2].reference_answer])
     report, _ = mutate(learner, fixed_independent['session'], 'finish')
     assert (report['independent_correct'], report['assisted_correct'], report['repeat_or_near_correct']) == (1, 1, 1)
-    # Quy tắc BKT cho bài chỉ chấm đáp án cuối (lead 28/11/2026): chỉ lần nộp độc lập đầu tiên của mỗi
-    # opportunity được tính. Ở đây là lần sai đầu ở P1 và lần đúng độc lập ở P3; lượt sửa sau gợi ý và
-    # bài luyện gần không tính.
+    # Chỉ lần nộp độc lập đầu tiên của mỗi opportunity được tính; lượt sửa sau gợi ý và bài gần không tính.
     assert report['valid_observations'] == 2
+    assert len(report['mastery']) == 1
+    assert report['mastery'][0]['evidence_count'] == 2
+    assert report['mastery'][0]['status'] == 'insufficient_data'
+    assert report['mastery'][0]['parameter_version'] == 'vn-init-1.0.0'
 
 
 def test_new_approved_topics_close_when_validator_is_disabled(learner, monkeypatch):

@@ -34,6 +34,8 @@ def vector_hash(values):
 
 
 class LocalEmbedder:
+    strategy = "fastembed"
+
     def __init__(self, profile: EmbeddingProfile, model_dir):
         if profile.provider != "fastembed":
             raise ValueError("LocalEmbedder requires a pinned FastEmbed profile")
@@ -82,3 +84,40 @@ class LocalEmbedder:
     def embed_query(self, text):
         # Only vectors are cached; every retrieval still reapplies all authorization/review filters.
         return list(self._cached_query(text))
+
+
+class DeterministicBootstrapEmbedder:
+    """Stable vectors used only to publish direct/metadata runtime content without model weights."""
+
+    strategy = "deterministic_bootstrap"
+
+    def __init__(self, profile: EmbeddingProfile):
+        self.source_profile = profile
+        self.profile = EmbeddingProfile(
+            provider="deterministic_bootstrap",
+            model_name=f"sha256-bootstrap-{profile.profile_id[:20]}",
+            revision="sha256-v1",
+            dimension=profile.dimension,
+        )
+        self.calls = 0
+
+    def embed_many(self, texts):
+        vectors = []
+        domain = self.profile.profile_id.encode("ascii")
+        for text in texts:
+            text_hash = hashlib.sha256(text.encode("utf-8")).digest()
+            raw = bytearray()
+            counter = 0
+            while len(raw) < self.profile.dimension * 4:
+                raw.extend(hashlib.sha256(domain + b"\0" + text_hash + counter.to_bytes(4, "big")).digest())
+                counter += 1
+            values = []
+            for index in range(self.profile.dimension):
+                unsigned = struct.unpack_from("<I", raw, index * 4)[0]
+                values.append((unsigned / 2147483647.5) - 1.0)
+            vectors.append(checked_vector(values, self.profile.dimension))
+        self.calls += len(vectors)
+        return vectors
+
+    def embed_query(self, text):
+        return self.embed_many([text])[0]

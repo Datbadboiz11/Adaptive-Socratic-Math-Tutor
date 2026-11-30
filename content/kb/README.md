@@ -21,15 +21,20 @@ Sau khi chuẩn bị, inference dùng file cục bộ và `local_files_only`; kh
 
 Mặc định `--source member2-v2` đọc [registry và bank M2-ORIG02 đã duyệt](../authoring/batches/member2-original.v2/manifest.json) ở version `0.4.0-member2-review`, gồm 13 pack Member 2. Bộ [39 bản xuất bản ví dụ](member2-v2/example-publications.json) được ghim hash trong [publication manifest](member2-v2/manifest.json). Projection đầy đủ có **91 teaching chunk**: 13 explanation, 39 hint và 39 example.
 
+`--source all` ghép các release Member 1, Member 2 và Member 3 đã duyệt vào một registry runtime 40 concept. Manifest tổng hợp ghim riêng từng registry, bank và review publication; projection có **280 teaching chunk**: 40 explanation, 120 hint và 120 example. `member1-v1` và `member3-v1` cũng có thể đồng bộ riêng. Publication mới lấy nguyên văn đề và lời giải từ `review.md` có hash được release ghi nhận; tái tạo bằng `python scripts/kb/build_member1_member3_stage3_assets.py --check`.
+
 Nguồn `--source curriculum` đọc registry/pilot canonical `0.2.0` có 10 pack draft và tạo 0 chunk. Các bộ file riêng đã ngừng dùng không còn là lựa chọn của CLI.
 
 ```powershell
 python scripts/kb/sync_kb.py --workspace-local sync --dry-run
 python scripts/kb/sync_kb.py --workspace-local sync --activate
+python scripts/kb/sync_kb.py --workspace-local sync --source all --activate
 python scripts/kb/sync_kb.py --workspace-local status
 ```
 
 Không dùng `--workspace-local` trong container/Linux/CI: cấu hình `PGHOST`, `PGPORT`, `PGDATABASE`, `PGUSER`, `PGPASSWORD` hoặc `DATABASE_URL`. Chạy migration trước bằng `python -m app.manage migrate` từ environment có `backend` trong Python path. Script wrapper đã thêm path khi chạy từ workspace.
+
+Docker `init` tự đồng bộ và kích hoạt `--source all` trong `bootstrap`, kể cả khi `INSTALL_RAG=false`. Nếu có đủ weights đúng hash cùng FastEmbed/ONNX đúng phiên bản trong `KB_MODEL_DIR`, bootstrap dùng model đã ghim. Nếu không, bootstrap dùng profile `deterministic_bootstrap` riêng để tạo snapshot phục vụ các route direct/metadata của gợi ý, giải thích và ví dụ; profile này không được dùng cho semantic retrieval. `TUTOR_RAG_MODE=no_rag` vẫn bỏ qua retrieval hoàn toàn.
 
 `--registry PATH --bank PATH` nhận cặp source đã thống nhất version. `--profile PATH` dùng profile khác; `--model-dir PATH` chọn weights tương ứng. CLI không tự gán human approval. Nguồn `member2-v2` chỉ được nạp khi hash của registry, bank, hồ sơ duyệt và 39 publication khớp manifest; các nguồn draft không được nâng trạng thái tự động.
 

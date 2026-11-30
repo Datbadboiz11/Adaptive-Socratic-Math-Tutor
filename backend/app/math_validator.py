@@ -5,11 +5,15 @@ recursive-descent parser below constructs SymPy objects only from recognized
 numbers, variables, bounded constant square roots, and arithmetic operators.
 """
 import json
+import math
 import os
 from pathlib import Path
+import queue
 import re
 import subprocess
 import sys
+import threading
+import time
 from uuid import uuid4
 
 from app.assessment_modes import ASSESSMENT_MODE, TASK_KINDS
@@ -19,6 +23,84 @@ MAX_TEXT = 160
 MAX_STEPS = 12
 MAX_NODES = 80
 EXPANSION_VERSION = 'linear-expansion-1.0.0'
+DEFAULT_WORKER_TIMEOUT_SECONDS = 5.0
+WORKER_STARTUP_TIMEOUT_SECONDS = 5.0
+
+_WORKER_LOCK = threading.Lock()
+_WORKER_PROCESS = None
+_WORKER_OUTPUT = None
+_WORKER_READY = None
+_WORKER_EOF = object()
+
+
+def _read_worker_stdout(stdout, ready, output):
+    try:
+        for line in stdout:
+            try:
+                message = json.loads(line)
+            except (TypeError, ValueError):
+                message = None
+            if message == {'worker_status': 'ready'}:
+                ready.set()
+            else:
+                output.put(line)
+    except Exception as error:
+        output.put(('error', error))
+    finally:
+        output.put(_WORKER_EOF)
+
+
+def _start_math_worker():
+    global _WORKER_PROCESS, _WORKER_OUTPUT, _WORKER_READY
+    process = subprocess.Popen(
+        [sys.executable, '-m', 'app.math_worker'],
+        stdin=subprocess.PIPE,
+        stdout=subprocess.PIPE,
+        stderr=subprocess.DEVNULL,
+        text=True,
+        encoding='utf-8',
+        bufsize=1,
+        cwd=Path(__file__).resolve().parents[1],
+    )
+    output = queue.Queue()
+    ready = threading.Event()
+    _WORKER_PROCESS, _WORKER_OUTPUT, _WORKER_READY = process, output, ready
+    threading.Thread(target=_read_worker_stdout, args=(process.stdout, ready, output),
+                     name='math-worker-stdout', daemon=True).start()
+    return process, output, ready
+
+
+def _stop_math_worker():
+    global _WORKER_PROCESS, _WORKER_OUTPUT, _WORKER_READY
+    process = _WORKER_PROCESS
+    _WORKER_PROCESS = _WORKER_OUTPUT = _WORKER_READY = None
+    if process is None:
+        return
+    try:
+        if process.poll() is None:
+            process.kill()
+        process.wait(timeout=.25)
+    except (OSError, subprocess.TimeoutExpired):
+        pass
+    for stream in (process.stdin, process.stdout, process.stderr):
+        if stream is not None:
+            try:
+                stream.close()
+            except (OSError, ValueError):
+                pass
+
+
+def _bounded_failure(status):
+    return {'assessment': assessment('unverified', 'cannot_verify'), 'normalization': [],
+            'progress': 0, 'worker_status': status}
+
+
+def _write_worker_request(process, output, payload):
+    try:
+        process.stdin.write(payload + '\n')
+        process.stdin.flush()
+    except Exception as error:
+        output.put(('error', error))
 
 
 class InputIssue(ValueError):
@@ -41,7 +123,14 @@ def normalize(text):
         ('√', 'sqrt'),
     ):
         text = text.replace(malformed, replacement)
-    return text.translate(str.maketrans({'−': '-', '×': '*', '·': '*'})).strip()
+    text = text.translate(str.maketrans({'−': '-', '×': '*', '·': '*'})).strip()
+    # Nhiều học sinh dùng dấu chấm ASCII như dấu nhân (ví dụ ``4.x``), vì
+    # biểu thức trên màn hình thường được trình bày bằng dấu chấm giữa. Giữ
+    # nguyên dấu thập phân giữa hai chữ số, chỉ đổi dấu chấm nằm giữa hai
+    # thừa số thành phép nhân.
+    text = re.sub(r'(?<=\d)\s*\.\s*(?=[A-Za-z_(])', '*', text)
+    text = re.sub(r'(?<=[A-Za-z_)])\s*\.\s*(?=[0-9A-Za-z_(])', '*', text)
+    return text
 
 
 def _normalize_detector_trace(text):
@@ -177,7 +266,8 @@ class Parser:
                 if right.expr == 0:
                     raise InputIssue()
                 denominator_num = self.sp.together(right.expr).as_numer_denom()[0]
-                exclusions += (denominator_num,)
+                if denominator_num.free_symbols:
+                    exclusions += (denominator_num,)
                 expr = value.expr / right.expr
             else:
                 expr = value.expr * right.expr
@@ -676,7 +766,11 @@ def validate_expansion(problem, steps):
         for index, line in enumerate(normalized, 1):
             parts = line.split('=')
             values = [Parser(part.strip()).parse() for part in parts]
-            if any(value.exclusions or _sp().expand(value.expr - expected) != 0 for value in values):
+            if any(value.exclusions or not equivalent(
+                    {'kind': 'expression', 'expr': expected, 'exclusions': (),
+                     'variables': frozenset(str(symbol) for symbol in expected.free_symbols), 'scope': ''},
+                    {'kind': 'expression', 'expr': value.expr, 'exclusions': value.exclusions,
+                     'variables': value.variables, 'scope': ''}) for value in values):
                 return finish('verified_incorrect', 'invalid_transformation',
                               primary_skill_id=problem['primary_skill_id'], first_error_step=index,
                               verification_method='symbolic_and_rule', evidence=[f'step:{index}:not_equivalent'])
@@ -684,13 +778,26 @@ def validate_expansion(problem, steps):
     except InputIssue as error:
         return finish('needs_clarification' if error.reason == 'ambiguous_input' else 'unverified', error.reason)
 
-    # Each approved A02 exercise has one x term and one nonzero constant in its reduced form.
-    final = re.sub(r'\s+', '', parts[-1])
-    number = r'\d+(?:\.\d+)?'
-    x_term = rf'(?:{number}\*?)?x'
-    if re.fullmatch(rf'[+-]?(?:{x_term}[+-]{number}|{number}[+-]{x_term})', final):
+    # Expanded-polynomial tasks may be quadratic and multivariate. Require a
+    # polynomial with no remaining product of sums instead of hardcoding the
+    # old A02 ``ax+b`` shape.
+    try:
+        final_value = Parser(parts[-1]).parse()
+        expression = final_value.expr
+        sp = _sp()
+        symbols = tuple(sorted(expression.free_symbols, key=str))
+        if final_value.exclusions or sp.denom(sp.together(expression)) != 1:
+            raise ValueError('Expected a polynomial')
+        if symbols:
+            polynomial = sp.Poly(expression, *symbols)
+            if polynomial.total_degree() > 2 or sp.expand(expression) != expression:
+                raise ValueError('Expand and collect the polynomial')
+        elif sp.expand(expression) != expression:
+            raise ValueError('Expand and collect the polynomial')
         return finish('verified_correct', 'valid_solution', primary_skill_id=problem['primary_skill_id'],
                       verification_method='symbolic_and_rule', evidence=['task:verified_expansion'])
+    except (InputIssue, ValueError, SyntaxError, ZeroDivisionError):
+        pass
     return finish('unverified', 'valid_partial', verification_method='symbolic_and_rule',
                   evidence=['task:equivalent_but_not_reduced'])
 
@@ -751,7 +858,8 @@ def validate(problem, steps):
     if not isinstance(steps, (list, tuple)) or any(not isinstance(step, str) for step in steps):
         steps = []
     if problem.get('assessment_mode') == ASSESSMENT_MODE:
-        return validate_member2_answer(problem, steps)
+        from app.step_validator import validate_reviewed_task
+        return validate_reviewed_task(problem, steps)
     task = problem.get('task')
     if task:
         if task['kind'] == 'polynomial':
@@ -871,23 +979,85 @@ def validate(problem, steps):
 
 
 def validate_bounded(problem, steps, *, timeout=None):
-    """Run the parser in its stdin/stdout worker and always reap timed-out work."""
+    """Validate through a warm, serialized worker with a per-request deadline.
+
+    A normal worker spawn/import has its own startup budget. Explicitly tiny
+    timeouts include startup, so a warm cache cannot turn a timeout probe into
+    a successful result and every timed-out child is discarded immediately.
+    """
     try:
-        configured = float(os.getenv('VALIDATOR_TIMEOUT_SECONDS', '2.75'))
+        configured = float(os.getenv('VALIDATOR_TIMEOUT_SECONDS', str(DEFAULT_WORKER_TIMEOUT_SECONDS)))
         requested = configured if timeout is None else float(timeout)
-        limit = min(2.75, max(.05, requested))
+        if not math.isfinite(requested):
+            raise ValueError('timeout must be finite')
+        limit = max(.001, requested)
     except (TypeError, ValueError):
-        limit = 2.75
+        requested = DEFAULT_WORKER_TIMEOUT_SECONDS
+        limit = DEFAULT_WORKER_TIMEOUT_SECONDS
+
+    strict_startup_deadline = timeout is not None and requested <= .1
+    call_started = time.monotonic()
+    if not _WORKER_LOCK.acquire(timeout=limit):
+        return _bounded_failure('timeout')
     try:
-        completed = subprocess.run([sys.executable, '-m', 'app.math_worker'],
-            input=json.dumps({'problem': problem, 'steps': steps}), capture_output=True, text=True,
-            encoding='utf-8', timeout=limit, cwd=Path(__file__).resolve().parents[1])
-        if completed.returncode:
-            raise ValueError('worker_failure')
-        return json.loads(completed.stdout)
-    except subprocess.TimeoutExpired:
-        return {'assessment': assessment('unverified', 'cannot_verify'), 'normalization': [],
-                'progress': 0, 'worker_status': 'timeout'}
-    except (ValueError, OSError, TypeError):
-        return {'assessment': assessment('unverified', 'cannot_verify'), 'normalization': [],
-                'progress': 0, 'worker_status': 'worker_failure'}
+        process = _WORKER_PROCESS
+        output = _WORKER_OUTPUT
+        ready = _WORKER_READY
+
+        if strict_startup_deadline:
+            # Tiny budgets also count process creation and SymPy import. Reuse
+            # would otherwise make the same explicit timeout pass or fail
+            # depending on which test/request happened to run first.
+            _stop_math_worker()
+            process = output = ready = None
+
+        if process is not None and process.poll() is not None:
+            _stop_math_worker()
+            process = output = ready = None
+
+        if process is None:
+            process, output, ready = _start_math_worker()
+
+        if not strict_startup_deadline:
+            startup_limit = max(WORKER_STARTUP_TIMEOUT_SECONDS, limit)
+            if not ready.wait(timeout=startup_limit):
+                exited = process.poll() is not None
+                _stop_math_worker()
+                return _bounded_failure('worker_failure' if exited else 'timeout')
+            call_started = time.monotonic()
+
+        payload = json.dumps({'problem': problem, 'steps': steps}, ensure_ascii=True)
+        deadline = call_started + limit
+        threading.Thread(target=_write_worker_request, args=(process, output, payload),
+                         name='math-worker-request', daemon=True).start()
+        remaining = deadline - time.monotonic()
+        if remaining <= 0:
+            _stop_math_worker()
+            return _bounded_failure('timeout')
+        try:
+            response = output.get(timeout=remaining)
+        except queue.Empty:
+            _stop_math_worker()
+            return _bounded_failure('timeout')
+
+        if response is _WORKER_EOF:
+            _stop_math_worker()
+            return _bounded_failure('worker_failure')
+        if isinstance(response, tuple) and response[:1] == ('error',):
+            _stop_math_worker()
+            return _bounded_failure('worker_failure')
+        try:
+            result = json.loads(response)
+            if not isinstance(result, dict) or 'assessment' not in result:
+                raise ValueError('invalid worker response')
+            if result.get('worker_status') == 'worker_failure':
+                _stop_math_worker()
+            return result
+        except (TypeError, ValueError):
+            _stop_math_worker()
+            return _bounded_failure('worker_failure')
+    except (OSError, TypeError, ValueError):
+        _stop_math_worker()
+        return _bounded_failure('worker_failure')
+    finally:
+        _WORKER_LOCK.release()

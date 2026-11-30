@@ -74,6 +74,58 @@ MISCONCEPTION_FAMILY: dict[str, tuple[str, str | None]] = {
     "M_FUNC_02": ("function_coefficient_error", None),
 }
 
+# Reviewed g2 tasks cover all 40 curriculum concepts. These task-scoped
+# fallback diagnoses are emitted only after the validator proves a step
+# incorrect; the concept's registered primary skill keeps Agent routing valid.
+_G2_SKILL_FAMILY = {
+    "N01": ("integer_sign_error", "SK-N01-SIGNED-ADD"),
+    "N02": ("integer_sign_error", "SK-N02-SIGNED-MUL"),
+    "N03": ("order_of_operations_error", "SK-N03-PRIMARY"),
+    "N04": ("fraction_simplification_error", "SK-N04-FRACTION-VALUE"),
+    "N05": ("fraction_comparison_error", "SK-N05-PRIMARY"),
+    "N06": ("fraction_operation_error", "SK-N06-PRIMARY"),
+    "N07": ("fraction_operation_error", "SK-N07-PRIMARY"),
+    "N08": ("number_conversion_error", "SK-N08-PRIMARY"),
+    "N09": ("exponent_error", "SK-N09-PRIMARY"),
+    "N10": ("square_root_error", "SK-N10-PRIMARY"),
+    "A01": ("mathematical_transformation_error", "SK-A01-EVALUATE"),
+    "A02": ("mathematical_transformation_error", "SK-A02-DISTRIBUTE"),
+    "A03": ("mathematical_transformation_error", "SK-A03-COLLECT"),
+    "A04": ("mathematical_transformation_error", "SK-A04-PRIMARY"),
+    "A05": ("mathematical_transformation_error", "SK-A05-PRIMARY"),
+    "A06": ("mathematical_transformation_error", "SK-A06-PRIMARY"),
+    "A07": ("mathematical_transformation_error", "SK-A07-PRIMARY"),
+    "A08": ("mathematical_transformation_error", "SK-A08-PRIMARY"),
+    "A09": ("rational_simplification_error", "SK-A09-PRIMARY"),
+    "A10": ("rational_simplification_error", "SK-A10-PRIMARY"),
+    "E01": ("inverse_operation_error", "SK-E01-EQUIVALENCE"),
+    "E02": ("inverse_operation_error", "SK-E02-SOLVE"),
+    "E03": ("modeling_error", "SK-E03-PRIMARY"),
+    "E04": ("zero_product_error", "SK-E04-PRIMARY"),
+    "E05": ("condition_error", "SK-E05-PRIMARY"),
+    "E06": ("root_loss_error", "SK-E06-PRIMARY"),
+    "E07": ("vieta_error", "SK-E07-PRIMARY"),
+    "E08": ("system_constraint_error", "SK-E08-PRIMARY"),
+    "E09": ("system_constraint_error", "SK-E09-PRIMARY"),
+    "E10": ("inequality_operation_error", "SK-E10-PRIMARY"),
+    "F01": ("function_substitution_error", "SK-F01-VALUE"),
+    "F02": ("condition_error", "SK-F02-PRIMARY"),
+    "F03": ("function_coefficient_error", "SK-F03-PRIMARY"),
+    "F04": ("sign_error", "SK-F04-PRIMARY"),
+    "F05": ("vertex_error", "SK-F05-VERTEX"),
+    "F06": ("monotonicity_error", "SK-F06-PRIMARY"),
+    "F07": ("sign_error", "SK-F07-PRIMARY"),
+    "F08": ("exponent_error", "SK-F08-PRIMARY"),
+    "F09": ("logarithm_error", "SK-F09-PRIMARY"),
+    "F10": ("exponential_equation_error", "SK-F10-PRIMARY"),
+}
+for _concept_id, (_family, _skill_id) in _G2_SKILL_FAMILY.items():
+    MISCONCEPTION_FAMILY[f"M_{_concept_id}_G2"] = (_family, _skill_id)
+    if _concept_id in {"N02", "N03", "N04", "N05", "N06", "N08", "N09", "N10",
+                       "A10", "E07", "E09", "E10", "F02", "F03", "F04", "F05",
+                       "F06", "F07", "F08", "F09", "F10"}:
+        MISCONCEPTION_FAMILY[f"M_{_concept_id}_SIGN"] = ("sign_error", _skill_id)
+
 
 def _repeats_prompt(line: str, task: dict) -> bool:
     """Đúng phép so của validator (``math_validator.validate``) khi bỏ dòng chép lại đề: cùng cách
@@ -116,7 +168,11 @@ class ValidatorAnalyzer:
                                   primary_skill_id=skill,
                                   unfinished=status == "unverified" and raw.get("reason_code") == "valid_partial")
 
-        offset = 1 if lines and _repeats_prompt(lines[0], task) else 0
+        # The reviewed-task g2 validator reports the learner's original line
+        # number, including a copied prompt. The legacy parser still reports
+        # post-prompt indices and needs the compatibility offset here.
+        offset = (1 if lines and _repeats_prompt(lines[0], task)
+                  and raw.get("validator_version") != "g2-v1" else 0)
         candidate = raw.get("misconception_candidate")
         candidate = None if candidate in (None, "", "unknown") else candidate
         family, skill = MISCONCEPTION_FAMILY.get(candidate, (None, None)) if candidate else (None, None)

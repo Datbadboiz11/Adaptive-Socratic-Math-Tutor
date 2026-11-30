@@ -1,0 +1,274 @@
+{
+  "basis": "user_confirmed_approval",
+  "content_version": "0.2.0-member1-draft",
+  "files_sha256": {
+    "approved-bank.json": "e1486abd331868aa788029685b6d9cac8da103992aeb152182bffa70e28be040",
+    "registry-snapshot.json": "f2a31e8c7c5a6bfb97f4d92a0ac0a5b8282579c7fba89cc1dd889dfa19cfeab0"
+  },
+  "packs": {
+    "A03": {
+      "approved_pack_sha256": "715e04fbe51a6b62a0bd6bbccd8b5dd154e71bbb651a1a66156213d741287ae3",
+      "review": {
+        "checklist": {
+          "curriculum_scope": "pass",
+          "disclosure": "pass",
+          "mathematics": "pass",
+          "pedagogy_language": "pass",
+          "source_rights": "pass"
+        },
+        "comments": "User-confirmed approval of all 13 Member 1 concept packs after requested fixture corrections and passing machine checks. Basis: user_confirmed_approval.",
+        "decision": "approved",
+        "pack_sha256": "516c2c881c632035bf96870241b0373d535ff45dfc2f908b58fdcfc54facf959",
+        "protocol_version": "authoring-1.0.0",
+        "review_id": "M1-ORIG02-USER-20261130",
+        "reviewed_at": "2026-11-30T11:06:40+07:00",
+        "reviewer": "Người dùng (xác nhận duyệt 13 concept Member 1)"
+      },
+      "review_material_sha256": "87a3585214aa0f23d98c2935e07047a08323f4a864c10f44021ccb961e107b94"
+    },
+    "A06": {
+      "approved_pack_sha256": "472e321b1d14753c8dc4a2edfdf2f01e94560e51da971738e71b518b87a45089",
+      "review": {
+        "checklist": {
+          "curriculum_scope": "pass",
+          "disclosure": "pass",
+          "mathematics": "pass",
+          "pedagogy_language": "pass",
+          "source_rights": "pass"
+        },
+        "comments": "User-confirmed approval of all 13 Member 1 concept packs after requested fixture corrections and passing machine checks. Basis: user_confirmed_approval.",
+        "decision": "approved",
+        "pack_sha256": "210f8951e20479926a9cc5b108a027e100088b562bd9d5f66295a2a981794689",
+        "protocol_version": "authoring-1.0.0",
+        "review_id": "M1-ORIG02-USER-20261130",
+        "reviewed_at": "2026-11-30T11:06:40+07:00",
+        "reviewer": "Người dùng (xác nhận duyệt 13 concept Member 1)"
+      },
+      "review_material_sha256": "1e22ee870b17821feaab12116e4148931f8c9de469e44c5c81a2341cf3961f8a"
+    },
+    "A09": {
+      "approved_pack_sha256": "b051b6a560747f5868a0f2460c7ea9b26c2d9c1b5052fb2a41f73c173de9efbd",
+      "review": {
+        "checklist": {
+          "curriculum_scope": "pass",
+          "disclosure": "pass",
+          "mathematics": "pass",
+          "pedagogy_language": "pass",
+          "source_rights": "pass"
+        },
+        "comments": "User-confirmed approval of all 13 Member 1 concept packs after requested fixture corrections and passing machine checks. Basis: user_confirmed_approval.",
+        "decision": "approved",
+        "pack_sha256": "6073d9efdb5bb02dd5979e0b9b66906f0c70af0f843b11a923da15b18529e4f8",
+        "protocol_version": "authoring-1.0.0",
+        "review_id": "M1-ORIG02-USER-20261130",
+        "reviewed_at": "2026-11-30T11:06:40+07:00",
+        "reviewer": "Người dùng (xác nhận duyệt 13 concept Member 1)"
+      },
+      "review_material_sha256": "f2c7d944a7d45355a255c7c62e5cf9a1b0e9986ea92ea6b45918fe2ef9946718"
+    },
+    "E02": {
+      "approved_pack_sha256": "ab0c43858e668009bcce7a7c8f5861e32fb2ba05d890a83c5895bf4e3cf96bf5",
+      "review": {
+        "checklist": {
+          "curriculum_scope": "pass",
+          "disclosure": "pass",
+          "mathematics": "pass",
+          "pedagogy_language": "pass",
+          "source_rights": "pass"
+        },
+        "comments": "User-confirmed approval of all 13 Member 1 concept packs after requested fixture corrections and passing machine checks. Basis: user_confirmed_approval.",
+        "decision": "approved",
+        "pack_sha256": "f8b4e8c94caf742818175e49875b250ac76fa4ca3fd6bd356b9a8be61bfef0e1",
+        "protocol_version": "authoring-1.0.0",
+        "review_id": "M1-ORIG02-USER-20261130",
+        "reviewed_at": "2026-11-30T11:06:40+07:00",
+        "reviewer": "Người dùng (xác nhận duyệt 13 concept Member 1)"
+      },
+      "review_material_sha256": "b7846d45ed933c59c5f2dbfefcb8e240dcfcf11ec4c3621323678ecc7c479833"
+    },
+    "E05": {
+      "approved_pack_sha256": "6900590217dc851630b9de531ffc5627ad0b7b5f84d48944bf08efd4151f9e99",
+      "review": {
+        "checklist": {
+          "curriculum_scope": "pass",
+          "disclosure": "pass",
+          "mathematics": "pass",
+          "pedagogy_language": "pass",
+          "source_rights": "pass"
+        },
+        "comments": "User-confirmed approval of all 13 Member 1 concept packs after requested fixture corrections and passing machine checks. Basis: user_confirmed_approval.",
+        "decision": "approved",
+        "pack_sha256": "e5465311b3f8e1f2a654cbd4edd3f9dc9936d551c3abfa4fbfeba3671222f33d",
+        "protocol_version": "authoring-1.0.0",
+        "review_id": "M1-ORIG02-USER-20261130",
+        "reviewed_at": "2026-11-30T11:06:40+07:00",
+        "reviewer": "Người dùng (xác nhận duyệt 13 concept Member 1)"
+      },
+      "review_material_sha256": "1ede62fe7a759d614c509ca05c2e5fe16a8caf39e4f4a93536e3538d3f45bbb4"
+    },
+    "E08": {
+      "approved_pack_sha256": "27d167c861de23144bcdb3f934439f5684b1814d319b50f753a0b425e8e6b723",
+      "review": {
+        "checklist": {
+          "curriculum_scope": "pass",
+          "disclosure": "pass",
+          "mathematics": "pass",
+          "pedagogy_language": "pass",
+          "source_rights": "pass"
+        },
+        "comments": "User-confirmed approval of all 13 Member 1 concept packs after requested fixture corrections and passing machine checks. Basis: user_confirmed_approval.",
+        "decision": "approved",
+        "pack_sha256": "d9237032fb360ec7ea5e5379fd35ba8beb3904db60c7a860090ccbb89523d96b",
+        "protocol_version": "authoring-1.0.0",
+        "review_id": "M1-ORIG02-USER-20261130",
+        "reviewed_at": "2026-11-30T11:06:40+07:00",
+        "reviewer": "Người dùng (xác nhận duyệt 13 concept Member 1)"
+      },
+      "review_material_sha256": "b552b067d5d8e359cfb6cfc8bfc967a410112ba912d42085c824e76d8f355c55"
+    },
+    "F01": {
+      "approved_pack_sha256": "dbad96b97acbaa4ffeeb5cec4c8c2c12bea8f15753c740baa2302b20fe69fedc",
+      "review": {
+        "checklist": {
+          "curriculum_scope": "pass",
+          "disclosure": "pass",
+          "mathematics": "pass",
+          "pedagogy_language": "pass",
+          "source_rights": "pass"
+        },
+        "comments": "User-confirmed approval of all 13 Member 1 concept packs after requested fixture corrections and passing machine checks. Basis: user_confirmed_approval.",
+        "decision": "approved",
+        "pack_sha256": "1fd8fe44011eef007f8f26224583c0b589bcfde35da36bd5aaaa3c7e9e5d799e",
+        "protocol_version": "authoring-1.0.0",
+        "review_id": "M1-ORIG02-USER-20261130",
+        "reviewed_at": "2026-11-30T11:06:40+07:00",
+        "reviewer": "Người dùng (xác nhận duyệt 13 concept Member 1)"
+      },
+      "review_material_sha256": "cc9dfebd3e3b631710d3be90f3403f04411674c948a4d27802ec2002d0afe719"
+    },
+    "F04": {
+      "approved_pack_sha256": "fb227f41cb95b2d8d3e7e7808cde4b52b9c25f6aadbbeea60febc3033d781f1e",
+      "review": {
+        "checklist": {
+          "curriculum_scope": "pass",
+          "disclosure": "pass",
+          "mathematics": "pass",
+          "pedagogy_language": "pass",
+          "source_rights": "pass"
+        },
+        "comments": "User-confirmed approval of all 13 Member 1 concept packs after requested fixture corrections and passing machine checks. Basis: user_confirmed_approval.",
+        "decision": "approved",
+        "pack_sha256": "27510dcaa72b20d60891700703299164051ca591aaae4f6260fd5dcc5114e9ea",
+        "protocol_version": "authoring-1.0.0",
+        "review_id": "M1-ORIG02-USER-20261130",
+        "reviewed_at": "2026-11-30T11:06:40+07:00",
+        "reviewer": "Người dùng (xác nhận duyệt 13 concept Member 1)"
+      },
+      "review_material_sha256": "3cd1dcd71437b0142a9bafe8f08145474390f9871ffdc376d064bc8952bdf6ca"
+    },
+    "F07": {
+      "approved_pack_sha256": "dc12c8159f38d7976787aa9b1e7a623049067e5aaab8e2845f300097409e722a",
+      "review": {
+        "checklist": {
+          "curriculum_scope": "pass",
+          "disclosure": "pass",
+          "mathematics": "pass",
+          "pedagogy_language": "pass",
+          "source_rights": "pass"
+        },
+        "comments": "User-confirmed approval of all 13 Member 1 concept packs after requested fixture corrections and passing machine checks. Basis: user_confirmed_approval.",
+        "decision": "approved",
+        "pack_sha256": "73bdeb1505b303dd294c0d8ab6a275ad0a76b05a8e668ba413330c845063c9e2",
+        "protocol_version": "authoring-1.0.0",
+        "review_id": "M1-ORIG02-USER-20261130",
+        "reviewed_at": "2026-11-30T11:06:40+07:00",
+        "reviewer": "Người dùng (xác nhận duyệt 13 concept Member 1)"
+      },
+      "review_material_sha256": "bb097d295acb5dcce9604b74b543b9b4e3cee809aa45aad7803f7d72324e69b9"
+    },
+    "N01": {
+      "approved_pack_sha256": "9f8d03060121ecd4d672c021a4e15b7d838f63ae4c98dc8319dc46dd421bb567",
+      "review": {
+        "checklist": {
+          "curriculum_scope": "pass",
+          "disclosure": "pass",
+          "mathematics": "pass",
+          "pedagogy_language": "pass",
+          "source_rights": "pass"
+        },
+        "comments": "User-confirmed approval of all 13 Member 1 concept packs after requested fixture corrections and passing machine checks. Basis: user_confirmed_approval.",
+        "decision": "approved",
+        "pack_sha256": "5e8d0f119549d0eda4089d9602246a03cad6b04ced8637769b03a933deaf6127",
+        "protocol_version": "authoring-1.0.0",
+        "review_id": "M1-ORIG02-USER-20261130",
+        "reviewed_at": "2026-11-30T11:06:40+07:00",
+        "reviewer": "Người dùng (xác nhận duyệt 13 concept Member 1)"
+      },
+      "review_material_sha256": "38eacf82ce027a7ca59dc750004d255bfd540de3c95a0edd7b137c324104a762"
+    },
+    "N04": {
+      "approved_pack_sha256": "fd493705861f8baab29111e261951e81f73f482d01ee1ccc9b23bfb5b40fe356",
+      "review": {
+        "checklist": {
+          "curriculum_scope": "pass",
+          "disclosure": "pass",
+          "mathematics": "pass",
+          "pedagogy_language": "pass",
+          "source_rights": "pass"
+        },
+        "comments": "User-confirmed approval of all 13 Member 1 concept packs after requested fixture corrections and passing machine checks. Basis: user_confirmed_approval.",
+        "decision": "approved",
+        "pack_sha256": "3465457ba5e2b86d2730ceee35464ed2a1129e1b610ae13abfb1ee5357c1438e",
+        "protocol_version": "authoring-1.0.0",
+        "review_id": "M1-ORIG02-USER-20261130",
+        "reviewed_at": "2026-11-30T11:06:40+07:00",
+        "reviewer": "Người dùng (xác nhận duyệt 13 concept Member 1)"
+      },
+      "review_material_sha256": "0582bb0cc00938037c84e5cb38ee5e763d064222e80eb27313712e51902beaca"
+    },
+    "N07": {
+      "approved_pack_sha256": "97f41d56d9c9f924e268482578a1668d639b046d5abf304f476b9c1a7ebf3419",
+      "review": {
+        "checklist": {
+          "curriculum_scope": "pass",
+          "disclosure": "pass",
+          "mathematics": "pass",
+          "pedagogy_language": "pass",
+          "source_rights": "pass"
+        },
+        "comments": "User-confirmed approval of all 13 Member 1 concept packs after requested fixture corrections and passing machine checks. Basis: user_confirmed_approval.",
+        "decision": "approved",
+        "pack_sha256": "59ced51b23842080dfc4698dca5abca346b70933c83983e83f57ee942cf4801e",
+        "protocol_version": "authoring-1.0.0",
+        "review_id": "M1-ORIG02-USER-20261130",
+        "reviewed_at": "2026-11-30T11:06:40+07:00",
+        "reviewer": "Người dùng (xác nhận duyệt 13 concept Member 1)"
+      },
+      "review_material_sha256": "1b21f76c8e31af4eaacfd1a240715d918cb88ab5f002b61e3e24b8565d199def"
+    },
+    "N10": {
+      "approved_pack_sha256": "367541461b042f5123f86eb8f22542cec621c5af5428a55ea4f9d1ee0c0bbd41",
+      "review": {
+        "checklist": {
+          "curriculum_scope": "pass",
+          "disclosure": "pass",
+          "mathematics": "pass",
+          "pedagogy_language": "pass",
+          "source_rights": "pass"
+        },
+        "comments": "User-confirmed approval of all 13 Member 1 concept packs after requested fixture corrections and passing machine checks. Basis: user_confirmed_approval.",
+        "decision": "approved",
+        "pack_sha256": "5edce8c73fa454aa841c3279cc652759b876f5d7acab7f69e85b49d5fee88711",
+        "protocol_version": "authoring-1.0.0",
+        "review_id": "M1-ORIG02-USER-20261130",
+        "reviewed_at": "2026-11-30T11:06:40+07:00",
+        "reviewer": "Người dùng (xác nhận duyệt 13 concept Member 1)"
+      },
+      "review_material_sha256": "4a8b44e5f39b1517afdb05163e90691d1bbc551662b425c583a2e23a61d4df55"
+    }
+  },
+  "record_id": "M1-ORIG02-USER-20261130",
+  "review_status": "human_approved",
+  "revision": "member1-original.v1",
+  "runtime_publication": false
+}

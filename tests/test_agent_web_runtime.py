@@ -27,6 +27,16 @@ P1, P2, P3 = (f"D-N02-M2-ORIG02-P-0{n}" for n in (1, 2, 3))
 WEB_ACTIONS = {"ask", "hint", "different_example", "confirm", "clarify", "offer_pause"}
 
 
+def test_web_agent_catalog_covers_all_approved_member_batches():
+    content = agent_runtime.content()
+
+    assert len(content.problems) == 240
+    assert len({problem.ref.concept_id for problem in content.problems.values()}) == 40
+    assert len(content.chunks) == 280
+    assert "D-N01-M1-ORIG02-P-01" in content.problems
+    assert "D-F10-M3-ORIG01-P-06" in content.problems
+
+
 class WebSession:
     """Một phiên web giả lập đúng phần state mà ``tutor_service.process`` dựng cho graph."""
 

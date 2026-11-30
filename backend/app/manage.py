@@ -45,8 +45,11 @@ def seed(connection, path=CONTENT):
                                 problem.to_public().model_dump(mode='json'), problem.model_dump(mode='json'))
                    for problem in bank.problems)
     bkt_inserted = seed_bkt_parameters(connection)
+    bkt_vietnamese_inserted = seed_bkt_vietnamese_parameters(connection)
     return {'inserted': inserted, 'total_in_bank': len(bank.problems),
-            'bkt_parameter_rows_inserted': bkt_inserted, 'human_review': 'unchanged'}
+            'bkt_parameter_rows_inserted': bkt_inserted,
+            'bkt_vietnamese_parameter_rows_inserted': bkt_vietnamese_inserted,
+            'human_review': 'unchanged'}
 
 
 def seed_bkt_parameters(connection, path=None):
@@ -89,6 +92,61 @@ def seed_bkt_parameters(connection, path=None):
     return inserted
 
 
+def seed_bkt_vietnamese_parameters(connection, path=None):
+    """Register all 40 immutable concept-specific g2 initialization rows."""
+    parameter_path = path or (BASE.parent / 'content' / 'bkt.vietnamese_init.v1.json')
+    data = json.loads(parameter_path.read_text(encoding='utf-8'))
+    parameter_set = knowledge.load_parameter_set(parameter_path)
+    source_rows = {
+        row['vietnamese_skill_id']: row for row in data.get('skills', [])
+        if isinstance(row, dict) and isinstance(row.get('vietnamese_skill_id'), str)
+    }
+    if set(source_rows) != set(parameter_set['skills']):
+        raise ValueError('Vietnamese BKT source rows do not match the validated skill map')
+    limitations = '; '.join(data.get('limitations', []))
+    inserted = 0
+    for skill_id, params in parameter_set['skills'].items():
+        source = source_rows[skill_id]
+        source_type = source.get('source')
+        if source_type not in ('assistments_mapped', 'default_pooled'):
+            raise ValueError(f'Unsupported Vietnamese BKT source type for {skill_id}')
+        metadata = {
+            'vietnamese_concept_id': source.get('vietnamese_concept_id'),
+            'source_parameter_basis': source.get('source_parameter_basis'),
+            'assistments_raw_skill': source.get('assistments_raw_skill'),
+            'compatibility': source.get('compatibility'),
+            'rationale': source.get('rationale'),
+            'source_mapping_version': data.get('source_mapping_version'),
+        }
+        description = source.get('rationale') or data.get('source_mapping_version') or 'Vietnamese initialization'
+        inserted += connection.execute(
+            '''INSERT INTO bkt_parameter_versions
+               (parameter_version,skill_id,prior,learn,guess,slip,forget,source_type,
+                source_description,limitations,metadata)
+               VALUES (%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s)
+               ON CONFLICT (parameter_version,skill_id) DO NOTHING''',
+            (parameter_set['parameter_version'], skill_id, params['prior'], params['learn'],
+             params['guess'], params['slip'], params['forget'], source_type,
+             description, limitations, Jsonb(metadata)),
+        ).rowcount
+        saved = connection.execute(
+            '''SELECT prior,learn,guess,slip,forget,source_type,source_description,limitations,metadata
+               FROM bkt_parameter_versions WHERE parameter_version=%s AND skill_id=%s''',
+            (parameter_set['parameter_version'], skill_id),
+        ).fetchone()
+        expected = {
+            'prior': params['prior'], 'learn': params['learn'], 'guess': params['guess'],
+            'slip': params['slip'], 'forget': params['forget'], 'source_type': source_type,
+            'source_description': description, 'limitations': limitations, 'metadata': metadata,
+        }
+        if not saved or any(saved[key] != value for key, value in expected.items()):
+            raise ValueError(
+                f"BKT parameters are immutable for {parameter_set['parameter_version']}/{skill_id}; "
+                'create a new parameter_version instead'
+            )
+    return inserted
+
+
 def seed_problem(connection, topic_id, source_group, public, private):
     problem_id, version = public['problem_id'], public['content_version']
     checksum = digest(private)
@@ -110,12 +168,18 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser()
     parser.add_argument('command', choices=['migrate', 'seed', 'bootstrap'])
     args = parser.parse_args()
-    with connect() as connection:
-        result = {}
-        if args.command in ('migrate', 'bootstrap'):
+    result = {}
+    if args.command in ('migrate', 'bootstrap'):
+        with connect() as connection:
             result['migrations'] = migrate(connection)
-        if args.command in ('seed', 'bootstrap'):
+    if args.command in ('seed', 'bootstrap'):
+        with connect() as connection:
             result['seed'] = seed(connection)
-            from app.member2_runtime import seed_member2
+            from app.member2_runtime import seed_member1, seed_member2, seed_member3
+            result['member1_seed'] = seed_member1(connection)
             result['member2_seed'] = seed_member2(connection)
+            result['member3_seed'] = seed_member3(connection)
+    if args.command == 'bootstrap':
+        from app.kb_bootstrap import sync_runtime_snapshot
+        result['kb_sync'] = sync_runtime_snapshot()
     print(json.dumps(result))

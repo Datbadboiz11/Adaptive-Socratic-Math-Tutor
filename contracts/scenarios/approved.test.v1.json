@@ -1299,12 +1299,12 @@
           "assessment": {
             "assessment_id": "0be320f5-8627-546f-846a-6d4927c853ba",
             "assessment_status": "verified_incorrect",
-            "first_error_step": null,
+            "first_error_step": 1,
             "primary_skill_id": "SK-A01-EVALUATE",
-            "error_family": null,
-            "misconception_candidate": null,
-            "diagnosis_status": "unknown",
-            "final_answer_only": true,
+            "error_family": "mathematical_transformation_error",
+            "misconception_candidate": "M_A01_G2",
+            "diagnosis_status": "suspected",
+            "final_answer_only": false,
             "unfinished": false
           },
           "action": null,
@@ -1484,9 +1484,9 @@
             "assessment_status": "verified_incorrect",
             "first_error_step": null,
             "primary_skill_id": "SK-A01-EVALUATE",
-            "error_family": null,
-            "misconception_candidate": null,
-            "diagnosis_status": "unknown",
+            "error_family": "mathematical_transformation_error",
+            "misconception_candidate": "M_A01_G2",
+            "diagnosis_status": "suspected",
             "final_answer_only": true,
             "unfinished": false
           },
@@ -1608,9 +1608,9 @@
             "assessment_status": "verified_incorrect",
             "first_error_step": null,
             "primary_skill_id": "SK-A04-PRIMARY",
-            "error_family": null,
-            "misconception_candidate": null,
-            "diagnosis_status": "unknown",
+            "error_family": "mathematical_transformation_error",
+            "misconception_candidate": "M_A04_G2",
+            "diagnosis_status": "suspected",
             "final_answer_only": true,
             "unfinished": false
           },
@@ -1841,7 +1841,6 @@
       "source_reference": "AI-built test situations under Member 3 on the 78 human-approved Member 2 problems (member2-v2), using only the problem families reserved for test. Every submission graded by the system validator. No strategy labels: two independent raters label these before adjudication.",
       "split": "test",
       "tags": [
-        "ambiguous_input",
         "unfinished_answer"
       ],
       "history": [
@@ -1866,14 +1865,14 @@
           "message": null,
           "assessment": {
             "assessment_id": "3f1cfee8-74d9-5402-9d88-6406202abf89",
-            "assessment_status": "needs_clarification",
+            "assessment_status": "unverified",
             "first_error_step": null,
             "primary_skill_id": null,
             "error_family": null,
             "misconception_candidate": null,
             "diagnosis_status": "unknown",
             "final_answer_only": false,
-            "unfinished": false
+            "unfinished": true
           },
           "action": null,
           "intent": null,
@@ -2115,8 +2114,7 @@
       "source_reference": "AI-built test situations under Member 3 on the 78 human-approved Member 2 problems (member2-v2), using only the problem families reserved for test. Every submission graded by the system validator. No strategy labels: two independent raters label these before adjudication.",
       "split": "test",
       "tags": [
-        "condition_error",
-        "ambiguous_input"
+        "unfinished_answer"
       ],
       "history": [
         {
@@ -2140,14 +2138,14 @@
           "message": null,
           "assessment": {
             "assessment_id": "95e308bd-d243-5d34-81b5-5832393a5397",
-            "assessment_status": "needs_clarification",
+            "assessment_status": "unverified",
             "first_error_step": null,
             "primary_skill_id": null,
             "error_family": null,
             "misconception_candidate": null,
             "diagnosis_status": "unknown",
             "final_answer_only": false,
-            "unfinished": false
+            "unfinished": true
           },
           "action": null,
           "intent": null,
@@ -2250,9 +2248,9 @@
             "assessment_status": "verified_incorrect",
             "first_error_step": null,
             "primary_skill_id": "SK-A10-PRIMARY",
-            "error_family": null,
-            "misconception_candidate": null,
-            "diagnosis_status": "unknown",
+            "error_family": "rational_simplification_error",
+            "misconception_candidate": "M_A10_G2",
+            "diagnosis_status": "suspected",
             "final_answer_only": true,
             "unfinished": false
           },
@@ -2420,9 +2418,9 @@
             "assessment_status": "verified_incorrect",
             "first_error_step": null,
             "primary_skill_id": "SK-A10-PRIMARY",
-            "error_family": null,
-            "misconception_candidate": null,
-            "diagnosis_status": "unknown",
+            "error_family": "rational_simplification_error",
+            "misconception_candidate": "M_A10_G2",
+            "diagnosis_status": "suspected",
             "final_answer_only": true,
             "unfinished": false
           },
@@ -2480,9 +2478,9 @@
             "assessment_status": "verified_incorrect",
             "first_error_step": null,
             "primary_skill_id": "SK-A10-PRIMARY",
-            "error_family": null,
-            "misconception_candidate": null,
-            "diagnosis_status": "unknown",
+            "error_family": "rational_simplification_error",
+            "misconception_candidate": "M_A10_G2",
+            "diagnosis_status": "suspected",
             "final_answer_only": true,
             "unfinished": false
           },
@@ -2540,9 +2538,9 @@
             "assessment_status": "verified_incorrect",
             "first_error_step": null,
             "primary_skill_id": "SK-A10-PRIMARY",
-            "error_family": null,
-            "misconception_candidate": null,
-            "diagnosis_status": "unknown",
+            "error_family": "rational_simplification_error",
+            "misconception_candidate": "M_A10_G2",
+            "diagnosis_status": "suspected",
             "final_answer_only": true,
             "unfinished": false
           },
@@ -2776,9 +2774,9 @@
             "assessment_status": "verified_incorrect",
             "first_error_step": null,
             "primary_skill_id": "SK-E03-PRIMARY",
-            "error_family": null,
-            "misconception_candidate": null,
-            "diagnosis_status": "unknown",
+            "error_family": "modeling_error",
+            "misconception_candidate": "M_E03_G2",
+            "diagnosis_status": "suspected",
             "final_answer_only": true,
             "unfinished": false
           },
@@ -3115,9 +3113,9 @@
             "assessment_status": "verified_incorrect",
             "first_error_step": null,
             "primary_skill_id": "SK-E06-PRIMARY",
-            "error_family": null,
-            "misconception_candidate": null,
-            "diagnosis_status": "unknown",
+            "error_family": "root_loss_error",
+            "misconception_candidate": "M_E06_G2",
+            "diagnosis_status": "suspected",
             "final_answer_only": true,
             "unfinished": false
           },
@@ -3205,9 +3203,9 @@
             "assessment_status": "verified_incorrect",
             "first_error_step": null,
             "primary_skill_id": "SK-E06-PRIMARY",
-            "error_family": null,
-            "misconception_candidate": null,
-            "diagnosis_status": "unknown",
+            "error_family": "root_loss_error",
+            "misconception_candidate": "M_E06_G2",
+            "diagnosis_status": "suspected",
             "final_answer_only": true,
             "unfinished": false
           },
@@ -3452,9 +3450,9 @@
             "assessment_status": "verified_incorrect",
             "first_error_step": null,
             "primary_skill_id": "SK-E09-PRIMARY",
-            "error_family": null,
-            "misconception_candidate": null,
-            "diagnosis_status": "unknown",
+            "error_family": "system_constraint_error",
+            "misconception_candidate": "M_E09_G2",
+            "diagnosis_status": "suspected",
             "final_answer_only": true,
             "unfinished": false
           },
@@ -3531,8 +3529,7 @@
       "source_reference": "AI-built test situations under Member 3 on the 78 human-approved Member 2 problems (member2-v2), using only the problem families reserved for test. Every submission graded by the system validator. No strategy labels: two independent raters label these before adjudication.",
       "split": "test",
       "tags": [
-        "ambiguous_input",
-        "misread_task"
+        "unfinished_answer"
       ],
       "history": [
         {
@@ -3556,14 +3553,14 @@
           "message": null,
           "assessment": {
             "assessment_id": "4ffc858f-fb0c-592c-9aff-75de10520ae9",
-            "assessment_status": "needs_clarification",
+            "assessment_status": "unverified",
             "first_error_step": null,
             "primary_skill_id": null,
             "error_family": null,
             "misconception_candidate": null,
             "diagnosis_status": "unknown",
             "final_answer_only": false,
-            "unfinished": false
+            "unfinished": true
           },
           "action": null,
           "intent": null,
@@ -3757,9 +3754,9 @@
             "assessment_status": "verified_incorrect",
             "first_error_step": null,
             "primary_skill_id": "SK-F02-PRIMARY",
-            "error_family": null,
-            "misconception_candidate": null,
-            "diagnosis_status": "unknown",
+            "error_family": "condition_error",
+            "misconception_candidate": "M_F02_G2",
+            "diagnosis_status": "suspected",
             "final_answer_only": true,
             "unfinished": false
           },
@@ -3847,9 +3844,9 @@
             "assessment_status": "verified_incorrect",
             "first_error_step": null,
             "primary_skill_id": "SK-F02-PRIMARY",
-            "error_family": null,
-            "misconception_candidate": null,
-            "diagnosis_status": "unknown",
+            "error_family": "condition_error",
+            "misconception_candidate": "M_F02_G2",
+            "diagnosis_status": "suspected",
             "final_answer_only": true,
             "unfinished": false
           },
@@ -4085,9 +4082,9 @@
             "assessment_status": "verified_incorrect",
             "first_error_step": null,
             "primary_skill_id": "SK-F05-VERTEX",
-            "error_family": null,
-            "misconception_candidate": null,
-            "diagnosis_status": "unknown",
+            "error_family": "vertex_error",
+            "misconception_candidate": "M_F05_G2",
+            "diagnosis_status": "suspected",
             "final_answer_only": true,
             "unfinished": false
           },
@@ -4374,9 +4371,9 @@
             "assessment_status": "verified_incorrect",
             "first_error_step": null,
             "primary_skill_id": "SK-F08-PRIMARY",
-            "error_family": null,
-            "misconception_candidate": null,
-            "diagnosis_status": "unknown",
+            "error_family": "exponent_error",
+            "misconception_candidate": "M_F08_G2",
+            "diagnosis_status": "suspected",
             "final_answer_only": true,
             "unfinished": false
           },
@@ -4482,9 +4479,9 @@
             "assessment_status": "verified_incorrect",
             "first_error_step": null,
             "primary_skill_id": "SK-F08-PRIMARY",
-            "error_family": null,
-            "misconception_candidate": null,
-            "diagnosis_status": "unknown",
+            "error_family": "exponent_error",
+            "misconception_candidate": "M_F08_G2",
+            "diagnosis_status": "suspected",
             "final_answer_only": true,
             "unfinished": false
           },
@@ -4696,12 +4693,12 @@
           "assessment": {
             "assessment_id": "43cbb58e-cd77-5bc3-bc25-554d76a696ae",
             "assessment_status": "verified_incorrect",
-            "first_error_step": null,
+            "first_error_step": 1,
             "primary_skill_id": "SK-N02-SIGNED-MUL",
-            "error_family": null,
-            "misconception_candidate": null,
-            "diagnosis_status": "unknown",
-            "final_answer_only": true,
+            "error_family": "sign_error",
+            "misconception_candidate": "M_N02_SIGN",
+            "diagnosis_status": "suspected",
+            "final_answer_only": false,
             "unfinished": false
           },
           "action": null,
@@ -4804,9 +4801,9 @@
             "assessment_status": "verified_incorrect",
             "first_error_step": null,
             "primary_skill_id": "SK-N02-SIGNED-MUL",
-            "error_family": null,
-            "misconception_candidate": null,
-            "diagnosis_status": "unknown",
+            "error_family": "sign_error",
+            "misconception_candidate": "M_N02_SIGN",
+            "diagnosis_status": "suspected",
             "final_answer_only": true,
             "unfinished": false
           },
@@ -5193,9 +5190,9 @@
             "assessment_status": "verified_incorrect",
             "first_error_step": null,
             "primary_skill_id": "SK-N05-PRIMARY",
-            "error_family": null,
-            "misconception_candidate": null,
-            "diagnosis_status": "unknown",
+            "error_family": "fraction_comparison_error",
+            "misconception_candidate": "M_N05_G2",
+            "diagnosis_status": "suspected",
             "final_answer_only": true,
             "unfinished": false
           },
@@ -5392,9 +5389,9 @@
             "assessment_status": "verified_incorrect",
             "first_error_step": null,
             "primary_skill_id": "SK-N08-PRIMARY",
-            "error_family": null,
-            "misconception_candidate": null,
-            "diagnosis_status": "unknown",
+            "error_family": "number_conversion_error",
+            "misconception_candidate": "M_N08_G2",
+            "diagnosis_status": "suspected",
             "final_answer_only": true,
             "unfinished": false
           },
@@ -5447,7 +5444,7 @@
     },
     {
       "scenario_id": "AT-39",
-      "title": "N08: thiếu ký hiệu phần trăm",
+      "title": "N08: n?p 18.4? ch?a r? k? hi?u ph?n tr?m",
       "student_id": "AT-39-student",
       "session_id": "718a9291-d668-5e43-8732-d7a28dfe7a52",
       "history_group_id": "AT-39-history",
@@ -5455,8 +5452,7 @@
       "source_reference": "AI-built test situations under Member 3 on the 78 human-approved Member 2 problems (member2-v2), using only the problem families reserved for test. Every submission graded by the system validator. No strategy labels: two independent raters label these before adjudication.",
       "split": "test",
       "tags": [
-        "ambiguous_input",
-        "unfinished_answer"
+        "ambiguous_input"
       ],
       "history": [
         {
@@ -5475,7 +5471,7 @@
           "actor": "student",
           "kind": "submit",
           "submission": [
-            "18.4"
+            "18.4?"
           ],
           "message": null,
           "assessment": {
