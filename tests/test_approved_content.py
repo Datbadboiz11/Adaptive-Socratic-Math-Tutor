@@ -95,9 +95,10 @@ def test_copying_the_prompt_is_not_evidence_of_mastery():
     assert all(skill.independent_observations == 0 for skill in state.skills)
 
 
-def test_final_answer_problems_follow_the_web_rule_and_create_no_bkt_evidence():
-    """Web trả ``not_target_evidence`` cho 13 pack chấm đáp án cuối (``tutor.outcome_eligibility``) và không
-    tạo observation. Agent làm giống hệt: giữ kết quả đúng và lịch sử làm bài, mastery không đổi."""
+def test_final_answer_problems_count_only_the_first_independent_attempt():
+    """Bài chỉ chấm đáp án cuối cũng là bằng chứng BKT (quyết định lead 28/11/2026), cùng luật ở web
+    (``tutor.outcome_eligibility``) và Agent: lần nộp đầu, tự làm, đã xác minh thì ghi một observation;
+    lần nộp lại trên cùng bài không ghi thêm."""
     from app import tutor
 
     from app.agent.decision import AssessmentView
@@ -110,18 +111,25 @@ def test_final_answer_problems_follow_the_web_rule_and_create_no_bkt_evidence():
     state = e.state(sid)
     assert N02 in state.attempted_problem_ids
     ledger = ObservationLedger.model_validate(e.graph.get_state(e._cfg(sid)).values["observation_ledger"])
-    assert opportunity in ledger.verified_attempts and opportunity not in ledger.observed
+    assert opportunity in ledger.verified_attempts and opportunity in ledger.observed
+    assert [(k.independent_observations, k.recent_independent) for k in state.skills] == [(1, [True])]
     observer = approved_services(CONTENT).observer
     fresh = e.state(e.start("approved-3b", N02).session_id)
     correct = AssessmentView(assessment_id=uuid4(), assessment_status="verified_correct",
                              primary_skill_id=fresh.current.target_skill_id)
     graded = fresh.model_copy(update={"latest_assessment": correct})
     status = observer(graded, None, ObservationLedger()).status
-    assert (status.eligible, status.reason) == (False, "not_target_evidence")
-    assert all(skill.independent_observations == 0 for skill in state.skills)
-    web = tutor.outcome_eligibility(CONTENT.validator_task(N02), {}, {}, False, False)
-    assert web == {"eligible": False, "reason": "not_target_evidence"}
-    assert not any(CONTENT.counts_as_evidence(pid) for pid in CONTENT.problems)
+    assert (status.eligible, status.reason) == (True, "first_independent_verified")
+    again = observer(graded, None, ObservationLedger(verified_attempts=frozenset({str(fresh.current.opportunity_id)})))
+    assert (again.status.eligible, again.status.reason) == (False, "repeat")
+    op = {"target_skill_id": fresh.current.target_skill_id, "assistance_level": 0, "relation": "initial",
+          "is_first_attempt": True}
+    web = tutor.outcome_eligibility(CONTENT.validator_task(N02), correct.model_dump(), op, False, False)
+    assert web == {"eligible": True, "reason": "first_independent_verified"}
+    hinted = tutor.outcome_eligibility(CONTENT.validator_task(N02), correct.model_dump(),
+                                       {**op, "assistance_level": 1}, False, False)
+    assert hinted == {"eligible": False, "reason": "assisted"}
+    assert all(CONTENT.counts_as_evidence(pid) for pid in CONTENT.problems)
 
 
 @pytest.mark.parametrize("configuration, rag, kg", [("no_rag", False, True), ("no_kg", True, False)])

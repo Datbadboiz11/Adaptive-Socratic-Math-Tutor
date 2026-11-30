@@ -56,12 +56,20 @@ def test_every_submission_is_graded_by_the_system_validator(data):
             event.assessment.assessment_status, event.assessment.unfinished, event.assessment.final_answer_only)
 
 
-def test_replay_follows_the_web_rule_and_creates_no_bkt_evidence(data):
+def test_replay_follows_the_web_rule_on_bkt_evidence(data):
+    """Như web: chỉ lần nộp đầu tự làm, đã xác minh, của mỗi bài mới là observation; nộp lại hay nộp sau gợi
+    ý thì không. Vài observation chưa đủ để chuyển concept."""
+    observed = 0
     for draft in data.scenarios:
         state, trace = replay(draft, data, approved_dev.KG)
-        assert all(k.independent_observations == 0 and k.p_mastery == 0.2 for k in state.skills), draft.scenario_id
-        assert all(r.reason == "not_target_evidence" for r in trace), draft.scenario_id
+        problems = len({e.task.problem_id for e in draft.history if e.kind == "submit"})
+        assert sum(r.eligible for r in trace) <= problems, draft.scenario_id
+        assert all(r.reason in {"first_independent_verified", "not_verified", "repeat", "assisted",
+                                "already_observed"} for r in trace), draft.scenario_id
+        assert all(k.independent_observations <= problems for k in state.skills), draft.scenario_id
         assert not state.readiness.ready_to_advance
+        observed += sum(r.eligible for r in trace)
+    assert observed >= 30
 
 
 def test_authoring_stops_when_the_validator_disagrees_with_the_author():

@@ -56,6 +56,8 @@ def database():
         env.setenv('TUTOR_ENABLED','true')
         env.setenv('TUTOR_RAG_MODE','full')
         env.setenv('LLM_ENABLED','false')
+        # Kiểm luồng giao nội dung đã duyệt của policy cũ; ca bật Agent đặt lại TUTOR_AGENT trong từng test.
+        env.setenv('TUTOR_AGENT','off')
         env.setenv('VALIDATOR_TIMEOUT_SECONDS','3')
         try:
             with connect() as connection:
@@ -105,7 +107,8 @@ def test_wrong_kb_hint_correct_new_independent_report(learner,database,concept):
     pack=next(p for p in database[1].packs if p.concept_id==concept)
     session=start(learner,concept)
     wrong,_=send(learner,session,steps=pack.errors[0].response_steps)
-    assert wrong['response_source']=='reviewed_kb' and wrong['observation'] is None
+    # Lần nộp độc lập đầu tiên của opportunity là một quan sát BKT (lead 28/11/2026), kể cả khi sai.
+    assert wrong['response_source']=='reviewed_kb' and wrong['observation']['evidence_count']==1
     assert wrong['message']==pack.hints[0].text
     assert wrong['session']['assistance_received']
     assert wrong['tutor']['content_refs'][0]['content_id']==concept+'-hint-1'
@@ -124,8 +127,7 @@ def test_wrong_kb_hint_correct_new_independent_report(learner,database,concept):
         json={'request_id':str(uuid4()),'expected_state_version':independent['session']['state_version']})
     assert response.status_code==200,response.text
     report=response.json()
-    assert (report['independent_correct'],report['assisted_correct'],report['valid_observations'])==(1,1,0)
-    assert report['skills'][0]['mastery_before'] is None
+    assert (report['independent_correct'],report['assisted_correct'],report['valid_observations'])==(1,1,2)
     assert report['skills'][0]['incorrect_submissions']==1 and report['skills'][0]['evidence_turn_ids']
     assert client.get(f"/api/v1/sessions/{session['session_id']}/report",headers=headers).json()==report
 
@@ -270,3 +272,27 @@ def test_withdrawal_after_retrieval_cannot_be_delivered(learner,monkeypatch,data
     with connect() as connection:
         assert not connection.execute('SELECT assistance_received FROM opportunities WHERE opportunity_id=%s',
                                       (session['current_opportunity_id'],)).fetchone()['assistance_received']
+
+
+def test_agent_on_still_delivers_reviewed_kb_hints(learner,database,monkeypatch):
+    """Bật Agent (Rule-policy, không gọi model): lượt sai đầu do Agent quyết định và có bằng chứng BKT;
+    mỗi lần xin gợi ý vẫn giao đúng gợi ý KB đã duyệt, kèm biên nhận nội dung, theo từng mức."""
+    monkeypatch.setenv('TUTOR_AGENT','rule')
+    # A01: test rút gói ở trên đã rút N02 khỏi KB dùng chung của module.
+    pack=next(p for p in database[1].packs if p.concept_id=='A01')
+    session=start(learner,'A01')
+    wrong,_=send(learner,session,steps=pack.errors[0].response_steps)
+    assert wrong['assessment']['assessment_status']=='verified_incorrect'
+    assert wrong['observation']['evidence_count']==1
+    assert pack.problems[0].reference_answer not in wrong['message']
+    with connect() as connection:
+        policy=connection.execute('SELECT pipeline FROM turns WHERE request_id=%s',
+            (wrong['session']['turns'][-1]['request_id'],)).fetchone()['pipeline']['policy']
+    assert policy['agent']['decision_id'] and not policy['agent'].get('error')
+    session=wrong['session']
+    for level in (1,2,3):
+        hinted,_=send(learner,session,action='request_hint')
+        assert hinted['response_source']=='reviewed_kb' and hinted['message']==pack.hints[level-1].text
+        assert hinted['tutor']['content_refs'][0]['content_id']==f'A01-hint-{level}'
+        assert hinted['observation'] is None
+        session=hinted['session']

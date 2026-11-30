@@ -35,8 +35,8 @@ class ProblemSource(Contract):
     problem: ProblemRef
     original_problem_id: Identifier
     prompt: str = Field(min_length=1, max_length=1000)
-    # False: bài chỉ chấm đáp án cuối (Member 2). Hệ thống không tạo observation BKT từ bài này
-    # (``not_target_evidence``, giống web), nên replay cũng không.
+    # False: hệ thống không tạo observation BKT từ bài này (``not_target_evidence``), nên replay cũng không.
+    # Bài chỉ chấm đáp án cuối của Member 2 vẫn là True từ 28/11/2026, như web.
     target_evidence: bool = True
 
 

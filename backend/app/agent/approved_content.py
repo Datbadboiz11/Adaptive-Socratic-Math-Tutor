@@ -113,12 +113,10 @@ class ApprovedContent:
         return dict(problem.validator_task) if problem else None
 
     def counts_as_evidence(self, problem_id: str) -> bool:
-        """Cùng luật với web (``tutor.outcome_eligibility``): bài chỉ chấm đáp án cuối không tạo BKT
-        observation. 13 pack Member 2 đều ở chế độ này, nên Agent không cập nhật mastery từ chúng."""
-        from app.assessment_modes import ASSESSMENT_MODE
-
-        problem = self.problems.get(problem_id)
-        return problem is not None and problem.validator_task.get("assessment_mode") != ASSESSMENT_MODE
+        """Cùng luật với web (``tutor.outcome_eligibility``): mọi bài đã duyệt đều có thể là bằng chứng BKT,
+        kể cả bài chỉ chấm đáp án cuối (quyết định của lead 28/11/2026). Luật đủ điều kiện
+        (``knowledge.eligibility``) vẫn chỉ nhận lần nộp đầu, tự làm, đã xác minh."""
+        return problem_id in self.problems
 
     def answer_key(self, problem_id: str) -> AnswerKey | None:
         """Bộ đáp án để verifier chặn lộ đáp án, hoặc ``None`` khi chưa kiểm được đầy đủ (đáp án bằng chữ,

@@ -160,7 +160,9 @@ python -m research.scenarios.pilot_dev              # sinh lại pilot.dev.v1.js
 
 Bài, đề và KB là bản Member 2 đã duyệt (`member2-v2`, 13 concept). Mọi lần nộp do validator của hệ
 thống chấm (`Session.work`): chấm ra khác kết quả người soạn ghi thì dừng ngay. 13 pack chỉ chấm đáp
-án cuối, nên replay không tạo observation BKT (`not_target_evidence`, như web).
+án cuối. Từ 28/11/2026 (quyết định lead), như web, lần nộp đầu tự làm, đã xác minh của mỗi bài là một
+observation BKT; nộp lại hay nộp sau gợi ý thì không. Mỗi bài trong một ca có tối đa một observation, chưa đủ để chuyển
+concept. Bộ dev v0.4.0 và test v0.3.0 dựng lại theo luật này.
 
 **Chia họ bài.** Mỗi concept có 3 họ, mỗi họ 2 bài. Dev giữ các họ bộ dev v0.1.0 đã dùng, test nhận
 phần còn lại (`approved_dev.TEST_FAMILIES`):

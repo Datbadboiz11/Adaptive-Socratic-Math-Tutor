@@ -49,6 +49,20 @@ def context(c, row):
     return op,observed,near
 
 
+def agent_context(c, row, op, body, student):
+    """What the Member 3 Agent needs beyond the problem (``agent_runtime``): identities, the problems still
+    available in this session, and the stored mastery of the target skill. Public data only."""
+    from app.sessions import candidate_rows
+    known=c.execute('SELECT mastery,evidence_count,parameter_version FROM knowledge_states WHERE student_id=%s AND skill_id=%s',
+                    (student,op['target_skill_id'])).fetchone()
+    return {'session_id':str(row['session_id']),'student_id':student,'request_id':str(body.request_id),
+            'opportunity_id':str(op['opportunity_id']),'relation':op['relation'],
+            'assistance_level':op['assistance_level'],
+            'available_problem_ids':[p['problem_id'] for p in candidate_rows(c,row)],
+            'mastery':{'skill_id':op['target_skill_id'],'mastery':known['mastery'],'evidence_count':known['evidence_count'],
+                       'parameter_version':known['parameter_version']} if known else None}
+
+
 def persist_evidence(c, row, op, turn_id, a, allowed):
     if not allowed['eligible']: return None
     params=progress.parameters_for(c,op['target_skill_id'])
@@ -112,7 +126,7 @@ def process(session_id, body, student):
         state={'problem':op['private_payload'],'opportunity':{
             k:op[k] for k in ('target_skill_id','assistance_level','assistance_received','is_first_attempt','relation','no_progress_count','best_progress')},
             'observed':observed,'near':near,'action':body.action,'steps':body.steps,'llm_allowed':used<=limit,
-            'teaching':teaching_runtime.trusted_context(row,op)}
+            'teaching':teaching_runtime.trusted_context(row,op),'agent_context':agent_context(c,row,op,body,student)}
     thread=f'{session_id}:{body.request_id}'
     if prepared is None:
         try:
@@ -142,8 +156,8 @@ def process(session_id, body, student):
         final_answer = op['private_payload'].get('assessment_mode') == ASSESSMENT_MODE
         allowed = tutor.outcome_eligibility(op['private_payload'], a, op, observed, near)
         turn_id=uuid4()
-        pipeline={'pipeline_version':tutor.PIPELINE_VERSION,'parameter_version':None if final_answer else knowledge.VERSION,
-            'protocol_version':'final-answer-demo-v1' if final_answer else 'g2-v1',
+        pipeline={'pipeline_version':tutor.PIPELINE_VERSION,'parameter_version':knowledge.VERSION,
+            'protocol_version':'g2-v1','evidence_scope':'final_answer' if final_answer else 'solution_steps',
             'validation':prepared['validation'],'eligibility':allowed,'policy':{k:v for k,v in policy.items() if k!='candidates'},
             'checkpoint_thread':thread,'nodes':['validate','eligibility','policy','retrieve','respond','guard','commit'],
             'retrieval':prepared.get('retrieval',{})}

@@ -184,11 +184,13 @@ def test_every_test_submission_is_graded_by_the_system_validator(test):
             event.assessment.assessment_status, event.assessment.unfinished, event.assessment.final_answer_only)
 
 
-def test_test_cases_replay_without_bkt_evidence(test):
+def test_test_cases_replay_with_at_most_one_observation(test):
     for draft in test.scenarios:
         state, trace = replay(draft, test, approved_dev.KG)
-        assert all(k.independent_observations == 0 for k in state.skills), draft.scenario_id
-        assert all(r.reason == "not_target_evidence" for r in trace), draft.scenario_id
+        problems = len({e.task.problem_id for e in draft.history if e.kind == "submit"})
+        assert all(k.independent_observations <= problems for k in state.skills), draft.scenario_id
+        assert sum(r.eligible for r in trace) <= problems, draft.scenario_id
+        assert not state.readiness.ready_to_advance
 
 
 def test_unlabeled_cases_cannot_be_built_or_scored(test):

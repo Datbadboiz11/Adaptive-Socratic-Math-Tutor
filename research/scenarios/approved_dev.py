@@ -8,9 +8,10 @@ Khác bộ pilot (``pilot_dev.py``) ở ba chỗ:
 - Context lấy bằng ``ApprovedTools``, cùng luật chặn ví dụ cùng họ và cùng mức tiết lộ như lúc chạy, trên
   phần nội dung của phía mình (``side_content``): bài và ví dụ mẫu thuộc họ của test không vào ca dev.
 
-13 pack này chỉ chấm đáp án cuối, nên hệ thống không tạo observation BKT từ chúng (``not_target_evidence``,
-giống web). Vì vậy bộ này đo hành vi của tutor trên từng lượt (hỏi lại, gợi ý, đổi bài, dừng), không đo
-ngưỡng mastery hay chuyển concept: những ca đó cần nhóm quyết định cách ghi bằng chứng trước.
+13 pack này chỉ chấm đáp án cuối. Từ 28/11/2026 (quyết định lead) lần nộp đầu tự làm, đã xác minh của mỗi
+bài vẫn là một observation BKT, như web; nộp lại hay nộp sau gợi ý thì không. Mỗi bài chỉ có tối đa một
+observation, chưa đủ để chuyển concept, nên bộ này đo hành vi của tutor trên từng lượt (hỏi lại, gợi ý,
+đổi bài, dừng), không đo ngưỡng mastery hay chuyển concept.
 
 Nhãn do AI soạn dưới sự chỉ đạo của Member 3 (``author = ai_draft``) và còn là bản nháp
 (``review_status = draft``): Member 3 cần duyệt trước khi dùng để chọn ngưỡng hay báo kết quả.
@@ -40,7 +41,7 @@ from research.scenarios.contracts import (  # noqa: E402
 )
 
 OUT = ROOT / "contracts" / "scenarios" / "approved.dev.v1.json"
-DATASET_VERSION = "adaptive-approved-dev-0.3.0"
+DATASET_VERSION = "adaptive-approved-dev-0.4.0"
 SOURCE = ("AI-drafted scenarios under Member 3 on the 78 human-approved Member 2 problems (member2-v2). "
           "Every submission graded by the system validator. Strategy labels are drafts awaiting Member 3 review.")
 AUTHOR = "ai_draft"

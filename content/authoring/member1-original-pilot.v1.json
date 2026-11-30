@@ -60,7 +60,7 @@
             "8/21 : 4/7"
           ],
           "worked": "Đổi phép chia thành 8/21 × 7/4. Rút gọn 8 với 4 và 7 với 21, được 2/3.",
-          "wrong": "8/21*4/7",
+          "wrong": "49/75",
           "hypothesis": "Có thể đã nhân trực tiếp với số chia thay vì dùng phân số nghịch đảo.",
           "question": "Phân số nào cần được đảo trước khi thực hiện phép nhân?"
         },
@@ -103,7 +103,7 @@
         {
           "kind": "square_root",
           "label": "Căn bậc hai của số chính phương",
-          "prompt": "Tính căn bậc hai số học của {display}.",
+          "prompt": "Tính {display}.",
           "problems": [
             [
               "324",
@@ -129,7 +129,7 @@
         {
           "kind": "square_root",
           "label": "Căn của phân số chính phương",
-          "prompt": "Tính căn bậc hai số học của {display}.",
+          "prompt": "Tính {display}.",
           "problems": [
             [
               "49/64",
@@ -155,7 +155,7 @@
         {
           "kind": "square_root",
           "label": "Căn bậc hai của tích các số chính phương",
-          "prompt": "Tính căn bậc hai số học của {display}.",
+          "prompt": "Tính {display}.",
           "problems": [
             [
               "4*9",
@@ -236,7 +236,7 @@
             "(2*x+11)*(2*x-11)",
             "4x²−121"
           ],
-          "worked": "Nhận ra x²−25=x²−5². Áp dụng hiệu hai bình phương để được (x+5)(x−5).",
+          "worked": "Nhận ra 4x²−121=(2x)²−11². Áp dụng hiệu hai bình phương để được (2x+11)(2x−11).",
           "wrong": "(x-5)*(x-5)",
           "hypothesis": "M_DIFFSQ_02: Nhầm hiệu hai bình phương với bình phương một hiệu.",
           "question": "Khai triển bình phương một hiệu có tạo ra hạng tử giữa không?",
@@ -264,9 +264,9 @@
             "(3x+1)²−4"
           ],
           "worked": "Đặt A=3x+1. Khi đó A²−4=A²−2²=(A−2)(A+2)=(3x−1)(3x+3).",
-          "wrong": "(3*x+1)*(3*x+1)+4",
-          "hypothesis": "Sai dấu khi chuyển biểu thức về dạng hiệu hai bình phương.",
-          "question": "Số hạng thứ hai đang bị trừ là bình phương của số nào?"
+          "wrong": "(x+2-3)*(x+2-3)",
+          "hypothesis": "Có thể nhầm A² − B² với A = x + 2, B = 3 thành (A − B)², tức (x + 2 − 3)².",
+          "question": "Nếu khai triển (A − B)², em có được đúng A² − B² không, hay còn thừa hạng tử nào?"
         }
       ]
     },
@@ -326,7 +326,7 @@
             "(x²−81)/(x+9)"
           ],
           "worked": "Phân tích x²−81=(x−9)(x+9). Mẫu gốc yêu cầu x≠−9; sau khi rút gọn còn x−9.",
-          "wrong": "x+9|1; {-9}",
+          "wrong": "x+5|1; {-5}",
           "hypothesis": "Có thể dùng sai dấu khi phân tích hiệu hai bình phương.",
           "question": "Hai nhân tử của hiệu hai bình phương có dấu giữa chúng như thế nào?"
         },
@@ -352,7 +352,7 @@
             "(x²−5x+6)/(x²−4)"
           ],
           "worked": "Phân tích tử thành (x−2)(x−3), mẫu thành (x−2)(x+2). Triệt tiêu x−2 nhưng điều kiện vẫn lấy từ mẫu gốc: x≠2 và x≠−2.",
-          "wrong": "x-3|x+2; {}",
+          "wrong": "x+2|x+3; {-3}",
           "hypothesis": "Mẫu sau rút gọn có thể khiến người học quên mất giá trị bị loại từ mẫu ban đầu.",
           "question": "Trước khi triệt tiêu, mẫu gốc bằng 0 tại những giá trị nào?"
         }
@@ -388,9 +388,9 @@
             "(x+7)/(x−3)=2"
           ],
           "worked": "Điều kiện là x≠3. Khử mẫu được x+7=2(x−3), suy ra nghiệm x=13; nghiệm này thỏa điều kiện.",
-          "wrong": "x!=3; S={-13}",
-          "hypothesis": "Có thể sai dấu hoặc thực hiện phép khử mẫu chưa đúng.",
-          "question": "Giá trị làm mẫu gốc bằng 0 có được đưa vào tập nghiệm không?"
+          "wrong": "x!=2; S={7}",
+          "hypothesis": "Có thể nhân 2 với x mà quên nhân với −2 khi khử mẫu, được x + 5 = 2x − 2.",
+          "question": "Khi nhân hai vế với x − 2, số 2 ở vế phải phải nhân với những hạng tử nào?"
         },
         {
           "kind": "rational_equation",
@@ -416,7 +416,7 @@
           "worked": "Mẫu gốc cho x≠4. Phân tích tử và rút gọn trên miền đó thành x+4=1, nên x=−3; nghiệm không bị loại.",
           "wrong": "x!=none; S={-1}",
           "hypothesis": "Có thể triệt tiêu nhân tử rồi bỏ quên điều kiện do mẫu ban đầu đặt ra.",
-          "question": "Khi rút gọn nhân tử x−3, điều kiện nào đã được đặt trước đó?",
+          "question": "Khi rút gọn nhân tử x−2, điều kiện nào đã được đặt trước đó?",
           "catalog_error_id": "M_DOMAIN_01"
         },
         {
@@ -441,7 +441,7 @@
             "(x²−25)/(x−5)=10"
           ],
           "worked": "Điều kiện x≠5. Rút gọn trên miền xác định được x+5=10 nên giá trị ứng viên là 5; giá trị này bị loại, vậy phương trình vô nghiệm.",
-          "wrong": "x!=5; S={5}",
+          "wrong": "x!=2; S={2}",
           "hypothesis": "M_DOMAIN_02: Nhận nghiệm làm mẫu số bằng không mà không loại nghiệm đó.",
           "question": "Nghiệm ứng viên có làm mẫu của phương trình ban đầu bằng 0 không?",
           "catalog_error_id": "M_DOMAIN_02"
@@ -490,7 +490,7 @@
             [
               "1*x+2*y=1; 3*x-1*y=10",
               "x; 1; (3,-1)",
-              "x+2y=1; 3x−y=13"
+              "x+2y=1; 3x−y=10"
             ],
             [
               "2*x-1*y=7; 1*x+3*y=14",
@@ -501,9 +501,9 @@
           "example": [
             "1*x-2*y=-5; 4*x+1*y=7",
             "x; 1; (1,3)",
-            "x−2y=−5; 4x+y=9"
+            "x−2y=−5; 4x+y=7"
           ],
-          "worked": "Từ x+2y=1 suy ra x=1−2y. Thế vào 3x−y=10: 3−7y=10 nên y=−1 và x=3. Cặp (3,−1) thỏa cả hai phương trình.",
+          "worked": "Từ x−2y=−5 suy ra x=2y−5. Thế vào 4x+y=7: 4(2y−5)+y=7 nên 9y=27, y=3 và x=1. Kiểm tra: 1−2·3=−5 và 4·1+3=7, nên cặp (1,3) thỏa cả hai phương trình.",
           "wrong": "x; 1; (3,1)",
           "hypothesis": "Có thể sai dấu khi chuyển hạng tử qua vế kia hoặc khi thế biểu thức.",
           "question": "Khi chuyển −y sang vế kia, dấu của hạng tử thay đổi thế nào?"
@@ -707,8 +707,8 @@
           ],
           "worked": "Biểu thức là (x+1)². Nó không âm với mọi x và bằng 0 tại x=−1, nên điều kiện không dương chỉ nhận điểm đó.",
           "wrong": "roots={}; signs=-",
-          "hypothesis": "Có thể suy luận “không có hai nghiệm phân biệt” đồng nghĩa với dấu luôn nghiêm dương hoặc nghiêm âm.",
-          "question": "Tam thức có thể bằng 0 tại nghiệm kép nào, và bất đẳng thức có lấy điểm bằng 0 không?"
+          "hypothesis": "Có thể nghĩ tam thức vô nghiệm thì luôn âm, chưa xét dấu của hệ số a.",
+          "question": "Tam thức này không có nghiệm thực. Khi đó dấu của nó luôn cùng dấu với hệ số nào?"
         }
       ]
     },
@@ -768,9 +768,9 @@
             "−21−(−14)"
           ],
           "worked": "Trừ một số âm bằng cộng số đối: −21−(−14)=−21+14=−7.",
-          "wrong": "-5",
+          "wrong": "5",
           "hypothesis": "Có thể giữ nguyên dấu trừ trước số âm thay vì đổi thành cộng số đối.",
-          "question": "Số đối của −14 là gì, và phép trừ đổi thành phép cộng nào?"
+          "question": "Số đối của −8 là gì, và phép trừ đổi thành phép cộng nào?"
         },
         {
           "kind": "numeric",
@@ -794,9 +794,9 @@
             "−45+27"
           ],
           "worked": "Hai số −45 và 27 trái dấu. Hiệu giá trị tuyệt đối là 18; phía có giá trị tuyệt đối lớn mang dấu âm.",
-          "wrong": "18",
+          "wrong": "55",
           "hypothesis": "Có thể tính đúng độ lớn nhưng ghi sai dấu của kết quả.",
-          "question": "Sau khi so sánh độ lớn hai số, dấu nào thuộc về số có độ lớn lớn hơn?"
+          "question": "Khi cộng hai số âm, tổng mang dấu gì?"
         }
       ]
     },
@@ -882,9 +882,9 @@
             "72/120"
           ],
           "worked": "Ước chung lớn nhất của 72 và 120 là 24. Chia cả tử và mẫu cho 24 được 3/5.",
-          "wrong": "8/12",
-          "hypothesis": "Có thể dừng trước khi phân số đạt dạng tối giản.",
-          "question": "Rút gọn thêm được nữa không, hay tử và mẫu đã nguyên tố cùng nhau?"
+          "wrong": "6/9",
+          "hypothesis": "Có thể chia tử và mẫu cho hai số khác nhau (54 chia 9, 72 chia 8), làm thay đổi giá trị phân số.",
+          "question": "Em đã chia tử và mẫu cho cùng một số chưa? Nhân chéo để kiểm tra 6/9 có bằng 54/72 không."
         }
       ]
     },
@@ -995,15 +995,15 @@
               "7x+9=44"
             ],
             [
-              "8*x-13=27",
-              "x=5",
-              "8x−13=27"
+              "8*x-13=43",
+              "x=7",
+              "8x−13=43"
             ]
           ],
           "example": [
-            "9*x+4=49",
-            "x=5",
-            "9x+4=49"
+            "9*x+4=58",
+            "x=6",
+            "9x+4=58"
           ],
           "worked": "Trừ 4 ở hai vế rồi chia cả hai vế cho 9 để cô lập ẩn; thay nghiệm tìm được vào phương trình ban đầu để kiểm tra.",
           "wrong": "x=53/7",
@@ -1021,15 +1021,15 @@
               "4(x−3)=20"
             ],
             [
-              "-5*(x+2)=-35",
-              "x=5",
-              "−5(x+2)=−35"
+              "-5*(x+2)=-55",
+              "x=9",
+              "−5(x+2)=−55"
             ]
           ],
           "example": [
-            "3*(x+4)=27",
-            "x=5",
-            "3(x+4)=27"
+            "3*(x+4)=42",
+            "x=10",
+            "3(x+4)=42"
           ],
           "worked": "Phân phối 3 cho cả hai hạng tử trong ngoặc, sau đó dùng cùng phép biến đổi ở hai vế để cô lập x.",
           "wrong": "x=2",
@@ -1047,15 +1047,15 @@
               "9x−7=4x+18"
             ],
             [
-              "6*x+11=2*x-9",
-              "x=-5",
-              "6x+11=2x−9"
+              "6*x+11=2*x-13",
+              "x=-6",
+              "6x+11=2x−13"
             ]
           ],
           "example": [
-            "7*x-8=3*x+12",
-            "x=5",
-            "7x−8=3x+12"
+            "7*x-8=3*x+24",
+            "x=8",
+            "7x−8=3x+24"
           ],
           "worked": "Trừ 3x ở hai vế để gom các hạng tử chứa ẩn, rồi cộng 8 ở hai vế và chia cho hệ số còn lại.",
           "wrong": "x=25",

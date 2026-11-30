@@ -366,6 +366,16 @@ def resume(session_id: UUID, body: Mutation, student=Depends(principal)):
     return change_status(session_id, body, student, 'active')
 
 
+def recommended_choice(connection, row, choices):
+    """The problem the Agent chose on the latest turn of the current problem (``agent_runtime``), if it is
+    still available in this session. Otherwise the default order applies."""
+    last = connection.execute('''SELECT response->>'recommended_problem_id' AS problem_id FROM turns
+        WHERE session_id=%s AND opportunity_id=%s ORDER BY created_at DESC,turn_id DESC LIMIT 1''',
+        (row['session_id'], row['current_opportunity_id'])).fetchone()
+    wanted = last['problem_id'] if last else None
+    return next((p for p in choices if wanted and p['problem_id'] == wanted), None)
+
+
 @router.post('/sessions/{session_id}/next', response_model=SessionView)
 def next_problem(session_id: UUID, body: Mutation, student=Depends(principal)):
     def operation(connection):
@@ -377,7 +387,7 @@ def next_problem(session_id: UUID, body: Mutation, student=Depends(principal)):
             raise ApiError(409, 'content_exhausted', 'Đã hết bài khả dụng trong phiên. Hãy kết thúc và xem báo cáo.')
         current = connection.execute('''SELECT o.*,p.family_id FROM opportunities o JOIN problems p USING(problem_id,content_version)
             WHERE opportunity_id=%s''', (row['current_opportunity_id'],)).fetchone()
-        problem = choices[0]
+        problem = recommended_choice(connection, row, choices) or choices[0]
         seen = connection.execute('SELECT 1 FROM opportunities WHERE student_id=%s AND problem_id=%s LIMIT 1', (student, problem['problem_id'])).fetchone()
         assisted = connection.execute('''SELECT 1 FROM opportunities o JOIN problems p USING(problem_id,content_version)
             WHERE o.session_id=%s AND (o.assistance_received OR o.assistance_level>0) AND (p.family_id=%s OR p.source_group=%s) LIMIT 1''',
@@ -410,7 +420,9 @@ def report(connection, row):
     limitations = ['Phiên cũ chỉ lưu trữ; tạo phiên mới để thử bộ chấm và gia sư.']
     if canonical:
         limitations = ['Bộ chấm xác minh dòng kết quả cuối theo dạng bài. Các dòng trước được lưu trong nhật ký.',
-                       'Kết quả của phiên này chưa dùng để ước lượng mức độ thành thạo BKT.']
+                       'BKT chỉ ghi lần nộp đầu tự làm, chưa nhận gợi ý; bằng chứng đến từ dòng kết quả cuối, '
+                       'không phải từng bước giải.',
+                       'BKT là ước lượng với tham số khởi tạo, chưa fit dataset hay hiệu chỉnh cho người học Việt Nam.']
     elif row['tutoring_enabled']:
         limitations = ['Bản thử nội bộ; nội dung/gợi ý chưa được người có chuyên môn duyệt.',
                        'BKT là ước lượng với tham số khởi tạo, chưa fit dataset hay hiệu chỉnh cho người học Việt Nam.',
