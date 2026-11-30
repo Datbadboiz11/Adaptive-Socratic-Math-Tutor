@@ -43,6 +43,9 @@ def test_expansion_accepts_common_notation_but_requires_expanded_form():
     private = demo_catalog()[(problem.case_id, pack.content_version)].private
     assert validate(private, ['12x² − 28x'])['assessment']['assessment_status'] == 'verified_correct'
     assert validate(private, [problem.task.expression])['assessment']['assessment_status'] == 'needs_clarification'
+    # Giá trị sai thì chấm sai dù chưa gộp số hạng (12x-28x cho 4x(3x-7)), không hỏi lại "viết rõ hơn".
+    wrong = validate(private, ['12x-28x'])['assessment']
+    assert (wrong['assessment_status'], wrong['reason_code']) == ('verified_incorrect', 'wrong_final_answer')
 
 
 @pytest.fixture(scope='module')

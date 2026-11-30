@@ -47,6 +47,8 @@ Run mới nằm trong `artifacts/authoring/<run-id>/`. Các tệp cần cho ki�
 
 Reviewer sao chép template sang file riêng rồi điền người duyệt, thời điểm, hash, nhận xét và kết quả năm mục. Chấp thuận cần đủ toán, phạm vi chương trình, ngôn ngữ/sư phạm, disclosure và nguồn. Nội dung được sửa cần revision và run mới.
 
+Trước khi gửi duyệt, chạy `python scripts/authoring/check_pilot_consistency.py`. Lệnh chỉ đọc ba file nguồn (Member 1, bản phát hành v2 của Member 2, Member 3) và cảnh báo khi đề hiển thị khác dữ liệu chấm, lời giải mẫu không đi tới đáp án của ví dụ, câu hỏi chẩn đoán nhắc số của bài khác hoặc đề lặp phép lấy căn. Đây là heuristic: không có cảnh báo chưa có nghĩa là nội dung đúng, nên người duyệt vẫn đọc từng bài.
+
 ```powershell
 python scripts/authoring/draft_content.py review --run-id m2-f05-replay-01 --review-file artifacts/review-f05.json
 ```

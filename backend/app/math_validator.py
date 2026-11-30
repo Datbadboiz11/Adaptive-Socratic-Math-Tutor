@@ -710,11 +710,16 @@ def validate_member2_answer(problem, steps):
         return finish('unverified', 'unsupported_scope')
     try:
         answer = response_value(task, response)
-        if task.kind == 'polynomial':
-            check_expanded_quadratic(response)
     except (ValueError, SyntaxError, ZeroDivisionError, OverflowError):
         return finish('needs_clarification', 'ambiguous_input')
     correct = answer == target
+    if task.kind == 'polynomial' and correct:
+        # Chỉ đòi dạng khai triển khi giá trị đúng (chép lại đề, chưa gộp số hạng). Giá trị sai
+        # như 12x-28x cho 4x(3x-7) là đáp án sai, không phải "chưa đọc được".
+        try:
+            check_expanded_quadratic(response)
+        except (ValueError, SyntaxError, ZeroDivisionError, OverflowError):
+            return finish('needs_clarification', 'ambiguous_input')
     if correct and not is_final_form(task.kind, task.expression, response, problem.get('prompt', '')):
         # Đúng giá trị nhưng chưa phải đáp án cuối: chép lại đề, mới làm một bước, chưa rút gọn.
         return finish('unverified', 'valid_partial', verification_method='symbolic_and_rule',

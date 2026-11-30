@@ -93,7 +93,7 @@
       ]
     },
     "N06": {
-      "explanation": "Chỉ cộng hoặc trừ các tử số khi hai phân số đã có cùng một mẫu dương. Muốn vậy, quy đồng mẫu bằng một mẫu chung, thường là bội chung nhỏ nhất của các mẫu. Cộng hoặc trừ các tử, giữ mẫu chung, rồi rút gọn kết quả.",
+      "explanation": "Chỉ cộng hoặc trừ các tử số khi các phân số đã có cùng một mẫu khác 0, thường chọn mẫu dương. Muốn vậy, quy đồng mẫu bằng một mẫu chung, thường là bội chung nhỏ nhất của các mẫu. Cộng hoặc trừ các tử, giữ mẫu chung, rồi rút gọn kết quả.",
       "hints": [
         "Các mẫu số đã bằng nhau chưa?",
         "Tìm một mẫu chung chia hết cho mọi mẫu, rồi nhân cả tử và mẫu của từng phân số với cùng một số.",
@@ -445,11 +445,11 @@
       ]
     },
     "E01": {
-      "explanation": "Hai phương trình tương đương khi có cùng tập nghiệm. Cộng hoặc trừ cùng một biểu thức ở hai vế, hoặc nhân, chia hai vế cho cùng một số khác 0, cho phương trình tương đương. Khi ẩn nằm ở mẫu, cần tìm điều kiện xác định trước khi biến đổi.",
+      "explanation": "Hai phương trình tương đương khi có cùng tập nghiệm. Cộng hoặc trừ cùng một biểu thức ở hai vế, hoặc nhân, chia hai vế cho cùng một số khác 0, cho phương trình tương đương. Khi hai vế có ngoặc, khai triển và thu gọn từng vế trước khi chuyển vế.",
       "hints": [
         "Em định làm phép biến đổi nào, và có làm giống nhau ở cả hai vế không?",
         "Khi chuyển một hạng tử sang vế kia thì đổi dấu nó; khi nhân hoặc chia hai vế thì dùng số khác 0.",
-        "Nếu ẩn nằm ở mẫu, tìm giá trị làm mẫu bằng 0 và loại giá trị đó trước khi giải."
+        "Nếu có ngoặc, nhân số ngoài ngoặc với mọi hạng tử bên trong, thu gọn từng vế rồi mới chuyển vế."
       ],
       "families": [
         {
@@ -505,30 +505,30 @@
           "question": "Khi chuyển +12 từ vế trái sang vế phải, hạng tử đó trở thành gì?"
         },
         {
-          "kind": "function_domain",
-          "label": "Điều kiện xác định khi ẩn ở mẫu",
-          "prompt": "Trước khi biến đổi {display}, tìm điều kiện xác định. Viết R∖{giá trị bị loại}.",
+          "kind": "linear_equation",
+          "label": "Khai triển hai vế",
+          "prompt": "Giải phương trình {display} trên số thực, ghi phép biến đổi tương đương ở từng bước.",
           "problems": [
             [
-              "den; x-6",
-              "R\\{6}",
-              "phương trình 5/(x − 6) = 2"
+              "3*(x-2)=2*(x+5)",
+              "x=16",
+              "3(x − 2) = 2(x + 5)"
             ],
             [
-              "den; 2*x+9",
-              "R\\{-9/2}",
-              "phương trình (x + 1)/(2x + 9) = 4"
+              "4*(2*x+1)=5*(x+5)",
+              "x=7",
+              "4(2x + 1) = 5(x + 5)"
             ]
           ],
           "example": [
-            "den; 3*x-7",
-            "R\\{7/3}",
-            "phương trình 4/(3x − 7) = 1"
+            "2*(3*x-4)=3*(x+2)+4",
+            "x=6",
+            "2(3x − 4) = 3(x + 2) + 4"
           ],
-          "worked": "Mẫu 3x − 7 phải khác 0. 3x − 7 = 0 khi x = 7/3, nên điều kiện là x ≠ 7/3, tức tập R∖{7/3}.",
-          "wrong": "R\\{-6}",
-          "hypothesis": "Có thể đã lấy số đối của giá trị làm mẫu bằng 0.",
-          "question": "Với x bằng bao nhiêu thì x − 6 bằng 0?"
+          "worked": "Khai triển hai vế: 6x − 8 = 3x + 6 + 4, tức 6x − 8 = 3x + 10. Trừ 3x ở hai vế: 3x − 8 = 10. Cộng 8 vào hai vế: 3x = 18. Chia hai vế cho 3: x = 6. Thử lại: 2(18 − 4) = 28 và 3(6 + 2) + 4 = 28.",
+          "wrong": "x=7",
+          "hypothesis": "Có thể chỉ nhân số ngoài ngoặc với hạng tử đầu tiên trong ngoặc, được 3x − 2 = 2x + 5.",
+          "question": "Khi khai triển 3(x − 2), số 3 phải nhân với những hạng tử nào trong ngoặc?"
         }
       ]
     },
@@ -713,7 +713,7 @@
       "hints": [
         "Phương trình có nghiệm không? Hãy kiểm tra biệt thức trước khi dùng hệ thức Viète.",
         "Xác định đúng a, b, c kèm dấu, rồi dùng tổng bằng −b/a và tích bằng c/a.",
-        "Khi đã biết một nghiệm, lấy tổng trừ nghiệm đó hoặc lấy tích chia cho nghiệm đó để tìm nghiệm còn lại."
+        "Khi đã biết một nghiệm, lấy tổng trừ nghiệm đó để tìm nghiệm còn lại; nếu nghiệm đã biết khác 0 thì cũng có thể lấy tích chia cho nghiệm đó."
       ],
       "families": [
         {
