@@ -538,17 +538,15 @@ def _repeats_prompt(problem, task, line: str) -> bool:
     prompt = problem.get('prompt')
     if prompt and compact(line) == compact(prompt):
         return True
-    if not prompt and compact(line) == compact(task.expression):
-        return True
-    equation = _equation_text(task)
-    if not prompt and isinstance(equation, str) and compact(line) == compact(equation):
-        return True
     return False
 
 
 def _is_final_reviewed_form(task, text, prompt):
     from app.final_answer import is_final_form
 
+    compact = lambda value: re.sub(r'\s+', '', _answer_text(task.kind, value))
+    if task.kind != 'word_equation' and compact(text) == compact(task.expression):
+        return False
     if not is_final_form(task.kind, task.expression, text, prompt):
         return False
     if task.kind == 'polynomial' and any(
@@ -603,13 +601,19 @@ def validate_reviewed_task(problem: dict, steps: list[str]) -> dict:
         from app.misconceptions import detect_misconception
         previous_text = equation_text if isinstance(equation_text, str) else task.expression
         previous_state = goal_equation or goal_expression
+        verified_steps = 0
         for index, line in enumerate(lines, 1):
             matched, recognized, current_state = _matches_goal(
                 problem, task, expected, goal_expression, goal_equation, line,
             )
             if matched is None:
-                return finish('needs_clarification' if index == 1 else 'unverified',
-                              'ambiguous_input' if index == 1 else 'cannot_verify')
+                # Learners may include scratch labels or notes before the
+                # mathematical answer. Ignore an unreadable line when a later
+                # line can still be checked; an unreadable final line remains
+                # a clarification request.
+                if index < len(lines):
+                    continue
+                return finish('needs_clarification', 'ambiguous_input')
             if not matched:
                 candidate = detect_misconception(
                     problem, step_index=index, before_text=previous_text,
@@ -629,7 +633,8 @@ def validate_reviewed_task(problem: dict, steps: list[str]) -> dict:
                 }
                 reason = 'wrong_final_answer' if len(lines) == 1 else 'invalid_transformation'
                 return finish('verified_incorrect', reason, **fields)
-            result['progress'] = index
+            verified_steps += 1
+            result['progress'] = verified_steps
             previous_text, previous_state = line, current_state or previous_state
 
         last = lines[-1]

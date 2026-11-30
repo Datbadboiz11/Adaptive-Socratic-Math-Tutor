@@ -116,8 +116,8 @@ def test_ascii_dot_between_factors_is_accepted_as_multiplication():
     assert wrong['assessment_status'] == 'verified_incorrect'
     decimal_problem = {
         **problem,
-        'prompt': 'Thu gọn 4.5x + 9.',
-        'task': {'kind': 'polynomial', 'expression': '4.5*x+9', 'variable_value': None},
+        'prompt': 'Khai triển 4.5(x + 2).',
+        'task': {'kind': 'polynomial', 'expression': '4.5*(x+2)', 'variable_value': None},
     }
     decimal = validate(decimal_problem, ['4.5*x+9'])['assessment']
     assert decimal['assessment_status'] == 'verified_correct'
