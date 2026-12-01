@@ -24,8 +24,8 @@ def assessment_signature(assessment):
     return {key: value for key, value in assessment.items() if key != "assessment_id"}
 
 
-def scenarios(bank, snapshot_id):
-    catalog = demo_catalog()
+def scenarios(bank, snapshot_id, *, catalog=None, prefix="M2S6"):
+    catalog = demo_catalog() if catalog is None else catalog
     output = []
     for pack in sorted(bank.packs, key=lambda pack: pack.concept_id):
         specs = [(f"hint-{level}", pack.problems[(level - 1) * 2], "request_hint", [], level - 1)
@@ -36,7 +36,7 @@ def scenarios(bank, snapshot_id):
         specs += [("wrong-" + error.error_id, by_id[error.problem_id], "submit", error.response_steps, 0)
                   for error in pack.errors]
         for suffix, problem, action, steps, level in specs:
-            scenario_id = f"M2S6-{pack.concept_id}-{suffix}"
+            scenario_id = f"{prefix}-{pack.concept_id}-{suffix}"
             item = catalog[(problem.case_id, pack.content_version)]
             state = {"problem": deepcopy(item.private), "action": action, "steps": list(steps),
                 "opportunity": {"assistance_level": level, "no_progress_count": 0,
@@ -55,10 +55,10 @@ def scenarios(bank, snapshot_id):
     return output
 
 
-def run_pairs(bank, snapshot_id, progress=None):
+def run_pairs(bank, snapshot_id, progress=None, *, cases=None):
     graph = build_graph()
     pairs = []
-    for index, scenario in enumerate(scenarios(bank, snapshot_id)):
+    for index, scenario in enumerate(scenarios(bank, snapshot_id) if cases is None else cases):
         common = scenario["common_state"]
         variants = {}
         for mode in ("full", "no_rag"):

@@ -1,0 +1,1602 @@
+[
+  {
+    "common_state_sha256": "28913bf0c265403cbb6a44bcaf2c4b3a3a9435d9b61c4df65dd78a33ec03a441",
+    "concept_id": "E08",
+    "configuration_by_label": {
+      "A": "full",
+      "B": "no_rag"
+    },
+    "pair_id": "PAIR-0001",
+    "scenario_id": "TEAM40PAIR-E08-example"
+  },
+  {
+    "common_state_sha256": "678264788a166cfe9031ae336cd8b1ce52770492508ef5cf5cef7aa5f7459b1f",
+    "concept_id": "F07",
+    "configuration_by_label": {
+      "A": "full",
+      "B": "no_rag"
+    },
+    "pair_id": "PAIR-0002",
+    "scenario_id": "TEAM40PAIR-F07-wrong-D-F07-M1-ORIG02-ERR-01"
+  },
+  {
+    "common_state_sha256": "9d7cb443317aec701757a416742a97d784c870baed9aaf1357b759360234c3e9",
+    "concept_id": "N07",
+    "configuration_by_label": {
+      "A": "no_rag",
+      "B": "full"
+    },
+    "pair_id": "PAIR-0003",
+    "scenario_id": "TEAM40PAIR-N07-example"
+  },
+  {
+    "common_state_sha256": "ef0c8a09eb0d3bd2d01b3b00da2f2ed7667eb75613eccb643ee2bed2d2188f40",
+    "concept_id": "F07",
+    "configuration_by_label": {
+      "A": "no_rag",
+      "B": "full"
+    },
+    "pair_id": "PAIR-0004",
+    "scenario_id": "TEAM40PAIR-F07-hint-2"
+  },
+  {
+    "common_state_sha256": "ed78b7921f72068da93986976aae95f76b5b306da3ad8147b20145b36b59454b",
+    "concept_id": "A07",
+    "configuration_by_label": {
+      "A": "no_rag",
+      "B": "full"
+    },
+    "pair_id": "PAIR-0005",
+    "scenario_id": "TEAM40PAIR-A07-explanation"
+  },
+  {
+    "common_state_sha256": "a6bcb805a654a01f1bf603ba6020f53ec7d6556a3d99e6233dfdc1b05795217f",
+    "concept_id": "A09",
+    "configuration_by_label": {
+      "A": "full",
+      "B": "no_rag"
+    },
+    "pair_id": "PAIR-0006",
+    "scenario_id": "TEAM40PAIR-A09-explanation"
+  },
+  {
+    "common_state_sha256": "7788d53221d394eb73b477d05bb930a90cf2282ab59447b6b02b07a619f6af8d",
+    "concept_id": "N08",
+    "configuration_by_label": {
+      "A": "no_rag",
+      "B": "full"
+    },
+    "pair_id": "PAIR-0007",
+    "scenario_id": "TEAM40PAIR-N08-example"
+  },
+  {
+    "common_state_sha256": "9626c12127503c87e7050660dcc44aaa835256ee3b033f3190d88c1b65bc834d",
+    "concept_id": "N08",
+    "configuration_by_label": {
+      "A": "full",
+      "B": "no_rag"
+    },
+    "pair_id": "PAIR-0008",
+    "scenario_id": "TEAM40PAIR-N08-hint-2"
+  },
+  {
+    "common_state_sha256": "b78f627d2b7a4e5ffcd344669d30b61a16ecb7d1bd35ca8dd044fd73320d14fc",
+    "concept_id": "F10",
+    "configuration_by_label": {
+      "A": "full",
+      "B": "no_rag"
+    },
+    "pair_id": "PAIR-0009",
+    "scenario_id": "TEAM40PAIR-F10-example"
+  },
+  {
+    "common_state_sha256": "58b23c2a87fe3cc5aff87e837a7f0787658301f7f0c5146b2c7e0041c02cae7c",
+    "concept_id": "E10",
+    "configuration_by_label": {
+      "A": "full",
+      "B": "no_rag"
+    },
+    "pair_id": "PAIR-0010",
+    "scenario_id": "TEAM40PAIR-E10-example"
+  },
+  {
+    "common_state_sha256": "55c40fbc38cab1b16f52f4ae8ce61baf3437e69ecc367896855b1dcb84e2283b",
+    "concept_id": "A01",
+    "configuration_by_label": {
+      "A": "full",
+      "B": "no_rag"
+    },
+    "pair_id": "PAIR-0011",
+    "scenario_id": "TEAM40PAIR-A01-hint-2"
+  },
+  {
+    "common_state_sha256": "f640411def55cae406324da0a3df713f7f7554cb092f5eff89f49066aac2dc5e",
+    "concept_id": "N01",
+    "configuration_by_label": {
+      "A": "full",
+      "B": "no_rag"
+    },
+    "pair_id": "PAIR-0012",
+    "scenario_id": "TEAM40PAIR-N01-wrong-D-N01-M1-ORIG02-ERR-01"
+  },
+  {
+    "common_state_sha256": "f80d66d994b315fda93ce53e4b46a1dda877867c18fdba8b3d18db3ee25da329",
+    "concept_id": "A01",
+    "configuration_by_label": {
+      "A": "full",
+      "B": "no_rag"
+    },
+    "pair_id": "PAIR-0013",
+    "scenario_id": "TEAM40PAIR-A01-wrong-D-A01-M2-ORIG02-ERR-01"
+  },
+  {
+    "common_state_sha256": "31a35993daf15651cd8f2b19712f470360d0c64fb622f0400b233e532ad41240",
+    "concept_id": "N10",
+    "configuration_by_label": {
+      "A": "full",
+      "B": "no_rag"
+    },
+    "pair_id": "PAIR-0014",
+    "scenario_id": "TEAM40PAIR-N10-example"
+  },
+  {
+    "common_state_sha256": "eb1b89cf04d6123ea071c2458f36f3a405df1b24810d194558c4f52673b88ccf",
+    "concept_id": "E04",
+    "configuration_by_label": {
+      "A": "full",
+      "B": "no_rag"
+    },
+    "pair_id": "PAIR-0015",
+    "scenario_id": "TEAM40PAIR-E04-wrong-D-E04-M3-ORIG01-ERR-01"
+  },
+  {
+    "common_state_sha256": "f5476c35c8ab2b424e1adfc8de3fab47c069c8c3f557278187ee8c242bdfb6d6",
+    "concept_id": "F06",
+    "configuration_by_label": {
+      "A": "full",
+      "B": "no_rag"
+    },
+    "pair_id": "PAIR-0016",
+    "scenario_id": "TEAM40PAIR-F06-wrong-D-F06-M3-ORIG01-ERR-01"
+  },
+  {
+    "common_state_sha256": "30e4d7b9a4c2833abb6d5d9fa43e5446d77079cdc0c42c63593adad54f05f309",
+    "concept_id": "E04",
+    "configuration_by_label": {
+      "A": "full",
+      "B": "no_rag"
+    },
+    "pair_id": "PAIR-0017",
+    "scenario_id": "TEAM40PAIR-E04-example"
+  },
+  {
+    "common_state_sha256": "bed93a53f76dbb59f4793603b034e0670253ab5f33737c9f5ff1e3b24b9723cc",
+    "concept_id": "F03",
+    "configuration_by_label": {
+      "A": "full",
+      "B": "no_rag"
+    },
+    "pair_id": "PAIR-0018",
+    "scenario_id": "TEAM40PAIR-F03-example"
+  },
+  {
+    "common_state_sha256": "e61e41982b20496b03c700b603df477bdf8081d98bb0ae54ac80f7c7fb44ff75",
+    "concept_id": "N02",
+    "configuration_by_label": {
+      "A": "no_rag",
+      "B": "full"
+    },
+    "pair_id": "PAIR-0019",
+    "scenario_id": "TEAM40PAIR-N02-wrong-D-N02-M2-ORIG02-ERR-01"
+  },
+  {
+    "common_state_sha256": "b40566b79e746303900f7c516b2af7375f7475dad0a5ad0e61e46a97b81a61b7",
+    "concept_id": "E07",
+    "configuration_by_label": {
+      "A": "no_rag",
+      "B": "full"
+    },
+    "pair_id": "PAIR-0020",
+    "scenario_id": "TEAM40PAIR-E07-example"
+  },
+  {
+    "common_state_sha256": "b88b1b1ea74c0d6326aa09d6459588101ed4477c64a97122a938efd789a2f5ef",
+    "concept_id": "N09",
+    "configuration_by_label": {
+      "A": "no_rag",
+      "B": "full"
+    },
+    "pair_id": "PAIR-0021",
+    "scenario_id": "TEAM40PAIR-N09-wrong-D-N09-M3-ORIG01-ERR-01"
+  },
+  {
+    "common_state_sha256": "31f7792e369bdd425a0aa7342ae0d750fd4c3ace124595f6d906627d9332dad2",
+    "concept_id": "F05",
+    "configuration_by_label": {
+      "A": "no_rag",
+      "B": "full"
+    },
+    "pair_id": "PAIR-0022",
+    "scenario_id": "TEAM40PAIR-F05-hint-2"
+  },
+  {
+    "common_state_sha256": "7e234477686f0508c0826143b39891131a8d563a33ca1cded8c331c81ba991cb",
+    "concept_id": "N04",
+    "configuration_by_label": {
+      "A": "no_rag",
+      "B": "full"
+    },
+    "pair_id": "PAIR-0023",
+    "scenario_id": "TEAM40PAIR-N04-example"
+  },
+  {
+    "common_state_sha256": "b66e4b26aab7ff289cb135d07821b401823af8e5a4badb5c3a0a87e5e0c048e0",
+    "concept_id": "N04",
+    "configuration_by_label": {
+      "A": "full",
+      "B": "no_rag"
+    },
+    "pair_id": "PAIR-0024",
+    "scenario_id": "TEAM40PAIR-N04-explanation"
+  },
+  {
+    "common_state_sha256": "acc714dd5f4cfe5c1149dd1937a11ce7e2efc9ffab4e108e56da0b9f6d9d2485",
+    "concept_id": "F08",
+    "configuration_by_label": {
+      "A": "full",
+      "B": "no_rag"
+    },
+    "pair_id": "PAIR-0025",
+    "scenario_id": "TEAM40PAIR-F08-explanation"
+  },
+  {
+    "common_state_sha256": "5918b137a5ad8aea8528e935f803513f28819b77daa3d72793bcaa2eefaa161d",
+    "concept_id": "N04",
+    "configuration_by_label": {
+      "A": "full",
+      "B": "no_rag"
+    },
+    "pair_id": "PAIR-0026",
+    "scenario_id": "TEAM40PAIR-N04-wrong-D-N04-M1-ORIG02-ERR-01"
+  },
+  {
+    "common_state_sha256": "13d42e14eafadd10790ce7b9726a2186eba9ceb9745f8f370ffa45274c1a3adb",
+    "concept_id": "F06",
+    "configuration_by_label": {
+      "A": "no_rag",
+      "B": "full"
+    },
+    "pair_id": "PAIR-0027",
+    "scenario_id": "TEAM40PAIR-F06-hint-2"
+  },
+  {
+    "common_state_sha256": "fdd0d36958d946de69931db5bac690aabf99d6472ee64be3385ccaa4ac6ac72b",
+    "concept_id": "E06",
+    "configuration_by_label": {
+      "A": "no_rag",
+      "B": "full"
+    },
+    "pair_id": "PAIR-0028",
+    "scenario_id": "TEAM40PAIR-E06-explanation"
+  },
+  {
+    "common_state_sha256": "0130ef650d848cf1cf417aaddec06eec91d72c76eca8c5080d48ac814f29d03f",
+    "concept_id": "F01",
+    "configuration_by_label": {
+      "A": "full",
+      "B": "no_rag"
+    },
+    "pair_id": "PAIR-0029",
+    "scenario_id": "TEAM40PAIR-F01-explanation"
+  },
+  {
+    "common_state_sha256": "b36486beab2a28113585f187855c4cef746fc472614322ace374734be52347c9",
+    "concept_id": "F05",
+    "configuration_by_label": {
+      "A": "full",
+      "B": "no_rag"
+    },
+    "pair_id": "PAIR-0030",
+    "scenario_id": "TEAM40PAIR-F05-wrong-D-F05-M2-ORIG02-ERR-01"
+  },
+  {
+    "common_state_sha256": "99f1d7e9b677c0bd460b877f3061174ee89bc7ac7844cce81f919e8a4c9fd01a",
+    "concept_id": "N09",
+    "configuration_by_label": {
+      "A": "full",
+      "B": "no_rag"
+    },
+    "pair_id": "PAIR-0031",
+    "scenario_id": "TEAM40PAIR-N09-explanation"
+  },
+  {
+    "common_state_sha256": "273a3253a706f4473fd3598b9a3caf9c6b6e7f0f18c05c38ea327edc78a46bac",
+    "concept_id": "F05",
+    "configuration_by_label": {
+      "A": "full",
+      "B": "no_rag"
+    },
+    "pair_id": "PAIR-0032",
+    "scenario_id": "TEAM40PAIR-F05-example"
+  },
+  {
+    "common_state_sha256": "36981bfab0fac7f88e059562738d7a0d341ff1214b065dbac2d1f79475435977",
+    "concept_id": "F04",
+    "configuration_by_label": {
+      "A": "no_rag",
+      "B": "full"
+    },
+    "pair_id": "PAIR-0033",
+    "scenario_id": "TEAM40PAIR-F04-example"
+  },
+  {
+    "common_state_sha256": "fa0778a087d8caf2bb50675bb0e5660ae7a28c319c3b654f3dd5136bc7950c01",
+    "concept_id": "A01",
+    "configuration_by_label": {
+      "A": "full",
+      "B": "no_rag"
+    },
+    "pair_id": "PAIR-0034",
+    "scenario_id": "TEAM40PAIR-A01-example"
+  },
+  {
+    "common_state_sha256": "76963e4035f2bd00ef5727cc01ed1a22bb202690b9bb29941db1bb284e782d04",
+    "concept_id": "N01",
+    "configuration_by_label": {
+      "A": "no_rag",
+      "B": "full"
+    },
+    "pair_id": "PAIR-0035",
+    "scenario_id": "TEAM40PAIR-N01-hint-2"
+  },
+  {
+    "common_state_sha256": "7e2ec661567ff1b222edbf7ffeb14bad487664215f20db2bb1a82668f471e9d3",
+    "concept_id": "N05",
+    "configuration_by_label": {
+      "A": "no_rag",
+      "B": "full"
+    },
+    "pair_id": "PAIR-0036",
+    "scenario_id": "TEAM40PAIR-N05-hint-2"
+  },
+  {
+    "common_state_sha256": "4bcc803edc0ed80863dcde600de0c19d44e70b95a3744fdf70b25b3c2f7e76e2",
+    "concept_id": "F07",
+    "configuration_by_label": {
+      "A": "no_rag",
+      "B": "full"
+    },
+    "pair_id": "PAIR-0037",
+    "scenario_id": "TEAM40PAIR-F07-example"
+  },
+  {
+    "common_state_sha256": "d1e2c9120dd07bcf5c7e5ad2e20a040fd88a032931a24d89602ea441a234f315",
+    "concept_id": "N07",
+    "configuration_by_label": {
+      "A": "no_rag",
+      "B": "full"
+    },
+    "pair_id": "PAIR-0038",
+    "scenario_id": "TEAM40PAIR-N07-hint-2"
+  },
+  {
+    "common_state_sha256": "bd65646e4db733adfdda3f5ade843e8d5000a46ac70726ac772c48090e166d86",
+    "concept_id": "A05",
+    "configuration_by_label": {
+      "A": "no_rag",
+      "B": "full"
+    },
+    "pair_id": "PAIR-0039",
+    "scenario_id": "TEAM40PAIR-A05-example"
+  },
+  {
+    "common_state_sha256": "cb96ca34870232e622bf91096ca81c7ab63c011e3f7df50b51871963756ba167",
+    "concept_id": "E04",
+    "configuration_by_label": {
+      "A": "full",
+      "B": "no_rag"
+    },
+    "pair_id": "PAIR-0040",
+    "scenario_id": "TEAM40PAIR-E04-explanation"
+  },
+  {
+    "common_state_sha256": "475d4badc190f7260860fb702b9446e363f14b73201bcfc41a0258b137fbf005",
+    "concept_id": "A02",
+    "configuration_by_label": {
+      "A": "full",
+      "B": "no_rag"
+    },
+    "pair_id": "PAIR-0041",
+    "scenario_id": "TEAM40PAIR-A02-example"
+  },
+  {
+    "common_state_sha256": "d748656d89584d392ce6048c83b61c17a15322c0a7f1e7934fccfececec0d921",
+    "concept_id": "N05",
+    "configuration_by_label": {
+      "A": "full",
+      "B": "no_rag"
+    },
+    "pair_id": "PAIR-0042",
+    "scenario_id": "TEAM40PAIR-N05-example"
+  },
+  {
+    "common_state_sha256": "e965df1e20ebb31bf6031d055d20478fd8f8282b2693fe263cc95df843f6d7a0",
+    "concept_id": "A03",
+    "configuration_by_label": {
+      "A": "full",
+      "B": "no_rag"
+    },
+    "pair_id": "PAIR-0043",
+    "scenario_id": "TEAM40PAIR-A03-wrong-D-A03-M1-ORIG02-ERR-01"
+  },
+  {
+    "common_state_sha256": "756da8caa53b3bb5cdc124f513fedd2a815f98e8185a3c421a4fac9ccdd265c5",
+    "concept_id": "N10",
+    "configuration_by_label": {
+      "A": "full",
+      "B": "no_rag"
+    },
+    "pair_id": "PAIR-0044",
+    "scenario_id": "TEAM40PAIR-N10-explanation"
+  },
+  {
+    "common_state_sha256": "d12e825e4ebdfbba0ad662fae1ca9bd696954f40ae5c29144d1aa72f06cfe430",
+    "concept_id": "N03",
+    "configuration_by_label": {
+      "A": "no_rag",
+      "B": "full"
+    },
+    "pair_id": "PAIR-0045",
+    "scenario_id": "TEAM40PAIR-N03-hint-2"
+  },
+  {
+    "common_state_sha256": "7afeef2d6cdfaed33f63b9d103a0439832fe74b478aeb6ff81cd43596eb99806",
+    "concept_id": "F09",
+    "configuration_by_label": {
+      "A": "full",
+      "B": "no_rag"
+    },
+    "pair_id": "PAIR-0046",
+    "scenario_id": "TEAM40PAIR-F09-explanation"
+  },
+  {
+    "common_state_sha256": "7b38be38d866d9b6258b8cbb67491301c3c839d2fa4b7da971d30bf111f21afb",
+    "concept_id": "E10",
+    "configuration_by_label": {
+      "A": "no_rag",
+      "B": "full"
+    },
+    "pair_id": "PAIR-0047",
+    "scenario_id": "TEAM40PAIR-E10-hint-2"
+  },
+  {
+    "common_state_sha256": "50430a1f2ced34d51c0c2f5c583e2ed328199a3a185e5329ea5e45f9512800ab",
+    "concept_id": "F05",
+    "configuration_by_label": {
+      "A": "full",
+      "B": "no_rag"
+    },
+    "pair_id": "PAIR-0048",
+    "scenario_id": "TEAM40PAIR-F05-explanation"
+  },
+  {
+    "common_state_sha256": "370e00bd26176be15561b34e4215e2cce20d1babbab348034b184ccedc6d8238",
+    "concept_id": "N05",
+    "configuration_by_label": {
+      "A": "full",
+      "B": "no_rag"
+    },
+    "pair_id": "PAIR-0049",
+    "scenario_id": "TEAM40PAIR-N05-wrong-D-N05-M2-ORIG02-ERR-01"
+  },
+  {
+    "common_state_sha256": "4af3ca32c136678551c3cf9383bee72fcb73215b235ea69a061f59d010affe54",
+    "concept_id": "F10",
+    "configuration_by_label": {
+      "A": "full",
+      "B": "no_rag"
+    },
+    "pair_id": "PAIR-0050",
+    "scenario_id": "TEAM40PAIR-F10-explanation"
+  },
+  {
+    "common_state_sha256": "eb748533120fe448571778b33e26897de250400649bfdabf0dbb697ed1616c1e",
+    "concept_id": "N09",
+    "configuration_by_label": {
+      "A": "full",
+      "B": "no_rag"
+    },
+    "pair_id": "PAIR-0051",
+    "scenario_id": "TEAM40PAIR-N09-hint-2"
+  },
+  {
+    "common_state_sha256": "29eb59b0a2fbebf0ac564cdcdd575d90a39ed3fc19632c7f9c269c2e0abba53a",
+    "concept_id": "E02",
+    "configuration_by_label": {
+      "A": "no_rag",
+      "B": "full"
+    },
+    "pair_id": "PAIR-0052",
+    "scenario_id": "TEAM40PAIR-E02-explanation"
+  },
+  {
+    "common_state_sha256": "2294455518e26b7852a4ef920b45e942472a0c24a84ab2a4d6166c43e5edd4f2",
+    "concept_id": "A06",
+    "configuration_by_label": {
+      "A": "no_rag",
+      "B": "full"
+    },
+    "pair_id": "PAIR-0053",
+    "scenario_id": "TEAM40PAIR-A06-hint-2"
+  },
+  {
+    "common_state_sha256": "b962b853a09b0568b90c485ce1310602e2913c2fc3857361d79cd4634dd4af78",
+    "concept_id": "F04",
+    "configuration_by_label": {
+      "A": "full",
+      "B": "no_rag"
+    },
+    "pair_id": "PAIR-0054",
+    "scenario_id": "TEAM40PAIR-F04-wrong-D-F04-M1-ORIG02-ERR-01"
+  },
+  {
+    "common_state_sha256": "f0c7d18fad0ebd2664bff8599c0627a4742971f365070ebc0f8877418ef38a03",
+    "concept_id": "A10",
+    "configuration_by_label": {
+      "A": "no_rag",
+      "B": "full"
+    },
+    "pair_id": "PAIR-0055",
+    "scenario_id": "TEAM40PAIR-A10-explanation"
+  },
+  {
+    "common_state_sha256": "90ca4d1664ef53bc4403e053d9281190eb4dab422cf06b577de90d72339a5ad1",
+    "concept_id": "N02",
+    "configuration_by_label": {
+      "A": "no_rag",
+      "B": "full"
+    },
+    "pair_id": "PAIR-0056",
+    "scenario_id": "TEAM40PAIR-N02-explanation"
+  },
+  {
+    "common_state_sha256": "351496826b7000c38eb31ca16e63f1369c054c490def4e0bcc084c3ddf3525c5",
+    "concept_id": "A02",
+    "configuration_by_label": {
+      "A": "no_rag",
+      "B": "full"
+    },
+    "pair_id": "PAIR-0057",
+    "scenario_id": "TEAM40PAIR-A02-hint-2"
+  },
+  {
+    "common_state_sha256": "6d89934616773c62d2d86ac69ae6269603c5ef739dfdf6a579e9df6826aa44fa",
+    "concept_id": "E02",
+    "configuration_by_label": {
+      "A": "no_rag",
+      "B": "full"
+    },
+    "pair_id": "PAIR-0058",
+    "scenario_id": "TEAM40PAIR-E02-wrong-D-E02-M1-ORIG02-ERR-01"
+  },
+  {
+    "common_state_sha256": "ded686c91a603b6050ccf4861dfc6cb3d28715bfd22a220aafe394c46256bed8",
+    "concept_id": "E08",
+    "configuration_by_label": {
+      "A": "full",
+      "B": "no_rag"
+    },
+    "pair_id": "PAIR-0059",
+    "scenario_id": "TEAM40PAIR-E08-wrong-D-E08-M1-ORIG02-ERR-01"
+  },
+  {
+    "common_state_sha256": "c565ff15cc3df5739fa8497c374394f4cb24ae512cc43cdf7a6868e1a3511698",
+    "concept_id": "A04",
+    "configuration_by_label": {
+      "A": "no_rag",
+      "B": "full"
+    },
+    "pair_id": "PAIR-0060",
+    "scenario_id": "TEAM40PAIR-A04-hint-2"
+  },
+  {
+    "common_state_sha256": "da99c9e79dcf2acdadff42787e1a3afe8af27b5101e1ccc71da131f2510c5856",
+    "concept_id": "F07",
+    "configuration_by_label": {
+      "A": "no_rag",
+      "B": "full"
+    },
+    "pair_id": "PAIR-0061",
+    "scenario_id": "TEAM40PAIR-F07-explanation"
+  },
+  {
+    "common_state_sha256": "1cc8addb92c8f1d243c261474e059dc44e623995caf9548a09e17ae073b18ef3",
+    "concept_id": "A01",
+    "configuration_by_label": {
+      "A": "no_rag",
+      "B": "full"
+    },
+    "pair_id": "PAIR-0062",
+    "scenario_id": "TEAM40PAIR-A01-explanation"
+  },
+  {
+    "common_state_sha256": "95b2bf3e82f638c00bd222efba5840223bf4712bb42aba96107df8816259191d",
+    "concept_id": "N08",
+    "configuration_by_label": {
+      "A": "full",
+      "B": "no_rag"
+    },
+    "pair_id": "PAIR-0063",
+    "scenario_id": "TEAM40PAIR-N08-wrong-D-N08-M2-ORIG02-ERR-01"
+  },
+  {
+    "common_state_sha256": "164a9fc1cea36cf4a8920527359a22a0c1c546031bf1c812b035756ceb61826f",
+    "concept_id": "N01",
+    "configuration_by_label": {
+      "A": "full",
+      "B": "no_rag"
+    },
+    "pair_id": "PAIR-0064",
+    "scenario_id": "TEAM40PAIR-N01-example"
+  },
+  {
+    "common_state_sha256": "31b19e7a43fc79066a7054f9e88107d098eff3091bf3c1525b8eacc9cc2f71a9",
+    "concept_id": "N01",
+    "configuration_by_label": {
+      "A": "no_rag",
+      "B": "full"
+    },
+    "pair_id": "PAIR-0065",
+    "scenario_id": "TEAM40PAIR-N01-explanation"
+  },
+  {
+    "common_state_sha256": "1a4e2db155efab0ca23d3240ee2a2f2f184973e8a75e6f124b14bf5508f3138f",
+    "concept_id": "F08",
+    "configuration_by_label": {
+      "A": "full",
+      "B": "no_rag"
+    },
+    "pair_id": "PAIR-0066",
+    "scenario_id": "TEAM40PAIR-F08-example"
+  },
+  {
+    "common_state_sha256": "931415fecff442e4f7be26f0aaa94319e778a0f5732cca253b12467f10bf5a4a",
+    "concept_id": "N03",
+    "configuration_by_label": {
+      "A": "no_rag",
+      "B": "full"
+    },
+    "pair_id": "PAIR-0067",
+    "scenario_id": "TEAM40PAIR-N03-explanation"
+  },
+  {
+    "common_state_sha256": "6256727efb40b5b6a0de56e97b5d1fa9490d85bb45bbb4ea5a475429ee3c4ab3",
+    "concept_id": "N08",
+    "configuration_by_label": {
+      "A": "no_rag",
+      "B": "full"
+    },
+    "pair_id": "PAIR-0068",
+    "scenario_id": "TEAM40PAIR-N08-explanation"
+  },
+  {
+    "common_state_sha256": "06de340cbed371a2eca9fa84585d68c1a723d16d589b9849b4feece9b693ca1e",
+    "concept_id": "E09",
+    "configuration_by_label": {
+      "A": "full",
+      "B": "no_rag"
+    },
+    "pair_id": "PAIR-0069",
+    "scenario_id": "TEAM40PAIR-E09-wrong-D-E09-M2-ORIG02-ERR-01"
+  },
+  {
+    "common_state_sha256": "1eeec7b74793605cc9f76f65cb6c1c56622f159bb01adf8770ea6bd45b2a4a5b",
+    "concept_id": "A08",
+    "configuration_by_label": {
+      "A": "no_rag",
+      "B": "full"
+    },
+    "pair_id": "PAIR-0070",
+    "scenario_id": "TEAM40PAIR-A08-example"
+  },
+  {
+    "common_state_sha256": "cad49770f09c023c9a909ea96a770931b1977b0e6097b06ec1296cf4411e5b36",
+    "concept_id": "F03",
+    "configuration_by_label": {
+      "A": "full",
+      "B": "no_rag"
+    },
+    "pair_id": "PAIR-0071",
+    "scenario_id": "TEAM40PAIR-F03-hint-2"
+  },
+  {
+    "common_state_sha256": "c2e4bbc523a319c22b2f8cbc131b50b1c0b1916b1a7be3d7da8f3b56451d188d",
+    "concept_id": "N06",
+    "configuration_by_label": {
+      "A": "full",
+      "B": "no_rag"
+    },
+    "pair_id": "PAIR-0072",
+    "scenario_id": "TEAM40PAIR-N06-example"
+  },
+  {
+    "common_state_sha256": "ffcc0f37509c49bb1e0b0d858ffcfb0b043c71524ff10bba6f70c8bb7835a1c5",
+    "concept_id": "E05",
+    "configuration_by_label": {
+      "A": "no_rag",
+      "B": "full"
+    },
+    "pair_id": "PAIR-0073",
+    "scenario_id": "TEAM40PAIR-E05-explanation"
+  },
+  {
+    "common_state_sha256": "0da8e7254875f0b23426226ffbf942ae529072ef859b2138f3615e7daedb24cc",
+    "concept_id": "F03",
+    "configuration_by_label": {
+      "A": "no_rag",
+      "B": "full"
+    },
+    "pair_id": "PAIR-0074",
+    "scenario_id": "TEAM40PAIR-F03-wrong-D-F03-M3-ORIG01-ERR-01"
+  },
+  {
+    "common_state_sha256": "ee85974a57375c8ab806e4990d7672b87db4a0f0e1c3165dbfab995bd3f386be",
+    "concept_id": "F02",
+    "configuration_by_label": {
+      "A": "no_rag",
+      "B": "full"
+    },
+    "pair_id": "PAIR-0075",
+    "scenario_id": "TEAM40PAIR-F02-explanation"
+  },
+  {
+    "common_state_sha256": "5fd75567617acc7a800acc8739af82b4b00b8c7d5ea8de990995028b2e09af73",
+    "concept_id": "A09",
+    "configuration_by_label": {
+      "A": "no_rag",
+      "B": "full"
+    },
+    "pair_id": "PAIR-0076",
+    "scenario_id": "TEAM40PAIR-A09-hint-2"
+  },
+  {
+    "common_state_sha256": "8baf7e25d57213d2955e25dc20e238dcd4829ea966fdd88ee9d3b114a98f54d0",
+    "concept_id": "A08",
+    "configuration_by_label": {
+      "A": "no_rag",
+      "B": "full"
+    },
+    "pair_id": "PAIR-0077",
+    "scenario_id": "TEAM40PAIR-A08-wrong-D-A08-M3-ORIG01-ERR-01"
+  },
+  {
+    "common_state_sha256": "fee41af83f2ac7964c5a33265a80ca32864c47b086e622afcb21805c8d82ca07",
+    "concept_id": "E05",
+    "configuration_by_label": {
+      "A": "no_rag",
+      "B": "full"
+    },
+    "pair_id": "PAIR-0078",
+    "scenario_id": "TEAM40PAIR-E05-hint-2"
+  },
+  {
+    "common_state_sha256": "fac9ca7aaea5685e4967f8ea323a917b6980fca123b0ec29b208ff4746f288d3",
+    "concept_id": "F04",
+    "configuration_by_label": {
+      "A": "full",
+      "B": "no_rag"
+    },
+    "pair_id": "PAIR-0079",
+    "scenario_id": "TEAM40PAIR-F04-hint-2"
+  },
+  {
+    "common_state_sha256": "98957375d56154d30cdfc88d45ef3d97ee7748b133e01b20382909172fdaddce",
+    "concept_id": "E09",
+    "configuration_by_label": {
+      "A": "no_rag",
+      "B": "full"
+    },
+    "pair_id": "PAIR-0080",
+    "scenario_id": "TEAM40PAIR-E09-explanation"
+  },
+  {
+    "common_state_sha256": "ce0d585e4897ed721ce8ea763cb9fb894b24940cb160b4d852675652ceac2c46",
+    "concept_id": "E06",
+    "configuration_by_label": {
+      "A": "no_rag",
+      "B": "full"
+    },
+    "pair_id": "PAIR-0081",
+    "scenario_id": "TEAM40PAIR-E06-hint-2"
+  },
+  {
+    "common_state_sha256": "a129fca5c6e4666f26b4d17b594b34c542b6e9e404e7005f5c81f3a53e12a487",
+    "concept_id": "F09",
+    "configuration_by_label": {
+      "A": "full",
+      "B": "no_rag"
+    },
+    "pair_id": "PAIR-0082",
+    "scenario_id": "TEAM40PAIR-F09-wrong-D-F09-M3-ORIG01-ERR-01"
+  },
+  {
+    "common_state_sha256": "c88a86e01312b5c562d7afff6850aede36c4a90d1ab46fe94ace486346430e37",
+    "concept_id": "A04",
+    "configuration_by_label": {
+      "A": "no_rag",
+      "B": "full"
+    },
+    "pair_id": "PAIR-0083",
+    "scenario_id": "TEAM40PAIR-A04-explanation"
+  },
+  {
+    "common_state_sha256": "cd2a7ab818f6d0134c84ff08180e5c77a33b631bf2999f0c5ed3f83415cc5d66",
+    "concept_id": "N06",
+    "configuration_by_label": {
+      "A": "full",
+      "B": "no_rag"
+    },
+    "pair_id": "PAIR-0084",
+    "scenario_id": "TEAM40PAIR-N06-wrong-D-N06-M3-ORIG01-ERR-01"
+  },
+  {
+    "common_state_sha256": "0206e8d882ab992f9f8fee3f5e1814806fb093932a713ede29b32a498df2bccd",
+    "concept_id": "N07",
+    "configuration_by_label": {
+      "A": "full",
+      "B": "no_rag"
+    },
+    "pair_id": "PAIR-0085",
+    "scenario_id": "TEAM40PAIR-N07-explanation"
+  },
+  {
+    "common_state_sha256": "2f0d92c01c724bb3714dd22732269d7b1767fc96a715d7538bca0f9a1acf15c9",
+    "concept_id": "F03",
+    "configuration_by_label": {
+      "A": "no_rag",
+      "B": "full"
+    },
+    "pair_id": "PAIR-0086",
+    "scenario_id": "TEAM40PAIR-F03-explanation"
+  },
+  {
+    "common_state_sha256": "df2292be7db5a511487d214c426b3fcce5741e280f9801d74437f85fb0317ab2",
+    "concept_id": "N07",
+    "configuration_by_label": {
+      "A": "full",
+      "B": "no_rag"
+    },
+    "pair_id": "PAIR-0087",
+    "scenario_id": "TEAM40PAIR-N07-wrong-D-N07-M1-ORIG02-ERR-01"
+  },
+  {
+    "common_state_sha256": "be5f2fe32e761bdc668334a93117c5dd3654773bf23064056c98687e1206948c",
+    "concept_id": "E09",
+    "configuration_by_label": {
+      "A": "full",
+      "B": "no_rag"
+    },
+    "pair_id": "PAIR-0088",
+    "scenario_id": "TEAM40PAIR-E09-hint-2"
+  },
+  {
+    "common_state_sha256": "208df4785c23fc603225fdd249c02c63f13b80c6d3368e140c54b218d03eb189",
+    "concept_id": "F02",
+    "configuration_by_label": {
+      "A": "no_rag",
+      "B": "full"
+    },
+    "pair_id": "PAIR-0089",
+    "scenario_id": "TEAM40PAIR-F02-wrong-D-F02-M2-ORIG02-ERR-01"
+  },
+  {
+    "common_state_sha256": "27b03267d3fccd15834cf33b35659ae18d89ed9abdfa6dc258226136d5035520",
+    "concept_id": "E07",
+    "configuration_by_label": {
+      "A": "no_rag",
+      "B": "full"
+    },
+    "pair_id": "PAIR-0090",
+    "scenario_id": "TEAM40PAIR-E07-wrong-D-E07-M3-ORIG01-ERR-01"
+  },
+  {
+    "common_state_sha256": "3f9b82d306718e0ba7f50887a3c9effee5dabfc706503297a89072fe1dbb2a00",
+    "concept_id": "A03",
+    "configuration_by_label": {
+      "A": "full",
+      "B": "no_rag"
+    },
+    "pair_id": "PAIR-0091",
+    "scenario_id": "TEAM40PAIR-A03-example"
+  },
+  {
+    "common_state_sha256": "f7a2a409187dd3e1584f2e22a9d673888f3b05251fe52ad7a4773d57eed790ff",
+    "concept_id": "N02",
+    "configuration_by_label": {
+      "A": "full",
+      "B": "no_rag"
+    },
+    "pair_id": "PAIR-0092",
+    "scenario_id": "TEAM40PAIR-N02-example"
+  },
+  {
+    "common_state_sha256": "1be2cbc473fda43ccc62529b70f7232a037cc2c1a03b56d32dda60807e91f85c",
+    "concept_id": "A04",
+    "configuration_by_label": {
+      "A": "no_rag",
+      "B": "full"
+    },
+    "pair_id": "PAIR-0093",
+    "scenario_id": "TEAM40PAIR-A04-example"
+  },
+  {
+    "common_state_sha256": "c2472c2dd3b7d80dc48972105384e92cd316ecf551636f1bd76f69d71e331c82",
+    "concept_id": "E01",
+    "configuration_by_label": {
+      "A": "no_rag",
+      "B": "full"
+    },
+    "pair_id": "PAIR-0094",
+    "scenario_id": "TEAM40PAIR-E01-hint-2"
+  },
+  {
+    "common_state_sha256": "41a1210287f2805f5075c40184c480fab1c0bd720f900cc408cbbf0053010254",
+    "concept_id": "A08",
+    "configuration_by_label": {
+      "A": "full",
+      "B": "no_rag"
+    },
+    "pair_id": "PAIR-0095",
+    "scenario_id": "TEAM40PAIR-A08-hint-2"
+  },
+  {
+    "common_state_sha256": "480cb88daaf304154477c15ceb3a17686158671d1d941f48d8061ad49b592130",
+    "concept_id": "A02",
+    "configuration_by_label": {
+      "A": "no_rag",
+      "B": "full"
+    },
+    "pair_id": "PAIR-0096",
+    "scenario_id": "TEAM40PAIR-A02-explanation"
+  },
+  {
+    "common_state_sha256": "deeb52b4a3946f143788fd2634eb2cb5b43cd323f168bc2ae3155a0c6ade3529",
+    "concept_id": "N10",
+    "configuration_by_label": {
+      "A": "no_rag",
+      "B": "full"
+    },
+    "pair_id": "PAIR-0097",
+    "scenario_id": "TEAM40PAIR-N10-hint-2"
+  },
+  {
+    "common_state_sha256": "14bdb5f4054b6d7105f4df866ffb5c457947671fe94c8b3a196301895cce3386",
+    "concept_id": "N10",
+    "configuration_by_label": {
+      "A": "no_rag",
+      "B": "full"
+    },
+    "pair_id": "PAIR-0098",
+    "scenario_id": "TEAM40PAIR-N10-wrong-D-N10-M1-ORIG02-ERR-01"
+  },
+  {
+    "common_state_sha256": "1e778e12fa29301937e3bd72d6de679472d05db787b6639b1aed464dd02f2293",
+    "concept_id": "N04",
+    "configuration_by_label": {
+      "A": "no_rag",
+      "B": "full"
+    },
+    "pair_id": "PAIR-0099",
+    "scenario_id": "TEAM40PAIR-N04-hint-2"
+  },
+  {
+    "common_state_sha256": "127d663dc40ef0d9348484ce420e7c6e8d6b984d0b9122b0583735002505245a",
+    "concept_id": "A05",
+    "configuration_by_label": {
+      "A": "no_rag",
+      "B": "full"
+    },
+    "pair_id": "PAIR-0100",
+    "scenario_id": "TEAM40PAIR-A05-hint-2"
+  },
+  {
+    "common_state_sha256": "66a6d750d0a5af1c35ca1fd5c5ddbe276e15395d03459a84dd8e0b3f8f865f85",
+    "concept_id": "E09",
+    "configuration_by_label": {
+      "A": "full",
+      "B": "no_rag"
+    },
+    "pair_id": "PAIR-0101",
+    "scenario_id": "TEAM40PAIR-E09-example"
+  },
+  {
+    "common_state_sha256": "0d542a5c407e6af19d83c173eef016c7684e51147f2d6cb276fa3a7b75378b6b",
+    "concept_id": "E08",
+    "configuration_by_label": {
+      "A": "full",
+      "B": "no_rag"
+    },
+    "pair_id": "PAIR-0102",
+    "scenario_id": "TEAM40PAIR-E08-explanation"
+  },
+  {
+    "common_state_sha256": "68ae5265e76c0bd34a7ef24a0d91c341d98708301203dcf68111de82bae4740c",
+    "concept_id": "A08",
+    "configuration_by_label": {
+      "A": "full",
+      "B": "no_rag"
+    },
+    "pair_id": "PAIR-0103",
+    "scenario_id": "TEAM40PAIR-A08-explanation"
+  },
+  {
+    "common_state_sha256": "ab06d1dddc9402d0c3b4aa6ac2a712c64e58b30b245a5bca3bebb1061d21e784",
+    "concept_id": "E04",
+    "configuration_by_label": {
+      "A": "no_rag",
+      "B": "full"
+    },
+    "pair_id": "PAIR-0104",
+    "scenario_id": "TEAM40PAIR-E04-hint-2"
+  },
+  {
+    "common_state_sha256": "62f645f50e4fe0385da5c2e50942534d519e595012302377d0c1fdb38887aa42",
+    "concept_id": "E03",
+    "configuration_by_label": {
+      "A": "full",
+      "B": "no_rag"
+    },
+    "pair_id": "PAIR-0105",
+    "scenario_id": "TEAM40PAIR-E03-wrong-D-E03-M2-ORIG02-ERR-01"
+  },
+  {
+    "common_state_sha256": "f239bca09718403cce9564ac8bd2da47f6d00662d52c1b227391d1d709aeb593",
+    "concept_id": "F01",
+    "configuration_by_label": {
+      "A": "full",
+      "B": "no_rag"
+    },
+    "pair_id": "PAIR-0106",
+    "scenario_id": "TEAM40PAIR-F01-wrong-D-F01-M1-ORIG02-ERR-01"
+  },
+  {
+    "common_state_sha256": "4896f65a2a4199b0c5e04db2a19fb668ce03162901bf1b02ad388907c0d43a94",
+    "concept_id": "A09",
+    "configuration_by_label": {
+      "A": "full",
+      "B": "no_rag"
+    },
+    "pair_id": "PAIR-0107",
+    "scenario_id": "TEAM40PAIR-A09-example"
+  },
+  {
+    "common_state_sha256": "b2ade8a5bfefa960bae679004ceb87e2069ab62f6a3d8f545119e563d262aedf",
+    "concept_id": "F09",
+    "configuration_by_label": {
+      "A": "full",
+      "B": "no_rag"
+    },
+    "pair_id": "PAIR-0108",
+    "scenario_id": "TEAM40PAIR-F09-example"
+  },
+  {
+    "common_state_sha256": "8b38b8a7730ace694a6af3f597ee664eede8af988b0056678d373b6b743ce253",
+    "concept_id": "N02",
+    "configuration_by_label": {
+      "A": "full",
+      "B": "no_rag"
+    },
+    "pair_id": "PAIR-0109",
+    "scenario_id": "TEAM40PAIR-N02-hint-2"
+  },
+  {
+    "common_state_sha256": "b0f0910b7106c99a8454a738584f55148dcfdb6303ce0ca2eda4faadbea068d2",
+    "concept_id": "E07",
+    "configuration_by_label": {
+      "A": "full",
+      "B": "no_rag"
+    },
+    "pair_id": "PAIR-0110",
+    "scenario_id": "TEAM40PAIR-E07-explanation"
+  },
+  {
+    "common_state_sha256": "76eded3cf278c33e3a9e4fed5ce22f02a75e32f47dd311c45d3e83ea55370ff6",
+    "concept_id": "A07",
+    "configuration_by_label": {
+      "A": "full",
+      "B": "no_rag"
+    },
+    "pair_id": "PAIR-0111",
+    "scenario_id": "TEAM40PAIR-A07-example"
+  },
+  {
+    "common_state_sha256": "dcf2e7d95fb725598c989be094481471042d183270ffd0da5747ac3e51df4f99",
+    "concept_id": "A06",
+    "configuration_by_label": {
+      "A": "no_rag",
+      "B": "full"
+    },
+    "pair_id": "PAIR-0112",
+    "scenario_id": "TEAM40PAIR-A06-wrong-D-A06-M1-ORIG02-ERR-01"
+  },
+  {
+    "common_state_sha256": "9fd331f8798e3da0e6da3c92448e276a13e064ecdc3fec7873ee5e6244a45a79",
+    "concept_id": "F08",
+    "configuration_by_label": {
+      "A": "full",
+      "B": "no_rag"
+    },
+    "pair_id": "PAIR-0113",
+    "scenario_id": "TEAM40PAIR-F08-wrong-D-F08-M2-ORIG02-ERR-01"
+  },
+  {
+    "common_state_sha256": "3a66571e2ea8305e08c7de3507a86de758459e812a43ba2a397acb8179071c25",
+    "concept_id": "E03",
+    "configuration_by_label": {
+      "A": "full",
+      "B": "no_rag"
+    },
+    "pair_id": "PAIR-0114",
+    "scenario_id": "TEAM40PAIR-E03-example"
+  },
+  {
+    "common_state_sha256": "6bbcc26e2021c6c5190b99ed5e92190955fd45525b1da44c8b0815ed9b5e8f98",
+    "concept_id": "N06",
+    "configuration_by_label": {
+      "A": "full",
+      "B": "no_rag"
+    },
+    "pair_id": "PAIR-0115",
+    "scenario_id": "TEAM40PAIR-N06-explanation"
+  },
+  {
+    "common_state_sha256": "83c6b23e3b0fc057f32307946abaf6d0331f213eb39aeb389d9c6c2a2efb5a70",
+    "concept_id": "F02",
+    "configuration_by_label": {
+      "A": "full",
+      "B": "no_rag"
+    },
+    "pair_id": "PAIR-0116",
+    "scenario_id": "TEAM40PAIR-F02-example"
+  },
+  {
+    "common_state_sha256": "7335e4e729a051fca9af88822dc23d930f18308abdcd034335b19fc3d03e114b",
+    "concept_id": "E01",
+    "configuration_by_label": {
+      "A": "full",
+      "B": "no_rag"
+    },
+    "pair_id": "PAIR-0117",
+    "scenario_id": "TEAM40PAIR-E01-explanation"
+  },
+  {
+    "common_state_sha256": "bb1a620ad9e5d0e98c765af4ab7661bfcd510a730b3e3c45b580151b92c551c9",
+    "concept_id": "F01",
+    "configuration_by_label": {
+      "A": "no_rag",
+      "B": "full"
+    },
+    "pair_id": "PAIR-0118",
+    "scenario_id": "TEAM40PAIR-F01-hint-2"
+  },
+  {
+    "common_state_sha256": "173927b98db495b45e60fd5a745b75481d11a21768ec87e6242a452be0609928",
+    "concept_id": "E03",
+    "configuration_by_label": {
+      "A": "no_rag",
+      "B": "full"
+    },
+    "pair_id": "PAIR-0119",
+    "scenario_id": "TEAM40PAIR-E03-hint-2"
+  },
+  {
+    "common_state_sha256": "286ca76fc5ed615b3a45fe566a872a2354e3d10e6d2cc53ccbe2720cfebb91b7",
+    "concept_id": "N06",
+    "configuration_by_label": {
+      "A": "full",
+      "B": "no_rag"
+    },
+    "pair_id": "PAIR-0120",
+    "scenario_id": "TEAM40PAIR-N06-hint-2"
+  },
+  {
+    "common_state_sha256": "390e2bc8361a1476c16348b4f3945c7201295ee6e199270e1d13fe6659c4befe",
+    "concept_id": "A05",
+    "configuration_by_label": {
+      "A": "no_rag",
+      "B": "full"
+    },
+    "pair_id": "PAIR-0121",
+    "scenario_id": "TEAM40PAIR-A05-wrong-D-A05-M3-ORIG01-ERR-01"
+  },
+  {
+    "common_state_sha256": "f08ddcc6cc827937bbf81e8bd0389a8b08cce77a6dd1fe1b66bf0828bd284f2a",
+    "concept_id": "A04",
+    "configuration_by_label": {
+      "A": "full",
+      "B": "no_rag"
+    },
+    "pair_id": "PAIR-0122",
+    "scenario_id": "TEAM40PAIR-A04-wrong-D-A04-M2-ORIG02-ERR-01"
+  },
+  {
+    "common_state_sha256": "bb520bf76c8057e4df9455794df996ecaa269f4994539753fad5bf9a9f9aeb67",
+    "concept_id": "E06",
+    "configuration_by_label": {
+      "A": "no_rag",
+      "B": "full"
+    },
+    "pair_id": "PAIR-0123",
+    "scenario_id": "TEAM40PAIR-E06-example"
+  },
+  {
+    "common_state_sha256": "e89039d31f6614ee50e2a114d3dd008b42279179303044047235c62f7a9366ed",
+    "concept_id": "A10",
+    "configuration_by_label": {
+      "A": "full",
+      "B": "no_rag"
+    },
+    "pair_id": "PAIR-0124",
+    "scenario_id": "TEAM40PAIR-A10-wrong-D-A10-M2-ORIG02-ERR-01"
+  },
+  {
+    "common_state_sha256": "a9153dcbe60394bd866406632edb0b34d3fb8bf7c70eeb9f41a71005e39b10f5",
+    "concept_id": "A06",
+    "configuration_by_label": {
+      "A": "no_rag",
+      "B": "full"
+    },
+    "pair_id": "PAIR-0125",
+    "scenario_id": "TEAM40PAIR-A06-example"
+  },
+  {
+    "common_state_sha256": "469cafeadd2dbbe261f07347c590e3ada31dd9a586c978fa17f3b4005f2699cc",
+    "concept_id": "E01",
+    "configuration_by_label": {
+      "A": "full",
+      "B": "no_rag"
+    },
+    "pair_id": "PAIR-0126",
+    "scenario_id": "TEAM40PAIR-E01-wrong-D-E01-M3-ORIG01-ERR-01"
+  },
+  {
+    "common_state_sha256": "9849f498b4a222317e0bbf2df63b9be7c8a3082d07c709195716883246bd5bbb",
+    "concept_id": "N03",
+    "configuration_by_label": {
+      "A": "full",
+      "B": "no_rag"
+    },
+    "pair_id": "PAIR-0127",
+    "scenario_id": "TEAM40PAIR-N03-wrong-D-N03-M3-ORIG01-ERR-01"
+  },
+  {
+    "common_state_sha256": "9338fba725e7c8f1e8b9c7507dd26d0cc44e21ff6f275e31e24832391a1c1f5b",
+    "concept_id": "F06",
+    "configuration_by_label": {
+      "A": "no_rag",
+      "B": "full"
+    },
+    "pair_id": "PAIR-0128",
+    "scenario_id": "TEAM40PAIR-F06-example"
+  },
+  {
+    "common_state_sha256": "a34ac6fed795616f416a7d99cef665a0c040ac22e71586f8507fbc1825efe87d",
+    "concept_id": "A03",
+    "configuration_by_label": {
+      "A": "full",
+      "B": "no_rag"
+    },
+    "pair_id": "PAIR-0129",
+    "scenario_id": "TEAM40PAIR-A03-hint-2"
+  },
+  {
+    "common_state_sha256": "b91078c39a6f3636086654153bb1d87c324cb6ff55a83e6ef5e9fee3fa47c36b",
+    "concept_id": "F08",
+    "configuration_by_label": {
+      "A": "full",
+      "B": "no_rag"
+    },
+    "pair_id": "PAIR-0130",
+    "scenario_id": "TEAM40PAIR-F08-hint-2"
+  },
+  {
+    "common_state_sha256": "7c8f8f3cafebb03e65557bb8e4cdfc5289fc4f495437868909eb8ab8d78b83c6",
+    "concept_id": "E02",
+    "configuration_by_label": {
+      "A": "no_rag",
+      "B": "full"
+    },
+    "pair_id": "PAIR-0131",
+    "scenario_id": "TEAM40PAIR-E02-example"
+  },
+  {
+    "common_state_sha256": "880107620c90b8bbf706403820385997fb9da39d7215f10bc84ad07fc3777185",
+    "concept_id": "E10",
+    "configuration_by_label": {
+      "A": "no_rag",
+      "B": "full"
+    },
+    "pair_id": "PAIR-0132",
+    "scenario_id": "TEAM40PAIR-E10-wrong-D-E10-M3-ORIG01-ERR-01"
+  },
+  {
+    "common_state_sha256": "fb3be2fe94222dd41afade597d41c26e15fc0dd32633c32688ee53a21917b044",
+    "concept_id": "E08",
+    "configuration_by_label": {
+      "A": "no_rag",
+      "B": "full"
+    },
+    "pair_id": "PAIR-0133",
+    "scenario_id": "TEAM40PAIR-E08-hint-2"
+  },
+  {
+    "common_state_sha256": "28174400284b4d7ceaa77d7a729c4c20960ccb36cea79cd2df7c69173845f969",
+    "concept_id": "A02",
+    "configuration_by_label": {
+      "A": "no_rag",
+      "B": "full"
+    },
+    "pair_id": "PAIR-0134",
+    "scenario_id": "TEAM40PAIR-A02-wrong-D-A02-M3-ORIG01-ERR-01"
+  },
+  {
+    "common_state_sha256": "8000f6660ae8ef685a6bc68fb3e953560cdcdf31d2a44052d278597afe84f1c7",
+    "concept_id": "F09",
+    "configuration_by_label": {
+      "A": "full",
+      "B": "no_rag"
+    },
+    "pair_id": "PAIR-0135",
+    "scenario_id": "TEAM40PAIR-F09-hint-2"
+  },
+  {
+    "common_state_sha256": "fe52507fefeea4882654ac857cd2c9be839597a8dbec4da802aae002461c298d",
+    "concept_id": "F04",
+    "configuration_by_label": {
+      "A": "full",
+      "B": "no_rag"
+    },
+    "pair_id": "PAIR-0136",
+    "scenario_id": "TEAM40PAIR-F04-explanation"
+  },
+  {
+    "common_state_sha256": "5e90784ad177741fc64c6a569c1604059953d8dff55733ba2944d9acfde24323",
+    "concept_id": "N03",
+    "configuration_by_label": {
+      "A": "full",
+      "B": "no_rag"
+    },
+    "pair_id": "PAIR-0137",
+    "scenario_id": "TEAM40PAIR-N03-example"
+  },
+  {
+    "common_state_sha256": "f3c85cf494828d904596df8ec5497b022865fa833a75d03c569eabf75871ecce",
+    "concept_id": "A07",
+    "configuration_by_label": {
+      "A": "no_rag",
+      "B": "full"
+    },
+    "pair_id": "PAIR-0138",
+    "scenario_id": "TEAM40PAIR-A07-wrong-D-A07-M2-ORIG02-ERR-01"
+  },
+  {
+    "common_state_sha256": "01f38cef35bcebe51b567951471c0dd0b0963901921280fd87bccea8c6b9cae1",
+    "concept_id": "F10",
+    "configuration_by_label": {
+      "A": "full",
+      "B": "no_rag"
+    },
+    "pair_id": "PAIR-0139",
+    "scenario_id": "TEAM40PAIR-F10-wrong-D-F10-M3-ORIG01-ERR-01"
+  },
+  {
+    "common_state_sha256": "06923da82257f2b1e1c5cee6128f1a6f2e016c24057ca4f659f62ee2a6596557",
+    "concept_id": "F06",
+    "configuration_by_label": {
+      "A": "full",
+      "B": "no_rag"
+    },
+    "pair_id": "PAIR-0140",
+    "scenario_id": "TEAM40PAIR-F06-explanation"
+  },
+  {
+    "common_state_sha256": "e335db82711e24e3f3ddf63c7af291ff489a78306e099a53f83e52108bb69f51",
+    "concept_id": "E07",
+    "configuration_by_label": {
+      "A": "full",
+      "B": "no_rag"
+    },
+    "pair_id": "PAIR-0141",
+    "scenario_id": "TEAM40PAIR-E07-hint-2"
+  },
+  {
+    "common_state_sha256": "60d451248cdec1ee51ff311f090388a6a1c6c0aeaaadd77b304be21cd6eeffcd",
+    "concept_id": "F02",
+    "configuration_by_label": {
+      "A": "no_rag",
+      "B": "full"
+    },
+    "pair_id": "PAIR-0142",
+    "scenario_id": "TEAM40PAIR-F02-hint-2"
+  },
+  {
+    "common_state_sha256": "39d89218b86ce6448fc535431d0cfaef06fef152ea4d971cc433badba70039f9",
+    "concept_id": "N05",
+    "configuration_by_label": {
+      "A": "no_rag",
+      "B": "full"
+    },
+    "pair_id": "PAIR-0143",
+    "scenario_id": "TEAM40PAIR-N05-explanation"
+  },
+  {
+    "common_state_sha256": "c111674a302bb1547a0d5fb23d5c4ea3ad8e648c72dae398eefebbccfc09aa60",
+    "concept_id": "N09",
+    "configuration_by_label": {
+      "A": "no_rag",
+      "B": "full"
+    },
+    "pair_id": "PAIR-0144",
+    "scenario_id": "TEAM40PAIR-N09-example"
+  },
+  {
+    "common_state_sha256": "9bd3a227bebad724df6e59c31fc9322af10a7a5958ca34e459178ef3bb7ccf7b",
+    "concept_id": "E10",
+    "configuration_by_label": {
+      "A": "no_rag",
+      "B": "full"
+    },
+    "pair_id": "PAIR-0145",
+    "scenario_id": "TEAM40PAIR-E10-explanation"
+  },
+  {
+    "common_state_sha256": "44f71f4cc82489a21573918679817a3226a144b0d7572fdf0fcf126620913fdc",
+    "concept_id": "A07",
+    "configuration_by_label": {
+      "A": "no_rag",
+      "B": "full"
+    },
+    "pair_id": "PAIR-0146",
+    "scenario_id": "TEAM40PAIR-A07-hint-2"
+  },
+  {
+    "common_state_sha256": "30711ee890b6fc87f8c0c183ff4faacd54fea32c9c5572c8664e482b0d3ff99d",
+    "concept_id": "E02",
+    "configuration_by_label": {
+      "A": "full",
+      "B": "no_rag"
+    },
+    "pair_id": "PAIR-0147",
+    "scenario_id": "TEAM40PAIR-E02-hint-2"
+  },
+  {
+    "common_state_sha256": "4a1ff96370983fdced7e1accadd866e139a20b1fa1e45a248ccb8773f3b4740d",
+    "concept_id": "F10",
+    "configuration_by_label": {
+      "A": "full",
+      "B": "no_rag"
+    },
+    "pair_id": "PAIR-0148",
+    "scenario_id": "TEAM40PAIR-F10-hint-2"
+  },
+  {
+    "common_state_sha256": "e7ce503ad5961f4ec3b75847b2fd7ccc2906b02ece3668015b807241815e9989",
+    "concept_id": "A03",
+    "configuration_by_label": {
+      "A": "no_rag",
+      "B": "full"
+    },
+    "pair_id": "PAIR-0149",
+    "scenario_id": "TEAM40PAIR-A03-explanation"
+  },
+  {
+    "common_state_sha256": "10bcabb566470e60f9ecd5aa452302821ef7d8349867fb0451d8776551c33c2e",
+    "concept_id": "F01",
+    "configuration_by_label": {
+      "A": "no_rag",
+      "B": "full"
+    },
+    "pair_id": "PAIR-0150",
+    "scenario_id": "TEAM40PAIR-F01-example"
+  },
+  {
+    "common_state_sha256": "43417f3f01a766180efc89830d4975ca733378b967a5dc00d9ef1583e8ddf5ff",
+    "concept_id": "A09",
+    "configuration_by_label": {
+      "A": "no_rag",
+      "B": "full"
+    },
+    "pair_id": "PAIR-0151",
+    "scenario_id": "TEAM40PAIR-A09-wrong-D-A09-M1-ORIG02-ERR-01"
+  },
+  {
+    "common_state_sha256": "232503435c8402d7d0330d5e8990dcf2fece48553c906b8759a08b90e3177104",
+    "concept_id": "E05",
+    "configuration_by_label": {
+      "A": "full",
+      "B": "no_rag"
+    },
+    "pair_id": "PAIR-0152",
+    "scenario_id": "TEAM40PAIR-E05-example"
+  },
+  {
+    "common_state_sha256": "61e8ae919757fc9eb9ba1d3ad5d321e3f53e2f89a7383d8e76b0c73e328f279a",
+    "concept_id": "A06",
+    "configuration_by_label": {
+      "A": "no_rag",
+      "B": "full"
+    },
+    "pair_id": "PAIR-0153",
+    "scenario_id": "TEAM40PAIR-A06-explanation"
+  },
+  {
+    "common_state_sha256": "571e366ca42e25a5fb1d397e489117dc1d4e293dcb25b97c87f73d76ec08635d",
+    "concept_id": "A05",
+    "configuration_by_label": {
+      "A": "no_rag",
+      "B": "full"
+    },
+    "pair_id": "PAIR-0154",
+    "scenario_id": "TEAM40PAIR-A05-explanation"
+  },
+  {
+    "common_state_sha256": "9417bb98fd6502add3e883fa97cd19891b5c766528732df1b8265cab6459ac33",
+    "concept_id": "E01",
+    "configuration_by_label": {
+      "A": "no_rag",
+      "B": "full"
+    },
+    "pair_id": "PAIR-0155",
+    "scenario_id": "TEAM40PAIR-E01-example"
+  },
+  {
+    "common_state_sha256": "f7aa8d58766ee9316054223ea44675aaef374dc91823acf7bb7e6ec9332f7394",
+    "concept_id": "E03",
+    "configuration_by_label": {
+      "A": "full",
+      "B": "no_rag"
+    },
+    "pair_id": "PAIR-0156",
+    "scenario_id": "TEAM40PAIR-E03-explanation"
+  },
+  {
+    "common_state_sha256": "c9cb514f1e518f23207ad1d3ffd1c31ea84301cc0af4dcf99c1f5d63d86586ed",
+    "concept_id": "E05",
+    "configuration_by_label": {
+      "A": "no_rag",
+      "B": "full"
+    },
+    "pair_id": "PAIR-0157",
+    "scenario_id": "TEAM40PAIR-E05-wrong-D-E05-M1-ORIG02-ERR-01"
+  },
+  {
+    "common_state_sha256": "c2fc899ca3fa4a12775e7c519692d24709ea35fb94d494cf41a1d1606f42ea57",
+    "concept_id": "A10",
+    "configuration_by_label": {
+      "A": "no_rag",
+      "B": "full"
+    },
+    "pair_id": "PAIR-0158",
+    "scenario_id": "TEAM40PAIR-A10-example"
+  },
+  {
+    "common_state_sha256": "cef976281f09c27709f9c0c2a6a377425f5bc1193efe3e0ff5fcdf4defd718dd",
+    "concept_id": "E06",
+    "configuration_by_label": {
+      "A": "no_rag",
+      "B": "full"
+    },
+    "pair_id": "PAIR-0159",
+    "scenario_id": "TEAM40PAIR-E06-wrong-D-E06-M2-ORIG02-ERR-01"
+  },
+  {
+    "common_state_sha256": "1b6d639b088a8abf507fedfd2f9507437c9419381cef673f72d7f668a325e157",
+    "concept_id": "A10",
+    "configuration_by_label": {
+      "A": "full",
+      "B": "no_rag"
+    },
+    "pair_id": "PAIR-0160",
+    "scenario_id": "TEAM40PAIR-A10-hint-2"
+  }
+]

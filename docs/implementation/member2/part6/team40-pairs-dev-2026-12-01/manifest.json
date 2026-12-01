@@ -1,0 +1,12 @@
+{
+  "files_sha256": {
+    "paired-blind.json": "2839866dffe97cc2526dbd561b33085a32b028579d84f1405d3709fcecd284bf",
+    "paired-key.json": "eb4f40eafb45bd49f69206890ca09f8e10ccd700da74277716d0b2871c6b136a",
+    "paired-raw.json": "33f02806a30289a376e1353af3084fb1b854b7f609c0c6ded60b9d19306384a6",
+    "private-judge-reference.json": "c61bda014b92957092a60d327345b3367363d8ffa84db25f35f660bfe91e777c",
+    "report.json": "53ec7984a4e45f0bbf43711a16082b1ebdb1696e0067eb88689924f2ed93a088"
+  },
+  "formal_test_ready": false,
+  "protocol": "team40-controlled-teaching-dev-v1",
+  "snapshot_id": "KB-b4b1a28bd0c36a745b5fe065b3483f37ba5013628aa46151a927a3dde0ef2dec"
+}

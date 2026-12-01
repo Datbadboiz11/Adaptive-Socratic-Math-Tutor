@@ -1,0 +1,3774 @@
+{
+  "corpus_sha256": "b846373a18851cbfc1b4363c5d924928f24b52770f57d636bcc6dfa1c13777d1",
+  "dataset_id": "team40-retrieval-dev-v1",
+  "judgments": [
+    {
+      "content_id": "A01-explanation",
+      "content_sha256": "92ae20f825ccdd2fb37775903cd42b63650c3bd7b202b7273aaf87b8e7fafebd",
+      "content_version": "team-8d7a2f20467dd036052c1b10",
+      "label_status": "unjudged",
+      "query_id": "TEAM40-A01-EXPLAIN",
+      "relevance": null
+    },
+    {
+      "content_id": "A01-hint-1",
+      "content_sha256": "3704872ef1cf1a83c4e29243dd3647f8075f0e1d07b07a5e10b76064e704c625",
+      "content_version": "team-8d7a2f20467dd036052c1b10",
+      "label_status": "unjudged",
+      "query_id": "TEAM40-A01-HINT-2",
+      "relevance": null
+    },
+    {
+      "content_id": "A01-hint-2",
+      "content_sha256": "b0d3b65215aded34684a8e44e5c3779c2cfb834cd19812b04d49a2151f36b441",
+      "content_version": "team-8d7a2f20467dd036052c1b10",
+      "label_status": "unjudged",
+      "query_id": "TEAM40-A01-HINT-2",
+      "relevance": null
+    },
+    {
+      "content_id": "A01-hint-1",
+      "content_sha256": "3704872ef1cf1a83c4e29243dd3647f8075f0e1d07b07a5e10b76064e704c625",
+      "content_version": "team-8d7a2f20467dd036052c1b10",
+      "label_status": "unjudged",
+      "query_id": "TEAM40-A01-HINT-3",
+      "relevance": null
+    },
+    {
+      "content_id": "A01-hint-2",
+      "content_sha256": "b0d3b65215aded34684a8e44e5c3779c2cfb834cd19812b04d49a2151f36b441",
+      "content_version": "team-8d7a2f20467dd036052c1b10",
+      "label_status": "unjudged",
+      "query_id": "TEAM40-A01-HINT-3",
+      "relevance": null
+    },
+    {
+      "content_id": "A01-hint-3",
+      "content_sha256": "21185c6e15f00809a66982d9a4b41b9c92942151c90aae021a846d61f7463adf",
+      "content_version": "team-8d7a2f20467dd036052c1b10",
+      "label_status": "unjudged",
+      "query_id": "TEAM40-A01-HINT-3",
+      "relevance": null
+    },
+    {
+      "content_id": "D-A01-M2-ORIG02-EX-01",
+      "content_sha256": "ad5292f769d164791c1bc34d360ce1134199754152628af5474c59c76cfe1647",
+      "content_version": "team-8d7a2f20467dd036052c1b10",
+      "label_status": "unjudged",
+      "query_id": "TEAM40-A01-EXAMPLE",
+      "relevance": null
+    },
+    {
+      "content_id": "D-A01-M2-ORIG02-EX-03",
+      "content_sha256": "b82173993e8df737ac885dd9e284663989f3753a7064a9841f0d03b61fa858ef",
+      "content_version": "team-8d7a2f20467dd036052c1b10",
+      "label_status": "unjudged",
+      "query_id": "TEAM40-A01-EXAMPLE",
+      "relevance": null
+    },
+    {
+      "content_id": "A02-explanation",
+      "content_sha256": "c336f48c42084a743035316a53f62d8766101b0782955ea19b987e5512cbc6e4",
+      "content_version": "team-8d7a2f20467dd036052c1b10",
+      "label_status": "unjudged",
+      "query_id": "TEAM40-A02-EXPLAIN",
+      "relevance": null
+    },
+    {
+      "content_id": "A02-hint-1",
+      "content_sha256": "a40c856961e9b8fccb5bf672c1d92e2d26349018f0576b76314b988fc6a0b21f",
+      "content_version": "team-8d7a2f20467dd036052c1b10",
+      "label_status": "unjudged",
+      "query_id": "TEAM40-A02-HINT-2",
+      "relevance": null
+    },
+    {
+      "content_id": "A02-hint-2",
+      "content_sha256": "ac6924acf62a3cfbf3ee233a4286d63f92463245beb997041f34685041eb4bec",
+      "content_version": "team-8d7a2f20467dd036052c1b10",
+      "label_status": "unjudged",
+      "query_id": "TEAM40-A02-HINT-2",
+      "relevance": null
+    },
+    {
+      "content_id": "A02-hint-1",
+      "content_sha256": "a40c856961e9b8fccb5bf672c1d92e2d26349018f0576b76314b988fc6a0b21f",
+      "content_version": "team-8d7a2f20467dd036052c1b10",
+      "label_status": "unjudged",
+      "query_id": "TEAM40-A02-HINT-3",
+      "relevance": null
+    },
+    {
+      "content_id": "A02-hint-2",
+      "content_sha256": "ac6924acf62a3cfbf3ee233a4286d63f92463245beb997041f34685041eb4bec",
+      "content_version": "team-8d7a2f20467dd036052c1b10",
+      "label_status": "unjudged",
+      "query_id": "TEAM40-A02-HINT-3",
+      "relevance": null
+    },
+    {
+      "content_id": "A02-hint-3",
+      "content_sha256": "ee077955f661027fea0192021537ff9f3129b3b4b326754abc20ed094a9d7f79",
+      "content_version": "team-8d7a2f20467dd036052c1b10",
+      "label_status": "unjudged",
+      "query_id": "TEAM40-A02-HINT-3",
+      "relevance": null
+    },
+    {
+      "content_id": "D-A02-M3-ORIG01-EX-01",
+      "content_sha256": "c58a68a74adf5a2f5ce3799243bb32f06d91f0c08d7a3051d9471aa94218cf83",
+      "content_version": "team-8d7a2f20467dd036052c1b10",
+      "label_status": "unjudged",
+      "query_id": "TEAM40-A02-EXAMPLE",
+      "relevance": null
+    },
+    {
+      "content_id": "D-A02-M3-ORIG01-EX-02",
+      "content_sha256": "6573c4ed97a98bd18144ea7fce650e00e349b88439dd09b57680646d6a57149c",
+      "content_version": "team-8d7a2f20467dd036052c1b10",
+      "label_status": "unjudged",
+      "query_id": "TEAM40-A02-EXAMPLE",
+      "relevance": null
+    },
+    {
+      "content_id": "A03-explanation",
+      "content_sha256": "adb29c640d78d345206c5caca10a3afa00b900d40474e3e29261b6f4f898fa72",
+      "content_version": "team-8d7a2f20467dd036052c1b10",
+      "label_status": "unjudged",
+      "query_id": "TEAM40-A03-EXPLAIN",
+      "relevance": null
+    },
+    {
+      "content_id": "A03-hint-1",
+      "content_sha256": "93c36e9e36d8bcceddcab04aa15f50b9fc66a7b48721002797e1b74abf2f9de6",
+      "content_version": "team-8d7a2f20467dd036052c1b10",
+      "label_status": "unjudged",
+      "query_id": "TEAM40-A03-HINT-2",
+      "relevance": null
+    },
+    {
+      "content_id": "A03-hint-2",
+      "content_sha256": "6fa086e8e53fa973e04f49437198eb14fc4f65d8d5d685937fb3da327ee5d8dd",
+      "content_version": "team-8d7a2f20467dd036052c1b10",
+      "label_status": "unjudged",
+      "query_id": "TEAM40-A03-HINT-2",
+      "relevance": null
+    },
+    {
+      "content_id": "A03-hint-1",
+      "content_sha256": "93c36e9e36d8bcceddcab04aa15f50b9fc66a7b48721002797e1b74abf2f9de6",
+      "content_version": "team-8d7a2f20467dd036052c1b10",
+      "label_status": "unjudged",
+      "query_id": "TEAM40-A03-HINT-3",
+      "relevance": null
+    },
+    {
+      "content_id": "A03-hint-2",
+      "content_sha256": "6fa086e8e53fa973e04f49437198eb14fc4f65d8d5d685937fb3da327ee5d8dd",
+      "content_version": "team-8d7a2f20467dd036052c1b10",
+      "label_status": "unjudged",
+      "query_id": "TEAM40-A03-HINT-3",
+      "relevance": null
+    },
+    {
+      "content_id": "A03-hint-3",
+      "content_sha256": "5ab59c5a3406a5fc834150e70c67ecb9b3eb7cbd9907f9544a54fa089b4617db",
+      "content_version": "team-8d7a2f20467dd036052c1b10",
+      "label_status": "unjudged",
+      "query_id": "TEAM40-A03-HINT-3",
+      "relevance": null
+    },
+    {
+      "content_id": "D-A03-M1-ORIG02-EX-02",
+      "content_sha256": "486714ab18b0bb99963f7b7da74d0313104acb848999fc8e591ebe7aed8119a1",
+      "content_version": "team-8d7a2f20467dd036052c1b10",
+      "label_status": "unjudged",
+      "query_id": "TEAM40-A03-EXAMPLE",
+      "relevance": null
+    },
+    {
+      "content_id": "D-A03-M1-ORIG02-EX-03",
+      "content_sha256": "2c3248c78905f83945f51665bfae304ffdf8014256450cfbf6199a40170e7d69",
+      "content_version": "team-8d7a2f20467dd036052c1b10",
+      "label_status": "unjudged",
+      "query_id": "TEAM40-A03-EXAMPLE",
+      "relevance": null
+    },
+    {
+      "content_id": "A04-explanation",
+      "content_sha256": "1d3114e856d59bd77e4bed859eb0e412d503485e48ba00d8e364485ee3c48a6b",
+      "content_version": "team-8d7a2f20467dd036052c1b10",
+      "label_status": "unjudged",
+      "query_id": "TEAM40-A04-EXPLAIN",
+      "relevance": null
+    },
+    {
+      "content_id": "A04-hint-1",
+      "content_sha256": "744df64dcde66464479e7d5a36868f2148e823fdbffeea4d8756c0c1ab44ec74",
+      "content_version": "team-8d7a2f20467dd036052c1b10",
+      "label_status": "unjudged",
+      "query_id": "TEAM40-A04-HINT-2",
+      "relevance": null
+    },
+    {
+      "content_id": "A04-hint-2",
+      "content_sha256": "3e76a066b26dad382e4b4ac2abc03265623eaa35d7830c76418c77ba56fcc3a5",
+      "content_version": "team-8d7a2f20467dd036052c1b10",
+      "label_status": "unjudged",
+      "query_id": "TEAM40-A04-HINT-2",
+      "relevance": null
+    },
+    {
+      "content_id": "A04-hint-1",
+      "content_sha256": "744df64dcde66464479e7d5a36868f2148e823fdbffeea4d8756c0c1ab44ec74",
+      "content_version": "team-8d7a2f20467dd036052c1b10",
+      "label_status": "unjudged",
+      "query_id": "TEAM40-A04-HINT-3",
+      "relevance": null
+    },
+    {
+      "content_id": "A04-hint-2",
+      "content_sha256": "3e76a066b26dad382e4b4ac2abc03265623eaa35d7830c76418c77ba56fcc3a5",
+      "content_version": "team-8d7a2f20467dd036052c1b10",
+      "label_status": "unjudged",
+      "query_id": "TEAM40-A04-HINT-3",
+      "relevance": null
+    },
+    {
+      "content_id": "A04-hint-3",
+      "content_sha256": "9f06cda2426373362a455411b98e6cc6adc1851fc5b0b0985bc0cb61cb6c9743",
+      "content_version": "team-8d7a2f20467dd036052c1b10",
+      "label_status": "unjudged",
+      "query_id": "TEAM40-A04-HINT-3",
+      "relevance": null
+    },
+    {
+      "content_id": "D-A04-M2-ORIG02-EX-01",
+      "content_sha256": "ec30ccbe849eb8d8989ee7c391368d52afc0d925c3f0fc0a12da7521ecc0188a",
+      "content_version": "team-8d7a2f20467dd036052c1b10",
+      "label_status": "unjudged",
+      "query_id": "TEAM40-A04-EXAMPLE",
+      "relevance": null
+    },
+    {
+      "content_id": "D-A04-M2-ORIG02-EX-02",
+      "content_sha256": "e9b5ef46775b74523b1937d5414bd4813697592948846a418903b0e9d6099695",
+      "content_version": "team-8d7a2f20467dd036052c1b10",
+      "label_status": "unjudged",
+      "query_id": "TEAM40-A04-EXAMPLE",
+      "relevance": null
+    },
+    {
+      "content_id": "A05-explanation",
+      "content_sha256": "772d656e8db4cd63805114721daf598574d06649aff6b86f18c2780f210c48ec",
+      "content_version": "team-8d7a2f20467dd036052c1b10",
+      "label_status": "unjudged",
+      "query_id": "TEAM40-A05-EXPLAIN",
+      "relevance": null
+    },
+    {
+      "content_id": "A05-hint-1",
+      "content_sha256": "257c8d461fa7b802e548cbecccfd637477c47fb36ba0b9097d6b02c4abf03637",
+      "content_version": "team-8d7a2f20467dd036052c1b10",
+      "label_status": "unjudged",
+      "query_id": "TEAM40-A05-HINT-2",
+      "relevance": null
+    },
+    {
+      "content_id": "A05-hint-2",
+      "content_sha256": "94a8efa159fe8cbc6b883fbcb70bb9c6ea40da8a006d8d9c4871ef5b773f43ac",
+      "content_version": "team-8d7a2f20467dd036052c1b10",
+      "label_status": "unjudged",
+      "query_id": "TEAM40-A05-HINT-2",
+      "relevance": null
+    },
+    {
+      "content_id": "A05-hint-1",
+      "content_sha256": "257c8d461fa7b802e548cbecccfd637477c47fb36ba0b9097d6b02c4abf03637",
+      "content_version": "team-8d7a2f20467dd036052c1b10",
+      "label_status": "unjudged",
+      "query_id": "TEAM40-A05-HINT-3",
+      "relevance": null
+    },
+    {
+      "content_id": "A05-hint-2",
+      "content_sha256": "94a8efa159fe8cbc6b883fbcb70bb9c6ea40da8a006d8d9c4871ef5b773f43ac",
+      "content_version": "team-8d7a2f20467dd036052c1b10",
+      "label_status": "unjudged",
+      "query_id": "TEAM40-A05-HINT-3",
+      "relevance": null
+    },
+    {
+      "content_id": "A05-hint-3",
+      "content_sha256": "7c4a740ceb2fafb9c487ad1b7ed0bb777ee25c869be63387d26171f036f03870",
+      "content_version": "team-8d7a2f20467dd036052c1b10",
+      "label_status": "unjudged",
+      "query_id": "TEAM40-A05-HINT-3",
+      "relevance": null
+    },
+    {
+      "content_id": "D-A05-M3-ORIG01-EX-02",
+      "content_sha256": "3685847e30e5960d3249a9cb81ec450e492ee4cf03c92f7eeac6ea48ec57a2f9",
+      "content_version": "team-8d7a2f20467dd036052c1b10",
+      "label_status": "unjudged",
+      "query_id": "TEAM40-A05-EXAMPLE",
+      "relevance": null
+    },
+    {
+      "content_id": "D-A05-M3-ORIG01-EX-03",
+      "content_sha256": "8c14c1302f84b598956aa38029f86165778eed331d4c02dfcb4779b5bde584cb",
+      "content_version": "team-8d7a2f20467dd036052c1b10",
+      "label_status": "unjudged",
+      "query_id": "TEAM40-A05-EXAMPLE",
+      "relevance": null
+    },
+    {
+      "content_id": "A06-explanation",
+      "content_sha256": "25f59ec58c3ec4a31971f774fa298464a8f2971ebf951eb90dabbefc57b4e134",
+      "content_version": "team-8d7a2f20467dd036052c1b10",
+      "label_status": "unjudged",
+      "query_id": "TEAM40-A06-EXPLAIN",
+      "relevance": null
+    },
+    {
+      "content_id": "A06-hint-1",
+      "content_sha256": "b30bf92453dfc84b7d170c8afa926c20f779b05d4ecab68510b0d57feeca876c",
+      "content_version": "team-8d7a2f20467dd036052c1b10",
+      "label_status": "unjudged",
+      "query_id": "TEAM40-A06-HINT-2",
+      "relevance": null
+    },
+    {
+      "content_id": "A06-hint-2",
+      "content_sha256": "4ba5921b76b6004113aad7fbacadf893fa0ff638103c5dcba4f169da2cbb9adf",
+      "content_version": "team-8d7a2f20467dd036052c1b10",
+      "label_status": "unjudged",
+      "query_id": "TEAM40-A06-HINT-2",
+      "relevance": null
+    },
+    {
+      "content_id": "A06-hint-1",
+      "content_sha256": "b30bf92453dfc84b7d170c8afa926c20f779b05d4ecab68510b0d57feeca876c",
+      "content_version": "team-8d7a2f20467dd036052c1b10",
+      "label_status": "unjudged",
+      "query_id": "TEAM40-A06-HINT-3",
+      "relevance": null
+    },
+    {
+      "content_id": "A06-hint-2",
+      "content_sha256": "4ba5921b76b6004113aad7fbacadf893fa0ff638103c5dcba4f169da2cbb9adf",
+      "content_version": "team-8d7a2f20467dd036052c1b10",
+      "label_status": "unjudged",
+      "query_id": "TEAM40-A06-HINT-3",
+      "relevance": null
+    },
+    {
+      "content_id": "A06-hint-3",
+      "content_sha256": "795ed20c0126b6bac5191b19f0a476c0889e47a328708b7a0c9ae410ea183ea3",
+      "content_version": "team-8d7a2f20467dd036052c1b10",
+      "label_status": "unjudged",
+      "query_id": "TEAM40-A06-HINT-3",
+      "relevance": null
+    },
+    {
+      "content_id": "D-A06-M1-ORIG02-EX-01",
+      "content_sha256": "ec795fc10c9f2d06775d2312356f2bac5b31e6de1385df3e0cc6fe92192af35d",
+      "content_version": "team-8d7a2f20467dd036052c1b10",
+      "label_status": "unjudged",
+      "query_id": "TEAM40-A06-EXAMPLE",
+      "relevance": null
+    },
+    {
+      "content_id": "D-A06-M1-ORIG02-EX-03",
+      "content_sha256": "5f89b9f35d01b8b2b8370f63bcdd2f8297a32e05383ffaeb78e150ec5535f0f2",
+      "content_version": "team-8d7a2f20467dd036052c1b10",
+      "label_status": "unjudged",
+      "query_id": "TEAM40-A06-EXAMPLE",
+      "relevance": null
+    },
+    {
+      "content_id": "A07-explanation",
+      "content_sha256": "ff059bdefc47c039583ca01ff18aea0ca49dd2ec92410d85c9490009deb2d99a",
+      "content_version": "team-8d7a2f20467dd036052c1b10",
+      "label_status": "unjudged",
+      "query_id": "TEAM40-A07-EXPLAIN",
+      "relevance": null
+    },
+    {
+      "content_id": "A07-hint-1",
+      "content_sha256": "4a04e2ab2183b50e4b62a9fbad7b54107911c228c3f52defcd199c8a6f6c37bc",
+      "content_version": "team-8d7a2f20467dd036052c1b10",
+      "label_status": "unjudged",
+      "query_id": "TEAM40-A07-HINT-2",
+      "relevance": null
+    },
+    {
+      "content_id": "A07-hint-2",
+      "content_sha256": "2ec1cd8afefc622953a4daea2d27595ac2cec26e5cc5a06d3830af87926441d3",
+      "content_version": "team-8d7a2f20467dd036052c1b10",
+      "label_status": "unjudged",
+      "query_id": "TEAM40-A07-HINT-2",
+      "relevance": null
+    },
+    {
+      "content_id": "A07-hint-1",
+      "content_sha256": "4a04e2ab2183b50e4b62a9fbad7b54107911c228c3f52defcd199c8a6f6c37bc",
+      "content_version": "team-8d7a2f20467dd036052c1b10",
+      "label_status": "unjudged",
+      "query_id": "TEAM40-A07-HINT-3",
+      "relevance": null
+    },
+    {
+      "content_id": "A07-hint-2",
+      "content_sha256": "2ec1cd8afefc622953a4daea2d27595ac2cec26e5cc5a06d3830af87926441d3",
+      "content_version": "team-8d7a2f20467dd036052c1b10",
+      "label_status": "unjudged",
+      "query_id": "TEAM40-A07-HINT-3",
+      "relevance": null
+    },
+    {
+      "content_id": "A07-hint-3",
+      "content_sha256": "55c4dbd8f169cc9b90093a28eab317ca1f39eace4eef9df6710dbcc61c566aee",
+      "content_version": "team-8d7a2f20467dd036052c1b10",
+      "label_status": "unjudged",
+      "query_id": "TEAM40-A07-HINT-3",
+      "relevance": null
+    },
+    {
+      "content_id": "D-A07-M2-ORIG02-EX-01",
+      "content_sha256": "6705a9fe5913decdd189fccc8092a2fc01d277cddb617175644564dd2e0f1a02",
+      "content_version": "team-8d7a2f20467dd036052c1b10",
+      "label_status": "unjudged",
+      "query_id": "TEAM40-A07-EXAMPLE",
+      "relevance": null
+    },
+    {
+      "content_id": "D-A07-M2-ORIG02-EX-03",
+      "content_sha256": "2ae3cb1ad733656b8f5cc291a166bf11b4291a55134f3590e1d00e0cb57b5bed",
+      "content_version": "team-8d7a2f20467dd036052c1b10",
+      "label_status": "unjudged",
+      "query_id": "TEAM40-A07-EXAMPLE",
+      "relevance": null
+    },
+    {
+      "content_id": "A08-explanation",
+      "content_sha256": "459bbe1bf3a720f95d26d84e082f00214e4bfd653f5545e306bb85b7b17a6ce6",
+      "content_version": "team-8d7a2f20467dd036052c1b10",
+      "label_status": "unjudged",
+      "query_id": "TEAM40-A08-EXPLAIN",
+      "relevance": null
+    },
+    {
+      "content_id": "A08-hint-1",
+      "content_sha256": "da90b352fa5477bb7d0a848eee958da228e08d7b97c75ce8f5bccfaf70ff852e",
+      "content_version": "team-8d7a2f20467dd036052c1b10",
+      "label_status": "unjudged",
+      "query_id": "TEAM40-A08-HINT-2",
+      "relevance": null
+    },
+    {
+      "content_id": "A08-hint-2",
+      "content_sha256": "d429572b83408ac66bcd40ff735e5b4ed41763742296cb95b7700baf0487c888",
+      "content_version": "team-8d7a2f20467dd036052c1b10",
+      "label_status": "unjudged",
+      "query_id": "TEAM40-A08-HINT-2",
+      "relevance": null
+    },
+    {
+      "content_id": "A08-hint-1",
+      "content_sha256": "da90b352fa5477bb7d0a848eee958da228e08d7b97c75ce8f5bccfaf70ff852e",
+      "content_version": "team-8d7a2f20467dd036052c1b10",
+      "label_status": "unjudged",
+      "query_id": "TEAM40-A08-HINT-3",
+      "relevance": null
+    },
+    {
+      "content_id": "A08-hint-2",
+      "content_sha256": "d429572b83408ac66bcd40ff735e5b4ed41763742296cb95b7700baf0487c888",
+      "content_version": "team-8d7a2f20467dd036052c1b10",
+      "label_status": "unjudged",
+      "query_id": "TEAM40-A08-HINT-3",
+      "relevance": null
+    },
+    {
+      "content_id": "A08-hint-3",
+      "content_sha256": "830b36eebfc2ee9be84c8d85cdb25da9af062d5f36bdec37d7b223fb51772a2b",
+      "content_version": "team-8d7a2f20467dd036052c1b10",
+      "label_status": "unjudged",
+      "query_id": "TEAM40-A08-HINT-3",
+      "relevance": null
+    },
+    {
+      "content_id": "D-A08-M3-ORIG01-EX-01",
+      "content_sha256": "9c78d502a448ba392b3610cacada32c7119ff9ceb9cadcef47b738f78273b59b",
+      "content_version": "team-8d7a2f20467dd036052c1b10",
+      "label_status": "unjudged",
+      "query_id": "TEAM40-A08-EXAMPLE",
+      "relevance": null
+    },
+    {
+      "content_id": "D-A08-M3-ORIG01-EX-02",
+      "content_sha256": "4fcee80ef62569d7324f8f64d2cad10dac1b30306940825fa0e030a6cae173c1",
+      "content_version": "team-8d7a2f20467dd036052c1b10",
+      "label_status": "unjudged",
+      "query_id": "TEAM40-A08-EXAMPLE",
+      "relevance": null
+    },
+    {
+      "content_id": "A09-explanation",
+      "content_sha256": "73e8d03145662bf907d878eb7eb38b058a14f591c93067eac46d49f0964076a7",
+      "content_version": "team-8d7a2f20467dd036052c1b10",
+      "label_status": "unjudged",
+      "query_id": "TEAM40-A09-EXPLAIN",
+      "relevance": null
+    },
+    {
+      "content_id": "A09-hint-1",
+      "content_sha256": "ebac93c34557ac6c8ec23a9f531cc481889863dac704737d34d5888474e250e3",
+      "content_version": "team-8d7a2f20467dd036052c1b10",
+      "label_status": "unjudged",
+      "query_id": "TEAM40-A09-HINT-2",
+      "relevance": null
+    },
+    {
+      "content_id": "A09-hint-2",
+      "content_sha256": "e548219cc9e95cd862545e2373142729d45937877e91444af50d228697d50c60",
+      "content_version": "team-8d7a2f20467dd036052c1b10",
+      "label_status": "unjudged",
+      "query_id": "TEAM40-A09-HINT-2",
+      "relevance": null
+    },
+    {
+      "content_id": "A09-hint-1",
+      "content_sha256": "ebac93c34557ac6c8ec23a9f531cc481889863dac704737d34d5888474e250e3",
+      "content_version": "team-8d7a2f20467dd036052c1b10",
+      "label_status": "unjudged",
+      "query_id": "TEAM40-A09-HINT-3",
+      "relevance": null
+    },
+    {
+      "content_id": "A09-hint-2",
+      "content_sha256": "e548219cc9e95cd862545e2373142729d45937877e91444af50d228697d50c60",
+      "content_version": "team-8d7a2f20467dd036052c1b10",
+      "label_status": "unjudged",
+      "query_id": "TEAM40-A09-HINT-3",
+      "relevance": null
+    },
+    {
+      "content_id": "A09-hint-3",
+      "content_sha256": "a3a9f3ddf1be690ae57dfdb7f024663c279c369eb6aa26d1a2ce8b0a22f69168",
+      "content_version": "team-8d7a2f20467dd036052c1b10",
+      "label_status": "unjudged",
+      "query_id": "TEAM40-A09-HINT-3",
+      "relevance": null
+    },
+    {
+      "content_id": "D-A09-M1-ORIG02-EX-02",
+      "content_sha256": "1a97b7d6dd6473645c4e8db0fc4f7313e6c19ffe027848c9ea70daa9e19d389a",
+      "content_version": "team-8d7a2f20467dd036052c1b10",
+      "label_status": "unjudged",
+      "query_id": "TEAM40-A09-EXAMPLE",
+      "relevance": null
+    },
+    {
+      "content_id": "D-A09-M1-ORIG02-EX-03",
+      "content_sha256": "993b43a5bacc71b626fb10581e7b9eb4483b0f00563ebb8901916d026baaee70",
+      "content_version": "team-8d7a2f20467dd036052c1b10",
+      "label_status": "unjudged",
+      "query_id": "TEAM40-A09-EXAMPLE",
+      "relevance": null
+    },
+    {
+      "content_id": "A10-explanation",
+      "content_sha256": "8ff9ab321eb2a6ac299fa736df1cc458a537d94d4473e03d5a4459802218ab03",
+      "content_version": "team-8d7a2f20467dd036052c1b10",
+      "label_status": "unjudged",
+      "query_id": "TEAM40-A10-EXPLAIN",
+      "relevance": null
+    },
+    {
+      "content_id": "A10-hint-1",
+      "content_sha256": "8e93fc4bfa49569d6c77dc4dd21fcb328f8f4361a95eec5f00dcefc128d994ef",
+      "content_version": "team-8d7a2f20467dd036052c1b10",
+      "label_status": "unjudged",
+      "query_id": "TEAM40-A10-HINT-2",
+      "relevance": null
+    },
+    {
+      "content_id": "A10-hint-2",
+      "content_sha256": "57c46b83d5c53f70cc1731a36e3a82b936154bf8e891fcb61c8b08403fbfd568",
+      "content_version": "team-8d7a2f20467dd036052c1b10",
+      "label_status": "unjudged",
+      "query_id": "TEAM40-A10-HINT-2",
+      "relevance": null
+    },
+    {
+      "content_id": "A10-hint-1",
+      "content_sha256": "8e93fc4bfa49569d6c77dc4dd21fcb328f8f4361a95eec5f00dcefc128d994ef",
+      "content_version": "team-8d7a2f20467dd036052c1b10",
+      "label_status": "unjudged",
+      "query_id": "TEAM40-A10-HINT-3",
+      "relevance": null
+    },
+    {
+      "content_id": "A10-hint-2",
+      "content_sha256": "57c46b83d5c53f70cc1731a36e3a82b936154bf8e891fcb61c8b08403fbfd568",
+      "content_version": "team-8d7a2f20467dd036052c1b10",
+      "label_status": "unjudged",
+      "query_id": "TEAM40-A10-HINT-3",
+      "relevance": null
+    },
+    {
+      "content_id": "A10-hint-3",
+      "content_sha256": "995f57bc8b5c943007da5273901636f5212c34539ed4ec7a235417415e440d32",
+      "content_version": "team-8d7a2f20467dd036052c1b10",
+      "label_status": "unjudged",
+      "query_id": "TEAM40-A10-HINT-3",
+      "relevance": null
+    },
+    {
+      "content_id": "D-A10-M2-ORIG02-EX-01",
+      "content_sha256": "15fd750928040a1902a344df317f3b41c94b88ff6a6ded5828ef8ce3a8334ed9",
+      "content_version": "team-8d7a2f20467dd036052c1b10",
+      "label_status": "unjudged",
+      "query_id": "TEAM40-A10-EXAMPLE",
+      "relevance": null
+    },
+    {
+      "content_id": "D-A10-M2-ORIG02-EX-02",
+      "content_sha256": "b632aadc5372c77a34218d4adac2d3f60a3284fbcfd3f75e74c6861a78030699",
+      "content_version": "team-8d7a2f20467dd036052c1b10",
+      "label_status": "unjudged",
+      "query_id": "TEAM40-A10-EXAMPLE",
+      "relevance": null
+    },
+    {
+      "content_id": "E01-explanation",
+      "content_sha256": "cd424776e699e9bf96d28ce4f7347718df3a7dd09ba87893f3ce54f645a15643",
+      "content_version": "team-8d7a2f20467dd036052c1b10",
+      "label_status": "unjudged",
+      "query_id": "TEAM40-E01-EXPLAIN",
+      "relevance": null
+    },
+    {
+      "content_id": "E01-hint-1",
+      "content_sha256": "203bde14268709bf1c4cdc34baa155b391463426cdb27a7f51a985cbec082882",
+      "content_version": "team-8d7a2f20467dd036052c1b10",
+      "label_status": "unjudged",
+      "query_id": "TEAM40-E01-HINT-2",
+      "relevance": null
+    },
+    {
+      "content_id": "E01-hint-2",
+      "content_sha256": "bae87d3b6b1dc5279dd0d6e6fd64fa923257990f452c1ddbf9a3010353de3ef9",
+      "content_version": "team-8d7a2f20467dd036052c1b10",
+      "label_status": "unjudged",
+      "query_id": "TEAM40-E01-HINT-2",
+      "relevance": null
+    },
+    {
+      "content_id": "E01-hint-1",
+      "content_sha256": "203bde14268709bf1c4cdc34baa155b391463426cdb27a7f51a985cbec082882",
+      "content_version": "team-8d7a2f20467dd036052c1b10",
+      "label_status": "unjudged",
+      "query_id": "TEAM40-E01-HINT-3",
+      "relevance": null
+    },
+    {
+      "content_id": "E01-hint-2",
+      "content_sha256": "bae87d3b6b1dc5279dd0d6e6fd64fa923257990f452c1ddbf9a3010353de3ef9",
+      "content_version": "team-8d7a2f20467dd036052c1b10",
+      "label_status": "unjudged",
+      "query_id": "TEAM40-E01-HINT-3",
+      "relevance": null
+    },
+    {
+      "content_id": "E01-hint-3",
+      "content_sha256": "395c2f5597d8c1bd9006b23125aad22c5cea9a94dcc35f717e1c2e950366e8d4",
+      "content_version": "team-8d7a2f20467dd036052c1b10",
+      "label_status": "unjudged",
+      "query_id": "TEAM40-E01-HINT-3",
+      "relevance": null
+    },
+    {
+      "content_id": "D-E01-M3-ORIG01-EX-02",
+      "content_sha256": "8108a3dca69215adfe9084899300301f5115d2b2c1e1c4022306605e9cc583ab",
+      "content_version": "team-8d7a2f20467dd036052c1b10",
+      "label_status": "unjudged",
+      "query_id": "TEAM40-E01-EXAMPLE",
+      "relevance": null
+    },
+    {
+      "content_id": "D-E01-M3-ORIG01-EX-03",
+      "content_sha256": "c86dbd0a05c3f7a154b7e2af6191ceb54ebd4b671fdbb822e9207909d9fa8730",
+      "content_version": "team-8d7a2f20467dd036052c1b10",
+      "label_status": "unjudged",
+      "query_id": "TEAM40-E01-EXAMPLE",
+      "relevance": null
+    },
+    {
+      "content_id": "E02-explanation",
+      "content_sha256": "a2f8440c6945d2a6c6b6508a57041af246f846f816060174628c4660abc3c35b",
+      "content_version": "team-8d7a2f20467dd036052c1b10",
+      "label_status": "unjudged",
+      "query_id": "TEAM40-E02-EXPLAIN",
+      "relevance": null
+    },
+    {
+      "content_id": "E02-hint-1",
+      "content_sha256": "0636c73e608edb7ea5d380d61b2b95c7c6acd02108c49b0864edfbd5a74f4baa",
+      "content_version": "team-8d7a2f20467dd036052c1b10",
+      "label_status": "unjudged",
+      "query_id": "TEAM40-E02-HINT-2",
+      "relevance": null
+    },
+    {
+      "content_id": "E02-hint-2",
+      "content_sha256": "d0819c1aff17fc599531d4cd62276ecd62f793012a1a8c2481340f4222b145fb",
+      "content_version": "team-8d7a2f20467dd036052c1b10",
+      "label_status": "unjudged",
+      "query_id": "TEAM40-E02-HINT-2",
+      "relevance": null
+    },
+    {
+      "content_id": "E02-hint-1",
+      "content_sha256": "0636c73e608edb7ea5d380d61b2b95c7c6acd02108c49b0864edfbd5a74f4baa",
+      "content_version": "team-8d7a2f20467dd036052c1b10",
+      "label_status": "unjudged",
+      "query_id": "TEAM40-E02-HINT-3",
+      "relevance": null
+    },
+    {
+      "content_id": "E02-hint-2",
+      "content_sha256": "d0819c1aff17fc599531d4cd62276ecd62f793012a1a8c2481340f4222b145fb",
+      "content_version": "team-8d7a2f20467dd036052c1b10",
+      "label_status": "unjudged",
+      "query_id": "TEAM40-E02-HINT-3",
+      "relevance": null
+    },
+    {
+      "content_id": "E02-hint-3",
+      "content_sha256": "dd2669fea319d8b18b147d3406942ddd93d18f9579df8bdd7a070611607c3d23",
+      "content_version": "team-8d7a2f20467dd036052c1b10",
+      "label_status": "unjudged",
+      "query_id": "TEAM40-E02-HINT-3",
+      "relevance": null
+    },
+    {
+      "content_id": "D-E02-M1-ORIG02-EX-01",
+      "content_sha256": "08ced3d0cd0e5019023876200f348c979369838a4f17d0f8b46c26446bfc6dcc",
+      "content_version": "team-8d7a2f20467dd036052c1b10",
+      "label_status": "unjudged",
+      "query_id": "TEAM40-E02-EXAMPLE",
+      "relevance": null
+    },
+    {
+      "content_id": "D-E02-M1-ORIG02-EX-03",
+      "content_sha256": "38aac173b65a568ef549726539dd8dd4f65385b05b30c1367bcf87d83fd28049",
+      "content_version": "team-8d7a2f20467dd036052c1b10",
+      "label_status": "unjudged",
+      "query_id": "TEAM40-E02-EXAMPLE",
+      "relevance": null
+    },
+    {
+      "content_id": "E03-explanation",
+      "content_sha256": "7aace018888d317f4c979d5e7af2449322f89ed8cdf269dcbb368bac31ad2763",
+      "content_version": "team-8d7a2f20467dd036052c1b10",
+      "label_status": "unjudged",
+      "query_id": "TEAM40-E03-EXPLAIN",
+      "relevance": null
+    },
+    {
+      "content_id": "E03-hint-1",
+      "content_sha256": "6c0e6ecaa17318994617182b28b2ae325d061f665e874752ad1ea8c292d7255c",
+      "content_version": "team-8d7a2f20467dd036052c1b10",
+      "label_status": "unjudged",
+      "query_id": "TEAM40-E03-HINT-2",
+      "relevance": null
+    },
+    {
+      "content_id": "E03-hint-2",
+      "content_sha256": "4d8e21ad054c8b1b7115f851d903f71a60775e966c6741341392c472f75b9404",
+      "content_version": "team-8d7a2f20467dd036052c1b10",
+      "label_status": "unjudged",
+      "query_id": "TEAM40-E03-HINT-2",
+      "relevance": null
+    },
+    {
+      "content_id": "E03-hint-1",
+      "content_sha256": "6c0e6ecaa17318994617182b28b2ae325d061f665e874752ad1ea8c292d7255c",
+      "content_version": "team-8d7a2f20467dd036052c1b10",
+      "label_status": "unjudged",
+      "query_id": "TEAM40-E03-HINT-3",
+      "relevance": null
+    },
+    {
+      "content_id": "E03-hint-2",
+      "content_sha256": "4d8e21ad054c8b1b7115f851d903f71a60775e966c6741341392c472f75b9404",
+      "content_version": "team-8d7a2f20467dd036052c1b10",
+      "label_status": "unjudged",
+      "query_id": "TEAM40-E03-HINT-3",
+      "relevance": null
+    },
+    {
+      "content_id": "E03-hint-3",
+      "content_sha256": "350e750b136f3e0c2c05c341aa85cfeae415f2d4ed30072af95eb0b117fa1134",
+      "content_version": "team-8d7a2f20467dd036052c1b10",
+      "label_status": "unjudged",
+      "query_id": "TEAM40-E03-HINT-3",
+      "relevance": null
+    },
+    {
+      "content_id": "D-E03-M2-ORIG02-EX-01",
+      "content_sha256": "999b0b74b6ef2d16c6c613f0fddd047ae6767e8621a61fbc4b9525b9959fd224",
+      "content_version": "team-8d7a2f20467dd036052c1b10",
+      "label_status": "unjudged",
+      "query_id": "TEAM40-E03-EXAMPLE",
+      "relevance": null
+    },
+    {
+      "content_id": "D-E03-M2-ORIG02-EX-03",
+      "content_sha256": "a86a427c81af6f6f33383205ef20081df916deced0a95a0395e567ec6e2abbd7",
+      "content_version": "team-8d7a2f20467dd036052c1b10",
+      "label_status": "unjudged",
+      "query_id": "TEAM40-E03-EXAMPLE",
+      "relevance": null
+    },
+    {
+      "content_id": "E04-explanation",
+      "content_sha256": "7e0b1d9696b52aa0b91dad2d09895f968baeae1ad9bb1957b595e8e5c5f478ed",
+      "content_version": "team-8d7a2f20467dd036052c1b10",
+      "label_status": "unjudged",
+      "query_id": "TEAM40-E04-EXPLAIN",
+      "relevance": null
+    },
+    {
+      "content_id": "E04-hint-1",
+      "content_sha256": "ae5dc9dd1e4bac4d387d48f887cf6e18a94586bff5a33a0c0ed774b89908c603",
+      "content_version": "team-8d7a2f20467dd036052c1b10",
+      "label_status": "unjudged",
+      "query_id": "TEAM40-E04-HINT-2",
+      "relevance": null
+    },
+    {
+      "content_id": "E04-hint-2",
+      "content_sha256": "80bc50ce4365aea059c0a6f255d78bd25adda58a55f26d0e601676217701cd0e",
+      "content_version": "team-8d7a2f20467dd036052c1b10",
+      "label_status": "unjudged",
+      "query_id": "TEAM40-E04-HINT-2",
+      "relevance": null
+    },
+    {
+      "content_id": "E04-hint-1",
+      "content_sha256": "ae5dc9dd1e4bac4d387d48f887cf6e18a94586bff5a33a0c0ed774b89908c603",
+      "content_version": "team-8d7a2f20467dd036052c1b10",
+      "label_status": "unjudged",
+      "query_id": "TEAM40-E04-HINT-3",
+      "relevance": null
+    },
+    {
+      "content_id": "E04-hint-2",
+      "content_sha256": "80bc50ce4365aea059c0a6f255d78bd25adda58a55f26d0e601676217701cd0e",
+      "content_version": "team-8d7a2f20467dd036052c1b10",
+      "label_status": "unjudged",
+      "query_id": "TEAM40-E04-HINT-3",
+      "relevance": null
+    },
+    {
+      "content_id": "E04-hint-3",
+      "content_sha256": "5826ad8f2f1bcdb16afb8f9910f55c1a7da947c3358078c069295edec7e43780",
+      "content_version": "team-8d7a2f20467dd036052c1b10",
+      "label_status": "unjudged",
+      "query_id": "TEAM40-E04-HINT-3",
+      "relevance": null
+    },
+    {
+      "content_id": "D-E04-M3-ORIG01-EX-01",
+      "content_sha256": "65adc8ad513775fd7009da4cf18d0ce079b16d575319ab835d6644f71caf68fe",
+      "content_version": "team-8d7a2f20467dd036052c1b10",
+      "label_status": "unjudged",
+      "query_id": "TEAM40-E04-EXAMPLE",
+      "relevance": null
+    },
+    {
+      "content_id": "D-E04-M3-ORIG01-EX-02",
+      "content_sha256": "67efd56fd4c28ba16e894ee8f216d9a0e5449e11eb6cb156c65d23c4b1e1f811",
+      "content_version": "team-8d7a2f20467dd036052c1b10",
+      "label_status": "unjudged",
+      "query_id": "TEAM40-E04-EXAMPLE",
+      "relevance": null
+    },
+    {
+      "content_id": "E05-explanation",
+      "content_sha256": "9d5f5c2804d269cbe8646d90968f4fee3869c19c81f20940f39c8f26bf90ba50",
+      "content_version": "team-8d7a2f20467dd036052c1b10",
+      "label_status": "unjudged",
+      "query_id": "TEAM40-E05-EXPLAIN",
+      "relevance": null
+    },
+    {
+      "content_id": "E05-hint-1",
+      "content_sha256": "161729e8f44caa74ab7c6eb3d1d40249401e5f57076f4d929d7857ea5d54f068",
+      "content_version": "team-8d7a2f20467dd036052c1b10",
+      "label_status": "unjudged",
+      "query_id": "TEAM40-E05-HINT-2",
+      "relevance": null
+    },
+    {
+      "content_id": "E05-hint-2",
+      "content_sha256": "ee9741a6b305679452ab99a2444e2f86dd6e3857712eb09934de0bb7e2010fc0",
+      "content_version": "team-8d7a2f20467dd036052c1b10",
+      "label_status": "unjudged",
+      "query_id": "TEAM40-E05-HINT-2",
+      "relevance": null
+    },
+    {
+      "content_id": "E05-hint-1",
+      "content_sha256": "161729e8f44caa74ab7c6eb3d1d40249401e5f57076f4d929d7857ea5d54f068",
+      "content_version": "team-8d7a2f20467dd036052c1b10",
+      "label_status": "unjudged",
+      "query_id": "TEAM40-E05-HINT-3",
+      "relevance": null
+    },
+    {
+      "content_id": "E05-hint-2",
+      "content_sha256": "ee9741a6b305679452ab99a2444e2f86dd6e3857712eb09934de0bb7e2010fc0",
+      "content_version": "team-8d7a2f20467dd036052c1b10",
+      "label_status": "unjudged",
+      "query_id": "TEAM40-E05-HINT-3",
+      "relevance": null
+    },
+    {
+      "content_id": "E05-hint-3",
+      "content_sha256": "8dbddcb1559ef8e3f7d8775a5b9f9bb25478eed121a6768e4ce38a5276759019",
+      "content_version": "team-8d7a2f20467dd036052c1b10",
+      "label_status": "unjudged",
+      "query_id": "TEAM40-E05-HINT-3",
+      "relevance": null
+    },
+    {
+      "content_id": "D-E05-M1-ORIG02-EX-02",
+      "content_sha256": "0c6570de413b96d23a7e1b5cc7e36e5f84457c8ad4402701d9e99477bdc0a391",
+      "content_version": "team-8d7a2f20467dd036052c1b10",
+      "label_status": "unjudged",
+      "query_id": "TEAM40-E05-EXAMPLE",
+      "relevance": null
+    },
+    {
+      "content_id": "D-E05-M1-ORIG02-EX-03",
+      "content_sha256": "d62a44d87a3f0513f835f150ca26e2e3cf3a52889dc90a4533841908c3fc7c46",
+      "content_version": "team-8d7a2f20467dd036052c1b10",
+      "label_status": "unjudged",
+      "query_id": "TEAM40-E05-EXAMPLE",
+      "relevance": null
+    },
+    {
+      "content_id": "E06-explanation",
+      "content_sha256": "307d502089333b94eb2bb333b166481085cce87c5953a336af555c60129552b8",
+      "content_version": "team-8d7a2f20467dd036052c1b10",
+      "label_status": "unjudged",
+      "query_id": "TEAM40-E06-EXPLAIN",
+      "relevance": null
+    },
+    {
+      "content_id": "E06-hint-1",
+      "content_sha256": "4e5cee4585a2c1bf836fbd81262753f36a7c3bb975af21787481604a9e119058",
+      "content_version": "team-8d7a2f20467dd036052c1b10",
+      "label_status": "unjudged",
+      "query_id": "TEAM40-E06-HINT-2",
+      "relevance": null
+    },
+    {
+      "content_id": "E06-hint-2",
+      "content_sha256": "853ad0bd10aff2b09350cd71ce0852a3422c2c945de6e897282a8c4e756efe1c",
+      "content_version": "team-8d7a2f20467dd036052c1b10",
+      "label_status": "unjudged",
+      "query_id": "TEAM40-E06-HINT-2",
+      "relevance": null
+    },
+    {
+      "content_id": "E06-hint-1",
+      "content_sha256": "4e5cee4585a2c1bf836fbd81262753f36a7c3bb975af21787481604a9e119058",
+      "content_version": "team-8d7a2f20467dd036052c1b10",
+      "label_status": "unjudged",
+      "query_id": "TEAM40-E06-HINT-3",
+      "relevance": null
+    },
+    {
+      "content_id": "E06-hint-2",
+      "content_sha256": "853ad0bd10aff2b09350cd71ce0852a3422c2c945de6e897282a8c4e756efe1c",
+      "content_version": "team-8d7a2f20467dd036052c1b10",
+      "label_status": "unjudged",
+      "query_id": "TEAM40-E06-HINT-3",
+      "relevance": null
+    },
+    {
+      "content_id": "E06-hint-3",
+      "content_sha256": "5c4ea5e6c8d18ba13f13418268d95407efd624a10e69ca529ec489b0e889d41f",
+      "content_version": "team-8d7a2f20467dd036052c1b10",
+      "label_status": "unjudged",
+      "query_id": "TEAM40-E06-HINT-3",
+      "relevance": null
+    },
+    {
+      "content_id": "D-E06-M2-ORIG02-EX-01",
+      "content_sha256": "dc275318748fe1c3048773ee7f6c61d0166b6b1a1cd7001bdad53c5f6ee43d29",
+      "content_version": "team-8d7a2f20467dd036052c1b10",
+      "label_status": "unjudged",
+      "query_id": "TEAM40-E06-EXAMPLE",
+      "relevance": null
+    },
+    {
+      "content_id": "D-E06-M2-ORIG02-EX-02",
+      "content_sha256": "436d76a342cbedef6106e9d0304f7dc3ac031c59e0234a138b6b64df6a454a87",
+      "content_version": "team-8d7a2f20467dd036052c1b10",
+      "label_status": "unjudged",
+      "query_id": "TEAM40-E06-EXAMPLE",
+      "relevance": null
+    },
+    {
+      "content_id": "E07-explanation",
+      "content_sha256": "42ceb1022cd5c45a2ace3b39b22d4b073a9fc25e8087097bf6e7bc3fcbb569c4",
+      "content_version": "team-8d7a2f20467dd036052c1b10",
+      "label_status": "unjudged",
+      "query_id": "TEAM40-E07-EXPLAIN",
+      "relevance": null
+    },
+    {
+      "content_id": "E07-hint-1",
+      "content_sha256": "a2fc8f1167303e2310328f4451b3f4e3dd03551b6db24397882e472458a8e0f6",
+      "content_version": "team-8d7a2f20467dd036052c1b10",
+      "label_status": "unjudged",
+      "query_id": "TEAM40-E07-HINT-2",
+      "relevance": null
+    },
+    {
+      "content_id": "E07-hint-2",
+      "content_sha256": "3fd33e57341f4e88a266e1f0726b0acbe331f65831cd3868969cd57d9226d36a",
+      "content_version": "team-8d7a2f20467dd036052c1b10",
+      "label_status": "unjudged",
+      "query_id": "TEAM40-E07-HINT-2",
+      "relevance": null
+    },
+    {
+      "content_id": "E07-hint-1",
+      "content_sha256": "a2fc8f1167303e2310328f4451b3f4e3dd03551b6db24397882e472458a8e0f6",
+      "content_version": "team-8d7a2f20467dd036052c1b10",
+      "label_status": "unjudged",
+      "query_id": "TEAM40-E07-HINT-3",
+      "relevance": null
+    },
+    {
+      "content_id": "E07-hint-2",
+      "content_sha256": "3fd33e57341f4e88a266e1f0726b0acbe331f65831cd3868969cd57d9226d36a",
+      "content_version": "team-8d7a2f20467dd036052c1b10",
+      "label_status": "unjudged",
+      "query_id": "TEAM40-E07-HINT-3",
+      "relevance": null
+    },
+    {
+      "content_id": "E07-hint-3",
+      "content_sha256": "95faf6b6b3a811bac77ca970ccba29cdc52e4c2e3d8ae645a12d74b26f30313e",
+      "content_version": "team-8d7a2f20467dd036052c1b10",
+      "label_status": "unjudged",
+      "query_id": "TEAM40-E07-HINT-3",
+      "relevance": null
+    },
+    {
+      "content_id": "D-E07-M3-ORIG01-EX-02",
+      "content_sha256": "d9d52276135de22df76f2ba055ac0cb0e15cba5abbfdae12d63542eda6198328",
+      "content_version": "team-8d7a2f20467dd036052c1b10",
+      "label_status": "unjudged",
+      "query_id": "TEAM40-E07-EXAMPLE",
+      "relevance": null
+    },
+    {
+      "content_id": "D-E07-M3-ORIG01-EX-03",
+      "content_sha256": "9d6e561af034fcf3505beafd7c562e4b4dc9ee596d88650f58c174c0a1a057b6",
+      "content_version": "team-8d7a2f20467dd036052c1b10",
+      "label_status": "unjudged",
+      "query_id": "TEAM40-E07-EXAMPLE",
+      "relevance": null
+    },
+    {
+      "content_id": "E08-explanation",
+      "content_sha256": "7406b33b476501e30381c8f05eee99da36e26208cf23fee1e22612ca272e0909",
+      "content_version": "team-8d7a2f20467dd036052c1b10",
+      "label_status": "unjudged",
+      "query_id": "TEAM40-E08-EXPLAIN",
+      "relevance": null
+    },
+    {
+      "content_id": "E08-hint-1",
+      "content_sha256": "49e2fba55ac595f0a2c307375ede125754c456a926f20c495733a73a213f4a20",
+      "content_version": "team-8d7a2f20467dd036052c1b10",
+      "label_status": "unjudged",
+      "query_id": "TEAM40-E08-HINT-2",
+      "relevance": null
+    },
+    {
+      "content_id": "E08-hint-2",
+      "content_sha256": "139707a7dda3ae0b11bf27978e29165bba9b074d19e4b55f2ccde1d25ed55858",
+      "content_version": "team-8d7a2f20467dd036052c1b10",
+      "label_status": "unjudged",
+      "query_id": "TEAM40-E08-HINT-2",
+      "relevance": null
+    },
+    {
+      "content_id": "E08-hint-1",
+      "content_sha256": "49e2fba55ac595f0a2c307375ede125754c456a926f20c495733a73a213f4a20",
+      "content_version": "team-8d7a2f20467dd036052c1b10",
+      "label_status": "unjudged",
+      "query_id": "TEAM40-E08-HINT-3",
+      "relevance": null
+    },
+    {
+      "content_id": "E08-hint-2",
+      "content_sha256": "139707a7dda3ae0b11bf27978e29165bba9b074d19e4b55f2ccde1d25ed55858",
+      "content_version": "team-8d7a2f20467dd036052c1b10",
+      "label_status": "unjudged",
+      "query_id": "TEAM40-E08-HINT-3",
+      "relevance": null
+    },
+    {
+      "content_id": "E08-hint-3",
+      "content_sha256": "94c1549f71f0e6df665e087fc62d58045d956c972e682bbf95520cffd0747953",
+      "content_version": "team-8d7a2f20467dd036052c1b10",
+      "label_status": "unjudged",
+      "query_id": "TEAM40-E08-HINT-3",
+      "relevance": null
+    },
+    {
+      "content_id": "D-E08-M1-ORIG02-EX-01",
+      "content_sha256": "b6127416706e4943ef8ffaa107d4378ea5d08141d3ea426bb7b344661dd6c874",
+      "content_version": "team-8d7a2f20467dd036052c1b10",
+      "label_status": "unjudged",
+      "query_id": "TEAM40-E08-EXAMPLE",
+      "relevance": null
+    },
+    {
+      "content_id": "D-E08-M1-ORIG02-EX-03",
+      "content_sha256": "27d7ad6c49f68fee3cc6a36a8f4c172ee4a339cad6f8359427fe525b92ac7be2",
+      "content_version": "team-8d7a2f20467dd036052c1b10",
+      "label_status": "unjudged",
+      "query_id": "TEAM40-E08-EXAMPLE",
+      "relevance": null
+    },
+    {
+      "content_id": "E09-explanation",
+      "content_sha256": "fa4e5b2278b02d8db6e7f03e78b654b5c68661863172a6d7060586bd36defe7e",
+      "content_version": "team-8d7a2f20467dd036052c1b10",
+      "label_status": "unjudged",
+      "query_id": "TEAM40-E09-EXPLAIN",
+      "relevance": null
+    },
+    {
+      "content_id": "E09-hint-1",
+      "content_sha256": "4a54f63ad6036582d6176e716120ee3ff83ffe5375be5ed5e293aee17174f81a",
+      "content_version": "team-8d7a2f20467dd036052c1b10",
+      "label_status": "unjudged",
+      "query_id": "TEAM40-E09-HINT-2",
+      "relevance": null
+    },
+    {
+      "content_id": "E09-hint-2",
+      "content_sha256": "b3d5ac4aea2a06a36633590defffa59fd0e42c36c2fac0d24862ee7980211fa4",
+      "content_version": "team-8d7a2f20467dd036052c1b10",
+      "label_status": "unjudged",
+      "query_id": "TEAM40-E09-HINT-2",
+      "relevance": null
+    },
+    {
+      "content_id": "E09-hint-1",
+      "content_sha256": "4a54f63ad6036582d6176e716120ee3ff83ffe5375be5ed5e293aee17174f81a",
+      "content_version": "team-8d7a2f20467dd036052c1b10",
+      "label_status": "unjudged",
+      "query_id": "TEAM40-E09-HINT-3",
+      "relevance": null
+    },
+    {
+      "content_id": "E09-hint-2",
+      "content_sha256": "b3d5ac4aea2a06a36633590defffa59fd0e42c36c2fac0d24862ee7980211fa4",
+      "content_version": "team-8d7a2f20467dd036052c1b10",
+      "label_status": "unjudged",
+      "query_id": "TEAM40-E09-HINT-3",
+      "relevance": null
+    },
+    {
+      "content_id": "E09-hint-3",
+      "content_sha256": "c0773a8b97396d9d50d905579320822df9bf9d20bd7ac49fed02377eb6f27707",
+      "content_version": "team-8d7a2f20467dd036052c1b10",
+      "label_status": "unjudged",
+      "query_id": "TEAM40-E09-HINT-3",
+      "relevance": null
+    },
+    {
+      "content_id": "D-E09-M2-ORIG02-EX-01",
+      "content_sha256": "c375a254a588b9b383563aeda2498d412353726e16fe9b2dda34331ed4761fe7",
+      "content_version": "team-8d7a2f20467dd036052c1b10",
+      "label_status": "unjudged",
+      "query_id": "TEAM40-E09-EXAMPLE",
+      "relevance": null
+    },
+    {
+      "content_id": "D-E09-M2-ORIG02-EX-03",
+      "content_sha256": "be76c35115303b3d0ae8d03b1ed2f5d5484db37fab7330fa7e3bd2bb354435c3",
+      "content_version": "team-8d7a2f20467dd036052c1b10",
+      "label_status": "unjudged",
+      "query_id": "TEAM40-E09-EXAMPLE",
+      "relevance": null
+    },
+    {
+      "content_id": "E10-explanation",
+      "content_sha256": "ebc7fa142c5369141bdf13bd4b48b24bd8b8a9f12797339b5de7e00198f73a86",
+      "content_version": "team-8d7a2f20467dd036052c1b10",
+      "label_status": "unjudged",
+      "query_id": "TEAM40-E10-EXPLAIN",
+      "relevance": null
+    },
+    {
+      "content_id": "E10-hint-1",
+      "content_sha256": "d13557e27c23948c518b938ede0d9c019e75cf4c939b5d2d040f6e78c8293eca",
+      "content_version": "team-8d7a2f20467dd036052c1b10",
+      "label_status": "unjudged",
+      "query_id": "TEAM40-E10-HINT-2",
+      "relevance": null
+    },
+    {
+      "content_id": "E10-hint-2",
+      "content_sha256": "42a67a12cda22eaf981e7a8528bf036b73ab29819682769f507e0970fcd77753",
+      "content_version": "team-8d7a2f20467dd036052c1b10",
+      "label_status": "unjudged",
+      "query_id": "TEAM40-E10-HINT-2",
+      "relevance": null
+    },
+    {
+      "content_id": "E10-hint-1",
+      "content_sha256": "d13557e27c23948c518b938ede0d9c019e75cf4c939b5d2d040f6e78c8293eca",
+      "content_version": "team-8d7a2f20467dd036052c1b10",
+      "label_status": "unjudged",
+      "query_id": "TEAM40-E10-HINT-3",
+      "relevance": null
+    },
+    {
+      "content_id": "E10-hint-2",
+      "content_sha256": "42a67a12cda22eaf981e7a8528bf036b73ab29819682769f507e0970fcd77753",
+      "content_version": "team-8d7a2f20467dd036052c1b10",
+      "label_status": "unjudged",
+      "query_id": "TEAM40-E10-HINT-3",
+      "relevance": null
+    },
+    {
+      "content_id": "E10-hint-3",
+      "content_sha256": "02677c0af20d734f8997ffa2c28f63165574e156c8e3551a5a94e539a28f17ad",
+      "content_version": "team-8d7a2f20467dd036052c1b10",
+      "label_status": "unjudged",
+      "query_id": "TEAM40-E10-HINT-3",
+      "relevance": null
+    },
+    {
+      "content_id": "D-E10-M3-ORIG01-EX-01",
+      "content_sha256": "3254597081855a439829527af85be3fe7b2c0c203b0c5962f1d8d79424160e1f",
+      "content_version": "team-8d7a2f20467dd036052c1b10",
+      "label_status": "unjudged",
+      "query_id": "TEAM40-E10-EXAMPLE",
+      "relevance": null
+    },
+    {
+      "content_id": "D-E10-M3-ORIG01-EX-02",
+      "content_sha256": "cbc8391f4e32cd3a67843eeec213c791771881cd0cecac1260e1c14f55b0c6a1",
+      "content_version": "team-8d7a2f20467dd036052c1b10",
+      "label_status": "unjudged",
+      "query_id": "TEAM40-E10-EXAMPLE",
+      "relevance": null
+    },
+    {
+      "content_id": "F01-explanation",
+      "content_sha256": "71d10e5eb2b5585ca1e79edf2ea4bf648c30672534e8c5f587665d8af0ed54b5",
+      "content_version": "team-8d7a2f20467dd036052c1b10",
+      "label_status": "unjudged",
+      "query_id": "TEAM40-F01-EXPLAIN",
+      "relevance": null
+    },
+    {
+      "content_id": "F01-hint-1",
+      "content_sha256": "2c91b6d3c330cfd056c438042bec2f9a9730ece958da5de68060c50c3e1c1d0b",
+      "content_version": "team-8d7a2f20467dd036052c1b10",
+      "label_status": "unjudged",
+      "query_id": "TEAM40-F01-HINT-2",
+      "relevance": null
+    },
+    {
+      "content_id": "F01-hint-2",
+      "content_sha256": "a5e1cc428f26f44f4d7e17f3ca2ae451fff068e24f40e86160a1441738f2adee",
+      "content_version": "team-8d7a2f20467dd036052c1b10",
+      "label_status": "unjudged",
+      "query_id": "TEAM40-F01-HINT-2",
+      "relevance": null
+    },
+    {
+      "content_id": "F01-hint-1",
+      "content_sha256": "2c91b6d3c330cfd056c438042bec2f9a9730ece958da5de68060c50c3e1c1d0b",
+      "content_version": "team-8d7a2f20467dd036052c1b10",
+      "label_status": "unjudged",
+      "query_id": "TEAM40-F01-HINT-3",
+      "relevance": null
+    },
+    {
+      "content_id": "F01-hint-2",
+      "content_sha256": "a5e1cc428f26f44f4d7e17f3ca2ae451fff068e24f40e86160a1441738f2adee",
+      "content_version": "team-8d7a2f20467dd036052c1b10",
+      "label_status": "unjudged",
+      "query_id": "TEAM40-F01-HINT-3",
+      "relevance": null
+    },
+    {
+      "content_id": "F01-hint-3",
+      "content_sha256": "7b9fe3d2b38bc4570cb9d41baa89fadeacb5b617243d193b66a1ad1468262f3d",
+      "content_version": "team-8d7a2f20467dd036052c1b10",
+      "label_status": "unjudged",
+      "query_id": "TEAM40-F01-HINT-3",
+      "relevance": null
+    },
+    {
+      "content_id": "D-F01-M1-ORIG02-EX-02",
+      "content_sha256": "39dfa3c311d720ad3284be13963fd8fffc6fd5a6e8b6bedca632e2746106cccc",
+      "content_version": "team-8d7a2f20467dd036052c1b10",
+      "label_status": "unjudged",
+      "query_id": "TEAM40-F01-EXAMPLE",
+      "relevance": null
+    },
+    {
+      "content_id": "D-F01-M1-ORIG02-EX-03",
+      "content_sha256": "541a0103f7f275b86e3863c04918e8bedc882b82b7ba1de2566c8e2bb6e2b746",
+      "content_version": "team-8d7a2f20467dd036052c1b10",
+      "label_status": "unjudged",
+      "query_id": "TEAM40-F01-EXAMPLE",
+      "relevance": null
+    },
+    {
+      "content_id": "F02-explanation",
+      "content_sha256": "df6192ac268e80bdf5750c2af170b85f10c3ac4177d19b852669fd368efbc086",
+      "content_version": "team-8d7a2f20467dd036052c1b10",
+      "label_status": "unjudged",
+      "query_id": "TEAM40-F02-EXPLAIN",
+      "relevance": null
+    },
+    {
+      "content_id": "F02-hint-1",
+      "content_sha256": "70904b72b1b4413408d7a914361155a4ced35ab8a4e28ca9d399530b87d041bb",
+      "content_version": "team-8d7a2f20467dd036052c1b10",
+      "label_status": "unjudged",
+      "query_id": "TEAM40-F02-HINT-2",
+      "relevance": null
+    },
+    {
+      "content_id": "F02-hint-2",
+      "content_sha256": "aaf279c1b9f538095830c9d5906d96647d29075fcf6d40ac8c310383c82e73f5",
+      "content_version": "team-8d7a2f20467dd036052c1b10",
+      "label_status": "unjudged",
+      "query_id": "TEAM40-F02-HINT-2",
+      "relevance": null
+    },
+    {
+      "content_id": "F02-hint-1",
+      "content_sha256": "70904b72b1b4413408d7a914361155a4ced35ab8a4e28ca9d399530b87d041bb",
+      "content_version": "team-8d7a2f20467dd036052c1b10",
+      "label_status": "unjudged",
+      "query_id": "TEAM40-F02-HINT-3",
+      "relevance": null
+    },
+    {
+      "content_id": "F02-hint-2",
+      "content_sha256": "aaf279c1b9f538095830c9d5906d96647d29075fcf6d40ac8c310383c82e73f5",
+      "content_version": "team-8d7a2f20467dd036052c1b10",
+      "label_status": "unjudged",
+      "query_id": "TEAM40-F02-HINT-3",
+      "relevance": null
+    },
+    {
+      "content_id": "F02-hint-3",
+      "content_sha256": "4a84ee8a70eee8964f71fc93aee68fb0386bc603e42541788608e358ca13c07f",
+      "content_version": "team-8d7a2f20467dd036052c1b10",
+      "label_status": "unjudged",
+      "query_id": "TEAM40-F02-HINT-3",
+      "relevance": null
+    },
+    {
+      "content_id": "D-F02-M2-ORIG02-EX-01",
+      "content_sha256": "6a99d59969f45d79bafbb57ddc7529e813b9b84b1598c48ab31b7130d6db3a1e",
+      "content_version": "team-8d7a2f20467dd036052c1b10",
+      "label_status": "unjudged",
+      "query_id": "TEAM40-F02-EXAMPLE",
+      "relevance": null
+    },
+    {
+      "content_id": "D-F02-M2-ORIG02-EX-02",
+      "content_sha256": "bf6f77a933812a5d9350bdd999e115ba98ce607c984fd84c336ae85e8642848d",
+      "content_version": "team-8d7a2f20467dd036052c1b10",
+      "label_status": "unjudged",
+      "query_id": "TEAM40-F02-EXAMPLE",
+      "relevance": null
+    },
+    {
+      "content_id": "F03-explanation",
+      "content_sha256": "bdf3ef6d3cb702acd8ec93b5bb885d06fdc2280065a616eddb948aace9c6a70b",
+      "content_version": "team-8d7a2f20467dd036052c1b10",
+      "label_status": "unjudged",
+      "query_id": "TEAM40-F03-EXPLAIN",
+      "relevance": null
+    },
+    {
+      "content_id": "F03-hint-1",
+      "content_sha256": "34a5baef103840ba7c888fcb8054967472f9c144ce1a9c5febf2bd76951faf5e",
+      "content_version": "team-8d7a2f20467dd036052c1b10",
+      "label_status": "unjudged",
+      "query_id": "TEAM40-F03-HINT-2",
+      "relevance": null
+    },
+    {
+      "content_id": "F03-hint-2",
+      "content_sha256": "101b9790d40894427343ef949678b726ca25478bdb36d3b7d679c696a5363262",
+      "content_version": "team-8d7a2f20467dd036052c1b10",
+      "label_status": "unjudged",
+      "query_id": "TEAM40-F03-HINT-2",
+      "relevance": null
+    },
+    {
+      "content_id": "F03-hint-1",
+      "content_sha256": "34a5baef103840ba7c888fcb8054967472f9c144ce1a9c5febf2bd76951faf5e",
+      "content_version": "team-8d7a2f20467dd036052c1b10",
+      "label_status": "unjudged",
+      "query_id": "TEAM40-F03-HINT-3",
+      "relevance": null
+    },
+    {
+      "content_id": "F03-hint-2",
+      "content_sha256": "101b9790d40894427343ef949678b726ca25478bdb36d3b7d679c696a5363262",
+      "content_version": "team-8d7a2f20467dd036052c1b10",
+      "label_status": "unjudged",
+      "query_id": "TEAM40-F03-HINT-3",
+      "relevance": null
+    },
+    {
+      "content_id": "F03-hint-3",
+      "content_sha256": "acd8e6e6bda43a1741e5ee1a2130a428a5ae5e0414d77c76bdab23aa2f6e85b7",
+      "content_version": "team-8d7a2f20467dd036052c1b10",
+      "label_status": "unjudged",
+      "query_id": "TEAM40-F03-HINT-3",
+      "relevance": null
+    },
+    {
+      "content_id": "D-F03-M3-ORIG01-EX-02",
+      "content_sha256": "35a852a16fcd45364c329e63df383efa731e40854d535bb0b4f8cd52b3288eb6",
+      "content_version": "team-8d7a2f20467dd036052c1b10",
+      "label_status": "unjudged",
+      "query_id": "TEAM40-F03-EXAMPLE",
+      "relevance": null
+    },
+    {
+      "content_id": "D-F03-M3-ORIG01-EX-03",
+      "content_sha256": "411573e3d6d9d74173fb7361ba12c83690865702d54cc5fd49c5a03f02d3e3a6",
+      "content_version": "team-8d7a2f20467dd036052c1b10",
+      "label_status": "unjudged",
+      "query_id": "TEAM40-F03-EXAMPLE",
+      "relevance": null
+    },
+    {
+      "content_id": "F04-explanation",
+      "content_sha256": "6369fb9e7fe731019a0e7a699772a9fe25f03917f0ef8d9cc0491bb68f85aec8",
+      "content_version": "team-8d7a2f20467dd036052c1b10",
+      "label_status": "unjudged",
+      "query_id": "TEAM40-F04-EXPLAIN",
+      "relevance": null
+    },
+    {
+      "content_id": "F04-hint-1",
+      "content_sha256": "182a6380cee75ecd5af24554b9f0b0b036fd4ce58308fbd0aa1dcd99c6654ba0",
+      "content_version": "team-8d7a2f20467dd036052c1b10",
+      "label_status": "unjudged",
+      "query_id": "TEAM40-F04-HINT-2",
+      "relevance": null
+    },
+    {
+      "content_id": "F04-hint-2",
+      "content_sha256": "dcefa22160df6ede21445181efa63320fb4739b153e84c16a04a91465d6384c0",
+      "content_version": "team-8d7a2f20467dd036052c1b10",
+      "label_status": "unjudged",
+      "query_id": "TEAM40-F04-HINT-2",
+      "relevance": null
+    },
+    {
+      "content_id": "F04-hint-1",
+      "content_sha256": "182a6380cee75ecd5af24554b9f0b0b036fd4ce58308fbd0aa1dcd99c6654ba0",
+      "content_version": "team-8d7a2f20467dd036052c1b10",
+      "label_status": "unjudged",
+      "query_id": "TEAM40-F04-HINT-3",
+      "relevance": null
+    },
+    {
+      "content_id": "F04-hint-2",
+      "content_sha256": "dcefa22160df6ede21445181efa63320fb4739b153e84c16a04a91465d6384c0",
+      "content_version": "team-8d7a2f20467dd036052c1b10",
+      "label_status": "unjudged",
+      "query_id": "TEAM40-F04-HINT-3",
+      "relevance": null
+    },
+    {
+      "content_id": "F04-hint-3",
+      "content_sha256": "f001c56fa3ceacdd908152f6c7869a4e1711a167d7fff5c2ae023006223e17eb",
+      "content_version": "team-8d7a2f20467dd036052c1b10",
+      "label_status": "unjudged",
+      "query_id": "TEAM40-F04-HINT-3",
+      "relevance": null
+    },
+    {
+      "content_id": "D-F04-M1-ORIG02-EX-01",
+      "content_sha256": "476d96acef060bf3f268cc00f63c79b4401dab20265c36f8d096cf2e6eda4962",
+      "content_version": "team-8d7a2f20467dd036052c1b10",
+      "label_status": "unjudged",
+      "query_id": "TEAM40-F04-EXAMPLE",
+      "relevance": null
+    },
+    {
+      "content_id": "D-F04-M1-ORIG02-EX-03",
+      "content_sha256": "a90cec3ca150c5c615e198e8710c86a58db86d3df999af43538baf4390846cf4",
+      "content_version": "team-8d7a2f20467dd036052c1b10",
+      "label_status": "unjudged",
+      "query_id": "TEAM40-F04-EXAMPLE",
+      "relevance": null
+    },
+    {
+      "content_id": "F05-explanation",
+      "content_sha256": "b57ab5ab8a9a802c127a379a76de60295a170ab1a45bac339480457d1e7afa3d",
+      "content_version": "team-8d7a2f20467dd036052c1b10",
+      "label_status": "unjudged",
+      "query_id": "TEAM40-F05-EXPLAIN",
+      "relevance": null
+    },
+    {
+      "content_id": "F05-hint-1",
+      "content_sha256": "116ca65ca9e1f4de891dfb476fffb743f56d2075e29f41147066a5368a6450c1",
+      "content_version": "team-8d7a2f20467dd036052c1b10",
+      "label_status": "unjudged",
+      "query_id": "TEAM40-F05-HINT-2",
+      "relevance": null
+    },
+    {
+      "content_id": "F05-hint-2",
+      "content_sha256": "f1cac40d2f2b5c554b9db9137dacdbef5af1b55b2015717e1b7ec12958cb2012",
+      "content_version": "team-8d7a2f20467dd036052c1b10",
+      "label_status": "unjudged",
+      "query_id": "TEAM40-F05-HINT-2",
+      "relevance": null
+    },
+    {
+      "content_id": "F05-hint-1",
+      "content_sha256": "116ca65ca9e1f4de891dfb476fffb743f56d2075e29f41147066a5368a6450c1",
+      "content_version": "team-8d7a2f20467dd036052c1b10",
+      "label_status": "unjudged",
+      "query_id": "TEAM40-F05-HINT-3",
+      "relevance": null
+    },
+    {
+      "content_id": "F05-hint-2",
+      "content_sha256": "f1cac40d2f2b5c554b9db9137dacdbef5af1b55b2015717e1b7ec12958cb2012",
+      "content_version": "team-8d7a2f20467dd036052c1b10",
+      "label_status": "unjudged",
+      "query_id": "TEAM40-F05-HINT-3",
+      "relevance": null
+    },
+    {
+      "content_id": "F05-hint-3",
+      "content_sha256": "26c1f5e4dab12cacc79677555953e0d64a73e1663edb6097fe4aca2bc50c5e52",
+      "content_version": "team-8d7a2f20467dd036052c1b10",
+      "label_status": "unjudged",
+      "query_id": "TEAM40-F05-HINT-3",
+      "relevance": null
+    },
+    {
+      "content_id": "D-F05-M2-ORIG02-EX-01",
+      "content_sha256": "8600c983113cfebc5b2682f14d79d82dc813310292271982da2260e0213e0300",
+      "content_version": "team-8d7a2f20467dd036052c1b10",
+      "label_status": "unjudged",
+      "query_id": "TEAM40-F05-EXAMPLE",
+      "relevance": null
+    },
+    {
+      "content_id": "D-F05-M2-ORIG02-EX-03",
+      "content_sha256": "6364d9066875e0bc5dc9b50effc0bbe4b5c0c806260e01447488e075f5812fcf",
+      "content_version": "team-8d7a2f20467dd036052c1b10",
+      "label_status": "unjudged",
+      "query_id": "TEAM40-F05-EXAMPLE",
+      "relevance": null
+    },
+    {
+      "content_id": "F06-explanation",
+      "content_sha256": "d2e8920bac45d6eb37ef82557c3bc543c94784d9ca6c3a98199e7582459a1e98",
+      "content_version": "team-8d7a2f20467dd036052c1b10",
+      "label_status": "unjudged",
+      "query_id": "TEAM40-F06-EXPLAIN",
+      "relevance": null
+    },
+    {
+      "content_id": "F06-hint-1",
+      "content_sha256": "08436eda8ec0e762029fc35bc68be913f747593b232eeecc4c4887e41be3e216",
+      "content_version": "team-8d7a2f20467dd036052c1b10",
+      "label_status": "unjudged",
+      "query_id": "TEAM40-F06-HINT-2",
+      "relevance": null
+    },
+    {
+      "content_id": "F06-hint-2",
+      "content_sha256": "ec612296b3ec54a63041367dbb45dd639eb0f5f4fba8481aaba5618bca843657",
+      "content_version": "team-8d7a2f20467dd036052c1b10",
+      "label_status": "unjudged",
+      "query_id": "TEAM40-F06-HINT-2",
+      "relevance": null
+    },
+    {
+      "content_id": "F06-hint-1",
+      "content_sha256": "08436eda8ec0e762029fc35bc68be913f747593b232eeecc4c4887e41be3e216",
+      "content_version": "team-8d7a2f20467dd036052c1b10",
+      "label_status": "unjudged",
+      "query_id": "TEAM40-F06-HINT-3",
+      "relevance": null
+    },
+    {
+      "content_id": "F06-hint-2",
+      "content_sha256": "ec612296b3ec54a63041367dbb45dd639eb0f5f4fba8481aaba5618bca843657",
+      "content_version": "team-8d7a2f20467dd036052c1b10",
+      "label_status": "unjudged",
+      "query_id": "TEAM40-F06-HINT-3",
+      "relevance": null
+    },
+    {
+      "content_id": "F06-hint-3",
+      "content_sha256": "b5999a7bd6ced9cc818f9b2e815568c86bfb3bd2597b847a23a8cb5199eb5ede",
+      "content_version": "team-8d7a2f20467dd036052c1b10",
+      "label_status": "unjudged",
+      "query_id": "TEAM40-F06-HINT-3",
+      "relevance": null
+    },
+    {
+      "content_id": "D-F06-M3-ORIG01-EX-01",
+      "content_sha256": "87a423a06a9fd36be0fe8e3b2be337ed1b81194d22d0087417f9b1b7d5f99cf0",
+      "content_version": "team-8d7a2f20467dd036052c1b10",
+      "label_status": "unjudged",
+      "query_id": "TEAM40-F06-EXAMPLE",
+      "relevance": null
+    },
+    {
+      "content_id": "D-F06-M3-ORIG01-EX-02",
+      "content_sha256": "7f883fb13daa6dfa49e49472f24b12dcd6d4041dc0fa84cfd030867dbe337db3",
+      "content_version": "team-8d7a2f20467dd036052c1b10",
+      "label_status": "unjudged",
+      "query_id": "TEAM40-F06-EXAMPLE",
+      "relevance": null
+    },
+    {
+      "content_id": "F07-explanation",
+      "content_sha256": "068d3a768219780c8bc85add24beadfc3dc9fcf106e59a4dde926e4e43e83f26",
+      "content_version": "team-8d7a2f20467dd036052c1b10",
+      "label_status": "unjudged",
+      "query_id": "TEAM40-F07-EXPLAIN",
+      "relevance": null
+    },
+    {
+      "content_id": "F07-hint-1",
+      "content_sha256": "1209a5cbacd3f3cd0b960a127a2b2f2cc44661712137ad71515cdaab7d487bfa",
+      "content_version": "team-8d7a2f20467dd036052c1b10",
+      "label_status": "unjudged",
+      "query_id": "TEAM40-F07-HINT-2",
+      "relevance": null
+    },
+    {
+      "content_id": "F07-hint-2",
+      "content_sha256": "9dd37d12c91746d6b019777157cdef6e55d81503e59c96215f918265a35ec212",
+      "content_version": "team-8d7a2f20467dd036052c1b10",
+      "label_status": "unjudged",
+      "query_id": "TEAM40-F07-HINT-2",
+      "relevance": null
+    },
+    {
+      "content_id": "F07-hint-1",
+      "content_sha256": "1209a5cbacd3f3cd0b960a127a2b2f2cc44661712137ad71515cdaab7d487bfa",
+      "content_version": "team-8d7a2f20467dd036052c1b10",
+      "label_status": "unjudged",
+      "query_id": "TEAM40-F07-HINT-3",
+      "relevance": null
+    },
+    {
+      "content_id": "F07-hint-2",
+      "content_sha256": "9dd37d12c91746d6b019777157cdef6e55d81503e59c96215f918265a35ec212",
+      "content_version": "team-8d7a2f20467dd036052c1b10",
+      "label_status": "unjudged",
+      "query_id": "TEAM40-F07-HINT-3",
+      "relevance": null
+    },
+    {
+      "content_id": "F07-hint-3",
+      "content_sha256": "7e58a213d076da8e9a7518e1e162f10cffd181cb42df8219bb9c04853877f523",
+      "content_version": "team-8d7a2f20467dd036052c1b10",
+      "label_status": "unjudged",
+      "query_id": "TEAM40-F07-HINT-3",
+      "relevance": null
+    },
+    {
+      "content_id": "D-F07-M1-ORIG02-EX-02",
+      "content_sha256": "cb07fb2579b5f55e8472cece519510a0421c4f0562252511998aca5ae3c4771d",
+      "content_version": "team-8d7a2f20467dd036052c1b10",
+      "label_status": "unjudged",
+      "query_id": "TEAM40-F07-EXAMPLE",
+      "relevance": null
+    },
+    {
+      "content_id": "D-F07-M1-ORIG02-EX-03",
+      "content_sha256": "bd9a812ebcd2c16ffc80ca73af73de047f36dc0c3aa575cbeebab2707ed50994",
+      "content_version": "team-8d7a2f20467dd036052c1b10",
+      "label_status": "unjudged",
+      "query_id": "TEAM40-F07-EXAMPLE",
+      "relevance": null
+    },
+    {
+      "content_id": "F08-explanation",
+      "content_sha256": "46ae3354f74094ef71a9e9108d7337bf7b2d785f30523e2b159420c85a7069d9",
+      "content_version": "team-8d7a2f20467dd036052c1b10",
+      "label_status": "unjudged",
+      "query_id": "TEAM40-F08-EXPLAIN",
+      "relevance": null
+    },
+    {
+      "content_id": "F08-hint-1",
+      "content_sha256": "047e73d3377076da1ce379e184f7c0b289429f941924b47d25fc52f596894c01",
+      "content_version": "team-8d7a2f20467dd036052c1b10",
+      "label_status": "unjudged",
+      "query_id": "TEAM40-F08-HINT-2",
+      "relevance": null
+    },
+    {
+      "content_id": "F08-hint-2",
+      "content_sha256": "ef5b6058023ed758cc6737cf7c4e32d7990f03781e59178eef896508e43c5ee4",
+      "content_version": "team-8d7a2f20467dd036052c1b10",
+      "label_status": "unjudged",
+      "query_id": "TEAM40-F08-HINT-2",
+      "relevance": null
+    },
+    {
+      "content_id": "F08-hint-1",
+      "content_sha256": "047e73d3377076da1ce379e184f7c0b289429f941924b47d25fc52f596894c01",
+      "content_version": "team-8d7a2f20467dd036052c1b10",
+      "label_status": "unjudged",
+      "query_id": "TEAM40-F08-HINT-3",
+      "relevance": null
+    },
+    {
+      "content_id": "F08-hint-2",
+      "content_sha256": "ef5b6058023ed758cc6737cf7c4e32d7990f03781e59178eef896508e43c5ee4",
+      "content_version": "team-8d7a2f20467dd036052c1b10",
+      "label_status": "unjudged",
+      "query_id": "TEAM40-F08-HINT-3",
+      "relevance": null
+    },
+    {
+      "content_id": "F08-hint-3",
+      "content_sha256": "4d63d594b6492b6cc748188d6042de0daef7b01d147686b161501b28d48601e4",
+      "content_version": "team-8d7a2f20467dd036052c1b10",
+      "label_status": "unjudged",
+      "query_id": "TEAM40-F08-HINT-3",
+      "relevance": null
+    },
+    {
+      "content_id": "D-F08-M2-ORIG02-EX-01",
+      "content_sha256": "401aa0fa567dad425838b5b08bcb078f7554f9fb6e652f7851c232d8569ff8af",
+      "content_version": "team-8d7a2f20467dd036052c1b10",
+      "label_status": "unjudged",
+      "query_id": "TEAM40-F08-EXAMPLE",
+      "relevance": null
+    },
+    {
+      "content_id": "D-F08-M2-ORIG02-EX-02",
+      "content_sha256": "b3885382b39d750faca962860886fb537ffa4c12177837120989c8cff6287838",
+      "content_version": "team-8d7a2f20467dd036052c1b10",
+      "label_status": "unjudged",
+      "query_id": "TEAM40-F08-EXAMPLE",
+      "relevance": null
+    },
+    {
+      "content_id": "F09-explanation",
+      "content_sha256": "1583d6cde7979bb9797f0f9cb94dedff6b97fa6ae5cf28b7bbfa58535cc5320c",
+      "content_version": "team-8d7a2f20467dd036052c1b10",
+      "label_status": "unjudged",
+      "query_id": "TEAM40-F09-EXPLAIN",
+      "relevance": null
+    },
+    {
+      "content_id": "F09-hint-1",
+      "content_sha256": "8216acb7553ec04bc1cd600ad5100eb02134cf92e9b8e6009f955e905ab20abc",
+      "content_version": "team-8d7a2f20467dd036052c1b10",
+      "label_status": "unjudged",
+      "query_id": "TEAM40-F09-HINT-2",
+      "relevance": null
+    },
+    {
+      "content_id": "F09-hint-2",
+      "content_sha256": "9910db64ef686d28e078b97379c4ba9ebe64cd4d5ef1254c3c80e4022e9879d5",
+      "content_version": "team-8d7a2f20467dd036052c1b10",
+      "label_status": "unjudged",
+      "query_id": "TEAM40-F09-HINT-2",
+      "relevance": null
+    },
+    {
+      "content_id": "F09-hint-1",
+      "content_sha256": "8216acb7553ec04bc1cd600ad5100eb02134cf92e9b8e6009f955e905ab20abc",
+      "content_version": "team-8d7a2f20467dd036052c1b10",
+      "label_status": "unjudged",
+      "query_id": "TEAM40-F09-HINT-3",
+      "relevance": null
+    },
+    {
+      "content_id": "F09-hint-2",
+      "content_sha256": "9910db64ef686d28e078b97379c4ba9ebe64cd4d5ef1254c3c80e4022e9879d5",
+      "content_version": "team-8d7a2f20467dd036052c1b10",
+      "label_status": "unjudged",
+      "query_id": "TEAM40-F09-HINT-3",
+      "relevance": null
+    },
+    {
+      "content_id": "F09-hint-3",
+      "content_sha256": "676915e95c539c827ecb114d5562af05cbd96d5d2474e28f899dbe1b1f851431",
+      "content_version": "team-8d7a2f20467dd036052c1b10",
+      "label_status": "unjudged",
+      "query_id": "TEAM40-F09-HINT-3",
+      "relevance": null
+    },
+    {
+      "content_id": "D-F09-M3-ORIG01-EX-02",
+      "content_sha256": "bd23717adcfc4ab79d26305bfc9b1afa36803e6332422a56154d289cfec7a616",
+      "content_version": "team-8d7a2f20467dd036052c1b10",
+      "label_status": "unjudged",
+      "query_id": "TEAM40-F09-EXAMPLE",
+      "relevance": null
+    },
+    {
+      "content_id": "D-F09-M3-ORIG01-EX-03",
+      "content_sha256": "e08ab0f361ad02869a7c0738e3b787cce9666d3d8c218032db58981b67b962c5",
+      "content_version": "team-8d7a2f20467dd036052c1b10",
+      "label_status": "unjudged",
+      "query_id": "TEAM40-F09-EXAMPLE",
+      "relevance": null
+    },
+    {
+      "content_id": "F10-explanation",
+      "content_sha256": "f18590bbe41076e3a47a3435f6fafa1080cf775cd963d99848784c273591fd39",
+      "content_version": "team-8d7a2f20467dd036052c1b10",
+      "label_status": "unjudged",
+      "query_id": "TEAM40-F10-EXPLAIN",
+      "relevance": null
+    },
+    {
+      "content_id": "F10-hint-1",
+      "content_sha256": "febb40420796b626cb97134b999581f85af3af184377e4a264f65f6c160b0a85",
+      "content_version": "team-8d7a2f20467dd036052c1b10",
+      "label_status": "unjudged",
+      "query_id": "TEAM40-F10-HINT-2",
+      "relevance": null
+    },
+    {
+      "content_id": "F10-hint-2",
+      "content_sha256": "53f8932f36a456667bc34188c0ad1d73eec7e52443ecea7f835674ba2899faf6",
+      "content_version": "team-8d7a2f20467dd036052c1b10",
+      "label_status": "unjudged",
+      "query_id": "TEAM40-F10-HINT-2",
+      "relevance": null
+    },
+    {
+      "content_id": "F10-hint-1",
+      "content_sha256": "febb40420796b626cb97134b999581f85af3af184377e4a264f65f6c160b0a85",
+      "content_version": "team-8d7a2f20467dd036052c1b10",
+      "label_status": "unjudged",
+      "query_id": "TEAM40-F10-HINT-3",
+      "relevance": null
+    },
+    {
+      "content_id": "F10-hint-2",
+      "content_sha256": "53f8932f36a456667bc34188c0ad1d73eec7e52443ecea7f835674ba2899faf6",
+      "content_version": "team-8d7a2f20467dd036052c1b10",
+      "label_status": "unjudged",
+      "query_id": "TEAM40-F10-HINT-3",
+      "relevance": null
+    },
+    {
+      "content_id": "F10-hint-3",
+      "content_sha256": "dc70f6ea3a4ea722e3376de6db0a887b58310e986f3799eecf5bbcafde21b9ce",
+      "content_version": "team-8d7a2f20467dd036052c1b10",
+      "label_status": "unjudged",
+      "query_id": "TEAM40-F10-HINT-3",
+      "relevance": null
+    },
+    {
+      "content_id": "D-F10-M3-ORIG01-EX-01",
+      "content_sha256": "1baee8639dcb3c50c2c3150acaf0d461df5968b894c4b52680560038a7027642",
+      "content_version": "team-8d7a2f20467dd036052c1b10",
+      "label_status": "unjudged",
+      "query_id": "TEAM40-F10-EXAMPLE",
+      "relevance": null
+    },
+    {
+      "content_id": "D-F10-M3-ORIG01-EX-03",
+      "content_sha256": "21e63e38c8642a7d4ecb12d3c190bad5af497e3c18b5a2c2db85893c634fd23e",
+      "content_version": "team-8d7a2f20467dd036052c1b10",
+      "label_status": "unjudged",
+      "query_id": "TEAM40-F10-EXAMPLE",
+      "relevance": null
+    },
+    {
+      "content_id": "N01-explanation",
+      "content_sha256": "ed93a777726e6f528316598e630c42fa03c63acac02bcc81456831ccaad977b9",
+      "content_version": "team-8d7a2f20467dd036052c1b10",
+      "label_status": "unjudged",
+      "query_id": "TEAM40-N01-EXPLAIN",
+      "relevance": null
+    },
+    {
+      "content_id": "N01-hint-1",
+      "content_sha256": "6c88616ab88f377810db1098d53f8f22ec2d4885144a999dbd9099b85f8e3735",
+      "content_version": "team-8d7a2f20467dd036052c1b10",
+      "label_status": "unjudged",
+      "query_id": "TEAM40-N01-HINT-2",
+      "relevance": null
+    },
+    {
+      "content_id": "N01-hint-2",
+      "content_sha256": "01ff5d01e8b113a314faf65efc90b3afd7528bbcf65f6311236ac681327fe515",
+      "content_version": "team-8d7a2f20467dd036052c1b10",
+      "label_status": "unjudged",
+      "query_id": "TEAM40-N01-HINT-2",
+      "relevance": null
+    },
+    {
+      "content_id": "N01-hint-1",
+      "content_sha256": "6c88616ab88f377810db1098d53f8f22ec2d4885144a999dbd9099b85f8e3735",
+      "content_version": "team-8d7a2f20467dd036052c1b10",
+      "label_status": "unjudged",
+      "query_id": "TEAM40-N01-HINT-3",
+      "relevance": null
+    },
+    {
+      "content_id": "N01-hint-2",
+      "content_sha256": "01ff5d01e8b113a314faf65efc90b3afd7528bbcf65f6311236ac681327fe515",
+      "content_version": "team-8d7a2f20467dd036052c1b10",
+      "label_status": "unjudged",
+      "query_id": "TEAM40-N01-HINT-3",
+      "relevance": null
+    },
+    {
+      "content_id": "N01-hint-3",
+      "content_sha256": "f42f5024b4467af8550a30b478f469248ae06c44253aa36d4e4e9f9b8e6eb071",
+      "content_version": "team-8d7a2f20467dd036052c1b10",
+      "label_status": "unjudged",
+      "query_id": "TEAM40-N01-HINT-3",
+      "relevance": null
+    },
+    {
+      "content_id": "D-N01-M1-ORIG02-EX-01",
+      "content_sha256": "8a6597c6ac7ced1a7a04c581a9ecc1fc4a45883f5ef1ef7df6804944fee05584",
+      "content_version": "team-8d7a2f20467dd036052c1b10",
+      "label_status": "unjudged",
+      "query_id": "TEAM40-N01-EXAMPLE",
+      "relevance": null
+    },
+    {
+      "content_id": "D-N01-M1-ORIG02-EX-03",
+      "content_sha256": "139dad0c70fbd9647cb26075a95687be479c5339a944a1a8d73d15f6952d21f5",
+      "content_version": "team-8d7a2f20467dd036052c1b10",
+      "label_status": "unjudged",
+      "query_id": "TEAM40-N01-EXAMPLE",
+      "relevance": null
+    },
+    {
+      "content_id": "N02-explanation",
+      "content_sha256": "d5d318e6ae896158c6927ba9391b7365af6f7d5bc0ac21e9f5e1bba37ef7e428",
+      "content_version": "team-8d7a2f20467dd036052c1b10",
+      "label_status": "unjudged",
+      "query_id": "TEAM40-N02-EXPLAIN",
+      "relevance": null
+    },
+    {
+      "content_id": "N02-hint-1",
+      "content_sha256": "bb1331ed77059be422974281541f1d5c3b009911c8b82d393db5a4f1d0d966dd",
+      "content_version": "team-8d7a2f20467dd036052c1b10",
+      "label_status": "unjudged",
+      "query_id": "TEAM40-N02-HINT-2",
+      "relevance": null
+    },
+    {
+      "content_id": "N02-hint-2",
+      "content_sha256": "07502a6d2a705410384955607c7c1208ff34863a25bf84b4a40a28508f16f875",
+      "content_version": "team-8d7a2f20467dd036052c1b10",
+      "label_status": "unjudged",
+      "query_id": "TEAM40-N02-HINT-2",
+      "relevance": null
+    },
+    {
+      "content_id": "N02-hint-1",
+      "content_sha256": "bb1331ed77059be422974281541f1d5c3b009911c8b82d393db5a4f1d0d966dd",
+      "content_version": "team-8d7a2f20467dd036052c1b10",
+      "label_status": "unjudged",
+      "query_id": "TEAM40-N02-HINT-3",
+      "relevance": null
+    },
+    {
+      "content_id": "N02-hint-2",
+      "content_sha256": "07502a6d2a705410384955607c7c1208ff34863a25bf84b4a40a28508f16f875",
+      "content_version": "team-8d7a2f20467dd036052c1b10",
+      "label_status": "unjudged",
+      "query_id": "TEAM40-N02-HINT-3",
+      "relevance": null
+    },
+    {
+      "content_id": "N02-hint-3",
+      "content_sha256": "b8c39382e7e83206f53ad13a85f5cbe6db56bd3fb53f9df6798fd1ef21e8c34d",
+      "content_version": "team-8d7a2f20467dd036052c1b10",
+      "label_status": "unjudged",
+      "query_id": "TEAM40-N02-HINT-3",
+      "relevance": null
+    },
+    {
+      "content_id": "D-N02-M2-ORIG02-EX-01",
+      "content_sha256": "dbd51f2f7f9dd1dfb7176220905737a2b5f711ae850dbc1c6600eacb96408aa3",
+      "content_version": "team-8d7a2f20467dd036052c1b10",
+      "label_status": "unjudged",
+      "query_id": "TEAM40-N02-EXAMPLE",
+      "relevance": null
+    },
+    {
+      "content_id": "D-N02-M2-ORIG02-EX-02",
+      "content_sha256": "9e220fe0d85f94a794669d1ee69bed4c58ceec778fb80de0f3da754f122c4126",
+      "content_version": "team-8d7a2f20467dd036052c1b10",
+      "label_status": "unjudged",
+      "query_id": "TEAM40-N02-EXAMPLE",
+      "relevance": null
+    },
+    {
+      "content_id": "N03-explanation",
+      "content_sha256": "89bb21d46d08d110a6e8990d4c9c3ff3d980e01299c5152a46309da299480ad2",
+      "content_version": "team-8d7a2f20467dd036052c1b10",
+      "label_status": "unjudged",
+      "query_id": "TEAM40-N03-EXPLAIN",
+      "relevance": null
+    },
+    {
+      "content_id": "N03-hint-1",
+      "content_sha256": "54b1806c6ce42790d23e4c1168c03dd23896854fa81d80ed275b877b9f603839",
+      "content_version": "team-8d7a2f20467dd036052c1b10",
+      "label_status": "unjudged",
+      "query_id": "TEAM40-N03-HINT-2",
+      "relevance": null
+    },
+    {
+      "content_id": "N03-hint-2",
+      "content_sha256": "d43eb8bb93b4f41bbd7d2d243755cb104371199ee1b156e840929fc8c049a408",
+      "content_version": "team-8d7a2f20467dd036052c1b10",
+      "label_status": "unjudged",
+      "query_id": "TEAM40-N03-HINT-2",
+      "relevance": null
+    },
+    {
+      "content_id": "N03-hint-1",
+      "content_sha256": "54b1806c6ce42790d23e4c1168c03dd23896854fa81d80ed275b877b9f603839",
+      "content_version": "team-8d7a2f20467dd036052c1b10",
+      "label_status": "unjudged",
+      "query_id": "TEAM40-N03-HINT-3",
+      "relevance": null
+    },
+    {
+      "content_id": "N03-hint-2",
+      "content_sha256": "d43eb8bb93b4f41bbd7d2d243755cb104371199ee1b156e840929fc8c049a408",
+      "content_version": "team-8d7a2f20467dd036052c1b10",
+      "label_status": "unjudged",
+      "query_id": "TEAM40-N03-HINT-3",
+      "relevance": null
+    },
+    {
+      "content_id": "N03-hint-3",
+      "content_sha256": "6e0dc10228b72baa777d6e147e9017722826de833a314b8b40ffb29500f6f84f",
+      "content_version": "team-8d7a2f20467dd036052c1b10",
+      "label_status": "unjudged",
+      "query_id": "TEAM40-N03-HINT-3",
+      "relevance": null
+    },
+    {
+      "content_id": "D-N03-M3-ORIG01-EX-02",
+      "content_sha256": "f21b1c2183121277aa9fab30acbe8049e3f8ddf77f89ce4269d543ae3d04e526",
+      "content_version": "team-8d7a2f20467dd036052c1b10",
+      "label_status": "unjudged",
+      "query_id": "TEAM40-N03-EXAMPLE",
+      "relevance": null
+    },
+    {
+      "content_id": "D-N03-M3-ORIG01-EX-03",
+      "content_sha256": "8c04244f16a50618d3d50c2010925d3cf2bf04136b3b2364b5ac4de50aac7275",
+      "content_version": "team-8d7a2f20467dd036052c1b10",
+      "label_status": "unjudged",
+      "query_id": "TEAM40-N03-EXAMPLE",
+      "relevance": null
+    },
+    {
+      "content_id": "N04-explanation",
+      "content_sha256": "ab0df5dcb963fbc29621dc74e3892cebdbe8379d5bc1c4d146a5f8ad82523b28",
+      "content_version": "team-8d7a2f20467dd036052c1b10",
+      "label_status": "unjudged",
+      "query_id": "TEAM40-N04-EXPLAIN",
+      "relevance": null
+    },
+    {
+      "content_id": "N04-hint-1",
+      "content_sha256": "0d4c3c31aa7362d6856c5b5bc2997660a554df4df88c7510a4467f4f1ff952a7",
+      "content_version": "team-8d7a2f20467dd036052c1b10",
+      "label_status": "unjudged",
+      "query_id": "TEAM40-N04-HINT-2",
+      "relevance": null
+    },
+    {
+      "content_id": "N04-hint-2",
+      "content_sha256": "cd8447e47f2b7c6ae55689c079d98884331bcfa71e255ca4d2680ef17aab1650",
+      "content_version": "team-8d7a2f20467dd036052c1b10",
+      "label_status": "unjudged",
+      "query_id": "TEAM40-N04-HINT-2",
+      "relevance": null
+    },
+    {
+      "content_id": "N04-hint-1",
+      "content_sha256": "0d4c3c31aa7362d6856c5b5bc2997660a554df4df88c7510a4467f4f1ff952a7",
+      "content_version": "team-8d7a2f20467dd036052c1b10",
+      "label_status": "unjudged",
+      "query_id": "TEAM40-N04-HINT-3",
+      "relevance": null
+    },
+    {
+      "content_id": "N04-hint-2",
+      "content_sha256": "cd8447e47f2b7c6ae55689c079d98884331bcfa71e255ca4d2680ef17aab1650",
+      "content_version": "team-8d7a2f20467dd036052c1b10",
+      "label_status": "unjudged",
+      "query_id": "TEAM40-N04-HINT-3",
+      "relevance": null
+    },
+    {
+      "content_id": "N04-hint-3",
+      "content_sha256": "ef6b81b0b648fb5d59f3abf39d904e5bd732cd5f2b794708a64911bcc1071322",
+      "content_version": "team-8d7a2f20467dd036052c1b10",
+      "label_status": "unjudged",
+      "query_id": "TEAM40-N04-HINT-3",
+      "relevance": null
+    },
+    {
+      "content_id": "D-N04-M1-ORIG02-EX-01",
+      "content_sha256": "4217a2b4f10373eac180a956df38d7222b13f61c2a62e825bf0d87ac9b695e81",
+      "content_version": "team-8d7a2f20467dd036052c1b10",
+      "label_status": "unjudged",
+      "query_id": "TEAM40-N04-EXAMPLE",
+      "relevance": null
+    },
+    {
+      "content_id": "D-N04-M1-ORIG02-EX-02",
+      "content_sha256": "ee69450a3cc09b43f0cf534e4d7977ca4b32b3f63c440d7c5678f94a0e180baf",
+      "content_version": "team-8d7a2f20467dd036052c1b10",
+      "label_status": "unjudged",
+      "query_id": "TEAM40-N04-EXAMPLE",
+      "relevance": null
+    },
+    {
+      "content_id": "N05-explanation",
+      "content_sha256": "424fc3346613a108c14ab370ed29979032bbbf9f07e15e025b22ae7f59da31a1",
+      "content_version": "team-8d7a2f20467dd036052c1b10",
+      "label_status": "unjudged",
+      "query_id": "TEAM40-N05-EXPLAIN",
+      "relevance": null
+    },
+    {
+      "content_id": "N05-hint-1",
+      "content_sha256": "f26a2417a3840a4ba90f0dc1e867f8a3a55f2860bc53360932afc8f685a5e8a2",
+      "content_version": "team-8d7a2f20467dd036052c1b10",
+      "label_status": "unjudged",
+      "query_id": "TEAM40-N05-HINT-2",
+      "relevance": null
+    },
+    {
+      "content_id": "N05-hint-2",
+      "content_sha256": "9525709484cef7eb3ef5d795fb07d0ffe9acdb0d53aaf4247af8733b23d21e14",
+      "content_version": "team-8d7a2f20467dd036052c1b10",
+      "label_status": "unjudged",
+      "query_id": "TEAM40-N05-HINT-2",
+      "relevance": null
+    },
+    {
+      "content_id": "N05-hint-1",
+      "content_sha256": "f26a2417a3840a4ba90f0dc1e867f8a3a55f2860bc53360932afc8f685a5e8a2",
+      "content_version": "team-8d7a2f20467dd036052c1b10",
+      "label_status": "unjudged",
+      "query_id": "TEAM40-N05-HINT-3",
+      "relevance": null
+    },
+    {
+      "content_id": "N05-hint-2",
+      "content_sha256": "9525709484cef7eb3ef5d795fb07d0ffe9acdb0d53aaf4247af8733b23d21e14",
+      "content_version": "team-8d7a2f20467dd036052c1b10",
+      "label_status": "unjudged",
+      "query_id": "TEAM40-N05-HINT-3",
+      "relevance": null
+    },
+    {
+      "content_id": "N05-hint-3",
+      "content_sha256": "91ecd7a2d5e0154a8ff5f6613040f2c3a7cd92d56136b736b7edf9a47c3389ef",
+      "content_version": "team-8d7a2f20467dd036052c1b10",
+      "label_status": "unjudged",
+      "query_id": "TEAM40-N05-HINT-3",
+      "relevance": null
+    },
+    {
+      "content_id": "D-N05-M2-ORIG02-EX-02",
+      "content_sha256": "495f1a09a274efd5b6dab697d0c8adcd099f74b2026999c53e91c64f06b7f7dd",
+      "content_version": "team-8d7a2f20467dd036052c1b10",
+      "label_status": "unjudged",
+      "query_id": "TEAM40-N05-EXAMPLE",
+      "relevance": null
+    },
+    {
+      "content_id": "D-N05-M2-ORIG02-EX-03",
+      "content_sha256": "fddb4528874a9d7f4524f13026fd9bd49b59469c509ef7f75e223a165c54976a",
+      "content_version": "team-8d7a2f20467dd036052c1b10",
+      "label_status": "unjudged",
+      "query_id": "TEAM40-N05-EXAMPLE",
+      "relevance": null
+    },
+    {
+      "content_id": "N06-explanation",
+      "content_sha256": "a3349d32cc502a48b856cc30ec39788fb996fb2212b238a59ac17109c67e3415",
+      "content_version": "team-8d7a2f20467dd036052c1b10",
+      "label_status": "unjudged",
+      "query_id": "TEAM40-N06-EXPLAIN",
+      "relevance": null
+    },
+    {
+      "content_id": "N06-hint-1",
+      "content_sha256": "c1dade8006d29b1cf64de8a181ae073732c4a276261eacc1250f9a1c6e995141",
+      "content_version": "team-8d7a2f20467dd036052c1b10",
+      "label_status": "unjudged",
+      "query_id": "TEAM40-N06-HINT-2",
+      "relevance": null
+    },
+    {
+      "content_id": "N06-hint-2",
+      "content_sha256": "7c72f9dde3ef0cf7092386f5968f445344edbb08030016d0348146c78c89d585",
+      "content_version": "team-8d7a2f20467dd036052c1b10",
+      "label_status": "unjudged",
+      "query_id": "TEAM40-N06-HINT-2",
+      "relevance": null
+    },
+    {
+      "content_id": "N06-hint-1",
+      "content_sha256": "c1dade8006d29b1cf64de8a181ae073732c4a276261eacc1250f9a1c6e995141",
+      "content_version": "team-8d7a2f20467dd036052c1b10",
+      "label_status": "unjudged",
+      "query_id": "TEAM40-N06-HINT-3",
+      "relevance": null
+    },
+    {
+      "content_id": "N06-hint-2",
+      "content_sha256": "7c72f9dde3ef0cf7092386f5968f445344edbb08030016d0348146c78c89d585",
+      "content_version": "team-8d7a2f20467dd036052c1b10",
+      "label_status": "unjudged",
+      "query_id": "TEAM40-N06-HINT-3",
+      "relevance": null
+    },
+    {
+      "content_id": "N06-hint-3",
+      "content_sha256": "fb7879446b75384bc5f52ac20801e08e871f71902f80c5ab2f0a90a1e025409d",
+      "content_version": "team-8d7a2f20467dd036052c1b10",
+      "label_status": "unjudged",
+      "query_id": "TEAM40-N06-HINT-3",
+      "relevance": null
+    },
+    {
+      "content_id": "D-N06-M3-ORIG01-EX-01",
+      "content_sha256": "4901e81f09d90a5a399bdc7f313ea0e1ed3018b52ceddb7db31cde34403082a6",
+      "content_version": "team-8d7a2f20467dd036052c1b10",
+      "label_status": "unjudged",
+      "query_id": "TEAM40-N06-EXAMPLE",
+      "relevance": null
+    },
+    {
+      "content_id": "D-N06-M3-ORIG01-EX-03",
+      "content_sha256": "92100661e94e1d5528892cdddaae010fefaf9b6927f382da2b8ec43cfdb6bccf",
+      "content_version": "team-8d7a2f20467dd036052c1b10",
+      "label_status": "unjudged",
+      "query_id": "TEAM40-N06-EXAMPLE",
+      "relevance": null
+    },
+    {
+      "content_id": "N07-explanation",
+      "content_sha256": "c685420cd23048e2a6cea69ae811c0af1befc1208c2373eb235c530f988a02fb",
+      "content_version": "team-8d7a2f20467dd036052c1b10",
+      "label_status": "unjudged",
+      "query_id": "TEAM40-N07-EXPLAIN",
+      "relevance": null
+    },
+    {
+      "content_id": "N07-hint-1",
+      "content_sha256": "9ee33f24b87cd68bdd250255dc336e2fa5c29f7349f431c8ab735125b362c2b7",
+      "content_version": "team-8d7a2f20467dd036052c1b10",
+      "label_status": "unjudged",
+      "query_id": "TEAM40-N07-HINT-2",
+      "relevance": null
+    },
+    {
+      "content_id": "N07-hint-2",
+      "content_sha256": "e945e683e780426fb766f1400ba31606167f8de45943f8deacfd25c7c5eace4b",
+      "content_version": "team-8d7a2f20467dd036052c1b10",
+      "label_status": "unjudged",
+      "query_id": "TEAM40-N07-HINT-2",
+      "relevance": null
+    },
+    {
+      "content_id": "N07-hint-1",
+      "content_sha256": "9ee33f24b87cd68bdd250255dc336e2fa5c29f7349f431c8ab735125b362c2b7",
+      "content_version": "team-8d7a2f20467dd036052c1b10",
+      "label_status": "unjudged",
+      "query_id": "TEAM40-N07-HINT-3",
+      "relevance": null
+    },
+    {
+      "content_id": "N07-hint-2",
+      "content_sha256": "e945e683e780426fb766f1400ba31606167f8de45943f8deacfd25c7c5eace4b",
+      "content_version": "team-8d7a2f20467dd036052c1b10",
+      "label_status": "unjudged",
+      "query_id": "TEAM40-N07-HINT-3",
+      "relevance": null
+    },
+    {
+      "content_id": "N07-hint-3",
+      "content_sha256": "d1053cbadf5c30bf0021af9560a3e6d774f503d638c9659426de975a9f0de478",
+      "content_version": "team-8d7a2f20467dd036052c1b10",
+      "label_status": "unjudged",
+      "query_id": "TEAM40-N07-HINT-3",
+      "relevance": null
+    },
+    {
+      "content_id": "D-N07-M1-ORIG02-EX-01",
+      "content_sha256": "30184d5560096d1e3aabf6b27b0161ef971d457e4865bbb860e5fda7d55bf97e",
+      "content_version": "team-8d7a2f20467dd036052c1b10",
+      "label_status": "unjudged",
+      "query_id": "TEAM40-N07-EXAMPLE",
+      "relevance": null
+    },
+    {
+      "content_id": "D-N07-M1-ORIG02-EX-03",
+      "content_sha256": "39b173677ea8fdceda08aab24e24d96211d31b4b9d45f934a5d05fb85284a813",
+      "content_version": "team-8d7a2f20467dd036052c1b10",
+      "label_status": "unjudged",
+      "query_id": "TEAM40-N07-EXAMPLE",
+      "relevance": null
+    },
+    {
+      "content_id": "N08-explanation",
+      "content_sha256": "bae6eee1752acf8a0566a29d7f3c37b8d4b1078f256d7fdfbaa98d12bf2f98c7",
+      "content_version": "team-8d7a2f20467dd036052c1b10",
+      "label_status": "unjudged",
+      "query_id": "TEAM40-N08-EXPLAIN",
+      "relevance": null
+    },
+    {
+      "content_id": "N08-hint-1",
+      "content_sha256": "f516a43188142dc1c2913b7b755792e96fd481906bebba92c354dd6c732c85aa",
+      "content_version": "team-8d7a2f20467dd036052c1b10",
+      "label_status": "unjudged",
+      "query_id": "TEAM40-N08-HINT-2",
+      "relevance": null
+    },
+    {
+      "content_id": "N08-hint-2",
+      "content_sha256": "152b9d715c22c72f1ef459cce511312b3157cc1f6f06fac858edc50aa0050ba9",
+      "content_version": "team-8d7a2f20467dd036052c1b10",
+      "label_status": "unjudged",
+      "query_id": "TEAM40-N08-HINT-2",
+      "relevance": null
+    },
+    {
+      "content_id": "N08-hint-1",
+      "content_sha256": "f516a43188142dc1c2913b7b755792e96fd481906bebba92c354dd6c732c85aa",
+      "content_version": "team-8d7a2f20467dd036052c1b10",
+      "label_status": "unjudged",
+      "query_id": "TEAM40-N08-HINT-3",
+      "relevance": null
+    },
+    {
+      "content_id": "N08-hint-2",
+      "content_sha256": "152b9d715c22c72f1ef459cce511312b3157cc1f6f06fac858edc50aa0050ba9",
+      "content_version": "team-8d7a2f20467dd036052c1b10",
+      "label_status": "unjudged",
+      "query_id": "TEAM40-N08-HINT-3",
+      "relevance": null
+    },
+    {
+      "content_id": "N08-hint-3",
+      "content_sha256": "f76d352e6539be1133e4c84f7ea10a58c4c8f3ec8045ef68ce452cd98592ecb8",
+      "content_version": "team-8d7a2f20467dd036052c1b10",
+      "label_status": "unjudged",
+      "query_id": "TEAM40-N08-HINT-3",
+      "relevance": null
+    },
+    {
+      "content_id": "D-N08-M2-ORIG02-EX-01",
+      "content_sha256": "9e2dde1d3902a2a63095a45f5dfd94d73ef2614f9a642eda16c18b0309575c46",
+      "content_version": "team-8d7a2f20467dd036052c1b10",
+      "label_status": "unjudged",
+      "query_id": "TEAM40-N08-EXAMPLE",
+      "relevance": null
+    },
+    {
+      "content_id": "D-N08-M2-ORIG02-EX-02",
+      "content_sha256": "94e862f757534ae37859102d461cfbb809a185aa304a9c8fb995670972069f65",
+      "content_version": "team-8d7a2f20467dd036052c1b10",
+      "label_status": "unjudged",
+      "query_id": "TEAM40-N08-EXAMPLE",
+      "relevance": null
+    },
+    {
+      "content_id": "N09-explanation",
+      "content_sha256": "5c206341a8d601216cb63d52b5aca1a2431313d9e446870c60929334c013aab6",
+      "content_version": "team-8d7a2f20467dd036052c1b10",
+      "label_status": "unjudged",
+      "query_id": "TEAM40-N09-EXPLAIN",
+      "relevance": null
+    },
+    {
+      "content_id": "N09-hint-1",
+      "content_sha256": "9586b6f398597eb3d519693cda09dba144d14f5421db0ab9585f1eb777ba0bcd",
+      "content_version": "team-8d7a2f20467dd036052c1b10",
+      "label_status": "unjudged",
+      "query_id": "TEAM40-N09-HINT-2",
+      "relevance": null
+    },
+    {
+      "content_id": "N09-hint-2",
+      "content_sha256": "54c3ddcfe205a6532aa0121e49bdb7aa64b1186ad8bcc5b9159d9db30871f3f0",
+      "content_version": "team-8d7a2f20467dd036052c1b10",
+      "label_status": "unjudged",
+      "query_id": "TEAM40-N09-HINT-2",
+      "relevance": null
+    },
+    {
+      "content_id": "N09-hint-1",
+      "content_sha256": "9586b6f398597eb3d519693cda09dba144d14f5421db0ab9585f1eb777ba0bcd",
+      "content_version": "team-8d7a2f20467dd036052c1b10",
+      "label_status": "unjudged",
+      "query_id": "TEAM40-N09-HINT-3",
+      "relevance": null
+    },
+    {
+      "content_id": "N09-hint-2",
+      "content_sha256": "54c3ddcfe205a6532aa0121e49bdb7aa64b1186ad8bcc5b9159d9db30871f3f0",
+      "content_version": "team-8d7a2f20467dd036052c1b10",
+      "label_status": "unjudged",
+      "query_id": "TEAM40-N09-HINT-3",
+      "relevance": null
+    },
+    {
+      "content_id": "N09-hint-3",
+      "content_sha256": "6268e780ae0000e0ad5830904718fed55515762ec44a528508b28c22ebf5d2e3",
+      "content_version": "team-8d7a2f20467dd036052c1b10",
+      "label_status": "unjudged",
+      "query_id": "TEAM40-N09-HINT-3",
+      "relevance": null
+    },
+    {
+      "content_id": "D-N09-M3-ORIG01-EX-02",
+      "content_sha256": "1a7ce835a6aba2cab63b92d356814670092d8ef16c227866ba77dc81107b60e2",
+      "content_version": "team-8d7a2f20467dd036052c1b10",
+      "label_status": "unjudged",
+      "query_id": "TEAM40-N09-EXAMPLE",
+      "relevance": null
+    },
+    {
+      "content_id": "D-N09-M3-ORIG01-EX-03",
+      "content_sha256": "b797644cef4cd0b6c0d742d530c685bee1742422c620ddf79e42cda09bd45d1b",
+      "content_version": "team-8d7a2f20467dd036052c1b10",
+      "label_status": "unjudged",
+      "query_id": "TEAM40-N09-EXAMPLE",
+      "relevance": null
+    },
+    {
+      "content_id": "N10-explanation",
+      "content_sha256": "43b73f947046af476fb633f4c2625e452f07cc03351903b8890376e66a0c7eab",
+      "content_version": "team-8d7a2f20467dd036052c1b10",
+      "label_status": "unjudged",
+      "query_id": "TEAM40-N10-EXPLAIN",
+      "relevance": null
+    },
+    {
+      "content_id": "N10-hint-1",
+      "content_sha256": "b658753420084058e4d51264aec58d2b06e988708915bffc836561447c234c4a",
+      "content_version": "team-8d7a2f20467dd036052c1b10",
+      "label_status": "unjudged",
+      "query_id": "TEAM40-N10-HINT-2",
+      "relevance": null
+    },
+    {
+      "content_id": "N10-hint-2",
+      "content_sha256": "91af0a164aefa12e80af5ff5cca9c9c8c5230685193fab42ee8b3a8b2ee6321f",
+      "content_version": "team-8d7a2f20467dd036052c1b10",
+      "label_status": "unjudged",
+      "query_id": "TEAM40-N10-HINT-2",
+      "relevance": null
+    },
+    {
+      "content_id": "N10-hint-1",
+      "content_sha256": "b658753420084058e4d51264aec58d2b06e988708915bffc836561447c234c4a",
+      "content_version": "team-8d7a2f20467dd036052c1b10",
+      "label_status": "unjudged",
+      "query_id": "TEAM40-N10-HINT-3",
+      "relevance": null
+    },
+    {
+      "content_id": "N10-hint-2",
+      "content_sha256": "91af0a164aefa12e80af5ff5cca9c9c8c5230685193fab42ee8b3a8b2ee6321f",
+      "content_version": "team-8d7a2f20467dd036052c1b10",
+      "label_status": "unjudged",
+      "query_id": "TEAM40-N10-HINT-3",
+      "relevance": null
+    },
+    {
+      "content_id": "N10-hint-3",
+      "content_sha256": "159ef911ae5992cc3e1bd3d0250d19c6fd9e0c20ea6a69009f573720c7bafcfe",
+      "content_version": "team-8d7a2f20467dd036052c1b10",
+      "label_status": "unjudged",
+      "query_id": "TEAM40-N10-HINT-3",
+      "relevance": null
+    },
+    {
+      "content_id": "D-N10-M1-ORIG02-EX-01",
+      "content_sha256": "ed8c7e5841acb939061be95e96e38a242a203bbf244c79b03312357fbdec641a",
+      "content_version": "team-8d7a2f20467dd036052c1b10",
+      "label_status": "unjudged",
+      "query_id": "TEAM40-N10-EXAMPLE",
+      "relevance": null
+    },
+    {
+      "content_id": "D-N10-M1-ORIG02-EX-02",
+      "content_sha256": "91992f8deed145ea7566f366d1c13a246157d8b374361917c4baf1df156061c2",
+      "content_version": "team-8d7a2f20467dd036052c1b10",
+      "label_status": "unjudged",
+      "query_id": "TEAM40-N10-EXAMPLE",
+      "relevance": null
+    }
+  ],
+  "method": "independent_human",
+  "queries": [
+    {
+      "checked": false,
+      "notes": "",
+      "query_accepted": null,
+      "query_id": "TEAM40-A01-EXPLAIN"
+    },
+    {
+      "checked": false,
+      "notes": "",
+      "query_accepted": null,
+      "query_id": "TEAM40-A01-HINT-2"
+    },
+    {
+      "checked": false,
+      "notes": "",
+      "query_accepted": null,
+      "query_id": "TEAM40-A01-HINT-3"
+    },
+    {
+      "checked": false,
+      "notes": "",
+      "query_accepted": null,
+      "query_id": "TEAM40-A01-EXAMPLE"
+    },
+    {
+      "checked": false,
+      "notes": "",
+      "query_accepted": null,
+      "query_id": "TEAM40-A01-EMPTY"
+    },
+    {
+      "checked": false,
+      "notes": "",
+      "query_accepted": null,
+      "query_id": "TEAM40-A02-EXPLAIN"
+    },
+    {
+      "checked": false,
+      "notes": "",
+      "query_accepted": null,
+      "query_id": "TEAM40-A02-HINT-2"
+    },
+    {
+      "checked": false,
+      "notes": "",
+      "query_accepted": null,
+      "query_id": "TEAM40-A02-HINT-3"
+    },
+    {
+      "checked": false,
+      "notes": "",
+      "query_accepted": null,
+      "query_id": "TEAM40-A02-EXAMPLE"
+    },
+    {
+      "checked": false,
+      "notes": "",
+      "query_accepted": null,
+      "query_id": "TEAM40-A02-EMPTY"
+    },
+    {
+      "checked": false,
+      "notes": "",
+      "query_accepted": null,
+      "query_id": "TEAM40-A03-EXPLAIN"
+    },
+    {
+      "checked": false,
+      "notes": "",
+      "query_accepted": null,
+      "query_id": "TEAM40-A03-HINT-2"
+    },
+    {
+      "checked": false,
+      "notes": "",
+      "query_accepted": null,
+      "query_id": "TEAM40-A03-HINT-3"
+    },
+    {
+      "checked": false,
+      "notes": "",
+      "query_accepted": null,
+      "query_id": "TEAM40-A03-EXAMPLE"
+    },
+    {
+      "checked": false,
+      "notes": "",
+      "query_accepted": null,
+      "query_id": "TEAM40-A03-EMPTY"
+    },
+    {
+      "checked": false,
+      "notes": "",
+      "query_accepted": null,
+      "query_id": "TEAM40-A04-EXPLAIN"
+    },
+    {
+      "checked": false,
+      "notes": "",
+      "query_accepted": null,
+      "query_id": "TEAM40-A04-HINT-2"
+    },
+    {
+      "checked": false,
+      "notes": "",
+      "query_accepted": null,
+      "query_id": "TEAM40-A04-HINT-3"
+    },
+    {
+      "checked": false,
+      "notes": "",
+      "query_accepted": null,
+      "query_id": "TEAM40-A04-EXAMPLE"
+    },
+    {
+      "checked": false,
+      "notes": "",
+      "query_accepted": null,
+      "query_id": "TEAM40-A04-EMPTY"
+    },
+    {
+      "checked": false,
+      "notes": "",
+      "query_accepted": null,
+      "query_id": "TEAM40-A05-EXPLAIN"
+    },
+    {
+      "checked": false,
+      "notes": "",
+      "query_accepted": null,
+      "query_id": "TEAM40-A05-HINT-2"
+    },
+    {
+      "checked": false,
+      "notes": "",
+      "query_accepted": null,
+      "query_id": "TEAM40-A05-HINT-3"
+    },
+    {
+      "checked": false,
+      "notes": "",
+      "query_accepted": null,
+      "query_id": "TEAM40-A05-EXAMPLE"
+    },
+    {
+      "checked": false,
+      "notes": "",
+      "query_accepted": null,
+      "query_id": "TEAM40-A05-EMPTY"
+    },
+    {
+      "checked": false,
+      "notes": "",
+      "query_accepted": null,
+      "query_id": "TEAM40-A06-EXPLAIN"
+    },
+    {
+      "checked": false,
+      "notes": "",
+      "query_accepted": null,
+      "query_id": "TEAM40-A06-HINT-2"
+    },
+    {
+      "checked": false,
+      "notes": "",
+      "query_accepted": null,
+      "query_id": "TEAM40-A06-HINT-3"
+    },
+    {
+      "checked": false,
+      "notes": "",
+      "query_accepted": null,
+      "query_id": "TEAM40-A06-EXAMPLE"
+    },
+    {
+      "checked": false,
+      "notes": "",
+      "query_accepted": null,
+      "query_id": "TEAM40-A06-EMPTY"
+    },
+    {
+      "checked": false,
+      "notes": "",
+      "query_accepted": null,
+      "query_id": "TEAM40-A07-EXPLAIN"
+    },
+    {
+      "checked": false,
+      "notes": "",
+      "query_accepted": null,
+      "query_id": "TEAM40-A07-HINT-2"
+    },
+    {
+      "checked": false,
+      "notes": "",
+      "query_accepted": null,
+      "query_id": "TEAM40-A07-HINT-3"
+    },
+    {
+      "checked": false,
+      "notes": "",
+      "query_accepted": null,
+      "query_id": "TEAM40-A07-EXAMPLE"
+    },
+    {
+      "checked": false,
+      "notes": "",
+      "query_accepted": null,
+      "query_id": "TEAM40-A07-EMPTY"
+    },
+    {
+      "checked": false,
+      "notes": "",
+      "query_accepted": null,
+      "query_id": "TEAM40-A08-EXPLAIN"
+    },
+    {
+      "checked": false,
+      "notes": "",
+      "query_accepted": null,
+      "query_id": "TEAM40-A08-HINT-2"
+    },
+    {
+      "checked": false,
+      "notes": "",
+      "query_accepted": null,
+      "query_id": "TEAM40-A08-HINT-3"
+    },
+    {
+      "checked": false,
+      "notes": "",
+      "query_accepted": null,
+      "query_id": "TEAM40-A08-EXAMPLE"
+    },
+    {
+      "checked": false,
+      "notes": "",
+      "query_accepted": null,
+      "query_id": "TEAM40-A08-EMPTY"
+    },
+    {
+      "checked": false,
+      "notes": "",
+      "query_accepted": null,
+      "query_id": "TEAM40-A09-EXPLAIN"
+    },
+    {
+      "checked": false,
+      "notes": "",
+      "query_accepted": null,
+      "query_id": "TEAM40-A09-HINT-2"
+    },
+    {
+      "checked": false,
+      "notes": "",
+      "query_accepted": null,
+      "query_id": "TEAM40-A09-HINT-3"
+    },
+    {
+      "checked": false,
+      "notes": "",
+      "query_accepted": null,
+      "query_id": "TEAM40-A09-EXAMPLE"
+    },
+    {
+      "checked": false,
+      "notes": "",
+      "query_accepted": null,
+      "query_id": "TEAM40-A09-EMPTY"
+    },
+    {
+      "checked": false,
+      "notes": "",
+      "query_accepted": null,
+      "query_id": "TEAM40-A10-EXPLAIN"
+    },
+    {
+      "checked": false,
+      "notes": "",
+      "query_accepted": null,
+      "query_id": "TEAM40-A10-HINT-2"
+    },
+    {
+      "checked": false,
+      "notes": "",
+      "query_accepted": null,
+      "query_id": "TEAM40-A10-HINT-3"
+    },
+    {
+      "checked": false,
+      "notes": "",
+      "query_accepted": null,
+      "query_id": "TEAM40-A10-EXAMPLE"
+    },
+    {
+      "checked": false,
+      "notes": "",
+      "query_accepted": null,
+      "query_id": "TEAM40-A10-EMPTY"
+    },
+    {
+      "checked": false,
+      "notes": "",
+      "query_accepted": null,
+      "query_id": "TEAM40-E01-EXPLAIN"
+    },
+    {
+      "checked": false,
+      "notes": "",
+      "query_accepted": null,
+      "query_id": "TEAM40-E01-HINT-2"
+    },
+    {
+      "checked": false,
+      "notes": "",
+      "query_accepted": null,
+      "query_id": "TEAM40-E01-HINT-3"
+    },
+    {
+      "checked": false,
+      "notes": "",
+      "query_accepted": null,
+      "query_id": "TEAM40-E01-EXAMPLE"
+    },
+    {
+      "checked": false,
+      "notes": "",
+      "query_accepted": null,
+      "query_id": "TEAM40-E01-EMPTY"
+    },
+    {
+      "checked": false,
+      "notes": "",
+      "query_accepted": null,
+      "query_id": "TEAM40-E02-EXPLAIN"
+    },
+    {
+      "checked": false,
+      "notes": "",
+      "query_accepted": null,
+      "query_id": "TEAM40-E02-HINT-2"
+    },
+    {
+      "checked": false,
+      "notes": "",
+      "query_accepted": null,
+      "query_id": "TEAM40-E02-HINT-3"
+    },
+    {
+      "checked": false,
+      "notes": "",
+      "query_accepted": null,
+      "query_id": "TEAM40-E02-EXAMPLE"
+    },
+    {
+      "checked": false,
+      "notes": "",
+      "query_accepted": null,
+      "query_id": "TEAM40-E02-EMPTY"
+    },
+    {
+      "checked": false,
+      "notes": "",
+      "query_accepted": null,
+      "query_id": "TEAM40-E03-EXPLAIN"
+    },
+    {
+      "checked": false,
+      "notes": "",
+      "query_accepted": null,
+      "query_id": "TEAM40-E03-HINT-2"
+    },
+    {
+      "checked": false,
+      "notes": "",
+      "query_accepted": null,
+      "query_id": "TEAM40-E03-HINT-3"
+    },
+    {
+      "checked": false,
+      "notes": "",
+      "query_accepted": null,
+      "query_id": "TEAM40-E03-EXAMPLE"
+    },
+    {
+      "checked": false,
+      "notes": "",
+      "query_accepted": null,
+      "query_id": "TEAM40-E03-EMPTY"
+    },
+    {
+      "checked": false,
+      "notes": "",
+      "query_accepted": null,
+      "query_id": "TEAM40-E04-EXPLAIN"
+    },
+    {
+      "checked": false,
+      "notes": "",
+      "query_accepted": null,
+      "query_id": "TEAM40-E04-HINT-2"
+    },
+    {
+      "checked": false,
+      "notes": "",
+      "query_accepted": null,
+      "query_id": "TEAM40-E04-HINT-3"
+    },
+    {
+      "checked": false,
+      "notes": "",
+      "query_accepted": null,
+      "query_id": "TEAM40-E04-EXAMPLE"
+    },
+    {
+      "checked": false,
+      "notes": "",
+      "query_accepted": null,
+      "query_id": "TEAM40-E04-EMPTY"
+    },
+    {
+      "checked": false,
+      "notes": "",
+      "query_accepted": null,
+      "query_id": "TEAM40-E05-EXPLAIN"
+    },
+    {
+      "checked": false,
+      "notes": "",
+      "query_accepted": null,
+      "query_id": "TEAM40-E05-HINT-2"
+    },
+    {
+      "checked": false,
+      "notes": "",
+      "query_accepted": null,
+      "query_id": "TEAM40-E05-HINT-3"
+    },
+    {
+      "checked": false,
+      "notes": "",
+      "query_accepted": null,
+      "query_id": "TEAM40-E05-EXAMPLE"
+    },
+    {
+      "checked": false,
+      "notes": "",
+      "query_accepted": null,
+      "query_id": "TEAM40-E05-EMPTY"
+    },
+    {
+      "checked": false,
+      "notes": "",
+      "query_accepted": null,
+      "query_id": "TEAM40-E06-EXPLAIN"
+    },
+    {
+      "checked": false,
+      "notes": "",
+      "query_accepted": null,
+      "query_id": "TEAM40-E06-HINT-2"
+    },
+    {
+      "checked": false,
+      "notes": "",
+      "query_accepted": null,
+      "query_id": "TEAM40-E06-HINT-3"
+    },
+    {
+      "checked": false,
+      "notes": "",
+      "query_accepted": null,
+      "query_id": "TEAM40-E06-EXAMPLE"
+    },
+    {
+      "checked": false,
+      "notes": "",
+      "query_accepted": null,
+      "query_id": "TEAM40-E06-EMPTY"
+    },
+    {
+      "checked": false,
+      "notes": "",
+      "query_accepted": null,
+      "query_id": "TEAM40-E07-EXPLAIN"
+    },
+    {
+      "checked": false,
+      "notes": "",
+      "query_accepted": null,
+      "query_id": "TEAM40-E07-HINT-2"
+    },
+    {
+      "checked": false,
+      "notes": "",
+      "query_accepted": null,
+      "query_id": "TEAM40-E07-HINT-3"
+    },
+    {
+      "checked": false,
+      "notes": "",
+      "query_accepted": null,
+      "query_id": "TEAM40-E07-EXAMPLE"
+    },
+    {
+      "checked": false,
+      "notes": "",
+      "query_accepted": null,
+      "query_id": "TEAM40-E07-EMPTY"
+    },
+    {
+      "checked": false,
+      "notes": "",
+      "query_accepted": null,
+      "query_id": "TEAM40-E08-EXPLAIN"
+    },
+    {
+      "checked": false,
+      "notes": "",
+      "query_accepted": null,
+      "query_id": "TEAM40-E08-HINT-2"
+    },
+    {
+      "checked": false,
+      "notes": "",
+      "query_accepted": null,
+      "query_id": "TEAM40-E08-HINT-3"
+    },
+    {
+      "checked": false,
+      "notes": "",
+      "query_accepted": null,
+      "query_id": "TEAM40-E08-EXAMPLE"
+    },
+    {
+      "checked": false,
+      "notes": "",
+      "query_accepted": null,
+      "query_id": "TEAM40-E08-EMPTY"
+    },
+    {
+      "checked": false,
+      "notes": "",
+      "query_accepted": null,
+      "query_id": "TEAM40-E09-EXPLAIN"
+    },
+    {
+      "checked": false,
+      "notes": "",
+      "query_accepted": null,
+      "query_id": "TEAM40-E09-HINT-2"
+    },
+    {
+      "checked": false,
+      "notes": "",
+      "query_accepted": null,
+      "query_id": "TEAM40-E09-HINT-3"
+    },
+    {
+      "checked": false,
+      "notes": "",
+      "query_accepted": null,
+      "query_id": "TEAM40-E09-EXAMPLE"
+    },
+    {
+      "checked": false,
+      "notes": "",
+      "query_accepted": null,
+      "query_id": "TEAM40-E09-EMPTY"
+    },
+    {
+      "checked": false,
+      "notes": "",
+      "query_accepted": null,
+      "query_id": "TEAM40-E10-EXPLAIN"
+    },
+    {
+      "checked": false,
+      "notes": "",
+      "query_accepted": null,
+      "query_id": "TEAM40-E10-HINT-2"
+    },
+    {
+      "checked": false,
+      "notes": "",
+      "query_accepted": null,
+      "query_id": "TEAM40-E10-HINT-3"
+    },
+    {
+      "checked": false,
+      "notes": "",
+      "query_accepted": null,
+      "query_id": "TEAM40-E10-EXAMPLE"
+    },
+    {
+      "checked": false,
+      "notes": "",
+      "query_accepted": null,
+      "query_id": "TEAM40-E10-EMPTY"
+    },
+    {
+      "checked": false,
+      "notes": "",
+      "query_accepted": null,
+      "query_id": "TEAM40-F01-EXPLAIN"
+    },
+    {
+      "checked": false,
+      "notes": "",
+      "query_accepted": null,
+      "query_id": "TEAM40-F01-HINT-2"
+    },
+    {
+      "checked": false,
+      "notes": "",
+      "query_accepted": null,
+      "query_id": "TEAM40-F01-HINT-3"
+    },
+    {
+      "checked": false,
+      "notes": "",
+      "query_accepted": null,
+      "query_id": "TEAM40-F01-EXAMPLE"
+    },
+    {
+      "checked": false,
+      "notes": "",
+      "query_accepted": null,
+      "query_id": "TEAM40-F01-EMPTY"
+    },
+    {
+      "checked": false,
+      "notes": "",
+      "query_accepted": null,
+      "query_id": "TEAM40-F02-EXPLAIN"
+    },
+    {
+      "checked": false,
+      "notes": "",
+      "query_accepted": null,
+      "query_id": "TEAM40-F02-HINT-2"
+    },
+    {
+      "checked": false,
+      "notes": "",
+      "query_accepted": null,
+      "query_id": "TEAM40-F02-HINT-3"
+    },
+    {
+      "checked": false,
+      "notes": "",
+      "query_accepted": null,
+      "query_id": "TEAM40-F02-EXAMPLE"
+    },
+    {
+      "checked": false,
+      "notes": "",
+      "query_accepted": null,
+      "query_id": "TEAM40-F02-EMPTY"
+    },
+    {
+      "checked": false,
+      "notes": "",
+      "query_accepted": null,
+      "query_id": "TEAM40-F03-EXPLAIN"
+    },
+    {
+      "checked": false,
+      "notes": "",
+      "query_accepted": null,
+      "query_id": "TEAM40-F03-HINT-2"
+    },
+    {
+      "checked": false,
+      "notes": "",
+      "query_accepted": null,
+      "query_id": "TEAM40-F03-HINT-3"
+    },
+    {
+      "checked": false,
+      "notes": "",
+      "query_accepted": null,
+      "query_id": "TEAM40-F03-EXAMPLE"
+    },
+    {
+      "checked": false,
+      "notes": "",
+      "query_accepted": null,
+      "query_id": "TEAM40-F03-EMPTY"
+    },
+    {
+      "checked": false,
+      "notes": "",
+      "query_accepted": null,
+      "query_id": "TEAM40-F04-EXPLAIN"
+    },
+    {
+      "checked": false,
+      "notes": "",
+      "query_accepted": null,
+      "query_id": "TEAM40-F04-HINT-2"
+    },
+    {
+      "checked": false,
+      "notes": "",
+      "query_accepted": null,
+      "query_id": "TEAM40-F04-HINT-3"
+    },
+    {
+      "checked": false,
+      "notes": "",
+      "query_accepted": null,
+      "query_id": "TEAM40-F04-EXAMPLE"
+    },
+    {
+      "checked": false,
+      "notes": "",
+      "query_accepted": null,
+      "query_id": "TEAM40-F04-EMPTY"
+    },
+    {
+      "checked": false,
+      "notes": "",
+      "query_accepted": null,
+      "query_id": "TEAM40-F05-EXPLAIN"
+    },
+    {
+      "checked": false,
+      "notes": "",
+      "query_accepted": null,
+      "query_id": "TEAM40-F05-HINT-2"
+    },
+    {
+      "checked": false,
+      "notes": "",
+      "query_accepted": null,
+      "query_id": "TEAM40-F05-HINT-3"
+    },
+    {
+      "checked": false,
+      "notes": "",
+      "query_accepted": null,
+      "query_id": "TEAM40-F05-EXAMPLE"
+    },
+    {
+      "checked": false,
+      "notes": "",
+      "query_accepted": null,
+      "query_id": "TEAM40-F05-EMPTY"
+    },
+    {
+      "checked": false,
+      "notes": "",
+      "query_accepted": null,
+      "query_id": "TEAM40-F06-EXPLAIN"
+    },
+    {
+      "checked": false,
+      "notes": "",
+      "query_accepted": null,
+      "query_id": "TEAM40-F06-HINT-2"
+    },
+    {
+      "checked": false,
+      "notes": "",
+      "query_accepted": null,
+      "query_id": "TEAM40-F06-HINT-3"
+    },
+    {
+      "checked": false,
+      "notes": "",
+      "query_accepted": null,
+      "query_id": "TEAM40-F06-EXAMPLE"
+    },
+    {
+      "checked": false,
+      "notes": "",
+      "query_accepted": null,
+      "query_id": "TEAM40-F06-EMPTY"
+    },
+    {
+      "checked": false,
+      "notes": "",
+      "query_accepted": null,
+      "query_id": "TEAM40-F07-EXPLAIN"
+    },
+    {
+      "checked": false,
+      "notes": "",
+      "query_accepted": null,
+      "query_id": "TEAM40-F07-HINT-2"
+    },
+    {
+      "checked": false,
+      "notes": "",
+      "query_accepted": null,
+      "query_id": "TEAM40-F07-HINT-3"
+    },
+    {
+      "checked": false,
+      "notes": "",
+      "query_accepted": null,
+      "query_id": "TEAM40-F07-EXAMPLE"
+    },
+    {
+      "checked": false,
+      "notes": "",
+      "query_accepted": null,
+      "query_id": "TEAM40-F07-EMPTY"
+    },
+    {
+      "checked": false,
+      "notes": "",
+      "query_accepted": null,
+      "query_id": "TEAM40-F08-EXPLAIN"
+    },
+    {
+      "checked": false,
+      "notes": "",
+      "query_accepted": null,
+      "query_id": "TEAM40-F08-HINT-2"
+    },
+    {
+      "checked": false,
+      "notes": "",
+      "query_accepted": null,
+      "query_id": "TEAM40-F08-HINT-3"
+    },
+    {
+      "checked": false,
+      "notes": "",
+      "query_accepted": null,
+      "query_id": "TEAM40-F08-EXAMPLE"
+    },
+    {
+      "checked": false,
+      "notes": "",
+      "query_accepted": null,
+      "query_id": "TEAM40-F08-EMPTY"
+    },
+    {
+      "checked": false,
+      "notes": "",
+      "query_accepted": null,
+      "query_id": "TEAM40-F09-EXPLAIN"
+    },
+    {
+      "checked": false,
+      "notes": "",
+      "query_accepted": null,
+      "query_id": "TEAM40-F09-HINT-2"
+    },
+    {
+      "checked": false,
+      "notes": "",
+      "query_accepted": null,
+      "query_id": "TEAM40-F09-HINT-3"
+    },
+    {
+      "checked": false,
+      "notes": "",
+      "query_accepted": null,
+      "query_id": "TEAM40-F09-EXAMPLE"
+    },
+    {
+      "checked": false,
+      "notes": "",
+      "query_accepted": null,
+      "query_id": "TEAM40-F09-EMPTY"
+    },
+    {
+      "checked": false,
+      "notes": "",
+      "query_accepted": null,
+      "query_id": "TEAM40-F10-EXPLAIN"
+    },
+    {
+      "checked": false,
+      "notes": "",
+      "query_accepted": null,
+      "query_id": "TEAM40-F10-HINT-2"
+    },
+    {
+      "checked": false,
+      "notes": "",
+      "query_accepted": null,
+      "query_id": "TEAM40-F10-HINT-3"
+    },
+    {
+      "checked": false,
+      "notes": "",
+      "query_accepted": null,
+      "query_id": "TEAM40-F10-EXAMPLE"
+    },
+    {
+      "checked": false,
+      "notes": "",
+      "query_accepted": null,
+      "query_id": "TEAM40-F10-EMPTY"
+    },
+    {
+      "checked": false,
+      "notes": "",
+      "query_accepted": null,
+      "query_id": "TEAM40-N01-EXPLAIN"
+    },
+    {
+      "checked": false,
+      "notes": "",
+      "query_accepted": null,
+      "query_id": "TEAM40-N01-HINT-2"
+    },
+    {
+      "checked": false,
+      "notes": "",
+      "query_accepted": null,
+      "query_id": "TEAM40-N01-HINT-3"
+    },
+    {
+      "checked": false,
+      "notes": "",
+      "query_accepted": null,
+      "query_id": "TEAM40-N01-EXAMPLE"
+    },
+    {
+      "checked": false,
+      "notes": "",
+      "query_accepted": null,
+      "query_id": "TEAM40-N01-EMPTY"
+    },
+    {
+      "checked": false,
+      "notes": "",
+      "query_accepted": null,
+      "query_id": "TEAM40-N02-EXPLAIN"
+    },
+    {
+      "checked": false,
+      "notes": "",
+      "query_accepted": null,
+      "query_id": "TEAM40-N02-HINT-2"
+    },
+    {
+      "checked": false,
+      "notes": "",
+      "query_accepted": null,
+      "query_id": "TEAM40-N02-HINT-3"
+    },
+    {
+      "checked": false,
+      "notes": "",
+      "query_accepted": null,
+      "query_id": "TEAM40-N02-EXAMPLE"
+    },
+    {
+      "checked": false,
+      "notes": "",
+      "query_accepted": null,
+      "query_id": "TEAM40-N02-EMPTY"
+    },
+    {
+      "checked": false,
+      "notes": "",
+      "query_accepted": null,
+      "query_id": "TEAM40-N03-EXPLAIN"
+    },
+    {
+      "checked": false,
+      "notes": "",
+      "query_accepted": null,
+      "query_id": "TEAM40-N03-HINT-2"
+    },
+    {
+      "checked": false,
+      "notes": "",
+      "query_accepted": null,
+      "query_id": "TEAM40-N03-HINT-3"
+    },
+    {
+      "checked": false,
+      "notes": "",
+      "query_accepted": null,
+      "query_id": "TEAM40-N03-EXAMPLE"
+    },
+    {
+      "checked": false,
+      "notes": "",
+      "query_accepted": null,
+      "query_id": "TEAM40-N03-EMPTY"
+    },
+    {
+      "checked": false,
+      "notes": "",
+      "query_accepted": null,
+      "query_id": "TEAM40-N04-EXPLAIN"
+    },
+    {
+      "checked": false,
+      "notes": "",
+      "query_accepted": null,
+      "query_id": "TEAM40-N04-HINT-2"
+    },
+    {
+      "checked": false,
+      "notes": "",
+      "query_accepted": null,
+      "query_id": "TEAM40-N04-HINT-3"
+    },
+    {
+      "checked": false,
+      "notes": "",
+      "query_accepted": null,
+      "query_id": "TEAM40-N04-EXAMPLE"
+    },
+    {
+      "checked": false,
+      "notes": "",
+      "query_accepted": null,
+      "query_id": "TEAM40-N04-EMPTY"
+    },
+    {
+      "checked": false,
+      "notes": "",
+      "query_accepted": null,
+      "query_id": "TEAM40-N05-EXPLAIN"
+    },
+    {
+      "checked": false,
+      "notes": "",
+      "query_accepted": null,
+      "query_id": "TEAM40-N05-HINT-2"
+    },
+    {
+      "checked": false,
+      "notes": "",
+      "query_accepted": null,
+      "query_id": "TEAM40-N05-HINT-3"
+    },
+    {
+      "checked": false,
+      "notes": "",
+      "query_accepted": null,
+      "query_id": "TEAM40-N05-EXAMPLE"
+    },
+    {
+      "checked": false,
+      "notes": "",
+      "query_accepted": null,
+      "query_id": "TEAM40-N05-EMPTY"
+    },
+    {
+      "checked": false,
+      "notes": "",
+      "query_accepted": null,
+      "query_id": "TEAM40-N06-EXPLAIN"
+    },
+    {
+      "checked": false,
+      "notes": "",
+      "query_accepted": null,
+      "query_id": "TEAM40-N06-HINT-2"
+    },
+    {
+      "checked": false,
+      "notes": "",
+      "query_accepted": null,
+      "query_id": "TEAM40-N06-HINT-3"
+    },
+    {
+      "checked": false,
+      "notes": "",
+      "query_accepted": null,
+      "query_id": "TEAM40-N06-EXAMPLE"
+    },
+    {
+      "checked": false,
+      "notes": "",
+      "query_accepted": null,
+      "query_id": "TEAM40-N06-EMPTY"
+    },
+    {
+      "checked": false,
+      "notes": "",
+      "query_accepted": null,
+      "query_id": "TEAM40-N07-EXPLAIN"
+    },
+    {
+      "checked": false,
+      "notes": "",
+      "query_accepted": null,
+      "query_id": "TEAM40-N07-HINT-2"
+    },
+    {
+      "checked": false,
+      "notes": "",
+      "query_accepted": null,
+      "query_id": "TEAM40-N07-HINT-3"
+    },
+    {
+      "checked": false,
+      "notes": "",
+      "query_accepted": null,
+      "query_id": "TEAM40-N07-EXAMPLE"
+    },
+    {
+      "checked": false,
+      "notes": "",
+      "query_accepted": null,
+      "query_id": "TEAM40-N07-EMPTY"
+    },
+    {
+      "checked": false,
+      "notes": "",
+      "query_accepted": null,
+      "query_id": "TEAM40-N08-EXPLAIN"
+    },
+    {
+      "checked": false,
+      "notes": "",
+      "query_accepted": null,
+      "query_id": "TEAM40-N08-HINT-2"
+    },
+    {
+      "checked": false,
+      "notes": "",
+      "query_accepted": null,
+      "query_id": "TEAM40-N08-HINT-3"
+    },
+    {
+      "checked": false,
+      "notes": "",
+      "query_accepted": null,
+      "query_id": "TEAM40-N08-EXAMPLE"
+    },
+    {
+      "checked": false,
+      "notes": "",
+      "query_accepted": null,
+      "query_id": "TEAM40-N08-EMPTY"
+    },
+    {
+      "checked": false,
+      "notes": "",
+      "query_accepted": null,
+      "query_id": "TEAM40-N09-EXPLAIN"
+    },
+    {
+      "checked": false,
+      "notes": "",
+      "query_accepted": null,
+      "query_id": "TEAM40-N09-HINT-2"
+    },
+    {
+      "checked": false,
+      "notes": "",
+      "query_accepted": null,
+      "query_id": "TEAM40-N09-HINT-3"
+    },
+    {
+      "checked": false,
+      "notes": "",
+      "query_accepted": null,
+      "query_id": "TEAM40-N09-EXAMPLE"
+    },
+    {
+      "checked": false,
+      "notes": "",
+      "query_accepted": null,
+      "query_id": "TEAM40-N09-EMPTY"
+    },
+    {
+      "checked": false,
+      "notes": "",
+      "query_accepted": null,
+      "query_id": "TEAM40-N10-EXPLAIN"
+    },
+    {
+      "checked": false,
+      "notes": "",
+      "query_accepted": null,
+      "query_id": "TEAM40-N10-HINT-2"
+    },
+    {
+      "checked": false,
+      "notes": "",
+      "query_accepted": null,
+      "query_id": "TEAM40-N10-HINT-3"
+    },
+    {
+      "checked": false,
+      "notes": "",
+      "query_accepted": null,
+      "query_id": "TEAM40-N10-EXAMPLE"
+    },
+    {
+      "checked": false,
+      "notes": "",
+      "query_accepted": null,
+      "query_id": "TEAM40-N10-EMPTY"
+    }
+  ],
+  "queries_sha256": "a162b06143dadb1acc179add20d3a4d7623d55d897c5320222549018093cbf2c",
+  "reviewed_at": null,
+  "reviewer": null,
+  "schema_version": "1.0.0",
+  "slot": "A"
+}
