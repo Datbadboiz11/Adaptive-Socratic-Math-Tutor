@@ -2,6 +2,29 @@
 
 Code Chặng 3 xem [bàn giao và evidence](../../docs/implementation/member2/part3/README.md). Thư mục này chứa cấu hình model đã ghim và publication manifest/teaching projections; registry/bank có version vẫn là nguồn chuẩn. PostgreSQL/pgvector là bản phục vụ; source files không bị CLI sync sửa.
 
+## Kho chung 40 concept
+
+Nguồn `team-v1` hiện có **280 đoạn kiến thức: 40 giải thích, 120 gợi ý và 120 ví dụ có lời giải**. Mỗi concept có 1 giải thích, 3 gợi ý theo mức hỗ trợ 1–3 và 3 ví dụ. Member 1 đóng góp 13 concept/91 đoạn, Member 2 đóng góp 13 concept/91 đoạn, Member 3 đóng góp 14 concept/98 đoạn.
+
+**Bản hoàn thiện đã duyệt:** [đọc đủ 280 đoạn hiện hành](team-approved-v1/knowledge.md), [JSON đã duyệt](team-approved-v1/chunks.json), [manifest](team-approved-v1/manifest.json). Ngày 30/11/2026, người dùng duyệt 8 lời giải bổ sung ở A09, A10, E02 và F04 và yêu cầu thay vào RAG. [Hồ sơ xác nhận](../authoring/team-kb-completion-approval.v1.json) ghim đúng hash nguồn và bản xem trước đã được duyệt. `team-v1` nạp các lời giải này mặc định trong phiên bản snapshot mới; vẫn đủ 280 đoạn, không đổi đề bài, phiên bản pack hoặc metadata lọc ví dụ.
+
+Nguồn soạn bổ sung: [team-kb-completion.v1.json](../authoring/team-kb-completion.v1.json). [Bản xem trước cũ](team-completion-v1/knowledge.md) và các bản xuất `team-v1/` bên dưới được giữ để đối soát hồ sơ duyệt; chúng không phải bản phục vụ mới nhất.
+
+- [Bản đọc đầy đủ 280 đoạn](team-v1/knowledge.md), sắp theo concept, có đề bài và lời giải của từng ví dụ.
+- [280 chunk JSON](team-v1/chunks.json) giữ ID, skill, mức hỗ trợ, nguồn, phiên bản, hồ sơ duyệt và metadata lọc ví dụ.
+- [Manifest và độ phủ từng concept/thành viên](team-v1/manifest.json) ghim hash nguồn và file xuất.
+
+Kiểm tra bản xuất với nguồn đã duyệt, độ phủ 1/3/3 của từng concept, đủ ba mức gợi ý, đáp án toán và dạng đáp án của cả 120 ví dụ:
+
+```powershell
+python scripts/authoring/build_team_intake.py --check
+python scripts/kb/build_team_kb_assets.py --check
+python scripts/kb/build_team_kb_assets.py --completion --check
+python scripts/kb/build_team_kb_assets.py --approved --check
+```
+
+Script xuất bản không gọi LLM, không tạo quyết định duyệt mới và không cần DB/model. Khi dựng lần đầu, bỏ `--check`; script từ chối ghi đè file có nội dung khác. Các bản xuất phục vụ đọc/đối soát; runtime vẫn nạp nguồn đã duyệt qua `team-v1` và áp dụng bộ lọc/rút duyệt. Số **91 đoạn** bên dưới là bộ riêng Member 2 và benchmark nghiên cứu đã ghim, không phải tổng kho chung.
+
 ## Model và chi phí
 
 [embedding-profile.v1.json](embedding-profile.v1.json) ghim model đa ngôn ngữ `sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2`, ONNX 384 chiều, cosine, L2 normalization, không thêm prefix; FastEmbed 0.9.1/ONNX Runtime 1.32.0 và hash năm file. Weights lấy từ [bản ONNX Qdrant](https://huggingface.co/Qdrant/paraphrase-multilingual-MiniLM-L12-v2-onnx-Q/tree/faf4aa4225822f3bc6376869cb1164e8e3feedd0). Profile fingerprint phân biệt model/revision/dimension/config; không dùng tên model đơn lẻ làm khóa cache.
@@ -19,7 +42,9 @@ Sau khi chuẩn bị, inference dùng file cục bộ và `local_files_only`; kh
 
 ## Đồng bộ
 
-Mặc định `--source member2-v2` đọc [registry và bank M2-ORIG02 đã duyệt](../authoring/batches/member2-original.v2/manifest.json) ở version `0.4.0-member2-review`, gồm 13 pack Member 2. Bộ [39 bản xuất bản ví dụ](member2-v2/example-publications.json) được ghim hash trong [publication manifest](member2-v2/manifest.json). Projection đầy đủ có **91 teaching chunk**: 13 explanation, 39 hint và 39 example.
+Mặc định `--source team-v1` dùng gói M2-ORIG02 và ghép các pack Member 1/3 đã có hồ sơ duyệt hợp lệ trong [gói tiếp nhận 27 concept](../authoring/batches/team-expansion.v1/README.md). Khi cả 27 pack còn chờ duyệt, nguồn dùng đúng snapshot của 13 pack hiện hành.
+
+`--source member2-v2` dùng riêng [registry và bank M2-ORIG02](../authoring/batches/member2-original.v2/manifest.json) ở version `0.4.0-member2-review`. Bộ [39 bản xuất bản ví dụ](member2-v2/example-publications.json) được ghim hash trong [publication manifest](member2-v2/manifest.json). Projection này có **91 teaching chunk**: 13 explanation, 39 hint và 39 example.
 
 `--source all` ghép các release Member 1, Member 2 và Member 3 đã duyệt vào một registry runtime 40 concept. Manifest tổng hợp ghim riêng từng registry, bank và review publication; projection có **280 teaching chunk**: 40 explanation, 120 hint và 120 example. `member1-v1` và `member3-v1` cũng có thể đồng bộ riêng. Publication mới lấy nguyên văn đề và lời giải từ `review.md` có hash được release ghi nhận; tái tạo bằng `python scripts/kb/build_member1_member3_stage3_assets.py --check`.
 

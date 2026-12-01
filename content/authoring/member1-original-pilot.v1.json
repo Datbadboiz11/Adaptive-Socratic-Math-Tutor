@@ -216,7 +216,7 @@
           "catalog_error_id": "M_DIFFSQ_01"
         },
         {
-          "kind": "polynomial",
+          "kind": "special_factoring",
           "label": "Phân tích hiệu hai bình phương",
           "prompt": "Phân tích {display} thành nhân tử.",
           "problems": [
@@ -243,7 +243,7 @@
           "catalog_error_id": "M_DIFFSQ_02"
         },
         {
-          "kind": "polynomial",
+          "kind": "special_factoring",
           "label": "Hiệu bình phương của biểu thức",
           "prompt": "Phân tích {display} thành nhân tử.",
           "problems": [

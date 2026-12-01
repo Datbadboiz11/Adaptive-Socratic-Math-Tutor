@@ -26,7 +26,7 @@ def main():
     parser.add_argument("--namespace", default="runtime")
     sub = parser.add_subparsers(dest="command", required=True)
     sync = sub.add_parser("sync")
-    sync.add_argument("--source", choices=["all","member1-v1","member2-v2","member3-v1","curriculum"], default="member2-v2")
+    sync.add_argument("--source", choices=["team-v1", "all", "member1-v1", "member2-v2", "member3-v1", "curriculum"], default="team-v1")
     sync.add_argument("--registry", type=Path)
     sync.add_argument("--bank", type=Path)
     sync.add_argument("--examples", type=Path)

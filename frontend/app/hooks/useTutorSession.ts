@@ -125,6 +125,11 @@ export function useTutorSession(initialReady: boolean) {
   };
 
   const retry = () => act(async () => { if (pending) await execute(pending); });
+  const reconnect = () => act(async () => {
+    setProfiles(await api<Profile[]>("demo/profiles"));
+    if (profile) await Promise.all([refreshHistory(), refreshTopics()]);
+    setReady(true);
+  });
   const reconcile = (editing: boolean) => act(async () => {
     if (!session) return;
     const fresh = await api<Session>(`sessions/${session.session_id}`);
@@ -142,6 +147,7 @@ export function useTutorSession(initialReady: boolean) {
       await saveCurrentDraft();
       identityEpoch.current += 1;
       const data = await api<{ profile: Profile }>("demo/login", "POST", { demo_profile_id: id });
+      setReady(true);
       setProfile(data.profile); setHistory([]); setSession(null); setDraft(""); setReport(null); setProgressSummary(null);
       await Promise.all([refreshHistory(), refreshTopics(), refreshProgress()]);
     });
@@ -155,7 +161,7 @@ export function useTutorSession(initialReady: boolean) {
   });
   return { profiles, topics, selectedTopic, setSelectedTopic, selectedTopicData, profile, history, progressSummary,
     session, draft, setDraft, report, busy, error, notice, conflict, pending, ready, dirty, locked,
-    feedbackRef, retry, reconcile, selectProfile, startSession,
+    feedbackRef, retry, reconnect, reconcile, selectProfile, startSession,
     openSession: (id: string) => act(() => openSession(id)),
     submitTurn: () => act(submitTurn),
     saveThen: (action: Parameters<typeof saveThen>[0]) => act(() => saveThen(action)),

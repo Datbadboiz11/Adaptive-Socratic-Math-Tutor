@@ -1,4 +1,4 @@
-"""Browser acceptance against an isolated demo server backed by PostgreSQL."""
+﻿"""Browser acceptance against an isolated demo server backed by PostgreSQL."""
 import argparse
 from datetime import datetime, timedelta, timezone
 import json
@@ -41,7 +41,7 @@ def main():
         def start(concept_id):
             page.locator('#topic').select_option('TOPIC-' + concept_id)
             with page.expect_response(lambda r: r.url.endswith('/api/sessions') and r.request.method == 'POST') as pending:
-                page.get_by_role('button', name='Bắt đầu phiên thử').click()
+                page.get_by_role('button', name='Bắt đầu học').click()
             assert pending.value.status == 201
             problem = pending.value.json()['problem']
             assert problem['concept_id'] == concept_id

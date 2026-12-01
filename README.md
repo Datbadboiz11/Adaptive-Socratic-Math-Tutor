@@ -1,4 +1,4 @@
-# Adaptive Socratic Math Tutor — Mở
+﻿# Adaptive Socratic Math Tutor — Mở
 
 Trợ lý học Toán bằng câu hỏi gợi mở, thuộc đề tài **VIN-02: Nghiên cứu và xây dựng trợ lý AI dạy học Toán theo phương pháp Socratic thích ứng sử dụng AI Agent**.
 
@@ -44,7 +44,7 @@ if (-not (Test-Path .env)) { Copy-Item .env.example .env }
 docker compose up --build -d --wait
 ```
 
-Mở <http://localhost:3000> → chọn hồ sơ → **Bắt đầu phiên thử**. Phiên mới dùng bộ chấm/gia sư; phiên Phần 2 vẫn giữ chế độ chỉ lưu trữ. Service `init` tự migration/seed. Nếu Docker báo lỗi BuildKit trên đường dẫn có dấu, xem [cách xử lý](docs/implementation/mvp/phase3/README.md). Pipeline dữ liệu nghiên cứu chạy riêng, không chặn bản thử này.
+Mở <http://localhost:3000> → chọn hồ sơ → **Bắt đầu học**. Phiên mới dùng bộ chấm/gia sư; phiên Phần 2 vẫn giữ chế độ chỉ lưu trữ. Service `init` tự migration/seed. Nếu Docker báo lỗi BuildKit trên đường dẫn có dấu, xem [cách xử lý](docs/implementation/mvp/phase3/README.md). Pipeline dữ liệu nghiên cứu chạy riêng, không chặn bản thử này.
 
 ## Thử luồng prototype riêng trong design/
 

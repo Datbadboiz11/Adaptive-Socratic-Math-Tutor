@@ -66,17 +66,26 @@ def retrieve_context(state):
     if not snapshot:
         receipt['fallback_reason']='snapshot_unavailable'
         return empty
+    level = state['policy']['hint_level'] if purpose=='hint' else (3 if purpose=='example' else 0)
+    content_id = None if purpose=='example' else trusted['concept_id'] + (
+        '-explanation' if purpose=='explanation' else f'-hint-{level}')
     try:
         with connect() as connection:
-            row = connection.execute('''SELECT r.payload FROM kb_snapshots s JOIN kb_registry_versions r
+            row = connection.execute('''SELECT r.payload, ch.content_version FROM kb_snapshots s JOIN kb_registry_versions r
                 ON r.namespace=s.namespace AND r.registry_version=s.registry_version
-                WHERE s.namespace='runtime' AND s.snapshot_id=%s''',(snapshot,)).fetchone()
+                LEFT JOIN LATERAL (
+                    SELECT ch.content_version FROM kb_snapshot_members m JOIN kb_chunks ch
+                        USING(namespace,content_id,content_version)
+                    WHERE m.namespace=s.namespace AND m.snapshot_id=s.snapshot_id
+                        AND ch.content_id=%s AND ch.pack_version=%s
+                    ORDER BY (ch.content_version=s.registry_version) DESC, ch.content_version DESC LIMIT 1
+                ) ch ON true WHERE s.namespace='runtime' AND s.snapshot_id=%s''',
+                (content_id, trusted['content_version'], snapshot)).fetchone()
         if not row:
             receipt['fallback_reason']='snapshot_unavailable'
             return empty
         registry = CurriculumRegistry.model_validate(row['payload'])
         concept = next(c for c in registry.concepts if c.concept_id==trusted['concept_id'])
-        level = state['policy']['hint_level'] if purpose=='hint' else (3 if purpose=='example' else 0)
         scope = KBScope.from_registry(registry,namespace='runtime',session_id=trusted['session_id'],
             opportunity_id=trusted['opportunity_id'],allowed_targets=[{
                 'concept_id':trusted['concept_id'],'skill_id':trusted['skill_id']}],
@@ -84,12 +93,11 @@ def retrieve_context(state):
             excluded_source_groups=[trusted['source_group']],excluded_family_ids=[trusted['family_id']],
             excluded_lineage_ids=[trusted['source_group'],trusted['family_id']],
             grade_levels=concept.alignment.grade_levels,difficulty=trusted['difficulty'])
-        content_id = trusted['concept_id'] + ('-explanation' if purpose=='explanation' else f'-hint-{level}')
         request = KBRequest(request_id=uuid4(),scope=scope,method='metadata' if purpose=='example' else 'direct',
             query=RetrievalQuery(query=f'{purpose} {concept.title}',concept_id=trusted['concept_id'],
                 target_skill_id=trusted['skill_id'],purpose=purpose,top_k=3 if purpose=='example' else 1),
             direct_ref=None if purpose=='example' else {
-                'content_id':content_id,'content_version':trusted['content_version']})
+                'content_id':content_id,'content_version':row.get('content_version') or trusted['content_version']})
         result = KBRetriever().retrieve(request)
         receipt.update(snapshot_id=snapshot,retrieval_id=str(result.retrieval_id),method=result.method,
                        fallback_reason=result.fallback_reason,concept_title=concept.title)

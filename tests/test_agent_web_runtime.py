@@ -238,6 +238,8 @@ def test_only_approved_problems_and_supported_actions_reach_the_agent(agent):
     assert not agent_runtime.applies({**state, "action": "submit", "problem": {"problem_id": "LIN-006"}})
     assert not agent_runtime.applies({**state, "action": "submit", "agent_context": None})
     assert agent_runtime.applies({**state, "action": "submit"})
+    assert not agent_runtime.applies({**state, "action": "submit",
+                                      "problem": {"problem_id": P1, "content_version": "retired"}})
     with pytest.raises(ValueError):
         agent_runtime.mode({"TUTOR_AGENT": "maybe"})
 

@@ -1,4 +1,4 @@
-"""Real browser/API/DB acceptance on localhost; synthetic profile and fresh evidence directory."""
+﻿"""Real browser/API/DB acceptance on localhost; synthetic profile and fresh evidence directory."""
 from datetime import datetime, timezone
 import json
 import os
@@ -32,7 +32,7 @@ def main():
             page.on("pageerror", lambda error: errors.append(str(error)))
             page.goto("http://127.0.0.1:" + os.environ.get("FRONTEND_PORT", "3000"), wait_until="networkidle")
             page.locator("#profile").select_option(profile)
-            page.get_by_role("button", name="Bắt đầu phiên thử").click()
+            page.get_by_role("button", name="Bắt đầu học").click()
             draft = page.locator("#draft")
             expect(draft).to_be_enabled()
             draft.fill("3x = 15")
