@@ -1,0 +1,2351 @@
+[
+  {
+    "concept_id": "A06",
+    "method": "metadata",
+    "ndcg_at_1": 0.3333333333333333,
+    "purpose": "example",
+    "query": "Cho m?t v? d? ph?n t?ch hi?u c?a b?nh ph??ng m?t nh? th?c v? m?t s? ch?nh ph??ng nh?.",
+    "query_id": "TEAM40-A06-EXAMPLE",
+    "ranking": [
+      "D-A06-M1-ORIG02-EX-01",
+      "D-A06-M1-ORIG02-EX-03"
+    ],
+    "relevant_grade_2": [
+      "D-A06-M1-ORIG02-EX-03"
+    ]
+  },
+  {
+    "concept_id": "F07",
+    "method": "semantic",
+    "ndcg_at_1": 0.3333333333333333,
+    "purpose": "hint",
+    "query": "Em đã có bảng dấu. Bất phương trình có dấu bằng đi kèm thì em xử lý các điểm nghiệm thế nào?",
+    "query_id": "TEAM40-F07-HINT-3",
+    "ranking": [
+      "F07-hint-2",
+      "F07-hint-1",
+      "F07-hint-3"
+    ],
+    "relevant_grade_2": [
+      "F07-hint-3"
+    ]
+  },
+  {
+    "concept_id": "F07",
+    "method": "metadata",
+    "ndcg_at_1": 0.3333333333333333,
+    "purpose": "hint",
+    "query": "Em đã có bảng dấu. Bất phương trình có dấu bằng đi kèm thì em xử lý các điểm nghiệm thế nào?",
+    "query_id": "TEAM40-F07-HINT-3",
+    "ranking": [
+      "F07-hint-1",
+      "F07-hint-2",
+      "F07-hint-3"
+    ],
+    "relevant_grade_2": [
+      "F07-hint-3"
+    ]
+  },
+  {
+    "concept_id": "N09",
+    "method": "metadata",
+    "ndcg_at_1": 0.3333333333333333,
+    "purpose": "hint",
+    "query": "Em có hai lũy thừa cùng cơ số và số mũ nguyên. Em cần làm gì với số mũ khi nhân hoặc chia?",
+    "query_id": "TEAM40-N09-HINT-2",
+    "ranking": [
+      "N09-hint-1",
+      "N09-hint-2"
+    ],
+    "relevant_grade_2": [
+      "N09-hint-2"
+    ]
+  },
+  {
+    "concept_id": "N03",
+    "method": "semantic",
+    "ndcg_at_1": 0.3333333333333333,
+    "purpose": "hint",
+    "query": "Hai phép tính có cùng mức ưu tiên. Em nên bắt đầu từ đâu và ghi kết quả trung gian như thế nào?",
+    "query_id": "TEAM40-N03-HINT-3",
+    "ranking": [
+      "N03-hint-1",
+      "N03-hint-3",
+      "N03-hint-2"
+    ],
+    "relevant_grade_2": [
+      "N03-hint-3"
+    ]
+  },
+  {
+    "concept_id": "N03",
+    "method": "metadata",
+    "ndcg_at_1": 0.3333333333333333,
+    "purpose": "hint",
+    "query": "Hai phép tính có cùng mức ưu tiên. Em nên bắt đầu từ đâu và ghi kết quả trung gian như thế nào?",
+    "query_id": "TEAM40-N03-HINT-3",
+    "ranking": [
+      "N03-hint-1",
+      "N03-hint-2",
+      "N03-hint-3"
+    ],
+    "relevant_grade_2": [
+      "N03-hint-3"
+    ]
+  },
+  {
+    "concept_id": "A02",
+    "method": "semantic",
+    "ndcg_at_1": 0.3333333333333333,
+    "purpose": "hint",
+    "query": "Em thấy số đứng ngoài ngoặc. Làm sao theo dõi nó có nhân với mọi hạng tử bên trong chưa?",
+    "query_id": "TEAM40-A02-HINT-2",
+    "ranking": [
+      "A02-hint-1",
+      "A02-hint-2"
+    ],
+    "relevant_grade_2": [
+      "A02-hint-2"
+    ]
+  },
+  {
+    "concept_id": "A02",
+    "method": "metadata",
+    "ndcg_at_1": 0.3333333333333333,
+    "purpose": "hint",
+    "query": "Em thấy số đứng ngoài ngoặc. Làm sao theo dõi nó có nhân với mọi hạng tử bên trong chưa?",
+    "query_id": "TEAM40-A02-HINT-2",
+    "ranking": [
+      "A02-hint-1",
+      "A02-hint-2"
+    ],
+    "relevant_grade_2": [
+      "A02-hint-2"
+    ]
+  },
+  {
+    "concept_id": "N09",
+    "method": "metadata",
+    "ndcg_at_1": 0.3333333333333333,
+    "purpose": "hint",
+    "query": "Sau khi gộp, số mũ vẫn âm. Em chuyển sang dạng nghịch đảo để tính giá trị như thế nào?",
+    "query_id": "TEAM40-N09-HINT-3",
+    "ranking": [
+      "N09-hint-1",
+      "N09-hint-2",
+      "N09-hint-3"
+    ],
+    "relevant_grade_2": [
+      "N09-hint-3"
+    ]
+  },
+  {
+    "concept_id": "E10",
+    "method": "semantic",
+    "ndcg_at_1": 0.3333333333333333,
+    "purpose": "example",
+    "query": "Cho v? d? b?t ph??ng tr?nh b?c nh?t c? h? s? c?a x ?m, ph?i ch? ? ??i chi?u khi chia.",
+    "query_id": "TEAM40-E10-EXAMPLE",
+    "ranking": [
+      "D-E10-M3-ORIG01-EX-01",
+      "D-E10-M3-ORIG01-EX-02"
+    ],
+    "relevant_grade_2": [
+      "D-E10-M3-ORIG01-EX-02"
+    ]
+  },
+  {
+    "concept_id": "E10",
+    "method": "metadata",
+    "ndcg_at_1": 0.3333333333333333,
+    "purpose": "example",
+    "query": "Cho v? d? b?t ph??ng tr?nh b?c nh?t c? h? s? c?a x ?m, ph?i ch? ? ??i chi?u khi chia.",
+    "query_id": "TEAM40-E10-EXAMPLE",
+    "ranking": [
+      "D-E10-M3-ORIG01-EX-01",
+      "D-E10-M3-ORIG01-EX-02"
+    ],
+    "relevant_grade_2": [
+      "D-E10-M3-ORIG01-EX-02"
+    ]
+  },
+  {
+    "concept_id": "A08",
+    "method": "metadata",
+    "ndcg_at_1": 0.3333333333333333,
+    "purpose": "hint",
+    "query": "Em đã phân tích ra tích. Em muốn nhân ngược để phát hiện sai dấu hoặc thiếu hạng tử.",
+    "query_id": "TEAM40-A08-HINT-3",
+    "ranking": [
+      "A08-hint-1",
+      "A08-hint-2",
+      "A08-hint-3"
+    ],
+    "relevant_grade_2": [
+      "A08-hint-3"
+    ]
+  },
+  {
+    "concept_id": "E01",
+    "method": "metadata",
+    "ndcg_at_1": 0.3333333333333333,
+    "purpose": "hint",
+    "query": "Phương trình còn ngoặc và nhiều hạng tử. Em muốn biết thứ tự mở ngoặc, thu gọn và chuyển vế.",
+    "query_id": "TEAM40-E01-HINT-3",
+    "ranking": [
+      "E01-hint-1",
+      "E01-hint-2",
+      "E01-hint-3"
+    ],
+    "relevant_grade_2": [
+      "E01-hint-3"
+    ]
+  },
+  {
+    "concept_id": "A10",
+    "method": "metadata",
+    "ndcg_at_1": 0.3333333333333333,
+    "purpose": "hint",
+    "query": "Em đã khử được một nhân tử khi thu gọn. Em kiểm lại những giá trị của biến bị loại từ đầu như thế nào?",
+    "query_id": "TEAM40-A10-HINT-3",
+    "ranking": [
+      "A10-hint-1",
+      "A10-hint-2",
+      "A10-hint-3"
+    ],
+    "relevant_grade_2": [
+      "A10-hint-3"
+    ]
+  },
+  {
+    "concept_id": "F07",
+    "method": "metadata",
+    "ndcg_at_1": 0.3333333333333333,
+    "purpose": "hint",
+    "query": "Em có hai nghiệm của tam thức bậc hai. Em dùng thứ tự nghiệm và hệ số đầu để xét dấu ở giữa và bên ngoài ra sao?",
+    "query_id": "TEAM40-F07-HINT-2",
+    "ranking": [
+      "F07-hint-1",
+      "F07-hint-2"
+    ],
+    "relevant_grade_2": [
+      "F07-hint-2"
+    ]
+  },
+  {
+    "concept_id": "N04",
+    "method": "semantic",
+    "ndcg_at_1": 0.3333333333333333,
+    "purpose": "example",
+    "query": "Cho ví dụ rút gọn một phân số có tử và mẫu là hai số chẵn, về dạng tối giản.",
+    "query_id": "TEAM40-N04-EXAMPLE",
+    "ranking": [
+      "D-N04-M1-ORIG02-EX-02",
+      "D-N04-M1-ORIG02-EX-01"
+    ],
+    "relevant_grade_2": [
+      "D-N04-M1-ORIG02-EX-01"
+    ]
+  },
+  {
+    "concept_id": "N06",
+    "method": "metadata",
+    "ndcg_at_1": 0.3333333333333333,
+    "purpose": "hint",
+    "query": "Em đã có hai phân số cùng mẫu. Em cộng tử và giữ mẫu ra sao rồi kiểm tra tối giản thế nào?",
+    "query_id": "TEAM40-N06-HINT-3",
+    "ranking": [
+      "N06-hint-1",
+      "N06-hint-2",
+      "N06-hint-3"
+    ],
+    "relevant_grade_2": [
+      "N06-hint-3"
+    ]
+  },
+  {
+    "concept_id": "N06",
+    "method": "semantic",
+    "ndcg_at_1": 0.3333333333333333,
+    "purpose": "hint",
+    "query": "Em đã có hai phân số cùng mẫu. Em cộng tử và giữ mẫu ra sao rồi kiểm tra tối giản thế nào?",
+    "query_id": "TEAM40-N06-HINT-3",
+    "ranking": [
+      "N06-hint-1",
+      "N06-hint-2",
+      "N06-hint-3"
+    ],
+    "relevant_grade_2": [
+      "N06-hint-3"
+    ]
+  },
+  {
+    "concept_id": "F08",
+    "method": "semantic",
+    "ndcg_at_1": 0.3333333333333333,
+    "purpose": "example",
+    "query": "Cho ví dụ nhân hai lũy thừa cùng cơ số dương khác một, một số mũ âm, rồi xét tập xác định của hàm mũ tương ứng.",
+    "query_id": "TEAM40-F08-EXAMPLE",
+    "ranking": [
+      "D-F08-M2-ORIG02-EX-02",
+      "D-F08-M2-ORIG02-EX-01"
+    ],
+    "relevant_grade_2": [
+      "D-F08-M2-ORIG02-EX-01"
+    ]
+  },
+  {
+    "concept_id": "F06",
+    "method": "metadata",
+    "ndcg_at_1": 0.3333333333333333,
+    "purpose": "hint",
+    "query": "Em biết hoành độ đỉnh rồi. Làm sao dùng dấu hệ số bậc hai để ghi đúng khoảng tăng và giảm hai bên?",
+    "query_id": "TEAM40-F06-HINT-3",
+    "ranking": [
+      "F06-hint-1",
+      "F06-hint-2",
+      "F06-hint-3"
+    ],
+    "relevant_grade_2": [
+      "F06-hint-3"
+    ]
+  },
+  {
+    "concept_id": "N07",
+    "method": "metadata",
+    "ndcg_at_1": 0.3333333333333333,
+    "purpose": "hint",
+    "query": "Chia cho một phân số thì em lật phân số nào, sau đó có thể rút gọn ở đâu?",
+    "query_id": "TEAM40-N07-HINT-2",
+    "ranking": [
+      "N07-hint-1",
+      "N07-hint-2"
+    ],
+    "relevant_grade_2": [
+      "N07-hint-2"
+    ]
+  },
+  {
+    "concept_id": "N07",
+    "method": "semantic",
+    "ndcg_at_1": 0.3333333333333333,
+    "purpose": "hint",
+    "query": "Chia cho một phân số thì em lật phân số nào, sau đó có thể rút gọn ở đâu?",
+    "query_id": "TEAM40-N07-HINT-2",
+    "ranking": [
+      "N07-hint-1",
+      "N07-hint-2"
+    ],
+    "relevant_grade_2": [
+      "N07-hint-2"
+    ]
+  },
+  {
+    "concept_id": "N02",
+    "method": "semantic",
+    "ndcg_at_1": 0.3333333333333333,
+    "purpose": "example",
+    "query": "Cho v? d? chia m?t s? nguy?n d??ng cho m?t s? nguy?n ?m v? gi?i th?ch d?u c?a th??ng.",
+    "query_id": "TEAM40-N02-EXAMPLE",
+    "ranking": [
+      "D-N02-M2-ORIG02-EX-01",
+      "D-N02-M2-ORIG02-EX-02"
+    ],
+    "relevant_grade_2": [
+      "D-N02-M2-ORIG02-EX-02"
+    ]
+  },
+  {
+    "concept_id": "N02",
+    "method": "metadata",
+    "ndcg_at_1": 0.3333333333333333,
+    "purpose": "example",
+    "query": "Cho v? d? chia m?t s? nguy?n d??ng cho m?t s? nguy?n ?m v? gi?i th?ch d?u c?a th??ng.",
+    "query_id": "TEAM40-N02-EXAMPLE",
+    "ranking": [
+      "D-N02-M2-ORIG02-EX-01",
+      "D-N02-M2-ORIG02-EX-02"
+    ],
+    "relevant_grade_2": [
+      "D-N02-M2-ORIG02-EX-02"
+    ]
+  },
+  {
+    "concept_id": "E07",
+    "method": "metadata",
+    "ndcg_at_1": 0.3333333333333333,
+    "purpose": "hint",
+    "query": "Em cần tổng và tích hai nghiệm mà không muốn giải phương trình. Từ các hệ số, em chú ý dấu như thế nào?",
+    "query_id": "TEAM40-E07-HINT-2",
+    "ranking": [
+      "E07-hint-1",
+      "E07-hint-2"
+    ],
+    "relevant_grade_2": [
+      "E07-hint-2"
+    ]
+  },
+  {
+    "concept_id": "A10",
+    "method": "semantic",
+    "ndcg_at_1": 0.3333333333333333,
+    "purpose": "example",
+    "query": "Cho em xem phép trừ hai phân thức với tử và mẫu bậc nhất, hai mẫu khác nhau nên cần quy đồng.",
+    "query_id": "TEAM40-A10-EXAMPLE",
+    "ranking": [
+      "D-A10-M2-ORIG02-EX-02",
+      "D-A10-M2-ORIG02-EX-01"
+    ],
+    "relevant_grade_2": [
+      "D-A10-M2-ORIG02-EX-01"
+    ]
+  },
+  {
+    "concept_id": "A01",
+    "method": "semantic",
+    "ndcg_at_1": 0.3333333333333333,
+    "purpose": "example",
+    "query": "Cho em bài tính giá trị biểu thức bậc nhất tại một giá trị x âm, với cả hệ số của x và số hạng tự do âm.",
+    "query_id": "TEAM40-A01-EXAMPLE",
+    "ranking": [
+      "D-A01-M2-ORIG02-EX-03",
+      "D-A01-M2-ORIG02-EX-01"
+    ],
+    "relevant_grade_2": [
+      "D-A01-M2-ORIG02-EX-01"
+    ]
+  },
+  {
+    "concept_id": "N05",
+    "method": "metadata",
+    "ndcg_at_1": 0.3333333333333333,
+    "purpose": "hint",
+    "query": "Em đã chọn được mẫu chung. Em phải nhân cả tử và mẫu của từng phân số ra sao?",
+    "query_id": "TEAM40-N05-HINT-2",
+    "ranking": [
+      "N05-hint-1",
+      "N05-hint-2"
+    ],
+    "relevant_grade_2": [
+      "N05-hint-2"
+    ]
+  },
+  {
+    "concept_id": "F02",
+    "method": "metadata",
+    "ndcg_at_1": 0.3333333333333333,
+    "purpose": "hint",
+    "query": "Với một biểu thức có mẫu hoặc căn bậc hai, em nên viết điều kiện gì trước khi tìm tập xác định?",
+    "query_id": "TEAM40-F02-HINT-2",
+    "ranking": [
+      "F02-hint-1",
+      "F02-hint-2"
+    ],
+    "relevant_grade_2": [
+      "F02-hint-2"
+    ]
+  },
+  {
+    "concept_id": "N06",
+    "method": "metadata",
+    "ndcg_at_1": 0.3333333333333333,
+    "purpose": "example",
+    "query": "Cho v? d? c?ng ph?n s? tr?i d?u r?i tr? m?t ph?n s? ?m, cu?i c?ng r?t g?n.",
+    "query_id": "TEAM40-N06-EXAMPLE",
+    "ranking": [
+      "D-N06-M3-ORIG01-EX-01",
+      "D-N06-M3-ORIG01-EX-03"
+    ],
+    "relevant_grade_2": [
+      "D-N06-M3-ORIG01-EX-03"
+    ]
+  },
+  {
+    "concept_id": "E10",
+    "method": "metadata",
+    "ndcg_at_1": 0.3333333333333333,
+    "purpose": "hint",
+    "query": "Em có một khoảng nghiệm rồi. Chọn một giá trị trong khoảng để thử lại với bất phương trình gốc ra sao?",
+    "query_id": "TEAM40-E10-HINT-3",
+    "ranking": [
+      "E10-hint-1",
+      "E10-hint-2",
+      "E10-hint-3"
+    ],
+    "relevant_grade_2": [
+      "E10-hint-3"
+    ]
+  },
+  {
+    "concept_id": "N05",
+    "method": "semantic",
+    "ndcg_at_1": 0.3333333333333333,
+    "purpose": "example",
+    "query": "Cho v? d? quy ??ng ?? so s?nh hai ph?n s? ?m c? m?u d??ng v? kh?c nhau.",
+    "query_id": "TEAM40-N05-EXAMPLE",
+    "ranking": [
+      "D-N05-M2-ORIG02-EX-03",
+      "D-N05-M2-ORIG02-EX-02"
+    ],
+    "relevant_grade_2": [
+      "D-N05-M2-ORIG02-EX-02"
+    ]
+  },
+  {
+    "concept_id": "A07",
+    "method": "semantic",
+    "ndcg_at_1": 0.3333333333333333,
+    "purpose": "example",
+    "query": "Cho em xem ví dụ đặt ước chung dương lớn nhất khi biểu thức có một hạng tử chứa x và một số, cả hai đều dương.",
+    "query_id": "TEAM40-A07-EXAMPLE",
+    "ranking": [
+      "D-A07-M2-ORIG02-EX-03",
+      "D-A07-M2-ORIG02-EX-01"
+    ],
+    "relevant_grade_2": [
+      "D-A07-M2-ORIG02-EX-01"
+    ]
+  },
+  {
+    "concept_id": "A01",
+    "method": "metadata",
+    "ndcg_at_1": 0.3333333333333333,
+    "purpose": "hint",
+    "query": "Em thay x bằng số âm và sợ dấu bị sai ở chỗ có bình phương. Em nên viết số thay vào thế nào?",
+    "query_id": "TEAM40-A01-HINT-2",
+    "ranking": [
+      "A01-hint-1",
+      "A01-hint-2"
+    ],
+    "relevant_grade_2": [
+      "A01-hint-2"
+    ]
+  },
+  {
+    "concept_id": "A04",
+    "method": "metadata",
+    "ndcg_at_1": 0.3333333333333333,
+    "purpose": "hint",
+    "query": "Khi nhân đơn thức với đa thức, em dễ sót một phép nhân. Em nên ghi nháp các phần ra sao?",
+    "query_id": "TEAM40-A04-HINT-2",
+    "ranking": [
+      "A04-hint-1",
+      "A04-hint-2"
+    ],
+    "relevant_grade_2": [
+      "A04-hint-2"
+    ]
+  },
+  {
+    "concept_id": "N03",
+    "method": "metadata",
+    "ndcg_at_1": 0.3333333333333333,
+    "purpose": "example",
+    "query": "Cho v? d? bi?u th?c c? hai c?p ngo?c, c? c? nh?n v? chia, r?i tr? hai k?t qu?.",
+    "query_id": "TEAM40-N03-EXAMPLE",
+    "ranking": [
+      "D-N03-M3-ORIG01-EX-02",
+      "D-N03-M3-ORIG01-EX-03"
+    ],
+    "relevant_grade_2": [
+      "D-N03-M3-ORIG01-EX-03"
+    ]
+  },
+  {
+    "concept_id": "N03",
+    "method": "semantic",
+    "ndcg_at_1": 0.3333333333333333,
+    "purpose": "example",
+    "query": "Cho v? d? bi?u th?c c? hai c?p ngo?c, c? c? nh?n v? chia, r?i tr? hai k?t qu?.",
+    "query_id": "TEAM40-N03-EXAMPLE",
+    "ranking": [
+      "D-N03-M3-ORIG01-EX-02",
+      "D-N03-M3-ORIG01-EX-03"
+    ],
+    "relevant_grade_2": [
+      "D-N03-M3-ORIG01-EX-03"
+    ]
+  },
+  {
+    "concept_id": "F05",
+    "method": "semantic",
+    "ndcg_at_1": 0.3333333333333333,
+    "purpose": "hint",
+    "query": "Đề yêu cầu tọa độ đỉnh và hàm đang ở dạng khai triển. Em tìm hoành độ đỉnh từ các hệ số thế nào?",
+    "query_id": "TEAM40-F05-HINT-2",
+    "ranking": [
+      "F05-hint-1",
+      "F05-hint-2"
+    ],
+    "relevant_grade_2": [
+      "F05-hint-2"
+    ]
+  },
+  {
+    "concept_id": "F05",
+    "method": "metadata",
+    "ndcg_at_1": 0.3333333333333333,
+    "purpose": "hint",
+    "query": "Đề yêu cầu tọa độ đỉnh và hàm đang ở dạng khai triển. Em tìm hoành độ đỉnh từ các hệ số thế nào?",
+    "query_id": "TEAM40-F05-HINT-2",
+    "ranking": [
+      "F05-hint-1",
+      "F05-hint-2"
+    ],
+    "relevant_grade_2": [
+      "F05-hint-2"
+    ]
+  },
+  {
+    "concept_id": "A04",
+    "method": "semantic",
+    "ndcg_at_1": 0.3333333333333333,
+    "purpose": "example",
+    "query": "Cho em ví dụ nhân một đơn thức chứa x với nhị thức bậc nhất có số hạng tự do âm.",
+    "query_id": "TEAM40-A04-EXAMPLE",
+    "ranking": [
+      "D-A04-M2-ORIG02-EX-02",
+      "D-A04-M2-ORIG02-EX-01"
+    ],
+    "relevant_grade_2": [
+      "D-A04-M2-ORIG02-EX-01"
+    ]
+  },
+  {
+    "concept_id": "F02",
+    "method": "metadata",
+    "ndcg_at_1": 0.3333333333333333,
+    "purpose": "hint",
+    "query": "Sau khi giải điều kiện dưới căn, em phải xét thế nào để biết có nhận điểm đầu mút không?",
+    "query_id": "TEAM40-F02-HINT-3",
+    "ranking": [
+      "F02-hint-1",
+      "F02-hint-2",
+      "F02-hint-3"
+    ],
+    "relevant_grade_2": [
+      "F02-hint-3"
+    ]
+  },
+  {
+    "concept_id": "F09",
+    "method": "semantic",
+    "ndcg_at_1": 0.3333333333333333,
+    "purpose": "example",
+    "query": "Cho v? d? t?nh t?ng c?a hai logarit c?ng c? s? b?ng c?ch g?p t?ch, trong ?? m?t ??i s? l? ph?n s?.",
+    "query_id": "TEAM40-F09-EXAMPLE",
+    "ranking": [
+      "D-F09-M3-ORIG01-EX-03",
+      "D-F09-M3-ORIG01-EX-02"
+    ],
+    "relevant_grade_2": [
+      "D-F09-M3-ORIG01-EX-02"
+    ]
+  },
+  {
+    "concept_id": "E01",
+    "method": "metadata",
+    "ndcg_at_1": 0.3333333333333333,
+    "purpose": "hint",
+    "query": "Khi đưa một số hạng qua dấu bằng hoặc chia cả hai vế, em cần chú ý dấu và điều kiện gì?",
+    "query_id": "TEAM40-E01-HINT-2",
+    "ranking": [
+      "E01-hint-1",
+      "E01-hint-2"
+    ],
+    "relevant_grade_2": [
+      "E01-hint-2"
+    ]
+  },
+  {
+    "concept_id": "F04",
+    "method": "metadata",
+    "ndcg_at_1": 0.3333333333333333,
+    "purpose": "hint",
+    "query": "Em tìm được nghiệm rồi. Em chọn điểm ở hai phía của mốc để kiểm tra dấu như thế nào?",
+    "query_id": "TEAM40-F04-HINT-3",
+    "ranking": [
+      "F04-hint-1",
+      "F04-hint-2",
+      "F04-hint-3"
+    ],
+    "relevant_grade_2": [
+      "F04-hint-3"
+    ]
+  },
+  {
+    "concept_id": "F06",
+    "method": "semantic",
+    "ndcg_at_1": 0.3333333333333333,
+    "purpose": "example",
+    "query": "Cho v? d? x?c ??nh kho?ng t?ng v? gi?m c?a parabol m? xu?ng ? d?ng khai tri?n.",
+    "query_id": "TEAM40-F06-EXAMPLE",
+    "ranking": [
+      "D-F06-M3-ORIG01-EX-01",
+      "D-F06-M3-ORIG01-EX-02"
+    ],
+    "relevant_grade_2": [
+      "D-F06-M3-ORIG01-EX-02"
+    ]
+  },
+  {
+    "concept_id": "F06",
+    "method": "metadata",
+    "ndcg_at_1": 0.3333333333333333,
+    "purpose": "example",
+    "query": "Cho v? d? x?c ??nh kho?ng t?ng v? gi?m c?a parabol m? xu?ng ? d?ng khai tri?n.",
+    "query_id": "TEAM40-F06-EXAMPLE",
+    "ranking": [
+      "D-F06-M3-ORIG01-EX-01",
+      "D-F06-M3-ORIG01-EX-02"
+    ],
+    "relevant_grade_2": [
+      "D-F06-M3-ORIG01-EX-02"
+    ]
+  },
+  {
+    "concept_id": "E09",
+    "method": "metadata",
+    "ndcg_at_1": 0.3333333333333333,
+    "purpose": "hint",
+    "query": "Em khử được một ẩn rồi. Em dùng phương trình thu được ra sao để tìm ẩn còn lại và thử cặp nghiệm?",
+    "query_id": "TEAM40-E09-HINT-3",
+    "ranking": [
+      "E09-hint-1",
+      "E09-hint-2",
+      "E09-hint-3"
+    ],
+    "relevant_grade_2": [
+      "E09-hint-3"
+    ]
+  },
+  {
+    "concept_id": "N07",
+    "method": "semantic",
+    "ndcg_at_1": 0.3333333333333333,
+    "purpose": "example",
+    "query": "Cho ví dụ nhân hai phân số dương có thể rút gọn chéo trước khi nhân.",
+    "query_id": "TEAM40-N07-EXAMPLE",
+    "ranking": [
+      "D-N07-M1-ORIG02-EX-03",
+      "D-N07-M1-ORIG02-EX-01"
+    ],
+    "relevant_grade_2": [
+      "D-N07-M1-ORIG02-EX-01"
+    ]
+  },
+  {
+    "concept_id": "E04",
+    "method": "semantic",
+    "ndcg_at_1": 0.3333333333333333,
+    "purpose": "hint",
+    "query": "Phương trình của em chưa ở dạng tích bằng không. Em biến đổi thế nào để tránh mất nghiệm?",
+    "query_id": "TEAM40-E04-HINT-2",
+    "ranking": [
+      "E04-hint-1",
+      "E04-hint-2"
+    ],
+    "relevant_grade_2": [
+      "E04-hint-2"
+    ]
+  },
+  {
+    "concept_id": "E04",
+    "method": "metadata",
+    "ndcg_at_1": 0.3333333333333333,
+    "purpose": "hint",
+    "query": "Phương trình của em chưa ở dạng tích bằng không. Em biến đổi thế nào để tránh mất nghiệm?",
+    "query_id": "TEAM40-E04-HINT-2",
+    "ranking": [
+      "E04-hint-1",
+      "E04-hint-2"
+    ],
+    "relevant_grade_2": [
+      "E04-hint-2"
+    ]
+  },
+  {
+    "concept_id": "E05",
+    "method": "metadata",
+    "ndcg_at_1": 0.3333333333333333,
+    "purpose": "hint",
+    "query": "Em đã ghi điều kiện để các mẫu có nghĩa. Giờ cần biến đổi phương trình thế nào để bỏ mẫu?",
+    "query_id": "TEAM40-E05-HINT-2",
+    "ranking": [
+      "E05-hint-1",
+      "E05-hint-2"
+    ],
+    "relevant_grade_2": [
+      "E05-hint-2"
+    ]
+  },
+  {
+    "concept_id": "F08",
+    "method": "metadata",
+    "ndcg_at_1": 0.3333333333333333,
+    "purpose": "hint",
+    "query": "Em đang nhân hai lũy thừa cùng cơ số. Làm sao phân biệt quy tắc cho phép nhân với quy tắc lũy thừa của lũy thừa?",
+    "query_id": "TEAM40-F08-HINT-2",
+    "ranking": [
+      "F08-hint-1",
+      "F08-hint-2"
+    ],
+    "relevant_grade_2": [
+      "F08-hint-2"
+    ]
+  },
+  {
+    "concept_id": "N07",
+    "method": "metadata",
+    "ndcg_at_1": 0.3333333333333333,
+    "purpose": "hint",
+    "query": "Em đã biến đổi phép tính. Bước nhân tử, nhân mẫu và kiểm tra rút gọn nên ghi như thế nào?",
+    "query_id": "TEAM40-N07-HINT-3",
+    "ranking": [
+      "N07-hint-1",
+      "N07-hint-2",
+      "N07-hint-3"
+    ],
+    "relevant_grade_2": [
+      "N07-hint-3"
+    ]
+  },
+  {
+    "concept_id": "F03",
+    "method": "metadata",
+    "ndcg_at_1": 0.3333333333333333,
+    "purpose": "hint",
+    "query": "Công thức đang viết hằng số trước rồi mới đến x. Em sắp xếp lại thế nào để nhận diện hệ số góc và tung độ gốc?",
+    "query_id": "TEAM40-F03-HINT-2",
+    "ranking": [
+      "F03-hint-1",
+      "F03-hint-2"
+    ],
+    "relevant_grade_2": [
+      "F03-hint-2"
+    ]
+  },
+  {
+    "concept_id": "N10",
+    "method": "metadata",
+    "ndcg_at_1": 0.3333333333333333,
+    "purpose": "hint",
+    "query": "Em tìm được một giá trị cho căn bậc hai. Em thử bình phương số nào và so với phần nào để kiểm tra?",
+    "query_id": "TEAM40-N10-HINT-3",
+    "ranking": [
+      "N10-hint-1",
+      "N10-hint-2",
+      "N10-hint-3"
+    ],
+    "relevant_grade_2": [
+      "N10-hint-3"
+    ]
+  },
+  {
+    "concept_id": "N03",
+    "method": "metadata",
+    "ndcg_at_1": 0.3333333333333333,
+    "purpose": "hint",
+    "query": "Một biểu thức có ngoặc, nhân chia và cộng trừ. Em chọn thứ tự ưu tiên các phép tính như thế nào?",
+    "query_id": "TEAM40-N03-HINT-2",
+    "ranking": [
+      "N03-hint-1",
+      "N03-hint-2"
+    ],
+    "relevant_grade_2": [
+      "N03-hint-2"
+    ]
+  },
+  {
+    "concept_id": "N03",
+    "method": "semantic",
+    "ndcg_at_1": 0.3333333333333333,
+    "purpose": "hint",
+    "query": "Một biểu thức có ngoặc, nhân chia và cộng trừ. Em chọn thứ tự ưu tiên các phép tính như thế nào?",
+    "query_id": "TEAM40-N03-HINT-2",
+    "ranking": [
+      "N03-hint-1",
+      "N03-hint-2"
+    ],
+    "relevant_grade_2": [
+      "N03-hint-2"
+    ]
+  },
+  {
+    "concept_id": "N02",
+    "method": "semantic",
+    "ndcg_at_1": 0.3333333333333333,
+    "purpose": "hint",
+    "query": "Trong biểu thức có vài phép tính với số âm và ngoặc, em nên tính và ghi dấu ở từng phần theo thứ tự nào?",
+    "query_id": "TEAM40-N02-HINT-3",
+    "ranking": [
+      "N02-hint-1",
+      "N02-hint-2",
+      "N02-hint-3"
+    ],
+    "relevant_grade_2": [
+      "N02-hint-3"
+    ]
+  },
+  {
+    "concept_id": "N02",
+    "method": "metadata",
+    "ndcg_at_1": 0.3333333333333333,
+    "purpose": "hint",
+    "query": "Trong biểu thức có vài phép tính với số âm và ngoặc, em nên tính và ghi dấu ở từng phần theo thứ tự nào?",
+    "query_id": "TEAM40-N02-HINT-3",
+    "ranking": [
+      "N02-hint-1",
+      "N02-hint-2",
+      "N02-hint-3"
+    ],
+    "relevant_grade_2": [
+      "N02-hint-3"
+    ]
+  },
+  {
+    "concept_id": "A03",
+    "method": "metadata",
+    "ndcg_at_1": 0.3333333333333333,
+    "purpose": "hint",
+    "query": "Em vừa cộng xong hệ số của từng nhóm. Viết lại mỗi nhóm sao cho phần biến vẫn đúng?",
+    "query_id": "TEAM40-A03-HINT-3",
+    "ranking": [
+      "A03-hint-1",
+      "A03-hint-2",
+      "A03-hint-3"
+    ],
+    "relevant_grade_2": [
+      "A03-hint-3"
+    ]
+  },
+  {
+    "concept_id": "A03",
+    "method": "semantic",
+    "ndcg_at_1": 0.3333333333333333,
+    "purpose": "hint",
+    "query": "Em vừa cộng xong hệ số của từng nhóm. Viết lại mỗi nhóm sao cho phần biến vẫn đúng?",
+    "query_id": "TEAM40-A03-HINT-3",
+    "ranking": [
+      "A03-hint-2",
+      "A03-hint-3",
+      "A03-hint-1"
+    ],
+    "relevant_grade_2": [
+      "A03-hint-3"
+    ]
+  },
+  {
+    "concept_id": "E06",
+    "method": "metadata",
+    "ndcg_at_1": 0.3333333333333333,
+    "purpose": "hint",
+    "query": "Em muốn biết phương trình bậc hai có mấy nghiệm thực. Em cần tính đại lượng nào đầu tiên?",
+    "query_id": "TEAM40-E06-HINT-2",
+    "ranking": [
+      "E06-hint-1",
+      "E06-hint-2"
+    ],
+    "relevant_grade_2": [
+      "E06-hint-2"
+    ]
+  },
+  {
+    "concept_id": "N09",
+    "method": "metadata",
+    "ndcg_at_1": 0.3333333333333333,
+    "purpose": "example",
+    "query": "Cho v? d? l?y th?a c?a l?y th?a v?i c? s? l? ph?n s?, s? m? b?n trong ?m.",
+    "query_id": "TEAM40-N09-EXAMPLE",
+    "ranking": [
+      "D-N09-M3-ORIG01-EX-02",
+      "D-N09-M3-ORIG01-EX-03"
+    ],
+    "relevant_grade_2": [
+      "D-N09-M3-ORIG01-EX-03"
+    ]
+  },
+  {
+    "concept_id": "E09",
+    "method": "semantic",
+    "ndcg_at_1": 0.3333333333333333,
+    "purpose": "hint",
+    "query": "Em nên chọn hệ số nhân hai dòng thế nào để cộng lại thì một ẩn biến mất?",
+    "query_id": "TEAM40-E09-HINT-2",
+    "ranking": [
+      "E09-hint-1",
+      "E09-hint-2"
+    ],
+    "relevant_grade_2": [
+      "E09-hint-2"
+    ]
+  },
+  {
+    "concept_id": "E09",
+    "method": "metadata",
+    "ndcg_at_1": 0.3333333333333333,
+    "purpose": "hint",
+    "query": "Em nên chọn hệ số nhân hai dòng thế nào để cộng lại thì một ẩn biến mất?",
+    "query_id": "TEAM40-E09-HINT-2",
+    "ranking": [
+      "E09-hint-1",
+      "E09-hint-2"
+    ],
+    "relevant_grade_2": [
+      "E09-hint-2"
+    ]
+  },
+  {
+    "concept_id": "N08",
+    "method": "metadata",
+    "ndcg_at_1": 0.3333333333333333,
+    "purpose": "hint",
+    "query": "Em đã đổi ra dạng đích. Em có thể đổi ngược thế nào để kiểm tra kết quả bằng giá trị ban đầu?",
+    "query_id": "TEAM40-N08-HINT-3",
+    "ranking": [
+      "N08-hint-1",
+      "N08-hint-2",
+      "N08-hint-3"
+    ],
+    "relevant_grade_2": [
+      "N08-hint-3"
+    ]
+  },
+  {
+    "concept_id": "E03",
+    "method": "metadata",
+    "ndcg_at_1": 0.3333333333333333,
+    "purpose": "hint",
+    "query": "Em đã đặt ẩn. Em nên diễn đạt số lượng của mỗi nhóm bằng ẩn và đơn vị như thế nào?",
+    "query_id": "TEAM40-E03-HINT-2",
+    "ranking": [
+      "E03-hint-1",
+      "E03-hint-2"
+    ],
+    "relevant_grade_2": [
+      "E03-hint-2"
+    ]
+  },
+  {
+    "concept_id": "F10",
+    "method": "metadata",
+    "ndcg_at_1": 0.3333333333333333,
+    "purpose": "hint",
+    "query": "Hai vế phương trình mũ nhìn khác nhau. Em có thể viết lại cách nào để so sánh các số mũ?",
+    "query_id": "TEAM40-F10-HINT-2",
+    "ranking": [
+      "F10-hint-1",
+      "F10-hint-2"
+    ],
+    "relevant_grade_2": [
+      "F10-hint-2"
+    ]
+  },
+  {
+    "concept_id": "F10",
+    "method": "semantic",
+    "ndcg_at_1": 0.3333333333333333,
+    "purpose": "hint",
+    "query": "Hai vế phương trình mũ nhìn khác nhau. Em có thể viết lại cách nào để so sánh các số mũ?",
+    "query_id": "TEAM40-F10-HINT-2",
+    "ranking": [
+      "F10-hint-1",
+      "F10-hint-2"
+    ],
+    "relevant_grade_2": [
+      "F10-hint-2"
+    ]
+  },
+  {
+    "concept_id": "A09",
+    "method": "metadata",
+    "ndcg_at_1": 0.3333333333333333,
+    "purpose": "example",
+    "query": "Cho em xem c?ch ph?n t?ch c? t? v? m?u b?c hai ?? r?t g?n v? gi? ??y ?? hai gi? tr? b? lo?i.",
+    "query_id": "TEAM40-A09-EXAMPLE",
+    "ranking": [
+      "D-A09-M1-ORIG02-EX-02",
+      "D-A09-M1-ORIG02-EX-03"
+    ],
+    "relevant_grade_2": [
+      "D-A09-M1-ORIG02-EX-03"
+    ]
+  },
+  {
+    "concept_id": "N01",
+    "method": "metadata",
+    "ndcg_at_1": 0.3333333333333333,
+    "purpose": "hint",
+    "query": "Nếu đề dùng phép trừ, em đổi phép toán đó thế nào để áp dụng quy tắc cộng số có dấu?",
+    "query_id": "TEAM40-N01-HINT-3",
+    "ranking": [
+      "N01-hint-1",
+      "N01-hint-2",
+      "N01-hint-3"
+    ],
+    "relevant_grade_2": [
+      "N01-hint-3"
+    ]
+  },
+  {
+    "concept_id": "E08",
+    "method": "metadata",
+    "ndcg_at_1": 0.3333333333333333,
+    "purpose": "hint",
+    "query": "Em đã biểu diễn một ẩn theo ẩn còn lại. Em đưa biểu thức đó vào dòng nào để chỉ còn một ẩn?",
+    "query_id": "TEAM40-E08-HINT-2",
+    "ranking": [
+      "E08-hint-1",
+      "E08-hint-2"
+    ],
+    "relevant_grade_2": [
+      "E08-hint-2"
+    ]
+  },
+  {
+    "concept_id": "E08",
+    "method": "semantic",
+    "ndcg_at_1": 0.3333333333333333,
+    "purpose": "hint",
+    "query": "Em đã biểu diễn một ẩn theo ẩn còn lại. Em đưa biểu thức đó vào dòng nào để chỉ còn một ẩn?",
+    "query_id": "TEAM40-E08-HINT-2",
+    "ranking": [
+      "E08-hint-1",
+      "E08-hint-2"
+    ],
+    "relevant_grade_2": [
+      "E08-hint-2"
+    ]
+  },
+  {
+    "concept_id": "N08",
+    "method": "semantic",
+    "ndcg_at_1": 0.3333333333333333,
+    "purpose": "example",
+    "query": "Cho v? d? ??i m?t s? th?p ph?n nh? h?n m?t th?nh ph?n tr?m v? vi?t k? hi?u ph?n tr?m.",
+    "query_id": "TEAM40-N08-EXAMPLE",
+    "ranking": [
+      "D-N08-M2-ORIG02-EX-01",
+      "D-N08-M2-ORIG02-EX-02"
+    ],
+    "relevant_grade_2": [
+      "D-N08-M2-ORIG02-EX-02"
+    ]
+  },
+  {
+    "concept_id": "N08",
+    "method": "metadata",
+    "ndcg_at_1": 0.3333333333333333,
+    "purpose": "example",
+    "query": "Cho v? d? ??i m?t s? th?p ph?n nh? h?n m?t th?nh ph?n tr?m v? vi?t k? hi?u ph?n tr?m.",
+    "query_id": "TEAM40-N08-EXAMPLE",
+    "ranking": [
+      "D-N08-M2-ORIG02-EX-01",
+      "D-N08-M2-ORIG02-EX-02"
+    ],
+    "relevant_grade_2": [
+      "D-N08-M2-ORIG02-EX-02"
+    ]
+  },
+  {
+    "concept_id": "N06",
+    "method": "metadata",
+    "ndcg_at_1": 0.3333333333333333,
+    "purpose": "hint",
+    "query": "Muốn cộng hai phân số khác mẫu, em tìm mẫu chung và biến đổi từng phân số thế nào?",
+    "query_id": "TEAM40-N06-HINT-2",
+    "ranking": [
+      "N06-hint-1",
+      "N06-hint-2"
+    ],
+    "relevant_grade_2": [
+      "N06-hint-2"
+    ]
+  },
+  {
+    "concept_id": "A01",
+    "method": "semantic",
+    "ndcg_at_1": 0.3333333333333333,
+    "purpose": "hint",
+    "query": "Em đã thay x xong. Em nên tính phần nào trước khi cộng trừ các hạng tử?",
+    "query_id": "TEAM40-A01-HINT-3",
+    "ranking": [
+      "A01-hint-1",
+      "A01-hint-3",
+      "A01-hint-2"
+    ],
+    "relevant_grade_2": [
+      "A01-hint-3"
+    ]
+  },
+  {
+    "concept_id": "A01",
+    "method": "metadata",
+    "ndcg_at_1": 0.3333333333333333,
+    "purpose": "hint",
+    "query": "Em đã thay x xong. Em nên tính phần nào trước khi cộng trừ các hạng tử?",
+    "query_id": "TEAM40-A01-HINT-3",
+    "ranking": [
+      "A01-hint-1",
+      "A01-hint-2",
+      "A01-hint-3"
+    ],
+    "relevant_grade_2": [
+      "A01-hint-3"
+    ]
+  },
+  {
+    "concept_id": "E03",
+    "method": "metadata",
+    "ndcg_at_1": 0.3333333333333333,
+    "purpose": "hint",
+    "query": "Em viết được số lượng từng phần rồi. Từ dữ kiện tổng, em lập phương trình và kiểm điều kiện của ẩn ra sao?",
+    "query_id": "TEAM40-E03-HINT-3",
+    "ranking": [
+      "E03-hint-1",
+      "E03-hint-2",
+      "E03-hint-3"
+    ],
+    "relevant_grade_2": [
+      "E03-hint-3"
+    ]
+  },
+  {
+    "concept_id": "A06",
+    "method": "semantic",
+    "ndcg_at_1": 0.3333333333333333,
+    "purpose": "hint",
+    "query": "Em nhìn thấy hai phần đều là bình phương. Em chọn A, B thế nào để nhận ra dạng hiệu hai bình phương?",
+    "query_id": "TEAM40-A06-HINT-2",
+    "ranking": [
+      "A06-hint-1",
+      "A06-hint-2"
+    ],
+    "relevant_grade_2": [
+      "A06-hint-2"
+    ]
+  },
+  {
+    "concept_id": "A06",
+    "method": "metadata",
+    "ndcg_at_1": 0.3333333333333333,
+    "purpose": "hint",
+    "query": "Em nhìn thấy hai phần đều là bình phương. Em chọn A, B thế nào để nhận ra dạng hiệu hai bình phương?",
+    "query_id": "TEAM40-A06-HINT-2",
+    "ranking": [
+      "A06-hint-1",
+      "A06-hint-2"
+    ],
+    "relevant_grade_2": [
+      "A06-hint-2"
+    ]
+  },
+  {
+    "concept_id": "A05",
+    "method": "metadata",
+    "ndcg_at_1": 0.3333333333333333,
+    "purpose": "hint",
+    "query": "Em đã khai triển bằng hằng đẳng thức. Em muốn tự kiểm lại bằng phép nhân hai ngoặc, cần kiểm những gì?",
+    "query_id": "TEAM40-A05-HINT-3",
+    "ranking": [
+      "A05-hint-1",
+      "A05-hint-2",
+      "A05-hint-3"
+    ],
+    "relevant_grade_2": [
+      "A05-hint-3"
+    ]
+  },
+  {
+    "concept_id": "F06",
+    "method": "metadata",
+    "ndcg_at_1": 0.3333333333333333,
+    "purpose": "hint",
+    "query": "Em cần chia khoảng biến thiên của parabol. Làm sao lấy điểm phân chia từ hệ số của hàm bậc hai?",
+    "query_id": "TEAM40-F06-HINT-2",
+    "ranking": [
+      "F06-hint-1",
+      "F06-hint-2"
+    ],
+    "relevant_grade_2": [
+      "F06-hint-2"
+    ]
+  },
+  {
+    "concept_id": "N01",
+    "method": "metadata",
+    "ndcg_at_1": 0.3333333333333333,
+    "purpose": "hint",
+    "query": "Khi cộng hai số trái dấu, làm sao biết kết quả lấy dấu nào?",
+    "query_id": "TEAM40-N01-HINT-2",
+    "ranking": [
+      "N01-hint-1",
+      "N01-hint-2"
+    ],
+    "relevant_grade_2": [
+      "N01-hint-2"
+    ]
+  },
+  {
+    "concept_id": "N01",
+    "method": "semantic",
+    "ndcg_at_1": 0.3333333333333333,
+    "purpose": "hint",
+    "query": "Khi cộng hai số trái dấu, làm sao biết kết quả lấy dấu nào?",
+    "query_id": "TEAM40-N01-HINT-2",
+    "ranking": [
+      "N01-hint-1",
+      "N01-hint-2"
+    ],
+    "relevant_grade_2": [
+      "N01-hint-2"
+    ]
+  },
+  {
+    "concept_id": "E08",
+    "method": "metadata",
+    "ndcg_at_1": 0.3333333333333333,
+    "purpose": "example",
+    "query": "Cho v? d? gi?i h? b?ng th? khi d? r?t y t? d?ng th? hai v? h? s? c?a y ? d?ng ?? l? ?m m?t.",
+    "query_id": "TEAM40-E08-EXAMPLE",
+    "ranking": [
+      "D-E08-M1-ORIG02-EX-01",
+      "D-E08-M1-ORIG02-EX-03"
+    ],
+    "relevant_grade_2": [
+      "D-E08-M1-ORIG02-EX-03"
+    ]
+  },
+  {
+    "concept_id": "N04",
+    "method": "metadata",
+    "ndcg_at_1": 0.3333333333333333,
+    "purpose": "hint",
+    "query": "Em vừa chia cả tử lẫn mẫu. Làm sao tự kiểm tra phân số đã tối giản chưa?",
+    "query_id": "TEAM40-N04-HINT-3",
+    "ranking": [
+      "N04-hint-1",
+      "N04-hint-2",
+      "N04-hint-3"
+    ],
+    "relevant_grade_2": [
+      "N04-hint-3"
+    ]
+  },
+  {
+    "concept_id": "F07",
+    "method": "metadata",
+    "ndcg_at_1": 0.3333333333333333,
+    "purpose": "example",
+    "query": "Cho v? d? x?t b?t ph??ng tr?nh b?c hai c? nghi?m k?p, d?u nh? h?n ho?c b?ng kh?ng.",
+    "query_id": "TEAM40-F07-EXAMPLE",
+    "ranking": [
+      "D-F07-M1-ORIG02-EX-02",
+      "D-F07-M1-ORIG02-EX-03"
+    ],
+    "relevant_grade_2": [
+      "D-F07-M1-ORIG02-EX-03"
+    ]
+  },
+  {
+    "concept_id": "F07",
+    "method": "semantic",
+    "ndcg_at_1": 0.3333333333333333,
+    "purpose": "example",
+    "query": "Cho v? d? x?t b?t ph??ng tr?nh b?c hai c? nghi?m k?p, d?u nh? h?n ho?c b?ng kh?ng.",
+    "query_id": "TEAM40-F07-EXAMPLE",
+    "ranking": [
+      "D-F07-M1-ORIG02-EX-02",
+      "D-F07-M1-ORIG02-EX-03"
+    ],
+    "relevant_grade_2": [
+      "D-F07-M1-ORIG02-EX-03"
+    ]
+  },
+  {
+    "concept_id": "F05",
+    "method": "metadata",
+    "ndcg_at_1": 0.3333333333333333,
+    "purpose": "hint",
+    "query": "Em đã tìm được hoành độ đỉnh. Muốn nộp đủ tọa độ, em làm thêm phép tính nào với hàm số?",
+    "query_id": "TEAM40-F05-HINT-3",
+    "ranking": [
+      "F05-hint-1",
+      "F05-hint-2",
+      "F05-hint-3"
+    ],
+    "relevant_grade_2": [
+      "F05-hint-3"
+    ]
+  },
+  {
+    "concept_id": "E04",
+    "method": "metadata",
+    "ndcg_at_1": 0.3333333333333333,
+    "purpose": "hint",
+    "query": "Em đã đưa về hai thừa số nhân nhau bằng không. Làm sao giải từng nhánh và trình bày tập nghiệm?",
+    "query_id": "TEAM40-E04-HINT-3",
+    "ranking": [
+      "E04-hint-1",
+      "E04-hint-2",
+      "E04-hint-3"
+    ],
+    "relevant_grade_2": [
+      "E04-hint-3"
+    ]
+  },
+  {
+    "concept_id": "A07",
+    "method": "metadata",
+    "ndcg_at_1": 0.3333333333333333,
+    "purpose": "hint",
+    "query": "Em muốn đưa nhân tử dương lớn nhất ra ngoài. Có cách nào tìm hệ số chung của các hạng tử?",
+    "query_id": "TEAM40-A07-HINT-2",
+    "ranking": [
+      "A07-hint-1",
+      "A07-hint-2"
+    ],
+    "relevant_grade_2": [
+      "A07-hint-2"
+    ]
+  },
+  {
+    "concept_id": "E02",
+    "method": "semantic",
+    "ndcg_at_1": 0.3333333333333333,
+    "purpose": "hint",
+    "query": "Muốn bỏ một hạng tử khỏi một vế phương trình bậc nhất, em phải thực hiện thao tác nào bên còn lại?",
+    "query_id": "TEAM40-E02-HINT-2",
+    "ranking": [
+      "E02-hint-1",
+      "E02-hint-2"
+    ],
+    "relevant_grade_2": [
+      "E02-hint-2"
+    ]
+  },
+  {
+    "concept_id": "E02",
+    "method": "metadata",
+    "ndcg_at_1": 0.3333333333333333,
+    "purpose": "hint",
+    "query": "Muốn bỏ một hạng tử khỏi một vế phương trình bậc nhất, em phải thực hiện thao tác nào bên còn lại?",
+    "query_id": "TEAM40-E02-HINT-2",
+    "ranking": [
+      "E02-hint-1",
+      "E02-hint-2"
+    ],
+    "relevant_grade_2": [
+      "E02-hint-2"
+    ]
+  },
+  {
+    "concept_id": "E05",
+    "method": "metadata",
+    "ndcg_at_1": 0.3333333333333333,
+    "purpose": "example",
+    "query": "Cho v? d? ph??ng tr?nh m? t? l? hi?u hai b?nh ph??ng v? m?u tr?ng m?t nh?n t?, c? b??c ??i chi?u ?i?u ki?n.",
+    "query_id": "TEAM40-E05-EXAMPLE",
+    "ranking": [
+      "D-E05-M1-ORIG02-EX-02",
+      "D-E05-M1-ORIG02-EX-03"
+    ],
+    "relevant_grade_2": [
+      "D-E05-M1-ORIG02-EX-03"
+    ]
+  },
+  {
+    "concept_id": "A09",
+    "method": "metadata",
+    "ndcg_at_1": 0.3333333333333333,
+    "purpose": "hint",
+    "query": "Em thấy tử và mẫu có phần giống nhau. Làm sao biết phần nào là nhân tử có thể rút gọn?",
+    "query_id": "TEAM40-A09-HINT-2",
+    "ranking": [
+      "A09-hint-1",
+      "A09-hint-2"
+    ],
+    "relevant_grade_2": [
+      "A09-hint-2"
+    ]
+  },
+  {
+    "concept_id": "A03",
+    "method": "metadata",
+    "ndcg_at_1": 0.3333333333333333,
+    "purpose": "example",
+    "query": "Cho em m?t v? d? gom ri?ng h?ng t? b?c hai v? b?c nh?t, trong ?? m?i nh?m c? hai h?ng t?.",
+    "query_id": "TEAM40-A03-EXAMPLE",
+    "ranking": [
+      "D-A03-M1-ORIG02-EX-02",
+      "D-A03-M1-ORIG02-EX-03"
+    ],
+    "relevant_grade_2": [
+      "D-A03-M1-ORIG02-EX-03"
+    ]
+  },
+  {
+    "concept_id": "F10",
+    "method": "metadata",
+    "ndcg_at_1": 0.3333333333333333,
+    "purpose": "hint",
+    "query": "Em đã đưa về một phương trình bậc nhất. Sau khi tìm x, quay lại kiểm tra phương trình ban đầu thế nào?",
+    "query_id": "TEAM40-F10-HINT-3",
+    "ranking": [
+      "F10-hint-1",
+      "F10-hint-2",
+      "F10-hint-3"
+    ],
+    "relevant_grade_2": [
+      "F10-hint-3"
+    ]
+  },
+  {
+    "concept_id": "E02",
+    "method": "semantic",
+    "ndcg_at_1": 0.3333333333333333,
+    "purpose": "hint",
+    "query": "Em đã thu gọn được phương trình. Em phải làm gì với hệ số của ẩn và tự kiểm nghiệm thế nào?",
+    "query_id": "TEAM40-E02-HINT-3",
+    "ranking": [
+      "E02-hint-1",
+      "E02-hint-3",
+      "E02-hint-2"
+    ],
+    "relevant_grade_2": [
+      "E02-hint-3"
+    ]
+  },
+  {
+    "concept_id": "E02",
+    "method": "metadata",
+    "ndcg_at_1": 0.3333333333333333,
+    "purpose": "hint",
+    "query": "Em đã thu gọn được phương trình. Em phải làm gì với hệ số của ẩn và tự kiểm nghiệm thế nào?",
+    "query_id": "TEAM40-E02-HINT-3",
+    "ranking": [
+      "E02-hint-1",
+      "E02-hint-2",
+      "E02-hint-3"
+    ],
+    "relevant_grade_2": [
+      "E02-hint-3"
+    ]
+  },
+  {
+    "concept_id": "A03",
+    "method": "metadata",
+    "ndcg_at_1": 0.3333333333333333,
+    "purpose": "hint",
+    "query": "Em nhìn thấy nhiều hạng tử khác nhau. Dựa vào phần nào để biết những hạng tử nào gom được?",
+    "query_id": "TEAM40-A03-HINT-2",
+    "ranking": [
+      "A03-hint-1",
+      "A03-hint-2"
+    ],
+    "relevant_grade_2": [
+      "A03-hint-2"
+    ]
+  },
+  {
+    "concept_id": "F04",
+    "method": "metadata",
+    "ndcg_at_1": 0.3333333333333333,
+    "purpose": "example",
+    "query": "Cho v? d? x?t d?u h?m b?c nh?t c? h? s? c?a x d??ng d?ng ph?n s? v? h? s? t? do d??ng.",
+    "query_id": "TEAM40-F04-EXAMPLE",
+    "ranking": [
+      "D-F04-M1-ORIG02-EX-01",
+      "D-F04-M1-ORIG02-EX-03"
+    ],
+    "relevant_grade_2": [
+      "D-F04-M1-ORIG02-EX-03"
+    ]
+  },
+  {
+    "concept_id": "E05",
+    "method": "semantic",
+    "ndcg_at_1": 0.3333333333333333,
+    "purpose": "hint",
+    "query": "Em đã tìm vài giá trị sau khi khử mẫu. Làm sao quyết định giá trị nào thật sự thuộc tập nghiệm?",
+    "query_id": "TEAM40-E05-HINT-3",
+    "ranking": [
+      "E05-hint-2",
+      "E05-hint-3",
+      "E05-hint-1"
+    ],
+    "relevant_grade_2": [
+      "E05-hint-3"
+    ]
+  },
+  {
+    "concept_id": "E05",
+    "method": "metadata",
+    "ndcg_at_1": 0.3333333333333333,
+    "purpose": "hint",
+    "query": "Em đã tìm vài giá trị sau khi khử mẫu. Làm sao quyết định giá trị nào thật sự thuộc tập nghiệm?",
+    "query_id": "TEAM40-E05-HINT-3",
+    "ranking": [
+      "E05-hint-1",
+      "E05-hint-2",
+      "E05-hint-3"
+    ],
+    "relevant_grade_2": [
+      "E05-hint-3"
+    ]
+  },
+  {
+    "concept_id": "A07",
+    "method": "metadata",
+    "ndcg_at_1": 0.3333333333333333,
+    "purpose": "hint",
+    "query": "Em đã tìm được nhân tử chung. Em kiểm phần còn lại trong ngoặc và viết đáp án dạng tích thế nào?",
+    "query_id": "TEAM40-A07-HINT-3",
+    "ranking": [
+      "A07-hint-1",
+      "A07-hint-2",
+      "A07-hint-3"
+    ],
+    "relevant_grade_2": [
+      "A07-hint-3"
+    ]
+  },
+  {
+    "concept_id": "N10",
+    "method": "metadata",
+    "ndcg_at_1": 0.3333333333333333,
+    "purpose": "hint",
+    "query": "Em nhìn thấy một số dưới dấu căn. Làm sao biết có thể viết căn đó dưới dạng một số nguyên không âm?",
+    "query_id": "TEAM40-N10-HINT-2",
+    "ranking": [
+      "N10-hint-1",
+      "N10-hint-2"
+    ],
+    "relevant_grade_2": [
+      "N10-hint-2"
+    ]
+  },
+  {
+    "concept_id": "N10",
+    "method": "semantic",
+    "ndcg_at_1": 0.3333333333333333,
+    "purpose": "hint",
+    "query": "Em nhìn thấy một số dưới dấu căn. Làm sao biết có thể viết căn đó dưới dạng một số nguyên không âm?",
+    "query_id": "TEAM40-N10-HINT-2",
+    "ranking": [
+      "N10-hint-1",
+      "N10-hint-2"
+    ],
+    "relevant_grade_2": [
+      "N10-hint-2"
+    ]
+  },
+  {
+    "concept_id": "F01",
+    "method": "semantic",
+    "ndcg_at_1": 0.3333333333333333,
+    "purpose": "example",
+    "query": "Cho v? d? t?nh gi? tr? c?a m?t h?m b?c hai t?i ??u v?o ?m, ch? ? ngo?c ? s? b? b?nh ph??ng.",
+    "query_id": "TEAM40-F01-EXAMPLE",
+    "ranking": [
+      "D-F01-M1-ORIG02-EX-02",
+      "D-F01-M1-ORIG02-EX-03"
+    ],
+    "relevant_grade_2": [
+      "D-F01-M1-ORIG02-EX-03"
+    ]
+  },
+  {
+    "concept_id": "F01",
+    "method": "metadata",
+    "ndcg_at_1": 0.3333333333333333,
+    "purpose": "example",
+    "query": "Cho v? d? t?nh gi? tr? c?a m?t h?m b?c hai t?i ??u v?o ?m, ch? ? ngo?c ? s? b? b?nh ph??ng.",
+    "query_id": "TEAM40-F01-EXAMPLE",
+    "ranking": [
+      "D-F01-M1-ORIG02-EX-02",
+      "D-F01-M1-ORIG02-EX-03"
+    ],
+    "relevant_grade_2": [
+      "D-F01-M1-ORIG02-EX-03"
+    ]
+  },
+  {
+    "concept_id": "N08",
+    "method": "semantic",
+    "ndcg_at_1": 0.3333333333333333,
+    "purpose": "hint",
+    "query": "Khi đổi giữa phân số và phần trăm, em nên chọn cách biểu diễn trung gian nào để tính dễ hơn?",
+    "query_id": "TEAM40-N08-HINT-2",
+    "ranking": [
+      "N08-hint-1",
+      "N08-hint-2"
+    ],
+    "relevant_grade_2": [
+      "N08-hint-2"
+    ]
+  },
+  {
+    "concept_id": "N08",
+    "method": "metadata",
+    "ndcg_at_1": 0.3333333333333333,
+    "purpose": "hint",
+    "query": "Khi đổi giữa phân số và phần trăm, em nên chọn cách biểu diễn trung gian nào để tính dễ hơn?",
+    "query_id": "TEAM40-N08-HINT-2",
+    "ranking": [
+      "N08-hint-1",
+      "N08-hint-2"
+    ],
+    "relevant_grade_2": [
+      "N08-hint-2"
+    ]
+  },
+  {
+    "concept_id": "N04",
+    "method": "semantic",
+    "ndcg_at_1": 0.3333333333333333,
+    "purpose": "hint",
+    "query": "Khi rút gọn phân số, em được chia tử và mẫu thế nào để giá trị không đổi?",
+    "query_id": "TEAM40-N04-HINT-2",
+    "ranking": [
+      "N04-hint-1",
+      "N04-hint-2"
+    ],
+    "relevant_grade_2": [
+      "N04-hint-2"
+    ]
+  },
+  {
+    "concept_id": "N04",
+    "method": "metadata",
+    "ndcg_at_1": 0.3333333333333333,
+    "purpose": "hint",
+    "query": "Khi rút gọn phân số, em được chia tử và mẫu thế nào để giá trị không đổi?",
+    "query_id": "TEAM40-N04-HINT-2",
+    "ranking": [
+      "N04-hint-1",
+      "N04-hint-2"
+    ],
+    "relevant_grade_2": [
+      "N04-hint-2"
+    ]
+  },
+  {
+    "concept_id": "E01",
+    "method": "semantic",
+    "ndcg_at_1": 0.3333333333333333,
+    "purpose": "example",
+    "query": "Cho v? d? ph??ng tr?nh c? x ? c? hai v?, t?ng b??c gom c?c h?ng t? ch?a x v? c?ng m?t ph?a.",
+    "query_id": "TEAM40-E01-EXAMPLE",
+    "ranking": [
+      "D-E01-M3-ORIG01-EX-03",
+      "D-E01-M3-ORIG01-EX-02"
+    ],
+    "relevant_grade_2": [
+      "D-E01-M3-ORIG01-EX-02"
+    ]
+  },
+  {
+    "concept_id": "N05",
+    "method": "metadata",
+    "ndcg_at_1": 0.3333333333333333,
+    "purpose": "hint",
+    "query": "Hai phân số giờ cùng mẫu dương. Em nhìn phần nào để điền dấu so sánh?",
+    "query_id": "TEAM40-N05-HINT-3",
+    "ranking": [
+      "N05-hint-1",
+      "N05-hint-2",
+      "N05-hint-3"
+    ],
+    "relevant_grade_2": [
+      "N05-hint-3"
+    ]
+  },
+  {
+    "concept_id": "N05",
+    "method": "semantic",
+    "ndcg_at_1": 0.3333333333333333,
+    "purpose": "hint",
+    "query": "Hai phân số giờ cùng mẫu dương. Em nhìn phần nào để điền dấu so sánh?",
+    "query_id": "TEAM40-N05-HINT-3",
+    "ranking": [
+      "N05-hint-1",
+      "N05-hint-3",
+      "N05-hint-2"
+    ],
+    "relevant_grade_2": [
+      "N05-hint-3"
+    ]
+  },
+  {
+    "concept_id": "E10",
+    "method": "metadata",
+    "ndcg_at_1": 0.3333333333333333,
+    "purpose": "hint",
+    "query": "Em cần chia cả hai vế bất phương trình cho số âm. Phải kiểm tra dấu bất đẳng thức thế nào?",
+    "query_id": "TEAM40-E10-HINT-2",
+    "ranking": [
+      "E10-hint-1",
+      "E10-hint-2"
+    ],
+    "relevant_grade_2": [
+      "E10-hint-2"
+    ]
+  },
+  {
+    "concept_id": "E10",
+    "method": "semantic",
+    "ndcg_at_1": 0.3333333333333333,
+    "purpose": "hint",
+    "query": "Em cần chia cả hai vế bất phương trình cho số âm. Phải kiểm tra dấu bất đẳng thức thế nào?",
+    "query_id": "TEAM40-E10-HINT-2",
+    "ranking": [
+      "E10-hint-1",
+      "E10-hint-2"
+    ],
+    "relevant_grade_2": [
+      "E10-hint-2"
+    ]
+  },
+  {
+    "concept_id": "E08",
+    "method": "semantic",
+    "ndcg_at_1": 0.3333333333333333,
+    "purpose": "hint",
+    "query": "Em đã tính được một ẩn bằng phương pháp thế. Em tìm ẩn còn lại và xác nhận cả cặp nghiệm như thế nào?",
+    "query_id": "TEAM40-E08-HINT-3",
+    "ranking": [
+      "E08-hint-2",
+      "E08-hint-1",
+      "E08-hint-3"
+    ],
+    "relevant_grade_2": [
+      "E08-hint-3"
+    ]
+  },
+  {
+    "concept_id": "E08",
+    "method": "metadata",
+    "ndcg_at_1": 0.3333333333333333,
+    "purpose": "hint",
+    "query": "Em đã tính được một ẩn bằng phương pháp thế. Em tìm ẩn còn lại và xác nhận cả cặp nghiệm như thế nào?",
+    "query_id": "TEAM40-E08-HINT-3",
+    "ranking": [
+      "E08-hint-1",
+      "E08-hint-2",
+      "E08-hint-3"
+    ],
+    "relevant_grade_2": [
+      "E08-hint-3"
+    ]
+  },
+  {
+    "concept_id": "F01",
+    "method": "metadata",
+    "ndcg_at_1": 0.3333333333333333,
+    "purpose": "hint",
+    "query": "Em đã thay đầu vào vào công thức hàm số. Em nên tính các phép toán theo thứ tự nào?",
+    "query_id": "TEAM40-F01-HINT-3",
+    "ranking": [
+      "F01-hint-1",
+      "F01-hint-2",
+      "F01-hint-3"
+    ],
+    "relevant_grade_2": [
+      "F01-hint-3"
+    ]
+  },
+  {
+    "concept_id": "F01",
+    "method": "semantic",
+    "ndcg_at_1": 0.3333333333333333,
+    "purpose": "hint",
+    "query": "Em đã thay đầu vào vào công thức hàm số. Em nên tính các phép toán theo thứ tự nào?",
+    "query_id": "TEAM40-F01-HINT-3",
+    "ranking": [
+      "F01-hint-1",
+      "F01-hint-2",
+      "F01-hint-3"
+    ],
+    "relevant_grade_2": [
+      "F01-hint-3"
+    ]
+  },
+  {
+    "concept_id": "A02",
+    "method": "semantic",
+    "ndcg_at_1": 0.3333333333333333,
+    "purpose": "example",
+    "query": "Cho em v? d? b? ngo?c khi ch? c? d?u tr? ??ng tr??c t?ng c?a m?t h?ng t? ch?a x v? m?t s? d??ng.",
+    "query_id": "TEAM40-A02-EXAMPLE",
+    "ranking": [
+      "D-A02-M3-ORIG01-EX-01",
+      "D-A02-M3-ORIG01-EX-02"
+    ],
+    "relevant_grade_2": [
+      "D-A02-M3-ORIG01-EX-02"
+    ]
+  },
+  {
+    "concept_id": "A02",
+    "method": "metadata",
+    "ndcg_at_1": 0.3333333333333333,
+    "purpose": "example",
+    "query": "Cho em v? d? b? ngo?c khi ch? c? d?u tr? ??ng tr??c t?ng c?a m?t h?ng t? ch?a x v? m?t s? d??ng.",
+    "query_id": "TEAM40-A02-EXAMPLE",
+    "ranking": [
+      "D-A02-M3-ORIG01-EX-01",
+      "D-A02-M3-ORIG01-EX-02"
+    ],
+    "relevant_grade_2": [
+      "D-A02-M3-ORIG01-EX-02"
+    ]
+  },
+  {
+    "concept_id": "F02",
+    "method": "semantic",
+    "ndcg_at_1": 0.3333333333333333,
+    "purpose": "example",
+    "query": "Cho ví dụ tìm tập xác định của nghịch đảo một biểu thức bậc nhất có hệ số x dương khác một.",
+    "query_id": "TEAM40-F02-EXAMPLE",
+    "ranking": [
+      "D-F02-M2-ORIG02-EX-02",
+      "D-F02-M2-ORIG02-EX-01"
+    ],
+    "relevant_grade_2": [
+      "D-F02-M2-ORIG02-EX-01"
+    ]
+  },
+  {
+    "concept_id": "A10",
+    "method": "metadata",
+    "ndcg_at_1": 0.3333333333333333,
+    "purpose": "hint",
+    "query": "Em đang phải chọn quy tắc tùy phép cộng, nhân hoặc chia phân thức. Em nhìn dấu phép tính rồi quyết định cách nào?",
+    "query_id": "TEAM40-A10-HINT-2",
+    "ranking": [
+      "A10-hint-1",
+      "A10-hint-2"
+    ],
+    "relevant_grade_2": [
+      "A10-hint-2"
+    ]
+  },
+  {
+    "concept_id": "E04",
+    "method": "semantic",
+    "ndcg_at_1": 0.3333333333333333,
+    "purpose": "example",
+    "query": "Cho v? d? t?ch b?ng kh?ng v?i hai h? s? c?a x kh?c m?t, ?? t?m nghi?m d?ng ph?n s? t? m?i nh?n t?.",
+    "query_id": "TEAM40-E04-EXAMPLE",
+    "ranking": [
+      "D-E04-M3-ORIG01-EX-01",
+      "D-E04-M3-ORIG01-EX-02"
+    ],
+    "relevant_grade_2": [
+      "D-E04-M3-ORIG01-EX-02"
+    ]
+  },
+  {
+    "concept_id": "E04",
+    "method": "metadata",
+    "ndcg_at_1": 0.3333333333333333,
+    "purpose": "example",
+    "query": "Cho v? d? t?ch b?ng kh?ng v?i hai h? s? c?a x kh?c m?t, ?? t?m nghi?m d?ng ph?n s? t? m?i nh?n t?.",
+    "query_id": "TEAM40-E04-EXAMPLE",
+    "ranking": [
+      "D-E04-M3-ORIG01-EX-01",
+      "D-E04-M3-ORIG01-EX-02"
+    ],
+    "relevant_grade_2": [
+      "D-E04-M3-ORIG01-EX-02"
+    ]
+  },
+  {
+    "concept_id": "A02",
+    "method": "semantic",
+    "ndcg_at_1": 0.3333333333333333,
+    "purpose": "hint",
+    "query": "Em đã nhân hết rồi nhưng không chắc dấu. Em kiểm từng tích và gộp kết quả theo thứ tự nào?",
+    "query_id": "TEAM40-A02-HINT-3",
+    "ranking": [
+      "A02-hint-1",
+      "A02-hint-2",
+      "A02-hint-3"
+    ],
+    "relevant_grade_2": [
+      "A02-hint-3"
+    ]
+  },
+  {
+    "concept_id": "A02",
+    "method": "metadata",
+    "ndcg_at_1": 0.3333333333333333,
+    "purpose": "hint",
+    "query": "Em đã nhân hết rồi nhưng không chắc dấu. Em kiểm từng tích và gộp kết quả theo thứ tự nào?",
+    "query_id": "TEAM40-A02-HINT-3",
+    "ranking": [
+      "A02-hint-1",
+      "A02-hint-2",
+      "A02-hint-3"
+    ],
+    "relevant_grade_2": [
+      "A02-hint-3"
+    ]
+  },
+  {
+    "concept_id": "F03",
+    "method": "metadata",
+    "ndcg_at_1": 0.3333333333333333,
+    "purpose": "hint",
+    "query": "Em biết hai điểm trên đường thẳng. Em tính độ dốc theo thứ tự nào rồi dùng điểm nào để tìm giá trị ban đầu?",
+    "query_id": "TEAM40-F03-HINT-3",
+    "ranking": [
+      "F03-hint-1",
+      "F03-hint-2",
+      "F03-hint-3"
+    ],
+    "relevant_grade_2": [
+      "F03-hint-3"
+    ]
+  },
+  {
+    "concept_id": "A06",
+    "method": "metadata",
+    "ndcg_at_1": 0.3333333333333333,
+    "purpose": "hint",
+    "query": "Em đã viết dạng tích rồi. Em có thể kiểm dấu và hệ số bằng phép khai triển ngược như thế nào?",
+    "query_id": "TEAM40-A06-HINT-3",
+    "ranking": [
+      "A06-hint-1",
+      "A06-hint-2",
+      "A06-hint-3"
+    ],
+    "relevant_grade_2": [
+      "A06-hint-3"
+    ]
+  },
+  {
+    "concept_id": "F10",
+    "method": "metadata",
+    "ndcg_at_1": 0.3333333333333333,
+    "purpose": "example",
+    "query": "Cho v? d? ph??ng tr?nh logarit c? bi?u th?c b?c nh?t b?n trong log v? gi? tr? log b?ng m?t s? nguy?n.",
+    "query_id": "TEAM40-F10-EXAMPLE",
+    "ranking": [
+      "D-F10-M3-ORIG01-EX-01",
+      "D-F10-M3-ORIG01-EX-03"
+    ],
+    "relevant_grade_2": [
+      "D-F10-M3-ORIG01-EX-03"
+    ]
+  },
+  {
+    "concept_id": "N02",
+    "method": "semantic",
+    "ndcg_at_1": 0.3333333333333333,
+    "purpose": "hint",
+    "query": "Em không chắc dấu của tích hai số nguyên. Có thể tính độ lớn riêng rồi quyết định dấu không?",
+    "query_id": "TEAM40-N02-HINT-2",
+    "ranking": [
+      "N02-hint-1",
+      "N02-hint-2"
+    ],
+    "relevant_grade_2": [
+      "N02-hint-2"
+    ]
+  },
+  {
+    "concept_id": "N02",
+    "method": "metadata",
+    "ndcg_at_1": 0.3333333333333333,
+    "purpose": "hint",
+    "query": "Em không chắc dấu của tích hai số nguyên. Có thể tính độ lớn riêng rồi quyết định dấu không?",
+    "query_id": "TEAM40-N02-HINT-2",
+    "ranking": [
+      "N02-hint-1",
+      "N02-hint-2"
+    ],
+    "relevant_grade_2": [
+      "N02-hint-2"
+    ]
+  },
+  {
+    "concept_id": "F01",
+    "method": "metadata",
+    "ndcg_at_1": 0.3333333333333333,
+    "purpose": "hint",
+    "query": "Em thế đầu vào âm vào biểu thức của hàm. Ở những chỗ có phép nhân hoặc bình phương em cần viết thế nào?",
+    "query_id": "TEAM40-F01-HINT-2",
+    "ranking": [
+      "F01-hint-1",
+      "F01-hint-2"
+    ],
+    "relevant_grade_2": [
+      "F01-hint-2"
+    ]
+  },
+  {
+    "concept_id": "F09",
+    "method": "metadata",
+    "ndcg_at_1": 0.3333333333333333,
+    "purpose": "hint",
+    "query": "Em có tổng hai logarit cùng cơ số. Em gộp chúng bằng phép toán gì bên trong logarit?",
+    "query_id": "TEAM40-F09-HINT-2",
+    "ranking": [
+      "F09-hint-1",
+      "F09-hint-2"
+    ],
+    "relevant_grade_2": [
+      "F09-hint-2"
+    ]
+  },
+  {
+    "concept_id": "F09",
+    "method": "semantic",
+    "ndcg_at_1": 0.3333333333333333,
+    "purpose": "hint",
+    "query": "Em muốn tính chính xác một logarit đơn. Em viết số bên trong dưới dạng nào để nhìn ra kết quả?",
+    "query_id": "TEAM40-F09-HINT-3",
+    "ranking": [
+      "F09-hint-1",
+      "F09-hint-3",
+      "F09-hint-2"
+    ],
+    "relevant_grade_2": [
+      "F09-hint-3"
+    ]
+  },
+  {
+    "concept_id": "F09",
+    "method": "metadata",
+    "ndcg_at_1": 0.3333333333333333,
+    "purpose": "hint",
+    "query": "Em muốn tính chính xác một logarit đơn. Em viết số bên trong dưới dạng nào để nhìn ra kết quả?",
+    "query_id": "TEAM40-F09-HINT-3",
+    "ranking": [
+      "F09-hint-1",
+      "F09-hint-2",
+      "F09-hint-3"
+    ],
+    "relevant_grade_2": [
+      "F09-hint-3"
+    ]
+  },
+  {
+    "concept_id": "F08",
+    "method": "metadata",
+    "ndcg_at_1": 0.3333333333333333,
+    "purpose": "hint",
+    "query": "Em đã rút gọn số mũ. Em kiểm trường hợp số mũ âm và tập xác định của hàm mũ như thế nào?",
+    "query_id": "TEAM40-F08-HINT-3",
+    "ranking": [
+      "F08-hint-1",
+      "F08-hint-2",
+      "F08-hint-3"
+    ],
+    "relevant_grade_2": [
+      "F08-hint-3"
+    ]
+  },
+  {
+    "concept_id": "E06",
+    "method": "semantic",
+    "ndcg_at_1": 0.3333333333333333,
+    "purpose": "hint",
+    "query": "Em có biệt thức và đang thay vào công thức nghiệm. Sau khi tìm x, nên rà mẫu số và thử nghiệm thế nào?",
+    "query_id": "TEAM40-E06-HINT-3",
+    "ranking": [
+      "E06-hint-2",
+      "E06-hint-3",
+      "E06-hint-1"
+    ],
+    "relevant_grade_2": [
+      "E06-hint-3"
+    ]
+  },
+  {
+    "concept_id": "E06",
+    "method": "metadata",
+    "ndcg_at_1": 0.3333333333333333,
+    "purpose": "hint",
+    "query": "Em có biệt thức và đang thay vào công thức nghiệm. Sau khi tìm x, nên rà mẫu số và thử nghiệm thế nào?",
+    "query_id": "TEAM40-E06-HINT-3",
+    "ranking": [
+      "E06-hint-1",
+      "E06-hint-2",
+      "E06-hint-3"
+    ],
+    "relevant_grade_2": [
+      "E06-hint-3"
+    ]
+  },
+  {
+    "concept_id": "F04",
+    "method": "metadata",
+    "ndcg_at_1": 0.3333333333333333,
+    "purpose": "hint",
+    "query": "Khi xét dấu hàm số bậc nhất, em bắt đầu tìm mốc nào và nhìn hệ số nào để biết chiều thay đổi?",
+    "query_id": "TEAM40-F04-HINT-2",
+    "ranking": [
+      "F04-hint-1",
+      "F04-hint-2"
+    ],
+    "relevant_grade_2": [
+      "F04-hint-2"
+    ]
+  },
+  {
+    "concept_id": "E07",
+    "method": "metadata",
+    "ndcg_at_1": 0.3333333333333333,
+    "purpose": "hint",
+    "query": "Em đã có một nghiệm và biết tổng hoặc tích. Em tìm nghiệm kia ra sao, cần điều kiện gì nếu dùng phép chia?",
+    "query_id": "TEAM40-E07-HINT-3",
+    "ranking": [
+      "E07-hint-1",
+      "E07-hint-2",
+      "E07-hint-3"
+    ],
+    "relevant_grade_2": [
+      "E07-hint-3"
+    ]
+  },
+  {
+    "concept_id": "E02",
+    "method": "metadata",
+    "ndcg_at_1": 0.3333333333333333,
+    "purpose": "example",
+    "query": "Cho em xem ph??ng tr?nh b?c nh?t c? x ? c? hai v?, h?ng s? c?nh x ? v? tr?i mang d?u tr?.",
+    "query_id": "TEAM40-E02-EXAMPLE",
+    "ranking": [
+      "D-E02-M1-ORIG02-EX-01",
+      "D-E02-M1-ORIG02-EX-03"
+    ],
+    "relevant_grade_2": [
+      "D-E02-M1-ORIG02-EX-03"
+    ]
+  },
+  {
+    "concept_id": "A05",
+    "method": "semantic",
+    "ndcg_at_1": 0.3333333333333333,
+    "purpose": "hint",
+    "query": "Em biết đây là bình phương của một tổng. Làm sao kiểm tra mình có đủ ba hạng tử và đúng dấu phần ở giữa?",
+    "query_id": "TEAM40-A05-HINT-2",
+    "ranking": [
+      "A05-hint-1",
+      "A05-hint-2"
+    ],
+    "relevant_grade_2": [
+      "A05-hint-2"
+    ]
+  },
+  {
+    "concept_id": "A05",
+    "method": "metadata",
+    "ndcg_at_1": 0.3333333333333333,
+    "purpose": "hint",
+    "query": "Em biết đây là bình phương của một tổng. Làm sao kiểm tra mình có đủ ba hạng tử và đúng dấu phần ở giữa?",
+    "query_id": "TEAM40-A05-HINT-2",
+    "ranking": [
+      "A05-hint-1",
+      "A05-hint-2"
+    ],
+    "relevant_grade_2": [
+      "A05-hint-2"
+    ]
+  },
+  {
+    "concept_id": "A04",
+    "method": "metadata",
+    "ndcg_at_1": 0.3333333333333333,
+    "purpose": "hint",
+    "query": "Em đã khai triển hết. Cách nào kiểm tra dấu và thu gọn những tích có cùng bậc?",
+    "query_id": "TEAM40-A04-HINT-3",
+    "ranking": [
+      "A04-hint-1",
+      "A04-hint-2",
+      "A04-hint-3"
+    ],
+    "relevant_grade_2": [
+      "A04-hint-3"
+    ]
+  },
+  {
+    "concept_id": "A09",
+    "method": "metadata",
+    "ndcg_at_1": 0.3333333333333333,
+    "purpose": "hint",
+    "query": "Sau khi rút gọn, em không còn thấy mẫu cũ. Em cần giữ điều kiện nào trong kết quả?",
+    "query_id": "TEAM40-A09-HINT-3",
+    "ranking": [
+      "A09-hint-1",
+      "A09-hint-2",
+      "A09-hint-3"
+    ],
+    "relevant_grade_2": [
+      "A09-hint-3"
+    ]
+  },
+  {
+    "concept_id": "A08",
+    "method": "semantic",
+    "ndcg_at_1": 0.3333333333333333,
+    "purpose": "example",
+    "query": "Cho v? d? nh?n ra m?t tam th?c l? b?nh ph??ng c?a hi?u, r?i vi?t d??i d?ng t?ch hai nh?n t? gi?ng nhau.",
+    "query_id": "TEAM40-A08-EXAMPLE",
+    "ranking": [
+      "D-A08-M3-ORIG01-EX-01",
+      "D-A08-M3-ORIG01-EX-02"
+    ],
+    "relevant_grade_2": [
+      "D-A08-M3-ORIG01-EX-02"
+    ]
+  },
+  {
+    "concept_id": "A08",
+    "method": "metadata",
+    "ndcg_at_1": 0.3333333333333333,
+    "purpose": "example",
+    "query": "Cho v? d? nh?n ra m?t tam th?c l? b?nh ph??ng c?a hi?u, r?i vi?t d??i d?ng t?ch hai nh?n t? gi?ng nhau.",
+    "query_id": "TEAM40-A08-EXAMPLE",
+    "ranking": [
+      "D-A08-M3-ORIG01-EX-01",
+      "D-A08-M3-ORIG01-EX-02"
+    ],
+    "relevant_grade_2": [
+      "D-A08-M3-ORIG01-EX-02"
+    ]
+  },
+  {
+    "concept_id": "A08",
+    "method": "metadata",
+    "ndcg_at_1": 0.3333333333333333,
+    "purpose": "hint",
+    "query": "Với đa thức bốn hạng tử, em nên thử gom và đặt phần chung ở đâu trước?",
+    "query_id": "TEAM40-A08-HINT-2",
+    "ranking": [
+      "A08-hint-1",
+      "A08-hint-2"
+    ],
+    "relevant_grade_2": [
+      "A08-hint-2"
+    ]
+  },
+  {
+    "concept_id": "A08",
+    "method": "semantic",
+    "ndcg_at_1": 0.3333333333333333,
+    "purpose": "hint",
+    "query": "Với đa thức bốn hạng tử, em nên thử gom và đặt phần chung ở đâu trước?",
+    "query_id": "TEAM40-A08-HINT-2",
+    "ranking": [
+      "A08-hint-1",
+      "A08-hint-2"
+    ],
+    "relevant_grade_2": [
+      "A08-hint-2"
+    ]
+  }
+]

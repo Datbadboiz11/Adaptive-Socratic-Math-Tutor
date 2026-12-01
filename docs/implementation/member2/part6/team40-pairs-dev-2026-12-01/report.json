@@ -1,0 +1,31 @@
+{
+  "agent_mode": "controlled_rule_policy_without_agent_context",
+  "assessment_comparison": "all_fields_except_assessment_id",
+  "concept_count": 40,
+  "different_messages": 80,
+  "formal_test_ready": false,
+  "generator": "current_product_reviewed_text_assembler_no_free_form_llm",
+  "identical_messages": 80,
+  "interpretation": "Identical hints are expected: the no_rag baseline already contains the approved hint ladder. Message differences do not establish improved teaching quality or learning outcomes.",
+  "isolation": {
+    "schema": "stage3_check_83e854c12756",
+    "schema_removed": true,
+    "serving_after": {
+      "migrated": false
+    },
+    "serving_before": {
+      "migrated": false
+    }
+  },
+  "model_api_calls": 0,
+  "pair_count": 160,
+  "protocol": "team40-controlled-teaching-dev-v1",
+  "quality_ratings": null,
+  "quality_status": "pending_independent_human_review",
+  "retrieval_manifest_sha256": "606e4c6d568fd221d7f40cb10d00510dce680dbfe08ea066f0162b7ca36a4f0d",
+  "same_assessment_and_policy": true,
+  "session_writes": 0,
+  "snapshot_id": "KB-b4b1a28bd0c36a745b5fe065b3483f37ba5013628aa46151a927a3dde0ef2dec",
+  "status": "dev_pairs_ready",
+  "wrong_submission_pairs": 40
+}
