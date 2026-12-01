@@ -796,6 +796,18 @@
             }
           ],
           "default": null
+        },
+        "prior_outcomes": {
+          "patternProperties": {
+            "^[A-Za-z0-9][A-Za-z0-9_.-]{0,79}$": {
+              "items": {
+                "type": "boolean"
+              },
+              "type": "array"
+            }
+          },
+          "title": "Prior Outcomes",
+          "type": "object"
         }
       },
       "required": [

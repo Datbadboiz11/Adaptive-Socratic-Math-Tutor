@@ -38,8 +38,11 @@ class Session:
     def __init__(self, scenario_id: str, first_problem: str, *, problems: list[ProblemSource],
                  parameters: dict[str, BKTParameters], content: list[RetrievedContent], kg: KGTool,
                  source_reference: str, analyzer: Callable[..., object] | None = None,
-                 tools: Callable[[StudentState, DecisionConfig], TurnContext] | None = None):
+                 tools: Callable[[StudentState, DecisionConfig], TurnContext] | None = None,
+                 prior_outcomes: dict[str, list[bool]] | None = None):
+        """``prior_outcomes``: kết quả độc lập các phiên trước theo skill (cũ → mới)."""
         self.id = scenario_id
+        self.prior_outcomes = dict(prior_outcomes or {})
         self.sources = {p.problem.problem_id: p for p in problems}
         self.refs = {pid: p.problem for pid, p in self.sources.items()}
         self.parameters, self.content, self.kg, self.source_reference = parameters, content, kg, source_reference
@@ -72,7 +75,8 @@ class Session:
                              actor="student", kind=kind, **fields)
         if self.state is None:
             draft = SimpleNamespace(scenario_id=self.id, student_id=f"{self.id}-student",
-                                    session_id=uuid5(NAMESPACE_URL, f"adaptive-scenario:{self.id}:session"))
+                                    session_id=uuid5(NAMESPACE_URL, f"adaptive-scenario:{self.id}:session"),
+                                    prior_outcomes=self.prior_outcomes)
             self.state = _initial_state(draft, self._dataset, event, self.refs)
         elif self.events[-1].actor == "student":
             raise ValueError(f"{self.id}: the tutor must answer before the next student turn")
@@ -167,4 +171,5 @@ class Session:
         return ScenarioDraft(
             scenario_id=self.id, title=title, student_id=self.state.student_id, session_id=self.state.session_id,
             history_group_id=f"{self.id}-history", source=source, source_reference=self.source_reference,
-            split=split, tags=tags, history=self.events, context=context, labels=labels)
+            split=split, tags=tags, history=self.events, context=context, labels=labels,
+            prior_outcomes=self.prior_outcomes)

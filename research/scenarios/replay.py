@@ -5,7 +5,8 @@ Lượt của học sinh đi qua ``start_turn`` → ``record_student_turn`` → 
 nên state dựng lại là state hệ thống có sau đúng lịch sử đó. Replay chỉ khác graph ở hai nguồn:
 
 - Assessment lấy từ lịch sử thay cho analyzer.
-- Tham số BKT lấy theo từng skill từ bộ dữ liệu; graph dùng bộ khởi đầu chung. Observation và BKT
+- Tham số BKT lấy theo từng skill từ bộ dữ liệu; graph dùng bộ khởi đầu chung.
+- Mastery lúc mở phiên tính từ ``prior_outcomes`` (kết quả các phiên trước); web nạp nó từ DB. Observation và BKT
   dùng cùng hàm ``app.agent.observation.observe_submission`` với graph (xem ``observe``).
 
 Replay không tin ``task`` của sự kiện: bài chỉ đổi qua quyết định của tutor, và ``task`` phải khớp
@@ -21,8 +22,10 @@ from dataclasses import replace
 from typing import Callable
 from uuid import NAMESPACE_URL, uuid5
 
+from app import knowledge
 from app.agent.decision import (
-    DecisionIntent, DecisionProposal, ObservationStatus, PedagogicalAction, Readiness, SkillState, StudentState,
+    RECENT_INDEPENDENT_WINDOW, DecisionIntent, DecisionProposal, ObservationStatus, PedagogicalAction, Readiness,
+    SkillState, StudentState,
 )
 from app.agent.gate import gate_violations
 from app.agent.graph import (
@@ -109,7 +112,10 @@ def _initial_state(draft: ScenarioDraft, dataset: ScenarioDataset, first: Histor
         raise ValueError(f"{draft.scenario_id}: first task does not match the problem catalogue")
     if first.task.relation == "prerequisite":
         raise ValueError(f"{draft.scenario_id}: a history cannot start inside a prerequisite branch")
-    skills = [_new_skill(skill_id, p) for skill_id, p in dataset.parameters.items()]
+    prior = getattr(draft, "prior_outcomes", None) or {}
+    if unknown := sorted(set(prior) - set(dataset.parameters)):
+        raise ValueError(f"{draft.scenario_id}: prior outcomes for skills without BKT parameters: {unknown}")
+    skills = [_new_skill(skill_id, p, prior.get(skill_id, [])) for skill_id, p in dataset.parameters.items()]
     return StudentState(
         student_id=draft.student_id, session_id=draft.session_id, state_version=1, turn_id=first.turn_id,
         request_id=first.request_id, status="active", trigger="resume", current=first.task, skills=skills,
@@ -118,8 +124,13 @@ def _initial_state(draft: ScenarioDraft, dataset: ScenarioDataset, first: Histor
                             unmet=["too_few_observations"]))
 
 
-def _new_skill(skill_id: str, p: BKTParameters) -> SkillState:
-    return SkillState(skill_id=skill_id, p_mastery=p.prior, independent_observations=0,
+def _new_skill(skill_id: str, p: BKTParameters, outcomes: list[bool] = ()) -> SkillState:
+    """Skill lúc mở phiên: từ prior, rồi cập nhật BKT lần lượt theo kết quả độc lập của các phiên trước."""
+    mastery = p.prior
+    for correct in outcomes:
+        mastery = knowledge.update(mastery, correct, p.model_dump())["mastery_after"]
+    return SkillState(skill_id=skill_id, p_mastery=mastery, independent_observations=len(outcomes),
+                      recent_independent=list(outcomes)[-RECENT_INDEPENDENT_WINDOW:],
                       parameter_version=p.parameter_version)
 
 
