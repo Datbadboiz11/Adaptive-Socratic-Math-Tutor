@@ -6,7 +6,7 @@ provider failures according to their workflow. Tests use app.llm.fakes.FakeLLMCl
 """
 from __future__ import annotations
 
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 import os
 import time
 from typing import Mapping, Protocol
@@ -16,10 +16,13 @@ from app.llm.types import LLMUsage
 DEFAULT_MODEL = "gpt-4o-mini"
 DEFAULT_TIMEOUT_SECONDS = 8.0
 DEFAULT_MAX_OUTPUT_TOKENS = 400
+# Model suy luận không nhận temperature; token suy luận tính vào max_output_tokens nên cần trần cao hơn.
+REASONING_MODEL_PREFIXES = ("gpt-5", "o1", "o3", "o4")
+DEFAULT_REASONING_EFFORT = "low"
+DEFAULT_REASONING_MAX_OUTPUT_TOKENS = 4000
 
-# Giá niêm yết USD / 1M token. Đối chiếu lại trang giá OpenAI trước khi báo cáo chi phí;
-# đổi giá thì đổi cả PRICE_VERSION để bản ghi cũ vẫn truy được bảng giá đã dùng.
-PRICE_VERSION = "openai-list-2026-11-14"
+# Giá USD / 1M token; đổi giá thì đổi PRICE_VERSION. Giá gpt-5* chưa đối chiếu trang chính thức.
+PRICE_VERSION = "openai-list-2026-12-01"
 
 
 @dataclass(frozen=True)
@@ -31,7 +34,13 @@ class Price:
 
 PRICES: dict[str, Price] = {
     "gpt-4o-mini": Price(input=0.15, cached_input=0.075, output=0.60),
+    "gpt-5-mini": Price(input=0.25, cached_input=0.025, output=2.00),
+    "gpt-5": Price(input=1.25, cached_input=0.125, output=10.00),
 }
+
+
+def is_reasoning_model(model_id: str) -> bool:
+    return model_id.startswith(REASONING_MODEL_PREFIXES)
 
 
 def price_for(model_id: str) -> Price | None:
@@ -64,6 +73,15 @@ class LLMSettings:
     timeout_seconds: float = DEFAULT_TIMEOUT_SECONDS
     max_output_tokens: int = DEFAULT_MAX_OUTPUT_TOKENS
     temperature: float = 0.0
+    # Chỉ dùng cho model suy luận; model thường bỏ qua.
+    reasoning_effort: str = DEFAULT_REASONING_EFFORT
+
+    def for_model(self, model: str, timeout_seconds: float | None = None) -> "LLMSettings":
+        """Cùng key, đổi model (và timeout nếu cho). Model suy luận được trần token đầu ra cao hơn."""
+        tokens = (max(self.max_output_tokens, DEFAULT_REASONING_MAX_OUTPUT_TOKENS) if is_reasoning_model(model)
+                  else self.max_output_tokens)
+        return replace(self, model=model, max_output_tokens=tokens,
+                       timeout_seconds=self.timeout_seconds if timeout_seconds is None else timeout_seconds)
 
     @classmethod
     def from_env(cls, env: Mapping[str, str] = os.environ) -> "LLMSettings":
@@ -82,8 +100,8 @@ class LLMSettings:
         timeout = float(env.get("AGENT_LLM_TIMEOUT_SECONDS") or DEFAULT_TIMEOUT_SECONDS)
         if not 0 < timeout <= 60:
             raise ValueError("AGENT_LLM_TIMEOUT_SECONDS must be in (0, 60]")
-        return cls(model=env.get("OPENAI_MODEL", "").strip() or DEFAULT_MODEL, api_key=key,
-                   timeout_seconds=timeout)
+        base = cls(api_key=key, timeout_seconds=timeout)
+        return base.for_model(env.get("OPENAI_MODEL", "").strip() or DEFAULT_MODEL)
 
 
 # --------------------------------------------------------------------------- client
@@ -140,11 +158,13 @@ class OpenAIResponsesClient:
     def complete_json(self, *, instructions: str, input: str, schema_name: str, schema: dict) -> LLMCall:
         import openai
 
+        sampling = ({"reasoning": {"effort": self.settings.reasoning_effort}}
+                    if is_reasoning_model(self.settings.model) else {"temperature": self.settings.temperature})
         started = time.perf_counter()
         try:
             response = self._sdk.responses.create(
                 model=self.settings.model, instructions=instructions, input=input, store=False,
-                temperature=self.settings.temperature, max_output_tokens=self.settings.max_output_tokens,
+                max_output_tokens=self.settings.max_output_tokens, **sampling,
                 text={"format": {"type": "json_schema", "name": schema_name, "schema": schema, "strict": True}})
         except openai.APITimeoutError:
             raise LLMTimeout(_elapsed(started)) from None

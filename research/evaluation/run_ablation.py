@@ -135,16 +135,20 @@ class CountingClient:
     """Bọc client để đếm mọi lần gọi model, kể cả lần mà node gọi nó bị lỗi trước khi usage kịp ghi vào
     checkpoint. Chênh lệch với số usage đã ghi được báo riêng, không âm thầm tính là 0."""
 
-    def __init__(self, inner):
+    def __init__(self, inner, tally: list[int] | None = None):
         self.inner = inner
-        self.calls = 0
+        self._tally = tally if tally is not None else [0]  # dùng chung khi Agent có client riêng
+
+    @property
+    def calls(self) -> int:
+        return self._tally[0]
 
     @property
     def model(self) -> str:
         return self.inner.model
 
     def complete_json(self, **request):
-        self.calls += 1
+        self._tally[0] += 1
         return self.inner.complete_json(**request)
 
 
@@ -181,8 +185,7 @@ class EchoBaseline(SocraticLLMBaseline):
 
 @dataclass(frozen=True)
 class Models:
-    """Agent, generator và baseline của một lô chạy, dùng chung một client: mọi cấu hình cùng model
-    (plan §18.2)."""
+    """Agent, generator và baseline của một lô; --agent-model cho Agent client riêng, chung bộ đếm lần gọi."""
 
     client: CountingClient
     agent: LLMProposer
@@ -190,9 +193,14 @@ class Models:
     baseline: SocraticLLMBaseline
 
     @classmethod
-    def real(cls, client) -> "Models":
+    def real(cls, client, agent_client=None) -> "Models":
         counted = CountingClient(client)
-        return cls(counted, LLMProposer(counted), LLMResponseGenerator(counted), SocraticLLMBaseline(counted, VERIFIER))
+        agent = CountingClient(agent_client, counted._tally) if agent_client is not None else counted
+        return cls(counted, LLMProposer(agent), LLMResponseGenerator(counted), SocraticLLMBaseline(counted, VERIFIER))
+
+    @property
+    def agent_model(self) -> str:
+        return self.agent.client.model
 
     @classmethod
     def fake(cls) -> "Models":
@@ -508,6 +516,8 @@ def main(argv: list[str] | None = None) -> int:
                         help="trần số lần gọi model, dừng trước khi chạy nếu vượt")
     parser.add_argument("--yes", action="store_true", help="xác nhận gọi API thật (--llm openai)")
     parser.add_argument("--out", type=Path, help="thư mục mới, ví dụ data/ablation/dev-01")
+    parser.add_argument("--agent-model", help="model riêng cho Agent, ví dụ gpt-5-mini; mặc định cùng model trong .env")
+    parser.add_argument("--agent-timeout", type=float, help="timeout (giây) mỗi lần gọi của Agent khi dùng --agent-model")
     args = parser.parse_args(argv)
     for stream in (sys.stdout, sys.stderr):
         stream.reconfigure(encoding="utf-8", errors="replace")
@@ -527,13 +537,22 @@ def main(argv: list[str] | None = None) -> int:
     if not scenarios:
         parser.error("Scenario set is empty")
     configurations = list(args.configs) if args.configs else list(CONFIGURATIONS)
+    if args.agent_model and args.llm != "openai":
+        parser.error("--agent-model needs --llm openai")
+    agent_client = None
     if args.llm == "openai":
         calls = max_calls(len(scenarios), configurations, args.repeat)
         client = real_client(calls, f"{len(scenarios)} tình huống × {len(configurations)} cấu hình × {args.repeat}",
                              max_calls=args.max_calls, confirmed=args.yes)
         if client is None:
             return 2
-        models = Models.real(client)
+        agent_client = None
+        if args.agent_model:
+            agent_client = real_client(calls, f"Agent dùng {args.agent_model}", max_calls=args.max_calls,
+                                       confirmed=args.yes, model=args.agent_model, timeout_seconds=args.agent_timeout)
+            if agent_client is None:
+                return 2
+        models = Models.real(client, agent_client)
     else:
         models = Models.fake()
 
@@ -558,6 +577,10 @@ def main(argv: list[str] | None = None) -> int:
         outputs = system_outputs(rows)
         (args.out / "outputs.jsonl").write_text("".join(o.model_dump_json() + "\n" for o in outputs), encoding="utf-8")
         info = run_info(args.llm, models.client.model, scenarios, configurations, args.repeat)
+        info["agent_model"] = models.agent_model
+        if agent_client is not None:
+            info["agent_settings"] = {k: getattr(agent_client.settings, k) for k in
+                                      ("model", "max_output_tokens", "timeout_seconds", "reasoning_effort")}
         if scenario_set_hash:
             info["scenario_set_sha256"] = scenario_set_hash
         (args.out / "summary.json").write_text(

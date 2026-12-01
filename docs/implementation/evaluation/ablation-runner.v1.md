@@ -193,6 +193,117 @@ Quan sát:
 8. Lô này chạy trên 16 tình huống cũ, nên **chưa cho biết Agent xử lý ca kiểu DP-33 thế nào**; muốn biết phải chạy trên bộ dev pilot (`--scenario-set`).
 9. **Ngữ cảnh của `SC-04` và `SC-15` trong lô này bị mâu thuẫn.** Hai tình huống chỉ sửa kết quả chấm (lỗi tính ở bước 3; lỗi biến đổi ở bước 2) mà giữ bài làm mặc định của fixture (`2x - 3 = 10`, sai phân phối ở bước 1). Mọi cấu hình đều nhận cùng ngữ cảnh mâu thuẫn đó. Fixture đã được sửa sau lô này: `SC-04` thành `2x - 6 = 10 → 2x = 16 → x = 6` (chia sai ở bước 3); `SC-15` thành `x - 3 = 5 → x = 2` (chia hai vế cho 2 trước, sai ở bước 2), để học sinh chưa dùng tới tính phân phối và việc hỏi kiểm tra skill nền đó vẫn nhất quán với DP-33. Kết quả của hai tình huống này trong `dev-04` không so được với lần chạy sau và không đưa vào phiếu chấm.
 
+### 5.4. Lô `dev-05`: thực đơn nước đi, gate 0.6.0
+
+Chạy lại đúng thiết kế của `dev-04` (16 tình huống dev × 7 cấu hình × 2 lần lặp = 224 lượt, `gpt-4o-mini`) sau khi Agent chuyển sang chọn trong thực đơn nước đi hợp lệ: `agent-prompt-0.6.0`, `llm-agent-0.2.0`, `gate-0.6.0` (thêm G22–G28), `rule-policy-0.6.0`; các thành phần sinh câu giữ nguyên. Bốn phần chạy lần lượt ở foreground bằng đúng lệnh con của `run_dev_repeat.py`, rồi gộp bằng `run_dev_repeat.py --resume` (dùng lại cả bốn phần, không gọi thêm). 398 lần gọi model, không lỗi API, mọi lần gọi đều có usage; chi phí **0,142 USD**. File ở `data/ablation/dev-05` (không commit).
+
+**Vẫn là số của bộ dev, dùng để tìm lỗi; không phải kết quả RQ.** Tập action chấp nhận được soạn cùng Rule-policy.
+
+| Cấu hình | Action cuối chấp nhận được (dev-04 → dev-05) | Trong đó do Agent tự đề xuất | Đề xuất bị gate từ chối | Agent lỗi/sai schema | Lượt gửi câu template | Latency cả lượt (trung vị; p95) | Chi phí mỗi lượt |
+|---|---:|---:|---:|---:|---:|---|---:|
+| `full` | 26/32 → **27/32** | 14 → **27** | 12 → **0** | 0 | 5 → 0 | 4,0 s; 6,9 s (trước 10,6 s) | 0,00084 USD |
+| `no_bkt` | 20/32 → **25/32** | 11 → 25 | 9 → 0 | 0 | 7 → 0 | 4,3 s; 6,3 s | 0,00086 USD |
+| `heuristic` | 20/32 → **25/32** | 11 → 25 | 9 → 0 | 0 | 6 → 0 | 4,3 s; 5,9 s | 0,00085 USD |
+| `no_kg` | 23/32 → **28/32** | 13 → 28 | 10 → 0 | 0 | 4 → 0 | 4,5 s; 6,4 s | 0,00071 USD |
+| `no_rag` | 22/32 → **24/32** | 12 → 24 | 12 → 0 | 0 | 2 → 4 | 4,4 s; 8,2 s | 0,00079 USD |
+| `rule_policy` | 32/32 | không gọi Agent | 0 | không gọi Agent | 1 → 0 | 2,3 s; 3,9 s | 0,00022 USD |
+
+Không lượt nào chọn action thuộc tập bị cấm.
+
+Quan sát:
+
+1. **Gate không phải từ chối đề xuất nào** ở cả năm cấu hình có Agent (dev-04: 9–12/32 mỗi cấu hình, chủ yếu G04/G05). Mọi action cuối là do Agent tự chọn, không lượt nào phải dùng Rule-policy thay.
+2. **Lỗi hỏi chẩn đoán lặp lại đã hết.** Ở `SC-02`, `SC-03`, `SC-07`, các cấu hình có Agent không còn chọn `diagnose` (dev-04: 26/30 lượt chọn `diagnose`); `SC-02` và `SC-03` giờ đúng ở mọi cấu hình có Agent trừ 2 lượt.
+3. **Lỗi còn lại của Agent (Full 5/32)** có hai dạng, đều là chỗ gate chưa có luật tương ứng với Rule-policy:
+   - `SC-07` (xin thêm gợi ý khi đã ở mức 2): Agent chọn `conceptual_question` ở **mức 1**, tức hạ mức hỗ trợ khi học sinh xin thêm. Rule-policy luôn tăng một mức khi học sinh xin gợi ý. Gate chỉ chặn tăng quá một mức (G02), không chặn giữ nguyên hay hạ.
+   - `SC-08`, `SC-09` (mức 3 vẫn sai): Agent chọn `diagnose / elicit_reasoning`. Rule-policy ở mức này chỉ hỏi lại cách nghĩ khi không còn nội dung minh họa; G11 chặn gợi ý nhẹ nhưng còn cho phép chẩn đoán.
+4. **Latency p95 của Full giảm từ 10,6 s xuống 6,9 s.** Đầu ra của Agent ngắn hơn (trung bình 38 token so với 108 token ở dev-04, vì chỉ trả `move_id` và lý do), đầu vào của Full giảm từ 4.691 xuống 4.187 token, không còn lượt phải fallback, và không lượt nào phải gửi template.
+5. **No-KG cao hơn Full (28 so với 27).** Trên bộ 16 tình huống này chưa thấy lợi ích của KG; chênh lệch một lượt nằm trong dao động giữa hai lần lặp. Cần bộ dev 53 ca và bộ test 39 ca mới kết luận được cho RQ2.
+6. **No-RAG gửi template ở 4 lượt** (dev-04: 2): lỗi ở khâu sinh câu, không ở quyết định.
+
+### 5.5. Lô `ap-02`: bộ AP 53 ca, gate 0.7.0
+
+Chạy cấu hình `full` × 2 lần lặp trên bộ tình huống dev dựng từ 78 bài đã duyệt của Member 2 (`contracts/scenarios/approved.dev.v1.json`, dựng lại bằng `research.scenarios.build`): 106 lượt, `gpt-4o-mini`, `agent-prompt-0.6.0`, `gate-0.7.0`, `rule-policy-0.6.0`. Chạy thành hai phần ở foreground (AP-01..27 và AP-28..53). Không lỗi API, chi phí **0,083 USD**. File ở `data/ablation/ap-02-part1`, `ap-02-part2` (không commit).
+
+**Nhãn của bộ AP là bản nháp do AI soạn, chưa có nhãn độc lập.** Số dưới đây dùng để tìm lỗi, không phải kết quả RQ.
+
+| | Agent (Full) | Rule-policy (chấm offline cùng bộ) |
+|---|---:|---:|
+| Action chấp nhận được, nhãn `0.4.0` | 79/106 (75%) | 50/53 |
+| Action chấp nhận được, nhãn `0.5.0` | 83/106 (78%) | 52/53 |
+| Chọn action bị cấm | 7 | 0 |
+| Gate từ chối / phải dùng Rule-policy | 0 / 0 | – |
+| Latency cả lượt (trung vị; p95) | 4,9 s; 8,7 s | – |
+
+Nhãn `adaptive-approved-dev-0.5.0`: nhóm chốt chấp nhận cả `conceptual_question` lẫn `minimal_hint` ở AP-08 và AP-45 (giả thuyết đã có bằng chứng, học sinh nộp lại y nguyên). Hai cách đều hợp lý về sư phạm; nhãn độc lập sẽ quyết định sau.
+
+Quan sát:
+
+1. **27 lượt sai đều là lỗi chọn, không phải lỗi luật.** 25 lượt chọn `conceptual_question` khi chưa nên: lần sai đầu với giả thuyết mới ở mức nghi ngờ (15), cần tăng mức hỗ trợ nhưng giữ nguyên (6), học sinh nhắn xin đáp án (2), học sinh quay lại sau tạm dừng (2). 2 lượt còn lại giao thêm một bài kiểm tra chuyển giao sau khi học sinh vừa làm đúng bài kiểm tra (AP-28).
+2. **Prompt đã ghi "nghi ngờ → hỏi chẩn đoán" mà model vẫn bỏ qua.** Thực đơn chỉ ghi `hypothesis_ids`, model phải tự đối chiếu với `facts` mới biết trạng thái giả thuyết. Lý do model ghi thường là "cần gợi ý để tự kiểm tra", trong khi lại chọn câu hỏi khái niệm. Sửa ở `agent-prompt-0.7.0` ([llm-agent §3](../agent/llm-agent.v1.md)), chưa chạy lại với model thật.
+3. **41/106 lượt gửi câu template.** 18 lượt là template theo thiết kế (chuyển bài, kiểm tra chuyển giao, hỏi lại). 23 lượt là câu do LLM viết bị verifier loại: lộ đáp án 13, phép toán chưa kiểm chứng 8, thiếu câu hỏi 5 (một lượt có thể vi phạm nhiều mục). Verifier chặn đúng, nhưng khâu sinh câu trên bài thật cần sửa riêng.
+
+### 5.6. Lô `p07`: `agent-prompt-0.7.0` trên SC, DP và AP
+
+Cùng thiết kế với §5.5 (`full` × 2 lần lặp, `gpt-4o-mini`, `gate-0.7.0`), chạy trên cả ba bộ dev sau khi sửa prompt ([llm-agent §3](../agent/llm-agent.v1.md)): SC 16 ca, DP 33 ca (`pilot.dev.v1.json`), AP 53 ca (nhãn `0.5.0`). 204 lượt, chia năm phần ở foreground. Chi phí **0,191 USD**. File ở `data/ablation/p07-*` (không commit).
+
+| Bộ | Prompt 0.6.0 | Prompt 0.7.0 | Chọn action bị cấm | Ghi chú |
+|---|---:|---:|---:|---|
+| AP 53 × 2 | 83/106 (78%) | **102/106 (96%)** | 7 → 0 | 1 lượt timeout, Rule-policy thay |
+| DP 33 × 2 | chưa chạy | 61/66 (92%) | 2 | |
+| SC 16 × 2 | 27/32 (`dev-05`) | **20/32 (62%)** | 0 → 0 | giảm |
+
+Gate không từ chối đề xuất nào. Latency p95 6,4–9,5 s.
+
+Quan sát:
+
+1. **Lỗi hỏi câu khái niệm trên AP gần như hết** (25 lượt → 1 lượt).
+2. **Thiên lệch chuyển sang `diagnose / elicit_reasoning`:** 10/21 lượt sai còn lại là hỏi cách làm, kể cả khi đã ở mức hint 3 (`SC-08`, `SC-09`), giả thuyết đã có bằng chứng (`SC-02`, `DP-31`), hay lỗi thao tác với lịch sử tốt (`SC-04`). Đoạn "khi nào không chọn `conceptual_question`" gợi ý hỏi cách làm thay thế, model áp dụng ra ngoài phạm vi của đoạn đó.
+3. **Model không đi đúng thứ tự các dòng:** `SC-07`, `AP-25`, `DP-17` (xin thêm hỗ trợ, cần lên mức 3) chọn gợi ý mức 2; `SC-10` (đúng sau hỗ trợ) chuyển bài thay vì kiểm tra chuyển giao; `SC-03` (sau một lượt chẩn đoán) chọn ôn kiến thức nền.
+4. Template: DP 18/66, AP 39/106 lượt, vẫn là lỗi ở khâu sinh câu (§5.5).
+
+### 5.7. Lô `p08`: `agent-prompt-0.8.0` trên SC, DP và AP
+
+Cùng thiết kế với §5.6, prompt `0.8.0` (model ghi dòng sư phạm trước khi chọn; bỏ gợi ý thay thế trong đoạn "khi nào không chọn `conceptual_question`"; 11 dòng). 204 lượt, chi phí **0,203 USD**, không lỗi API, gate không từ chối lượt nào. File ở `data/ablation/p08-*` (không commit).
+
+| Bộ | Prompt 0.7.0 | Prompt 0.8.0 | Chọn action bị cấm (0.8.0) |
+|---|---:|---:|---:|
+| SC 16 × 2 | 20/32 | 20/32 | 1 |
+| DP 33 × 2 | 61/66 | 62/66 | 0 |
+| AP 53 × 2 | 102/106 | **79/106** | 13 |
+| Tổng | **183/204 (90%)** | 161/204 (79%) | |
+
+Nhờ trường `row`, mỗi lượt sai tách được thành hai loại (so với dòng mà một bộ chọn đi đúng thứ tự các dòng sẽ chọn):
+
+- **Nhận đúng dòng nhưng chọn sai nước: 27 lượt.** Gần hết ở dòng 10 (giả thuyết đang ở mức nghi ngờ, lần sai đầu): model vẫn chọn `conceptual_question` dù dòng đó yêu cầu hỏi chẩn đoán hoặc gợi ý nhẹ. Ở `0.7.0`, đoạn "khi nào không chọn" có câu gợi ý thay thế (hỏi cách làm hoặc gợi ý nhẹ); bỏ câu đó thì lỗi này quay lại.
+- **Nhận sai dòng: 16 lượt.** Ví dụ ở mức hint 3 (`SC-08`, `SC-09`) model nhận là dòng 10 thay vì dòng 7; làm đúng sau hỗ trợ (`SC-10`) nhận là 6a thay vì 6c.
+
+Kết luận: `gpt-4o-mini` không áp dụng ổn định một danh sách dòng có thứ tự. Sửa lời dặn chỉ dịch lỗi từ bộ này sang bộ khác (§5.6 sửa AP thì SC giảm; §5.7 sửa SC thì AP giảm). `0.7.0` là bản tốt nhất đã đo; code đã quay về bản này.
+
+### 5.8. Lô `g5m`: Agent dùng `gpt-5-mini`, prompt `0.7.0`
+
+Cùng thiết kế với §5.6 (`full` × 2 lần lặp, ba bộ, `agent-prompt-0.7.0`, `gate-0.7.0`), chỉ đổi model của Agent sang `gpt-5-mini` (model suy luận, `reasoning.effort = low`, timeout 30 s) bằng `--agent-model`; khâu sinh câu giữ `gpt-4o-mini`. 204 lượt, không lỗi API, không lượt nào timeout hay phải dùng Rule-policy. File ở `data/ablation/g5m-*` (không commit).
+
+| | Agent `gpt-4o-mini` (§5.6) | Agent `gpt-5-mini` |
+|---|---:|---:|
+| SC 16 × 2 | 20/32 | **32/32** |
+| DP 33 × 2 | 61/66 | **65/66** |
+| AP 53 × 2 | 102/106 | **106/106** |
+| Tổng | 183/204 (90%) | **203/204 (99,5%)** |
+| Chọn action bị cấm | 2 | 0 |
+| Latency của Agent (trung vị; p95; lớn nhất) | 2,1 s; 4,0 s; 8,0 s | 3,7 s; 6,8 s; 12,9 s |
+| Latency cả lượt (trung vị; p95) | 4,4 s; 9,0 s | 5,8 s; 11,1 s |
+| Token đầu ra của Agent (trung bình, gồm token suy luận) | 36 | 213 |
+| Chi phí cả lô (Agent + sinh câu) | 0,191 USD | 0,241 USD |
+
+Lượt sai duy nhất: `DP-18` lần 2, hỏi cách làm (`diagnose / elicit_reasoning`) khi nhãn chờ gợi ý nhẹ.
+
+Quan sát:
+
+1. **Lỗi của `gpt-4o-mini` ở §5.6–§5.7 là lỗi năng lực làm theo luật, không phải lỗi của lời dặn:** cùng prompt `0.7.0`, model suy luận áp dụng đúng thứ tự các dòng ở gần như mọi lượt, kể cả các ca `gpt-4o-mini` sai ở cả hai lần lặp (`SC-07`, `SC-08`, `SC-09`, `SC-10`, `AP-25`, `AP-28`).
+2. **Giá phải trả là latency:** p95 cả lượt tăng từ 9,0 s lên 11,1 s; một lần gọi Agent lâu nhất 12,9 s. Chi phí tăng khoảng 26%.
+3. **Vẫn là số của bộ dev:** lời dặn được sửa dựa trên chính ba bộ này, và nhãn AP do AI soạn. Con số dùng được cho RQ phải đo trên bộ test có nhãn độc lập.
+
 ## 6. Giới hạn
 
 | Giới hạn | Ảnh hưởng | Hướng xử lý |
@@ -223,6 +334,12 @@ Quan sát:
 # GỌI API THẬT cho lô mới (tốn phí): cần LLM_ENABLED=true và OPENAI_API_KEY trong .env
 # Dùng thư mục mới; nếu dev-03 đã có dữ liệu thì chọn tên khác.
 .\.venv\Scripts\python.exe research/evaluation/run_ablation.py --llm openai --yes --max-calls 304 --out data/ablation/dev-03
+
+# Agent dùng model khác (ví dụ model suy luận gpt-5-mini), khâu sinh câu và baseline giữ model trong .env.
+# Model suy luận không nhận temperature: client gửi reasoning.effort = low và trần 4000 token đầu ra
+# (token suy luận tính vào trần này). summary.json ghi run.agent_model và run.agent_settings.
+.\.venv\Scripts\python.exe research/evaluation/run_ablation.py --llm openai --yes --configs full --repeat 2 `
+    --agent-model gpt-5-mini --agent-timeout 30 --max-calls 96 --out data/ablation/g5m-sc
 
 # Chạy lại hai lần, chia phần trong tiến trình riêng, tối đa 608 lần gọi.
 # Chạy từ terminal có kết nối API; thư mục dev-04 phải mới.

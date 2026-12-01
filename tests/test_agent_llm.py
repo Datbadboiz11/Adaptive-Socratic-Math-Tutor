@@ -17,7 +17,8 @@ from app.agent.decision import (  # noqa: E402
     DecisionIntent, DecisionProposal, DecisionSource, EvidenceKind, ExperimentConfiguration,
     PedagogicalAction, PedagogicalDecision, PrerequisiteProbe, SkillState,
 )
-from app.agent.gate import gate_violations  # noqa: E402
+from app.agent.gate import gate_violations, policy_gate  # noqa: E402
+from app.agent.moves import find_move, legal_moves  # noqa: E402
 from app.llm.types import LLMUsage  # noqa: E402
 from app.agent.graph import Services, TurnInput, TutorEngine  # noqa: E402
 from app.llm.client import (  # noqa: E402
@@ -26,7 +27,8 @@ from app.llm.client import (  # noqa: E402
 )
 from app.agent.llm_proposer import (  # noqa: E402
     AGENT_POLICY_VERSION, INSTRUCTIONS, OUTPUT_SCHEMA, PROMPT_VERSION, LLMProposer, build_input,
-    build_proposer, decision_config, facts, field_rules, parse_output, proposal_to_output,
+    build_proposer, choice_schema, choice_to_output, decision_config, facts, field_rules, parse_output,
+    proposal_to_output,
 )
 from app.agent.rule_policy import rule_policy  # noqa: E402
 from app.llm.fakes import FakeLLMClient  # noqa: E402
@@ -174,7 +176,57 @@ def test_facts_list_active_hypotheses_to_cite():
     sc = SCENARIOS["SC-01"]
     active = facts(sc.state, sc.context)["active_hypotheses"]
     assert [h["hypothesis_id"] for h in active] == ["HYP-001"]
-    assert '"kind": "hypothesis"' in INSTRUCTIONS
+    # Nước đi nhắm giả thuyết ghi sẵn hypothesis_ids; model không còn tự điền bằng chứng.
+    assert '"hypothesis_ids"' in INSTRUCTIONS
+
+
+def _with_last_tutor_action(state, action):
+    data = state.model_dump(mode="json")
+    data["recent_turns"] = [{"turn_id": "88888888-8888-4888-8888-888888888888", "actor": "tutor", "kind": "decision",
+                             "action": action, "hint_level": 0}] + data["recent_turns"]
+    return type(state).model_validate(data)
+
+
+def test_facts_give_the_signals_the_prompt_rows_use():
+    # AP-02: model bỏ sót các tín hiệu này khi phải tự suy từ state (agent-prompt-0.7.0).
+    first = facts(SCENARIOS["SC-01"].state, SCENARIOS["SC-01"].context)
+    assert first["first_error_on_problem"] and not first["asks_for_help"] and first["raise_to_level"] is None
+    assert first["error_hypothesis"]["status"] == "suspected" and first["last_tutor_action"] is None
+    asked = facts(SCENARIOS["SC-06"].state, SCENARIOS["SC-06"].context)
+    assert asked["asks_for_help"] and asked["raise_to_level"] == SCENARIOS["SC-06"].state.support.hint_level + 1
+    assert not asked["first_error_on_problem"]
+    assert facts(SCENARIOS["SC-03"].state, SCENARIOS["SC-03"].context)["last_tutor_action"] == "diagnose"
+    # Đúng ngay sau bài kiểm tra chuyển giao: đã qua kiểm tra.
+    sc = SCENARIOS["SC-12"]
+    assert not facts(sc.state, sc.context)["passed_transfer_check"]
+    assert facts(_with_last_tutor_action(sc.state, "check_transfer"), sc.context)["passed_transfer_check"]
+
+
+def test_error_hypothesis_is_only_the_one_on_the_skill_of_the_latest_error():
+    # DP-33: giả thuyết của skill khác không giải thích lỗi vừa chấm.
+    sc = SCENARIOS["SC-01"]
+    other = sc.state.model_copy(update={"latest_assessment": sc.state.latest_assessment.model_copy(
+        update={"primary_skill_id": "SK-E02-SOLVE"})})
+    assert facts(other, sc.context)["error_hypothesis"] is None
+    assert facts(SCENARIOS["SC-12"].state, SCENARIOS["SC-12"].context)["error_hypothesis"] is None  # vừa làm đúng
+
+
+@pytest.mark.parametrize("sid", sorted(SCENARIOS))
+def test_moves_show_hypothesis_status_and_support_change(sid):
+    sc = SCENARIOS[sid]
+    status = {h.hypothesis_id: h.status for h in sc.state.hypotheses}
+    current = sc.state.support.hint_level
+    for m in json.loads(build_input(sc.state, sc.context))["moves"]:
+        if m.get("hypothesis_ids"):
+            assert m["hypothesis_status"] == status[m["hypothesis_ids"][0]]
+        if m["action"] in {"minimal_hint", "conceptual_question", "scaffold"}:
+            expected = "raise" if m["hint_level"] > current else "same" if m["hint_level"] == current else "lower"
+            assert m["support_change"] == expected
+        else:
+            assert "support_change" not in m
+    for key in ("support_change", "hypothesis_status", "facts.error_hypothesis", "facts.raise_to_level",
+                "facts.first_error_on_problem", "facts.passed_transfer_check", "WHEN NOT TO CHOOSE conceptual_question"):
+        assert key in INSTRUCTIONS
 
 
 def test_facts_match_gate_inputs():
@@ -281,10 +333,52 @@ def test_valid_output_becomes_agent_proposal_with_usage():
 
 
 def test_request_uses_strict_schema_and_fixed_instructions():
+    sc = SCENARIOS["SC-01"]
     client = FakeLLMClient([rule_output("SC-01")])
-    LLMProposer(client)(SCENARIOS["SC-01"].state, SCENARIOS["SC-01"].context)
+    LLMProposer(client)(sc.state, sc.context)
     request = client.requests[0]
-    assert request["instructions"] == INSTRUCTIONS and request["schema"] == OUTPUT_SCHEMA
+    moves = legal_moves(sc.state, sc.context)
+    assert request["instructions"] == INSTRUCTIONS and request["schema"] == choice_schema(moves)
+    # Schema strict giới hạn move_id trong đúng các nước của lượt; input liệt kê đủ các nước đó.
+    assert request["schema"]["properties"]["move_id"]["enum"] == [m.move_id for m in moves]
+    assert [m["move_id"] for m in json.loads(request["input"])["moves"]] == [m.move_id for m in moves]
+    for obj in _objects(request["schema"]):
+        assert obj["additionalProperties"] is False and sorted(obj["required"]) == sorted(obj["properties"])
+
+
+@pytest.mark.parametrize("sid", sorted(SCENARIOS))
+def test_choosing_a_move_gives_that_proposal_with_the_model_reason(sid):
+    sc = SCENARIOS[sid]
+    moves = legal_moves(sc.state, sc.context)
+    assert moves, sid
+    for move in moves:
+        client = FakeLLMClient([choice_to_output(move, "Lý do của model.")])
+        outcome = LLMProposer(client)(sc.state, sc.context)
+        assert outcome.error is None
+        assert outcome.proposal == move.proposal.model_copy(update={"reason": "Lý do của model."})
+        assert policy_gate(sc.state, outcome.proposal, sc.context).status == "accepted"
+
+
+@pytest.mark.parametrize("sid", sorted(SCENARIOS))
+def test_menu_always_offers_what_the_rule_policy_would_do(sid):
+    sc = SCENARIOS[sid]
+    rule = rule_policy(sc.state, sc.context)
+    assert find_move(legal_moves(sc.state, sc.context), rule) is not None
+
+
+def test_unknown_move_id_is_a_schema_error():
+    sc = SCENARIOS["SC-01"]
+    client = FakeLLMClient([{"move_id": "backtrack.review_prerequisite.L9", "reason": "Thử."}])
+    outcome = LLMProposer(client)(sc.state, sc.context)
+    assert outcome.proposal is None and outcome.error == "agent_schema_error"
+
+
+def test_repeated_diagnose_from_dev_04_is_not_on_the_menu():
+    # dev-04: Agent hỏi chẩn đoán lại ngay sau một câu chẩn đoán (SC-03) và khi học sinh xin gợi ý (SC-07).
+    for sid in ("SC-03", "SC-07"):
+        sc = SCENARIOS[sid]
+        offered = {m.proposal.action for m in legal_moves(sc.state, sc.context)}
+        assert PedagogicalAction.DIAGNOSE not in offered, sid
 
 
 @pytest.mark.parametrize("item, reason, error", [
@@ -395,6 +489,27 @@ def test_openai_client_request_and_usage():
     assert (result.text, result.input_tokens, result.cached_input_tokens, result.output_tokens) == \
         ('{"a": 1}', 2000, 1024, 60)
     assert result.model_id == "gpt-4o-mini-2024-07-18" and result.latency_ms >= 0
+
+
+def test_reasoning_model_request_has_no_temperature_and_a_higher_token_cap():
+    # gpt-5 / gpt-5-mini không nhận temperature; token suy luận tính vào max_output_tokens.
+    settings = LLMSettings(api_key="k").for_model("gpt-5-mini", timeout_seconds=30.0)
+    assert (settings.model, settings.timeout_seconds) == ("gpt-5-mini", 30.0)
+    assert settings.max_output_tokens >= 4000 and settings.api_key == "k"
+    sdk = FakeSDK(_response('{"a": 1}'))
+    OpenAIResponsesClient(settings, sdk=sdk).complete_json(instructions="i", input="x", schema_name="n",
+                                                           schema={"type": "object"})
+    assert "temperature" not in sdk.kwargs and sdk.kwargs["reasoning"] == {"effort": "low"}
+    assert sdk.kwargs["model"] == "gpt-5-mini" and sdk.kwargs["max_output_tokens"] == settings.max_output_tokens
+    # Model thường giữ nguyên yêu cầu cũ.
+    assert LLMSettings(api_key="k").for_model("gpt-4o-mini") == LLMSettings(api_key="k")
+    assert cost_usd("gpt-5-mini-2025-08-07", 1_000_000, 0, 0) == 0.25
+
+
+def test_settings_from_env_pick_the_cap_for_the_model():
+    env = {"LLM_ENABLED": "true", "OPENAI_API_KEY": "k"}
+    assert LLMSettings.from_env(env).max_output_tokens == 400
+    assert LLMSettings.from_env({**env, "OPENAI_MODEL": "gpt-5-mini"}).max_output_tokens >= 4000
 
 
 def test_openai_client_refusal_incomplete_and_errors():

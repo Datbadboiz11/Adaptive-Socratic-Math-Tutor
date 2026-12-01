@@ -15,7 +15,7 @@ from app.agent.mastery import (
 )
 from app.agent.tools import GraphEdge, NextConcept, ProblemRef, RetrievedContent, TurnContext
 
-POLICY_VERSION = "rule-policy-0.5.0"
+POLICY_VERSION = "rule-policy-0.6.0"
 READINESS_VERSION = "stop-0.1.0"
 
 A, I = PedagogicalAction, DecisionIntent
@@ -108,7 +108,7 @@ def _active_hypothesis(s: StudentState, skill_id) -> Hypothesis | None:
     return max(active, key=lambda h: (h.status == "supported", len(h.evidence_ids)), default=None)
 
 
-def _last_tutor_action(s: StudentState) -> PedagogicalAction | None:
+def last_tutor_action(s: StudentState) -> PedagogicalAction | None:
     for turn in reversed(s.recent_turns):
         if turn.actor == "tutor" and turn.action is not None:
             return turn.action
@@ -205,6 +205,11 @@ def rule_policy(s: StudentState, ctx: TurnContext) -> DecisionProposal:
     if s.trigger == "pause":
         return _end(I.STUDENT_REQUEST, "Học sinh xin tạm dừng.")
     a, support = s.latest_assessment, s.support
+    unclear = a is not None and a.assessment_status in {"unverified", "needs_clarification"}
+    # Bài vừa nộp không đọc được thì hỏi lại trước, kể cả khi đã kẹt (G01).
+    if s.trigger == "submit" and unclear:
+        return _proposal(A.CLARIFY, I.RESOLVE_INPUT, "Bài làm chưa chấm được; cần học sinh viết rõ hơn.",
+                         evidence=_assessment_ref(s))
 
     # Giới hạn hỗ trợ chỉ áp khi bài chưa giải được: vừa làm đúng thì đi tiếp bình thường (ví dụ quay
     # lại bài gốc sau khi giải được bài nền), dù đã hỗ trợ đủ 6 lượt.
@@ -288,7 +293,7 @@ def _after_incorrect(s: StudentState, ctx: TurnContext) -> DecisionProposal:
         back = _backtrack(s, ctx, "Đã lên mức hint 3 mà vẫn sai; ôn prerequisite rồi quay lại.")
         if back is not None:
             return back
-        unchecked = _unchecked_prerequisite(s, ctx) if _last_tutor_action(s) != A.DIAGNOSE else None
+        unchecked = _unchecked_prerequisite(s, ctx) if last_tutor_action(s) != A.DIAGNOSE else None
         if unchecked is not None:
             edge, prereq_skill = unchecked
             return _proposal(A.DIAGNOSE, I.PROBE_PREREQUISITE,
@@ -300,8 +305,11 @@ def _after_incorrect(s: StudentState, ctx: TurnContext) -> DecisionProposal:
             intent = I.EXPLAIN_CONCEPT if new_level == 4 else I.ANALOGOUS_EXAMPLE
             return _proposal(A.SCAFFOLD, intent, "Mức hint cao vẫn kẹt; minh họa bằng ví dụ khác.",
                              skill=skill_id, level=new_level, evidence=evidence, content=content)
-        return _proposal(A.DIAGNOSE, I.ELICIT_REASONING, "Mức hint cao, không có ví dụ phù hợp; hỏi lại cách nghĩ.",
-                         skill=skill_id, evidence=evidence)
+        if last_tutor_action(s) != A.DIAGNOSE:
+            return _proposal(A.DIAGNOSE, I.ELICIT_REASONING, "Mức hint cao, không có ví dụ phù hợp; hỏi lại cách nghĩ.",
+                             skill=skill_id, evidence=evidence)
+        # Đã hỏi lại cách nghĩ mà vẫn sai, không còn ví dụ hay bài nền để ôn (G22, G27).
+        return _end(I.CONTENT_EXHAUSTED, "Mức hint cao, đã hỏi lại cách nghĩ và không còn nội dung hỗ trợ phù hợp.")
 
     if s.trigger == "request_hint" or support.no_progress_turns >= ESCALATE_AFTER_NO_PROGRESS:
         new_level = level + 1
@@ -314,7 +322,7 @@ def _after_incorrect(s: StudentState, ctx: TurnContext) -> DecisionProposal:
             new_level = 2
         hypothesis = _active_hypothesis(s, skill_id)
         if hypothesis is not None and hypothesis.status == "supported" \
-                and _last_tutor_action(s) != A.CONCEPTUAL_QUESTION:
+                and last_tutor_action(s) != A.CONCEPTUAL_QUESTION:
             return _proposal(A.CONCEPTUAL_QUESTION, I.TARGET_MISCONCEPTION,
                              f"Chưa tiến triển, {hypothesis.misconception_id} có bằng chứng lặp lại; hỏi khái niệm ở mức cao hơn.",
                              skill=hypothesis.skill_id, level=new_level,
@@ -331,7 +339,7 @@ def _after_incorrect(s: StudentState, ctx: TurnContext) -> DecisionProposal:
         return _proposal(A.MINIMAL_HINT, I.PROMPT_SELF_CHECK, f"Lỗi thao tác{step}, lịch sử kỹ năng tốt.",
                          skill=skill_id, level=max(1, min(level + 1, 2)), evidence=evidence)
 
-    last_action = _last_tutor_action(s)
+    last_action = last_tutor_action(s)
     hypothesis = _active_hypothesis(s, skill_id)
     # Lỗi thao tác quy cho chính skill đích là bằng chứng mới nhất, và nó không nói gì về skill nền: bằng
     # chứng suy từ các lần làm trước (ước lượng thấp, giả thuyết lỗi còn mở) không đủ để hỏi kiểm tra hay

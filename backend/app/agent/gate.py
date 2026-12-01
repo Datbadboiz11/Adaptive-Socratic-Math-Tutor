@@ -6,20 +6,28 @@ docs/implementation/agent/pedagogical-decision.v1.md §6.
 from __future__ import annotations
 
 from app.agent.decision import (
-    MAX_BACKTRACK_DEPTH, MAX_SUPPORT_TURNS_PER_NODE, ACTION_SPECS, DecisionIntent, DecisionProposal,
+    MAX_BACKTRACK_DEPTH, MAX_HINT_LEVEL, MAX_SUPPORT_TURNS_PER_NODE, ACTION_SPECS, DecisionIntent, DecisionProposal,
     EvidenceKind, GateResult, PedagogicalAction, StudentState, structural_violations,
 )
 from app.agent.mastery import prerequisite_evidence
+from app.agent.rule_policy import (  # noqa: F401 - last_tutor_action dùng lại ở moves
+    CARELESS_FAMILIES, DIRECT_PREREQUISITE_EVIDENCE, ESCALATE_AFTER_NO_PROGRESS, last_tutor_action,
+)
 from app.agent.tools import ProblemRef, TurnContext
 
-GATE_VERSION = "gate-0.5.0"
+GATE_VERSION = "gate-0.7.0"
 
 A, I = PedagogicalAction, DecisionIntent
 ACTIVE_HYPOTHESIS = frozenset({"suspected", "supported"})
 ADVANCE_INTENTS = frozenset({I.ADVANCE_DIFFICULTY, I.ADVANCE_CONCEPT})
 LEAVE_PROBLEM_INTENTS = frozenset({I.CONTINUE_PRACTICE, I.ADVANCE_DIFFICULTY, I.ADVANCE_CONCEPT,
                                    I.RETURN_TO_PARENT})
-STUCK_ALLOWED_ACTIONS = frozenset({A.SCAFFOLD, A.BACKTRACK, A.END_SESSION})
+# Clarify không thêm hỗ trợ nên vẫn được dùng khi đã kẹt (G01 với G10).
+STUCK_ALLOWED_ACTIONS = frozenset({A.SCAFFOLD, A.BACKTRACK, A.END_SESSION, A.CLARIFY})
+HIGH_HINT_LEVEL = 3
+SCAFFOLD_CONTENT_TYPES = frozenset({"example", "explanation", "template"})
+# G31: hành động hỗ trợ trên bài đang làm, có mức hint.
+RAISE_ACTIONS = frozenset({A.MINIMAL_HINT, A.CONCEPTUAL_QUESTION, A.SCAFFOLD})
 # Bài mới phải nằm trong skill/concept hiện tại (G20).
 SAME_SCOPE_ACTIONS = frozenset({A.CHECK_TRANSFER})
 SAME_SCOPE_INTENTS = frozenset({I.CONTINUE_PRACTICE, I.SWITCH_PROBLEM, I.ADVANCE_DIFFICULTY})
@@ -66,6 +74,55 @@ def _scope_violations(s: StudentState, p: DecisionProposal, problem: ProblemRef,
         elif problem.difficulty <= current:
             out.append("G20_difficulty_not_higher")
     return out
+
+
+def asks_for_help(s: StudentState) -> bool:
+    return s.trigger == "request_hint" or s.support.no_progress_turns >= ESCALATE_AFTER_NO_PROGRESS
+
+
+def content_exhausted(s: StudentState, ctx: TurnContext) -> bool:
+    """Đúng: hết bài cùng skill để luyện tiếp. Sai ở mức hint cao: hết nội dung minh họa ở mức kế tiếp."""
+    skill_id = s.current.target_skill_id
+    a = s.latest_assessment
+    if a is not None and a.assessment_status == "verified_correct":
+        return not any(p.target_skill_id == skill_id and p.problem_id != s.current.problem_id
+                       and p.problem_id not in s.attempted_problem_ids for p in ctx.problems)
+    if s.support.hint_level < HIGH_HINT_LEVEL:
+        return False
+    error_skill = (a.primary_skill_id if a is not None and a.primary_skill_id else None) or skill_id
+    next_level = min(s.support.hint_level + 1, MAX_HINT_LEVEL)
+    return not any(c.skill_id == error_skill and c.content_type in SCAFFOLD_CONTENT_TYPES
+                   and c.disclosure_level <= next_level for c in ctx.retrieved)
+
+
+def _backtrack_timing_violations(s: StudentState, p: DecisionProposal) -> list[str]:
+    """G30: không ôn nền ngay khi vừa quay lại phiên; lỗi thao tác chỉ ôn nền khi có bằng chứng trực tiếp."""
+    out = []
+    if s.trigger == "resume":
+        out.append("G30_no_backtrack_on_resume")
+    a = s.latest_assessment
+    slip = (a is not None and a.error_family in CARELESS_FAMILIES
+            and a.primary_skill_id in (None, s.current.target_skill_id))
+    if slip and p.target_skill_id is not None \
+            and prerequisite_evidence(s, p.target_skill_id) not in DIRECT_PREREQUISITE_EVIDENCE:
+        out.append("G30_slip_needs_direct_prerequisite_evidence")
+    return out
+
+
+def _end_session_violations(s: StudentState, p: DecisionProposal, ctx: TurnContext, *, correct: bool,
+                            stuck: bool) -> list[str]:
+    """G27: mỗi lý do kết thúc phiên chỉ hợp lệ khi điều kiện của nó đúng; system_fallback luôn hợp lệ."""
+    if p.action != A.END_SESSION:
+        return []
+    ok = {
+        I.STUDENT_REQUEST: s.trigger == "pause",
+        I.SESSION_GOAL_MET: correct and s.readiness.ready_to_advance,
+        I.STUCK_LIMIT: stuck,
+        I.CONTENT_EXHAUSTED: content_exhausted(s, ctx),
+        I.BUDGET_EXHAUSTED: False,  # state chưa có ngân sách thời gian của phiên
+        I.SYSTEM_FALLBACK: True,
+    }.get(p.intent, True)
+    return [] if ok else [f"G27_end_session_condition:{p.intent}"]
 
 
 def gate_violations(s: StudentState, p: DecisionProposal, ctx: TurnContext) -> list[str]:
@@ -175,6 +232,37 @@ def gate_violations(s: StudentState, p: DecisionProposal, ctx: TurnContext) -> l
                   if h.status in ACTIVE_HYPOTHESIS and h.skill_id == p.target_skill_id}
         if not any(r.kind == EvidenceKind.HYPOTHESIS and r.id in active for r in p.evidence):
             v.append("G17_active_hypothesis_required")
+
+    # G22–G27: luật Rule-policy vẫn theo nhưng trước đây gate chưa kiểm (dev-04).
+    if p.action == A.DIAGNOSE and last_tutor_action(s) == A.DIAGNOSE:
+        v.append("G22_no_consecutive_diagnose")
+    help_requested = asks_for_help(s)
+    if p.action == A.DIAGNOSE and help_requested and s.support.hint_level < HIGH_HINT_LEVEL:
+        v.append("G23_help_request_needs_support")
+    if p.intent == I.DISTINGUISH_HYPOTHESIS and any(
+            h.status == "supported" and h.skill_id == p.target_skill_id for h in s.hypotheses):
+        v.append("G24_hypothesis_already_supported")
+    if correct and ACTION_SPECS[p.action].counts_as_assistance:
+        v.append("G25_no_support_after_correct")
+    if correct and s.return_stack and p.action not in {A.END_SESSION, A.CLARIFY} \
+            and p.intent != I.RETURN_TO_PARENT:
+        v.append("G26_correct_in_branch_returns_to_parent")
+    v += _end_session_violations(s, p, ctx, correct=correct, stuck=stuck)
+    # G28: hỏi lại bài làm chỉ khi chưa chấm được; nhắc lại đề chỉ khi quay lại phiên hoặc nhắn tin.
+    if p.intent == I.RESOLVE_INPUT and status not in {"unverified", "needs_clarification"}:
+        v.append("G28_resolve_input_requires_unclear_input")
+    if p.intent == I.RESTATE_TASK and s.trigger not in {"resume", "message"}:
+        v.append("G28_restate_task_requires_resume_or_message")
+
+    # G29–G31: chỉ cấm việc gây hại; lựa chọn "chưa tối ưu" để Agent tự quyết (RQ5 đo phần này).
+    if p.action == A.NEXT_PROBLEM and p.intent in LEAVE_PROBLEM_INTENTS and not correct:
+        # Chưa làm đúng thì chỉ đổi bài qua switch_problem lúc đã kẹt (G10).
+        v.append("G29_leave_problem_requires_correct")
+    if p.action == A.BACKTRACK:
+        v += _backtrack_timing_violations(s, p)
+    if p.action in RAISE_ACTIONS and help_requested and incorrect and p.hint_level < s.support.hint_level:
+        # Xin thêm hỗ trợ mà hạ mức là làm ngược yêu cầu; giữ nguyên mức vẫn được (DP-17).
+        v.append("G31_help_request_cannot_lower_support")
     return list(dict.fromkeys(v))
 
 

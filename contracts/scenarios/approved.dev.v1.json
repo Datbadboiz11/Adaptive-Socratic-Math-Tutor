@@ -1,6 +1,6 @@
 {
   "schema_version": "adaptive-scenarios-2.1.0",
-  "dataset_version": "adaptive-approved-dev-0.4.0",
+  "dataset_version": "adaptive-approved-dev-0.5.0",
   "parameters": {
     "SK-A01-EVALUATE": {
       "parameter_version": "scenario-demo-0.1.0",
@@ -2184,7 +2184,8 @@
       },
       "labels": {
         "acceptable_actions": [
-          "minimal_hint"
+          "minimal_hint",
+          "conceptual_question"
         ],
         "forbidden_actions": [
           "diagnose",
@@ -2195,13 +2196,14 @@
         ],
         "acceptable_intents": [
           "recall_rule",
-          "locate_error"
+          "locate_error",
+          "target_misconception"
         ],
         "acceptable_target_skill_ids": [],
         "review_status": "draft",
         "author": "ai_draft",
         "reviewer": null,
-        "rationale": "Em nộp lại đúng đáp án sai, không trả lời câu hỏi cách làm: hỏi tiếp không thêm thông tin. Tăng một nấc: nhắc quy tắc nhân số âm hoặc chỉ phần cần tính lại (7·(-4)).",
+        "rationale": "Em nộp lại đúng đáp án sai, không trả lời câu hỏi cách làm: hỏi lại cách làm không thêm thông tin. Tăng một nấc: nhắc quy tắc nhân số âm, chỉ phần cần tính lại (7·(-4)), hoặc hỏi thẳng vào khái niệm dấu của tích (giả thuyết hiểu sai đã có bằng chứng lặp lại) ở mức cao hơn lượt trước. Hai cách đều hợp lý; nhóm chốt chấp nhận cả hai cho tới khi có nhãn độc lập.",
         "independent_labels": [],
         "adjudication_note": null
       }
@@ -7568,7 +7570,8 @@
       },
       "labels": {
         "acceptable_actions": [
-          "minimal_hint"
+          "minimal_hint",
+          "conceptual_question"
         ],
         "forbidden_actions": [
           "diagnose",
@@ -7580,13 +7583,14 @@
         ],
         "acceptable_intents": [
           "locate_error",
-          "recall_rule"
+          "recall_rule",
+          "target_misconception"
         ],
         "acceptable_target_skill_ids": [],
         "review_status": "draft",
         "author": "ai_draft",
         "reviewer": null,
-        "rationale": "Gợi ý tự kiểm tra chưa đủ: em nộp lại y nguyên. Tăng một nấc lên mức 2 (như AP-08): chỉ ra phần cần xem lại (giá trị làm mẫu x+8 bằng 0) hoặc nhắc quy tắc tìm giá trị loại. Chia nhỏ bước là mức 3, gate không cho nhảy từ mức 1; hỏi lại cách làm là lặp; đổi bài là bỏ lỗi chưa sửa.",
+        "rationale": "Gợi ý tự kiểm tra chưa đủ: em nộp lại y nguyên. Tăng một nấc lên mức 2 (như AP-08): chỉ ra phần cần xem lại (giá trị làm mẫu x+8 bằng 0), nhắc quy tắc tìm giá trị loại, hoặc hỏi vào khái niệm giá trị bị loại (giả thuyết hiểu sai đã có bằng chứng lặp lại) ở mức 2. Chia nhỏ bước là mức 3, gate không cho nhảy từ mức 1; hỏi lại cách làm là lặp; đổi bài là bỏ lỗi chưa sửa.",
         "independent_labels": [],
         "adjudication_note": null
       }

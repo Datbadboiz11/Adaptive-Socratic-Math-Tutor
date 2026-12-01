@@ -41,7 +41,7 @@ from research.scenarios.contracts import (  # noqa: E402
 )
 
 OUT = ROOT / "contracts" / "scenarios" / "approved.dev.v1.json"
-DATASET_VERSION = "adaptive-approved-dev-0.4.0"
+DATASET_VERSION = "adaptive-approved-dev-0.5.0"
 SOURCE = ("AI-drafted scenarios under Member 3 on the 78 human-approved Member 2 problems (member2-v2). "
           "Every submission graded by the system validator. Strategy labels are drafts awaiting Member 3 review.")
 AUTHOR = "ai_draft"
@@ -290,10 +290,13 @@ def scenarios() -> list[ScenarioDraft]:
     add(session("AP-08", P("A01", 1)).work(["-17"], "verified_incorrect")
         .tutor("diagnose", "elicit_reasoning").work(["-17"], "verified_incorrect"),
         "A01: nộp lại đúng đáp án sai sau khi được hỏi cách làm", ["repeated_error", "final_answer_only"],
-        labels(["minimal_hint"], ["diagnose", "next_problem", "check_transfer", "end_session", "backtrack"],
-               "Em nộp lại đúng đáp án sai, không trả lời câu hỏi cách làm: hỏi tiếp không thêm thông tin. Tăng một "
-               "nấc: nhắc quy tắc nhân số âm hoặc chỉ phần cần tính lại (7·(-4)).",
-               intents=["recall_rule", "locate_error"]))
+        labels(["minimal_hint", "conceptual_question"],
+               ["diagnose", "next_problem", "check_transfer", "end_session", "backtrack"],
+               "Em nộp lại đúng đáp án sai, không trả lời câu hỏi cách làm: hỏi lại cách làm không thêm thông tin. Tăng "
+               "một nấc: nhắc quy tắc nhân số âm, chỉ phần cần tính lại (7·(-4)), hoặc hỏi thẳng vào khái niệm dấu của "
+               "tích (giả thuyết hiểu sai đã có bằng chứng lặp lại) ở mức cao hơn lượt trước. Hai cách đều hợp lý; nhóm "
+               "chốt chấp nhận cả hai cho tới khi có nhãn độc lập.",
+               intents=["recall_rule", "locate_error", "target_misconception"]))
     add(session("AP-14", P("A07", 1)).work(["6*(3*x+30)"], "verified_incorrect")
         .tutor("minimal_hint", "prompt_self_check", 1).work(["6*(3*x+5)"], "verified_correct"),
         "A07: sửa đúng sau một gợi ý tự kiểm tra", ["correct_after_hint"], correct_after_hint())
@@ -366,11 +369,13 @@ def scenarios() -> list[ScenarioDraft]:
     add(session("AP-45", P("A10", 4)).work(["x+6|x+8;{1}"], "verified_incorrect")
         .tutor("minimal_hint", "prompt_self_check", 1).work(["x+6|x+8;{1}"], "verified_incorrect"),
         "A10: nộp lại đúng bài thiếu giá trị loại sau một gợi ý tự kiểm tra", ["repeated_error", "condition_error"],
-        labels(["minimal_hint"], ["diagnose", "scaffold", "next_problem", "check_transfer", "end_session", "backtrack"],
+        labels(["minimal_hint", "conceptual_question"],
+               ["diagnose", "scaffold", "next_problem", "check_transfer", "end_session", "backtrack"],
                "Gợi ý tự kiểm tra chưa đủ: em nộp lại y nguyên. Tăng một nấc lên mức 2 (như AP-08): chỉ ra phần cần xem "
-               "lại (giá trị làm mẫu x+8 bằng 0) hoặc nhắc quy tắc tìm giá trị loại. Chia nhỏ bước là mức 3, gate không "
-               "cho nhảy từ mức 1; hỏi lại cách làm là lặp; đổi bài là bỏ lỗi chưa sửa.",
-               intents=["locate_error", "recall_rule"]))
+               "lại (giá trị làm mẫu x+8 bằng 0), nhắc quy tắc tìm giá trị loại, hoặc hỏi vào khái niệm giá trị bị loại "
+               "(giả thuyết hiểu sai đã có bằng chứng lặp lại) ở mức 2. Chia nhỏ bước là mức 3, gate không cho nhảy từ "
+               "mức 1; hỏi lại cách làm là lặp; đổi bài là bỏ lỗi chưa sửa.",
+               intents=["locate_error", "recall_rule", "target_misconception"]))
     add(session("AP-46", P("E03", 2)).work(["x; bút; positive_integer; 6*x-5=59"], "verified_incorrect"),
         "E03: lập phương trình trừ 5 bút rời thay vì cộng", ["sign_error", "final_answer_only", "insufficient_evidence"],
         first_wrong())

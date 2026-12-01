@@ -286,13 +286,28 @@ def test_pause_resume_and_completed_session(engine):
     assert engine.state(sid).latest_assessment is None  # tạm dừng không bị ghi thành câu trả lời sai
 
 
-def test_completed_session_rejects_turns():
+def test_completed_session_rejects_turns(monkeypatch):
+    # "Đạt mục tiêu phiên" chỉ hợp lệ khi vừa làm đúng và đủ điều kiện sẵn sàng (G27).
+    from app.agent import graph as graph_module
+    from app.agent.decision import Readiness
+    monkeypatch.setattr(graph_module, "compute_readiness",
+                        lambda s: Readiness(ready_to_advance=True, criteria_version="test"))
     script = ScriptedProposer([{"action": "end_session", "intent": "session_goal_met", "reason": "Xong."}])
     eng = TutorEngine(config("full"), Services(proposer=script))
     sid = eng.start("demo-a", "E02-P001").session_id
-    assert run(eng, sid, "message").status == "completed"
+    assert run(eng, sid, "submit", RIGHT).status == "completed"
     with pytest.raises(SessionClosed):
         run(eng, sid, "submit", RIGHT)
+
+
+def test_session_goal_is_not_claimed_before_the_student_is_ready():
+    script = ScriptedProposer([{"action": "end_session", "intent": "session_goal_met", "reason": "Xong."}])
+    eng = TutorEngine(config("full"), Services(proposer=script))
+    sid = eng.start("demo-a", "E02-P001").session_id
+    reply = run(eng, sid, "message")
+    assert reply.status == "active"
+    gate = eng.decisions(sid)[-1].gate
+    assert "G27_end_session_condition:session_goal_met" in gate.violated_rules
 
 
 def test_unclear_input_asks_to_clarify_without_observation(engine):
