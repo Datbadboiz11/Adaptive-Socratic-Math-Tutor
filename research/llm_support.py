@@ -28,10 +28,13 @@ def read_env(path: Path = ROOT / ".env") -> dict[str, str]:
     return {**values, **os.environ}
 
 
-def real_client(calls: int, description: str, *, max_calls: int, confirmed: bool) -> OpenAIResponsesClient | None:
-    """Client OpenAI thật, hoặc None (kèm lý do in ra stderr) nếu chưa đủ điều kiện để gọi."""
+def real_client(calls: int, description: str, *, max_calls: int, confirmed: bool, model: str | None = None,
+                timeout_seconds: float | None = None) -> OpenAIResponsesClient | None:
+    """Client OpenAI thật (model/timeout có thể thay giá trị .env), hoặc None nếu chưa đủ điều kiện gọi."""
     try:
         settings = LLMSettings.from_env(read_env())
+        if model is not None or timeout_seconds is not None:
+            settings = settings.for_model(model or settings.model, timeout_seconds)
     except LLMDisabled as error:
         print(f"Không gọi API: {error}. Điền OPENAI_API_KEY và đặt LLM_ENABLED=true trong .env.", file=sys.stderr)
         return None

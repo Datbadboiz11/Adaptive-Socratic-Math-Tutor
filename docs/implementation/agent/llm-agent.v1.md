@@ -20,7 +20,8 @@ LLM không viết câu trả lời cho học sinh (đó là bước `generate`, 
 | File | Nội dung |
 |---|---|
 | `backend/app/llm/client.py` | `LLMSettings` (đọc env), `OpenAIResponsesClient` (Responses API, structured output strict), bảng giá `PRICES` và `cost_usd` |
-| `backend/app/agent/llm_proposer.py` | Lời dặn `INSTRUCTIONS`, schema đầu ra `OUTPUT_SCHEMA`, `build_input`, `LLMProposer`, `build_proposer`, `decision_config` |
+| `backend/app/agent/moves.py` | Thực đơn nước đi hợp lệ của lượt (`legal_moves`), lọc bằng `policy_gate`; `prerequisite_chains`, `probe_candidates` |
+| `backend/app/agent/llm_proposer.py` | Lời dặn `INSTRUCTIONS`, schema chọn nước `choice_schema`, `parse_choice`, `build_input`, `LLMProposer`, `build_proposer`, `decision_config`; `OUTPUT_SCHEMA` (đề xuất đầy đủ) còn được đọc cho client giả và log cũ |
 | `backend/app/llm/types.py` | `LLMUsage` dùng chung cho Agent và extraction |
 | `backend/app/agent/decision.py` | Các trường `PedagogicalDecision.agent_usage` và `decision_latency_ms` |
 | `backend/app/agent/decide.py` | `run_decision`: proposer → gate → fallback và đo thời gian cả chuỗi, dùng chung cho LangGraph và script; `RulePolicyProposer` |
@@ -29,11 +30,29 @@ LLM không viết câu trả lời cho học sinh (đó là bước `generate`, 
 | `research/agent/scenarios.py` | Đọc bộ tình huống dev (dùng chung cho test và script; không thuộc luồng dạy thật) |
 | `research/agent/compare_proposers.py` | So sánh Agent LLM với Rule-policy trên bộ tình huống dev |
 | `research/llm_support.py` | Đọc `.env`, xin xác nhận trước khi gọi API thật, thống kê token/latency/chi phí (dùng chung với LLM extraction) |
-| `tests/test_agent_llm.py` | 104 test, không gọi mạng |
+| `tests/test_agent_llm.py` | 158 test, không gọi mạng |
 
-Phiên bản ghi vào decision log: `prompt_version = agent-prompt-0.5.0`, `policy_version = llm-agent-0.1.0`, `model_id` theo cấu hình. Sửa lời dặn, định dạng input hay schema đầu ra thì phải tăng `PROMPT_VERSION`.
+Phiên bản ghi vào decision log: `prompt_version = agent-prompt-0.7.0`, `policy_version = llm-agent-0.2.0`, `model_id` theo cấu hình. Sửa lời dặn, định dạng input hay schema đầu ra thì phải tăng `PROMPT_VERSION`.
 
 ## 3. Dữ liệu gửi cho model
+
+**Từ `agent-prompt-0.6.0`: model chọn trong thực đơn.** Hệ thống dựng mọi nước đi đáng xét của lượt (mỗi nước là một đề xuất đầy đủ: action, intent, mức hint, skill, bằng chứng, nội dung, cạnh KG, bài), lọc bằng chính `policy_gate`, rồi gửi danh sách cho model trong `moves`. Model chỉ trả `{"move_id", "reason"}`; schema strict giới hạn `move_id` trong đúng các nước của lượt. Luật quyết định nước nào được phép, model quyết định nước nào tốt nhất. Gate vẫn kiểm tra lại đề xuất cuối.
+
+- Model không còn tự chép mã nội dung, mã cạnh, mã bài hay bằng chứng, nên các lỗi G03/G04/G05/G13 của dev-04 không còn xảy ra được. Thực đơn luôn chứa nước của Rule-policy khi nước đó hợp lệ; `end_session / system_fallback` dành cho hệ thống, không đưa vào.
+- Lời dặn bỏ 14 luật cứng (thực đơn đã bảo đảm), giữ bảng action và phần sư phạm, thêm "không hỏi chẩn đoán hai lượt liền".
+- Kiểm tra: `tests/test_agent_policy_table.py` quét lưới trạng thái (mẫu khi chạy test, toàn bộ 48.000 trường hợp với `FULL_GRID=1`): thực đơn không rỗng, chứa nước của Rule-policy, mọi nước qua gate và đúng bảng chính sách. Trên web (240 bài, 1.440 lượt), một model giả chọn ngẫu nhiên trong thực đơn không bị gate từ chối lượt nào.
+
+**Từ `agent-prompt-0.7.0` (`moves-0.2.0`): sửa thiên lệch chọn câu hỏi khái niệm.** Trên bộ AP 53 ca ([ablation-runner §5.5](../evaluation/ablation-runner.v1.md)), 25/27 lượt sai của Agent là chọn `conceptual_question` khi chưa nên. Bốn thay đổi, áp dụng cho mọi lượt, không vá riêng từng ca:
+
+1. **Thực đơn ghi kèm thông tin trên từng nước:** `hypothesis_status` (giả thuyết mà nước nhắm tới đang `suspected` hay `supported`) và, với nước hỗ trợ (`minimal_hint`, `conceptual_question`, `scaffold`), `support_change` (`raise` / `same` / `lower` so với mức hint hiện tại). Trước đây model phải tự đối chiếu `hypothesis_ids` với `facts` và thường bỏ qua.
+2. **`facts` thêm các tín hiệu model hay bỏ sót:** `last_tutor_action`, `asks_for_help` (xin gợi ý hoặc từ 2 lượt không tiến triển, cùng định nghĩa với G23/G31), `raise_to_level`, `first_error_on_problem`, `passed_transfer_check`, `error_hypothesis` (giả thuyết đang mở trên đúng skill của lỗi vừa chấm, như Rule-policy chọn; giả thuyết của skill khác không tính).
+3. **Phần sư phạm thành danh sách có thứ tự:** dòng nào khớp trước thì áp dụng, dòng sau không ghi đè. Thêm ba tình huống còn thiếu: quay lại sau tạm dừng, học sinh nhắn xin đáp án (tính là xin trợ giúp), vừa làm đúng bài kiểm tra chuyển giao (chuyển bài, không kiểm tra lần nữa).
+4. **Đoạn "khi nào không chọn `conceptual_question`":** lần sai đầu khi giả thuyết mới ở mức nghi ngờ; khi xin trợ giúp mà mức cần đạt từ 3 trở lên; khi xin trợ giúp mà nước không tăng mức; ngay sau một câu hỏi khái niệm không giúp được.
+
+Kiểm tra không tốn API: một bộ chọn đi đúng thứ tự các dòng của phần sư phạm, chỉ chọn trong thực đơn, đạt 16/16 (SC), 53/53 (AP, nhãn `0.5.0`), 33/33 (DP), không chọn action bị cấm. Tức là nếu model làm đúng lời dặn thì luôn có nước đúng nhãn để chọn. Model thật có làm theo hay không thì phải chạy lại mới biết.
+
+**Đã thử và bỏ: `agent-prompt-0.8.0`.** Bản này bắt model ghi dòng sư phạm trước khi chọn (trường `row`), bỏ gợi ý thay thế trong đoạn "khi nào không chọn `conceptual_question`", và mở rộng phần sư phạm thành 11 dòng. Trên model thật tổng số đúng giảm từ 183/204 xuống 161/204, AP từ 102/106 xuống 79/106 ([ablation-runner §5.7](../evaluation/ablation-runner.v1.md)), nên code quay về `0.7.0` nguyên văn. Hai điều rút ra vẫn đúng: quét lưới 48.000 trạng thái cho thấy phần sư phạm của `0.7.0` chưa có dòng cho bốn tình huống mà Rule-policy có xử lý (đã hỗ trợ đủ 6 lượt; chưa có bài làm mà xin gợi ý hoặc nhắn tin; mức hint cao mà hết nội dung minh họa; cần lên mức 3 mà không có nội dung chia nhỏ bước), và `gpt-4o-mini` không áp dụng ổn định một danh sách dòng có thứ tự.
+
 
 Mỗi lượt gửi một lần, gồm hai phần:
 
@@ -167,7 +186,7 @@ Chưa chạy lại với model thật, nên chưa biết các sửa đổi này 
 
 | Giới hạn | Ảnh hưởng | Khi nào xử lý |
 |---|---|---|
-| Mới chạy model thật một lần trên bộ dev, với `agent-prompt-0.4.0` | Số liệu ở [ablation-runner §5.1](../evaluation/ablation-runner.v1.md) là của prompt cũ; chưa có số liệu cho `agent-prompt-0.5.0` | Chạy lại bộ dev có lặp khi được phép dùng API |
+| `agent-prompt-0.7.0` trên model thật ([ablation-runner §5.6](../evaluation/ablation-runner.v1.md)): AP 96%, DP 92%, nhưng SC giảm từ 27/32 xuống 20/32. `0.8.0` thử sửa thì kém hơn (§5.7), code giữ `0.7.0`. Phần sư phạm còn thiếu dòng cho bốn tình huống (xem §3) | SC chỉ 20/32; tình huống chưa có dòng thì model tự đoán | Đã thử: Agent dùng `gpt-5-mini` với cùng `0.7.0` đạt 203/204 ([ablation-runner §5.8](../evaluation/ablation-runner.v1.md)), latency p95 cả lượt 11,1 s. Web vẫn dùng một model cho mọi thành phần; con số đáng tin là bộ test 39 ca có nhãn độc lập |
 | Latency lần đầu 6,9 giây | Lượt dạy chậm, dễ chạm timeout | Đo trên 16 tình huống rồi chọn: tăng timeout, rút gọn input hoặc đổi model |
 | Agent chưa tự chọn tool; context vẫn gọi KG/RAG/problem bank cố định | Chưa có quyết định "cần tra gì" | Sau khi có kết quả Agent trên dev |
 | Mỗi lượt một lần gọi, không sinh lại khi bị gate từ chối | Bị từ chối là dùng Rule-policy ngay | Cân nhắc sau khi đo tỷ lệ bị từ chối |

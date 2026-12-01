@@ -219,7 +219,8 @@ def test_g21_no_prerequisite_probe_after_a_correct_answer():
     probe = dict(action="diagnose", intent="probe_prerequisite", hint_level=0, edge_ids=["PRE-A02-E02"])
     sc, state, ctx = scenario("SC-10")
     assert state.latest_assessment.assessment_status == "verified_correct"
-    assert violations(state, ctx, **probe) == ["G21_no_probe_when_correct"]
+    # G25 (không hỗ trợ thêm sau khi làm đúng) cũng chặn, vì diagnose là một hình thức hỗ trợ.
+    assert violations(state, ctx, **probe) == ["G21_no_probe_when_correct", "G25_no_support_after_correct"]
     record = resolve_decision(state, ctx, ProposalOutcome(proposal(**probe), DecisionSource.AGENT),
                               CONFIG.model_copy(update={"configuration": "full"}),
                               decision_id=uuid4(), created_at=NOW)
@@ -486,3 +487,43 @@ def test_support_limit_still_applies_while_unsolved():
     _, state, ctx = scenario("SC-14")
     assert rule_policy(state, ctx).intent == "switch_problem"
     assert has(violations(state, ctx), "G10_stuck_limit")
+
+
+# ---------------------------------------------------------------- G22–G31 (gate-0.6.0, gate-0.7.0)
+
+def test_g22_g23_no_repeated_diagnose_and_no_diagnose_on_help_request():
+    state, ctx = patched({"recent_turns": [
+        {"turn_id": str(uuid4()), "actor": "tutor", "kind": "decision", "action": "diagnose"},
+        {"turn_id": "22222222-2222-4222-8222-222222222222", "actor": "student", "kind": "submit"}]})
+    elicit = dict(action="diagnose", intent="elicit_reasoning", hint_level=0, target_skill_id="SK-E02-SOLVE")
+    assert has(violations(state, ctx, **elicit), "G22")
+    state, ctx = patched({"trigger": "request_hint", "support": {"hint_level": 1}})
+    assert has(violations(state, ctx, **elicit), "G23")
+    state, ctx = base()
+    assert not has(violations(state, ctx, **elicit), "G22") and not has(violations(state, ctx, **elicit), "G23")
+
+
+def test_g29_no_leaving_the_problem_before_a_correct_answer():
+    sc, state, ctx = scenario("SC-16")  # xin gợi ý khi chưa nộp gì
+    leave = dict(action="next_problem", intent="continue_practice", hint_level=0, target_skill_id="SK-E02-SOLVE",
+                 problem_id="E02-P002", evidence=[{"kind": "student_message", "id": str(state.turn_id)}])
+    assert has(violations(state, ctx, **leave), "G29")
+    sc, state, ctx = scenario("SC-10")  # vừa làm đúng
+    assert not has(violations(state, ctx, **leave), "G29")
+
+
+def test_g30_no_backtrack_right_after_resume():
+    state, ctx = patched({"trigger": "resume"})
+    back = dict(action="backtrack", intent="review_prerequisite", hint_level=0, target_skill_id="SK-A02-DISTRIBUTE",
+                edge_ids=["PRE-A02-E02"], problem_id="A02-P001")
+    assert has(violations(state, ctx, **back), "G30_no_backtrack_on_resume")
+
+
+def test_g31_help_request_cannot_lower_support():
+    state, ctx = patched({"trigger": "request_hint", "support": {"hint_level": 2, "no_progress_turns": 2}})
+    hyp = [{"kind": "assessment", "id": ASSESSMENT}, {"kind": "hypothesis", "id": "HYP-001"}]
+    lower = dict(action="conceptual_question", intent="target_misconception", hint_level=1,
+                 target_skill_id="SK-A02-DISTRIBUTE", evidence=hyp)
+    assert has(violations(state, ctx, **lower), "G31")
+    same = dict(lower, hint_level=2)  # giữ mức với cách hỏi khác: được (nhãn DP-17)
+    assert not has(violations(state, ctx, **same), "G31")

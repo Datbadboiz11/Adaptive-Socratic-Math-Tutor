@@ -158,7 +158,7 @@ Gate nhận `StudentState` (đã chiếu theo cấu hình ablation), đề xuấ
 | G07 | `advance_*` cần `readiness.ready_to_advance` | plan §10 |
 | G08 | `backtrack`: return stack < 2; mỗi bước chỉ lùi một tầng (tới prerequisite trực tiếp); concept nền chưa có trong nhánh hiện tại; không backtrack khi vừa làm đúng | plan §8.4, §10, FR10-AC2, FR08-AC4 |
 | G09 | `return_to_parent`: `problem_id` phải bằng đỉnh return stack | plan §8.4 |
-| G10 | ≥ 6 lượt hỗ trợ trên cùng nút mà **chưa làm đúng**: chỉ được `scaffold`, `backtrack`, `next_problem` (`switch_problem`), `end_session`; `switch_problem` chỉ dùng khi đã kẹt. Vừa làm đúng thì không còn kẹt (ví dụ được quay lại bài gốc) | plan §10 |
+| G10 | ≥ 6 lượt hỗ trợ trên cùng nút mà **chưa làm đúng**: chỉ được `scaffold`, `backtrack`, `next_problem` (`switch_problem`), `end_session`, và `clarify` khi bài nộp không đọc được (G01); `switch_problem` chỉ dùng khi đã kẹt. Vừa làm đúng thì không còn kẹt (ví dụ được quay lại bài gốc) | plan §10 |
 | G11 | Mức hint ≥ 3 mà vẫn sai: không dùng `minimal_hint` / `conceptual_question` nữa; phải dùng ví dụ khác, chẩn đoán hoặc prerequisite | plan §10 |
 | G12 | `check_transfer` phải khác template family với bài vừa hỗ trợ | plan §6 |
 | G13 | Bài được chọn phải có trong problem bank, đúng skill đích, khác bài hiện tại và chưa giao trong phiên | plan §6, §13 |
@@ -169,6 +169,20 @@ Gate nhận `StudentState` (đã chiếu theo cấu hình ablation), đề xuấ
 | G19 | `advance_concept` phải trích đúng một cạnh KG tới concept kế tiếp; không có KG (No-KG hoặc tool lỗi) thì không chuyển concept | plan §8.4, §18.1 |
 | G20 | `check_transfer`, `continue_practice`, `switch_problem`, `advance_difficulty` giữ nguyên skill và concept của bài đang làm; `advance_difficulty` phải sang bài khó hơn (không biết độ khó bài hiện tại thì từ chối). Chuyển concept chỉ qua `advance_concept`, ôn prerequisite chỉ qua `backtrack` | plan §6, §9, §10 |
 | G21 | Không hỏi kiểm tra prerequisite (`probe_prerequisite`) khi học sinh vừa làm đúng: hỏi kiểm tra là để tìm nguyên nhân của bài làm sai, còn làm đúng thì đi tiếp (kiểm tra chuyển giao, chuyển bài) | plan §9 (làm đúng sau hỗ trợ → bài kiểm tra độc lập; mastery thấp không buộc backtrack nếu đang làm đúng) |
+| G22 | Không hỏi chẩn đoán (`diagnose`) hai lượt liền: sau một câu chẩn đoán phải hành động theo điều học sinh vừa thể hiện | dev-04 (SC-03); Rule-policy đã tuân theo từ đầu |
+| G23 | Học sinh xin gợi ý hoặc không tiến triển (≥ 2 lượt) ở mức hint dưới 3: tăng hỗ trợ, không trả lời bằng câu hỏi chẩn đoán | plan §9; dev-04 (SC-07) |
+| G24 | Giả thuyết lỗi đã có bằng chứng (`supported`) trên skill đích: không hỏi phân biệt giả thuyết (`distinguish_hypothesis`) nữa, chuyển sang câu hỏi khái niệm | plan §9; dev-04 (SC-02) |
+| G25 | Vừa làm đúng: không thêm hỗ trợ (gợi ý, chẩn đoán, câu hỏi khái niệm, scaffold, backtrack) | plan §9 |
+| G26 | Làm đúng bài nền trong nhánh ôn: quay về bài gốc (`return_to_parent`); chỉ được nhắc lại đề hoặc kết thúc phiên thay thế | plan §8.4 |
+| G27 | Mỗi lý do kết thúc phiên chỉ dùng khi điều kiện của nó đúng: `student_request` khi tạm dừng; `session_goal_met` khi vừa làm đúng và đủ sẵn sàng; `stuck_limit` khi đã kẹt; `content_exhausted` khi hết bài để luyện tiếp (vừa làm đúng) hoặc hết nội dung minh họa ở mức hint cao (còn sai); `budget_exhausted` chưa dùng; `system_fallback` luôn hợp lệ vì là lối thoát an toàn | plan §10 |
+| G28 | `clarify / resolve_input` chỉ khi bài chưa chấm được; `clarify / restate_task` chỉ khi học sinh quay lại phiên hoặc nhắn tin | plan §9 |
+| G29 | Chưa làm đúng thì không bỏ bài: `next_problem` với `continue_practice`, `advance_difficulty`, `advance_concept`, `return_to_parent` chỉ sau khi vừa làm đúng (mở rộng G06 từ "vừa sai" sang "chưa đúng"); đổi bài khi chưa đúng chỉ qua `switch_problem` lúc đã kẹt (G10) | plan §9, §10 |
+| G30 | Ôn nền đúng lúc: không `backtrack` ngay khi học sinh vừa quay lại phiên; lỗi vừa chấm là lỗi thao tác trên chính skill đích thì chỉ ôn khi có bằng chứng trực tiếp về skill nền (lỗi quy cho nó, câu kiểm tra đã xác minh là chưa đạt) | plan §9; nhãn DP-15, DP-33 |
+| G31 | Học sinh xin thêm hỗ trợ (hoặc ≥ 2 lượt không tiến triển) sau một bài sai: không hạ mức hint. Giữ mức với cách hỏi khác vẫn được | plan §9; dev-05 (SC-07) |
+
+G22–G28 thêm ở `gate-0.6.0`, G29–G31 ở `gate-0.7.0` sau lô `dev-05` (1/12/2026). Chúng là các luật Rule-policy vốn đã tuân theo nhưng gate chưa kiểm, nên đề xuất của Agent vi phạm vẫn lọt qua. Cách tìm: quét lưới 48.000 tổ hợp trạng thái × context (lượt, kết quả chấm, mức hint, kẹt, tiến triển, hành động trước, nhánh ôn, sẵn sàng; context đủ / không nội dung / không KG) và đối chiếu Rule-policy, gate với bảng chính sách viết độc lập trong `tests/test_agent_policy_table.py`. Lần quét cũng tìm ra một mâu thuẫn G01–G10 (đã kẹt mà nộp bài không đọc được thì không còn nước hợp lệ nào ngoài kết thúc phiên); đã sửa ở G10 và Rule-policy `rule-policy-0.6.0`. Test lấy mẫu đều trên lưới; `FULL_GRID=1` chạy toàn lưới.
+
+**Chỉ luật cấm việc gây hại mới vào gate.** G29–G31 được chọn bằng cách đo thực đơn nước đi trên 102 tình huống có nhãn (16 SC, 53 AP, 33 DP): số ca thực đơn còn action bị cấm giảm từ 19 xuống 10, và không ca nào mất action đúng. Bản đầu của G30 (chỉ ôn nền sau khi đã hỏi kiểm tra) và G31 (phải tăng mức) làm mất action đúng ở SC-14, SC-15, DP-17, DP-31 nên đã được nới. 10 ca còn lại là lựa chọn chưa tối ưu, không gây hại (hỏi khái niệm ngay lần sai đầu khi giả thuyết mới nghi ngờ, hỏi lại chẩn đoán khi đã rõ nguyên nhân, ôn nền trước khi hỏi kiểm tra): để Agent tự chọn, vì đó là chất lượng lựa chọn mà RQ5 đo.
 
 Không có G15: ngân sách tool (≤ 3 lần mỗi lượt) được chặn ngay trong contract `TurnContext`. Nơi gọi tool phải dừng khi hết ngân sách, nên gate không cần kiểm tra lại.
 

@@ -217,3 +217,25 @@ def test_openai_mode_refuses_without_confirmation(monkeypatch, tmp_path):
     assert not out.exists()  # chưa được phép gọi thì chưa tạo gì
     with pytest.raises(SystemExit):  # lượt gọi tốn phí phải có nơi lưu kết quả
         main(["--llm", "openai", "--yes"])
+
+
+def test_agent_model_gets_its_own_client_and_shares_the_call_count():
+    # --agent-model: Agent dùng model khác, khâu sinh câu giữ model cũ; trần số lần gọi tính cả hai.
+    from app.llm.fakes import FakeLLMClient
+    from research.evaluation.run_ablation import RuleEchoAgent
+
+    main_client, agent_client = FakeLLMClient(model="gpt-4o-mini"), FakeLLMClient(model="gpt-5-mini")
+    real = Models.real(main_client, agent_client)
+    assert real.agent_model == "gpt-5-mini" and real.client.model == "gpt-4o-mini"
+    assert real.agent.client.inner is agent_client and real.generator.client.inner is main_client
+    fake = Models.fake()
+    agent = RuleEchoAgent(type(fake.client)(FakeLLMClient(model="gpt-5-mini"), fake.client._tally))
+    models = Models(fake.client, agent, fake.generator, fake.baseline)
+    rows = run_ablation([SCENARIOS["SC-01"]], ["full"], models, 1)
+    assert rows[0]["model_calls"] == models.client.calls >= 2  # một lần của Agent, ít nhất một lần sinh câu
+    assert len(agent.client.inner.requests) == 1
+
+
+def test_agent_model_needs_a_real_llm():
+    with pytest.raises(SystemExit):
+        main(["--agent-model", "gpt-5-mini"])

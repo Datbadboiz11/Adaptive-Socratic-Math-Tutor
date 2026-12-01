@@ -1,17 +1,4 @@
-"""Agent LLM: đọc state + kết quả tool của lượt, đề xuất một ``DecisionProposal``.
-
-LLM chỉ đề xuất. Đề xuất vẫn qua policy gate như Rule-policy; lỗi gọi model, đầu ra sai schema
-hay bị gate từ chối đều rơi về Rule-policy ở ``decide.resolve_decision`` (plan §13, PRD FR-10).
-
-Thành phần có phiên bản để khóa khi chạy thí nghiệm:
-- ``PROMPT_VERSION``: lời dặn + định dạng input + schema đầu ra. Sửa bất kỳ phần nào thì tăng.
-- ``AGENT_POLICY_VERSION``: ghi vào ``DecisionConfig.policy_version`` của các cấu hình dùng Agent.
-
-Dữ liệu gửi đi: state đã chiếu theo cấu hình ablation (``graph.project_state``) bỏ các định danh
-không cần cho quyết định (student_id, session_id, request_id), cùng context của lượt, gồm đề bài
-công khai của bài đang làm. Đáp án và lời giải tham chiếu không nằm trong state hay context
-(hợp đồng ``AssessmentView``, ``TurnContext``).
-"""
+"""Agent LLM: chọn một nước đi trong thực đơn hợp lệ của lượt; gate kiểm lại, lỗi thì rơi về Rule-policy."""
 from __future__ import annotations
 
 import json
@@ -20,22 +7,23 @@ from pydantic import ValidationError
 
 from app.agent.decide import ProposalOutcome, RulePolicyProposer
 from app.agent.decision import (
-    ACTION_SPECS, MAX_BACKTRACK_DEPTH, MAX_HINT_LEVEL, MAX_SUPPORT_TURNS_PER_NODE, DecisionConfig,
+    ACTION_SPECS, MAX_HINT_LEVEL, MAX_SUPPORT_TURNS_PER_NODE, DecisionConfig,
     DecisionIntent, DecisionProposal, DecisionSource, EvidenceKind, ExperimentConfiguration,
     PedagogicalAction, StudentState,
 )
-from app.agent.gate import ACTIVE_HYPOTHESIS, evidence_index
+from app.agent.gate import ACTIVE_HYPOTHESIS, asks_for_help, evidence_index, last_tutor_action
 from app.llm.client import LLMCallFailed, LLMClient, LLMTimeout, usage_from_call, usage_from_failure
-from app.agent.mastery import prerequisite_evidence, probed, standing
+from app.agent.mastery import prerequisite_evidence, standing
+from app.agent.moves import (  # noqa: F401 - prerequisite_chains/probe_candidates giữ tên cũ cho test và script
+    PROBE_UNCHECKED_FROM_HINT_LEVEL, Move, legal_moves, prerequisite_chains, probe_candidates,
+)
 from app.agent.rule_policy import CARELESS_FAMILIES, ESCALATE_AFTER_NO_PROGRESS
 from app.agent.rule_policy import POLICY_VERSION as RULE_POLICY_VERSION
 from app.agent.tools import TurnContext
 
-PROMPT_VERSION = "agent-prompt-0.5.0"
-AGENT_POLICY_VERSION = "llm-agent-0.1.0"
-SCHEMA_NAME = "pedagogical_decision"
-# Prerequisite chưa có bằng chứng gì chỉ được hỏi kiểm tra khi đã lên mức hint này mà vẫn sai (plan §10).
-PROBE_UNCHECKED_FROM_HINT_LEVEL = 3
+PROMPT_VERSION = "agent-prompt-0.7.0"
+AGENT_POLICY_VERSION = "llm-agent-0.2.0"
+SCHEMA_NAME = "pedagogical_decision"  # giữ tên cũ để log và script đánh giá nhận ra lần gọi Agent
 
 A, I = PedagogicalAction, DecisionIntent
 
@@ -82,6 +70,40 @@ def parse_output(text: str) -> DecisionProposal:
     return DecisionProposal.model_validate(data)
 
 
+def choice_schema(moves: list[Move]) -> dict:
+    """Schema strict của lượt: ``move_id`` chỉ nhận đúng các nước trong thực đơn."""
+    return {
+        "type": "object",
+        "additionalProperties": False,
+        "required": ["move_id", "reason"],
+        "properties": {
+            "move_id": {"type": "string", "enum": [m.move_id for m in moves]},
+            "reason": {"type": "string"},
+        },
+    }
+
+
+def choice_to_output(move: Move, reason: str = "Chọn theo bằng chứng của lượt.") -> dict:
+    """Dạng JSON model trả khi chọn một nước (dùng cho client giả và test)."""
+    return {"move_id": move.move_id, "reason": reason}
+
+
+def parse_choice(text: str, moves: list[Move]) -> DecisionProposal:
+    """Lấy nước có move_id trong thực đơn, thay lý do bằng lý do của model; raise ValueError nếu sai."""
+    data = json.loads(text)
+    if not isinstance(data, dict):
+        raise ValueError("model output is not a JSON object")
+    if "move_id" not in data:
+        return DecisionProposal.model_validate(data)
+    move = next((m for m in moves if m.move_id == data["move_id"]), None)
+    if move is None:
+        raise ValueError(f"unknown move_id: {data['move_id']!r}")
+    reason = data.get("reason")
+    if not isinstance(reason, str) or not reason.strip():
+        raise ValueError("reason is required")
+    return move.proposal.model_copy(update={"reason": reason.strip()[:300]})
+
+
 # --------------------------------------------------------------------------- lời dặn
 
 # Trường nào được điền cho action nào (khớp với cách Rule-policy và gate dùng):
@@ -115,9 +137,8 @@ def field_rules(action: PedagogicalAction) -> dict[str, str]:
 def _action_table() -> str:
     rows = []
     for action, spec in ACTION_SPECS.items():
-        fields = "; ".join(f"{name} {rule}" for name, rule in field_rules(action).items())
         rows.append(f"- {action.value}: intents [{', '.join(sorted(i.value for i in spec.intents))}]; "
-                    f"hint_level {sorted(spec.hint_levels)}; {fields}. {spec.summary}")
+                    f"hint_level {sorted(spec.hint_levels)}. {spec.summary}")
     return "\n".join(rows)
 
 
@@ -131,8 +152,8 @@ def _careless_families() -> str:
 
 
 INSTRUCTIONS = f"""You are the pedagogical decision module of a Socratic math tutor for Vietnamese \
-secondary-school students. Each turn you choose exactly ONE pedagogical action. You do not write the \
-message to the student; another component writes it from your decision.
+secondary-school students. Each turn you choose exactly ONE move from the legal moves of the turn. You \
+do not write the message to the student; another component writes it from your decision.
 
 INPUT: one JSON object with
 - "state": the session state. "latest_submission" is the student's last submitted work, exactly the \
@@ -145,89 +166,86 @@ or reveal answers.
 edges ("edges"; depth 1 = prerequisite of the current concept, depth 2 = prerequisite of a \
 prerequisite), concepts that can follow the current one ("next_concepts"), and candidate problems \
 ("problems").
-- "facts": values computed by the system from the same state, to save you from recomputing them.
+- "facts": values computed by the system from the same state, to save you from recomputing them: \
+"last_tutor_action" (your previous action), "asks_for_help", "raise_to_level" (the level support must \
+reach when the student asks for help while incorrect; null otherwise), "first_error_on_problem" (a \
+wrong answer before any support on this problem), "passed_transfer_check" (correct right after a \
+check_transfer), "error_hypothesis" (the active hypothesis on the skill of the latest error, with its \
+status; null when none).
+- "moves": the legal moves of this turn. The system built every move from the same state and context \
+and checked it against all tutoring rules (hint levels, evidence, knowledge-graph edges, problem \
+choice, when to stop), so each one is allowed. A move gives the action, intent, hint_level and \
+target_skill_id, and when used: "content" (items of context.retrieved, with type and disclosure \
+level), "edge_ids" (knowledge-graph edges), "problem" (the new problem) and "hypothesis_ids" (the \
+hypothesis it targets) with "hypothesis_status" ("suspected" or "supported"). Support moves \
+(minimal_hint, conceptual_question, scaffold) also give "support_change": "raise", "same" or "lower" \
+compared with state.support.hint_level. Your only job is to pick the move that helps this student most.
 
 "state.mastery_view" says which mastery summary you may use: "bkt" = p_mastery; "recent_ratio" = share \
 of correct answers in recent_independent; "none" = no summary, only raw evidence. Never invent \
 mastery values.
 
-ACTIONS (action, allowed intents, allowed hint levels, how to fill each field). Below, "X / Y" means \
-action X with intent Y. A field marked null or [] must be null or [] for that action: for example, \
-never put the current problem in problem_id when you are not giving a new problem.
+ACTIONS (action, intents, hint levels on the 0-4 support scale, meaning). Below, "X / Y" means action X \
+with intent Y.
 {_action_table()}
 
-HARD RULES (a decision that breaks one is rejected and replaced by a fixed rule policy):
-1. Cite only IDs given in the input. evidence must be pairs from facts.allowed_evidence. content_ids \
-from context.retrieved, and each item's disclosure_level must be <= your hint_level. edge_ids from \
-context.edges, or from context.next_concepts for advance_concept. problem_id from context.problems.
-2. If state.trigger is "pause": end_session / student_request.
-3. If state.trigger is "submit" and the submission could not be graded \
-(latest_assessment.assessment_status is "unverified" or "needs_clarification"): clarify (or end_session).
-4. For actions that count as assistance ({_assistance_actions()}), hint_level must be <= \
-facts.max_hint_level. Raise support one level at a time.
-5. After a new verified error (assessment_status "verified_incorrect"): no check_transfer, and no \
-next_problem with continue_practice, advance_difficulty, advance_concept or return_to_parent.
-6. advance_difficulty and advance_concept require state.readiness.ready_to_advance = true. \
-advance_concept cites exactly one edge_id from context.next_concepts and a problem of that concept.
-7. backtrack: cite exactly one depth-1 edge; target_skill_id is a source skill of that edge and must \
-have non-null facts.prerequisite_evidence; the edge's source concept must not be in \
-facts.branch_concepts; not allowed when the answer is verified_correct or when the return stack \
-already has {MAX_BACKTRACK_DEPTH} frames; problem_id is a problem of the prerequisite concept whose \
-target_skill_id equals your target_skill_id. The knowledge graph only suggests candidates: never \
-backtrack without such evidence. To check an unproven prerequisite, use diagnose / \
-probe_prerequisite instead.
-8. diagnose / probe_prerequisite cites the edge(s) linking the current concept to target_skill_id \
-(at most 2 levels). Not allowed when the answer is verified_correct. Having asked a probe is not \
-evidence of a gap.
-9. return_to_parent: problem_id is the problem_id of the last frame of state.return_stack.
-10. When facts.stuck is true (support_turns_on_node >= {MAX_SUPPORT_TURNS_PER_NODE} and the latest answer \
-is not verified_correct), only scaffold, backtrack, end_session or next_problem / switch_problem are \
-allowed; switch_problem only when stuck. A verified_correct answer is never stuck: continue normally \
-(for example return_to_parent).
-11. If the answer is verified_incorrect and state.support.hint_level >= 3, do not use minimal_hint or \
-conceptual_question: try a new approach (scaffold, backtrack).
-12. For a new problem: its target_skill_id must equal your target_skill_id; it must not be the current \
-problem or in state.attempted_problem_ids. check_transfer needs the latest answer verified_correct and \
-a problem from a different template_family_id than the current one.
-12b. check_transfer, continue_practice, switch_problem and advance_difficulty stay on the current skill \
-and concept: target_skill_id = state.current.target_skill_id and the problem's concept_id = \
-state.current.concept_id. advance_difficulty needs a problem with higher difficulty than \
-state.current.difficulty. Changing concept is only possible with advance_concept (rule 6); reviewing a \
-prerequisite only with backtrack (rule 7).
-13. conceptual_question (any intent) and diagnose / distinguish_hypothesis: evidence must include \
-{{"kind": "hypothesis", "id": <hypothesis_id>}} for an active hypothesis on target_skill_id, taken from \
-facts.active_hypotheses (the assessment may be cited too). If there is none, choose another intent.
-14. end_session carries no target_skill_id, content_ids, edge_ids or problem_id.
-
-PEDAGOGY: Prefer the least support that can still work, and let the student do the thinking. Order \
-of priority: clarify -> diagnose -> support -> check transfer -> move on. Match the evidence:
-- Latest answer verified_correct: no diagnose and no hint. Inside a backtrack branch \
-(state.return_stack not empty): next_problem / return_to_parent. Correct after support on this problem \
-(state.support.hint_level > 0 or state.support.support_turns_on_node > 0): check_transfer. Otherwise \
-continue practice, or advance when state.readiness.ready_to_advance.
-- The student asks for help (state.trigger "request_hint") or is not progressing \
-(state.support.no_progress_turns >= {ESCALATE_AFTER_NO_PROGRESS}): raise support by one level \
-(minimal_hint or conceptual_question up to level 2, scaffold from level 3). Do not answer a request \
-for help with a diagnose question.
-- A slip (latest_assessment.error_family is {_careless_families()}) on a skill whose \
+PEDAGOGY: Prefer the least support that can still work, and let the student do the thinking. Never \
+give the answer to the problem. Go through the rows below in order and follow the FIRST row that \
+matches the turn; a later row never overrides an earlier one.
+1. Pause (state.trigger "pause"): end_session / student_request.
+2. Resume (state.trigger "resume"): pick up where the student stopped, without new pressure: \
+clarify / restate_task, a support move at the same level as before ("support_change": "same"), or \
+diagnose / elicit_reasoning. Do not raise support, change problem or end the session.
+3. Work that could not be graded (latest_assessment.assessment_status "unverified" or \
+"needs_clarification"): clarify / resolve_input.
+4. Latest answer verified_correct: no diagnose and no hint.
+   a. Inside a backtrack branch (state.return_stack not empty): next_problem / return_to_parent.
+   b. facts.passed_transfer_check is true (the student just solved a check_transfer problem without \
+help): the check is passed. next_problem (continue_practice, advance_difficulty, or advance_concept \
+when ready); never another check_transfer.
+   c. Correct after support on this problem (state.support.hint_level > 0 or \
+state.support.support_turns_on_node > 0): check_transfer; if no check_transfer move is on the menu, \
+next_problem / continue_practice.
+   d. Otherwise: next_problem / continue_practice, or advance when state.readiness.ready_to_advance.
+5. Still incorrect at state.support.hint_level >= {PROBE_UNCHECKED_FROM_HINT_LEVEL}: backtrack to a \
+prerequisite that has facts.prerequisite_evidence; else diagnose / probe_prerequisite on a \
+facts.probe_candidates skill; else scaffold with another example.
+6. The student asks for help: facts.asks_for_help is true (a hint request, or \
+{ESCALATE_AFTER_NO_PROGRESS}+ turns without progress), or latest_student_message asks for the answer \
+or a hint, or says they are stuck. Raise support by one level: a move with "support_change": \
+"raise", at facts.raise_to_level when it is given. Up to level 2: minimal_hint (locate_error or \
+recall_rule); conceptual_question only if its "hypothesis_status" is "supported". From level 3: \
+scaffold. Never answer a request for help with a diagnose question.
+7. A slip (latest_assessment.error_family is {_careless_families()}) on a skill whose \
 facts.skill_standing is "good": minimal_hint / prompt_self_check.
-- The error is on a skill with an active hypothesis (facts.active_hypotheses): status "suspected" \
-(little evidence) -> diagnose / distinguish_hypothesis; status "supported" (repeated evidence) -> \
-conceptual_question / target_misconception.
-- An error with unknown cause and no active hypothesis: diagnose / elicit_reasoning once, then hint.
-- diagnose / probe_prerequisite checks a prerequisite whose weakness is NOT yet shown. Use it only for \
-an entry of facts.probe_candidates and cite that entry's edge_ids. The list holds prerequisites (up to \
-2 levels) with a low standing, plus those with no evidence either way once the student is still \
-incorrect at hint level {PROBE_UNCHECKED_FROM_HINT_LEVEL}. An empty list means: do not probe. A skill \
-with an active hypothesis, or to which the latest error is attributed, is never a candidate: its gap \
-is already shown, so address it directly with the rows above.
-- Still incorrect at state.support.hint_level >= {PROBE_UNCHECKED_FROM_HINT_LEVEL}: backtrack to a \
-prerequisite that has facts.prerequisite_evidence; else probe a candidate; else scaffold with another \
-example.
+8. facts.error_hypothesis is not null (an active hypothesis on the skill of the latest error):
+   - "suspected" (little evidence, e.g. one wrong answer): diagnose / distinguish_hypothesis, or a \
+light minimal_hint at level 1. Right after a diagnose turn (facts.last_tutor_action "diagnose"): act \
+on what the student showed, with conceptual_question / target_misconception or minimal_hint.
+   - "supported" (repeated evidence): conceptual_question / target_misconception, or minimal_hint.
+9. facts.error_hypothesis is null (unknown cause; a hypothesis on another skill does not explain this \
+error): diagnose / elicit_reasoning once, then minimal_hint. Never ask two diagnose questions in a row.
 
-OUTPUT: the JSON object of the schema. Unused fields: null or []. "reason": one short sentence in \
-Vietnamese naming the evidence behind the choice (no step-by-step reasoning, no answer to the \
-problem)."""
+WHEN NOT TO CHOOSE conceptual_question (a frequent mistake): a conceptual question targets a \
+misconception that is already shown; it is not a way to find the cause. Do not choose it:
+- on the first wrong answer to a problem (facts.first_error_on_problem) while the hypothesis is only \
+"suspected": ask how the student worked (diagnose) or give a light hint instead;
+- when the student asks for help and the level must reach 3 or more: scaffold instead;
+- when the student asks for help and the move does not raise support ("support_change" "same" or \
+"lower");
+- right after a conceptual_question turn that did not help (facts.last_tutor_action \
+"conceptual_question").
+
+PREREQUISITES: diagnose / probe_prerequisite checks a prerequisite whose weakness is NOT yet shown \
+(facts.probe_candidates: low standing, or no evidence either way once the student is still incorrect \
+at hint level {PROBE_UNCHECKED_FROM_HINT_LEVEL}). A skill with an active hypothesis, or to which the \
+latest error is attributed, already shows its gap: address it directly with the rows above.
+
+Among moves with the same action and intent, prefer the one whose content, problem or edge fits the \
+error best.
+
+OUTPUT: {{"move_id": one move_id from "moves", "reason": one short sentence in Vietnamese naming the \
+evidence behind the choice (no step-by-step reasoning, no answer to the problem)}}."""
 
 
 # --------------------------------------------------------------------------- input
@@ -235,49 +253,6 @@ problem)."""
 _STATE_FIELDS_NOT_SENT = {"contract_version", "student_id", "session_id", "request_id", "budget"}
 _CONTEXT_FIELDS_SENT = {"current_problem_prompt", "retrieved", "edges", "next_concepts", "problems", "kg_enabled",
                         "rag_enabled"}
-
-
-def prerequisite_chains(s: StudentState, ctx: TurnContext) -> dict[str, list[str]]:
-    """Skill nền trong phạm vi hai tầng của concept đang học, kèm các cạnh nối về concept đó (đúng
-    chuỗi mà G05 đòi một đề xuất phải trích). Bỏ concept đã ghé trong nhánh hiện tại, như Rule-policy.
-    Skill tới được bằng nhiều đường thì lấy đường ngắn nhất."""
-    branch = {s.current.concept_id} | {f.concept_id for f in s.return_stack}
-    edges = sorted((e for e in ctx.edges if e.source_concept_id not in branch), key=lambda e: e.edge_id)
-    direct = [e for e in edges if e.target_concept_id == s.current.concept_id]
-    paths = [[e] for e in direct] + [[first, second] for first in direct for second in edges
-                                     if second.target_concept_id == first.source_concept_id]
-    chains: dict[str, list[str]] = {}
-    for path in paths:  # đường một cạnh đứng trước nên được giữ
-        edge_ids = [e.edge_id for e in path]
-        reached = ctx.prerequisite_chain(edge_ids, s.current.concept_id) or {}
-        for skill_id in path[-1].source_skill_ids:
-            if reached.get(skill_id) == len(path):
-                chains.setdefault(skill_id, edge_ids)
-    return chains
-
-
-def probe_candidates(s: StudentState, chains: dict[str, list[str]], stuck: bool) -> list[dict]:
-    """Skill nền đáng hỏi kiểm tra ở lượt này, kèm các cạnh phải trích. Hỏi kiểm tra là để tìm
-    nguyên nhân của một bài làm sai khi chưa biết skill nền có yếu hay không, nên danh sách rỗng
-    khi không có lỗi vừa chấm, khi học sinh xin tạm dừng (G14), khi đã chạm giới hạn hỗ trợ (G10),
-    và bỏ skill đã hỏi trên bài này.
-
-    - Ước lượng thấp: kiểm tra rồi mới backtrack (plan §9).
-    - Chưa có bằng chứng theo hướng nào (không yếu, không tốt): chỉ hỏi khi đã lên mức hint cao mà
-      vẫn sai (plan §10). Skill có bằng chứng tốt thì không hỏi.
-    - Lỗi vừa chấm quy cho skill đó, câu trả lời kiểm tra chưa đạt, giả thuyết đang mở: điểm yếu đã
-      lộ, không hỏi lại."""
-    a = s.latest_assessment
-    if a is None or a.assessment_status != "verified_incorrect" or stuck or s.trigger == "pause":
-        return []
-    high =s.support.hint_level >= PROBE_UNCHECKED_FROM_HINT_LEVEL
-
-    def worth(skill_id: str) -> bool:
-        evidence = prerequisite_evidence(s, skill_id)
-        unchecked = evidence is None and standing(s, skill_id) == "unknown"
-        return not probed(s, skill_id) and (evidence == "low_estimate" or (high and unchecked))
-
-    return [{"skill_id": skill_id, "edge_ids": chains[skill_id]} for skill_id in sorted(chains) if worth(skill_id)]
 
 
 def facts(s: StudentState, ctx: TurnContext) -> dict:
@@ -288,6 +263,9 @@ def facts(s: StudentState, ctx: TurnContext) -> dict:
     skills = sorted({k.skill_id for k in s.skills} | set(prerequisite_skills) | set(chains)
                     | {s.current.target_skill_id})
     stuck = s.support.support_turns_on_node >= MAX_SUPPORT_TURNS_PER_NODE and not solved
+    incorrect = s.latest_assessment is not None and s.latest_assessment.assessment_status == "verified_incorrect"
+    last = last_tutor_action(s)
+    help_requested = asks_for_help(s)
     return {
         "allowed_evidence": [{"kind": kind.value, "id": ref} for kind, ids in evidence_index(s).items()
                              for ref in sorted(ids)],
@@ -300,14 +278,35 @@ def facts(s: StudentState, ctx: TurnContext) -> dict:
         "prerequisite_evidence": {sk: prerequisite_evidence(s, sk) for sk in prerequisite_skills},
         "probe_candidates": probe_candidates(s, chains, stuck),
         "skill_standing": {sk: standing(s, sk) for sk in skills},
+        # Tín hiệu model hay bỏ sót khi tự suy từ state (AP-02, agent-prompt-0.7.0).
+        "last_tutor_action": last.value if last is not None else None,
+        "asks_for_help": help_requested,
+        "raise_to_level": min(MAX_HINT_LEVEL, s.support.hint_level + 1) if help_requested and incorrect else None,
+        "first_error_on_problem": incorrect and s.support.support_turns_on_node == 0,
+        "passed_transfer_check": solved and last == A.CHECK_TRANSFER,
+        "error_hypothesis": _error_hypothesis(s) if incorrect else None,
     }
 
 
-def build_input(s: StudentState, ctx: TurnContext) -> str:
+def _error_hypothesis(s: StudentState) -> dict | None:
+    """Giả thuyết đang mở trên đúng skill của lỗi vừa chấm; giả thuyết của skill khác không tính (DP-33)."""
+    a = s.latest_assessment
+    skill_id = (a.primary_skill_id if a is not None else None) or s.current.target_skill_id
+    active = [h for h in s.hypotheses if h.skill_id == skill_id and h.status in ACTIVE_HYPOTHESIS]
+    if not active:
+        return None
+    h = max(active, key=lambda h: (h.status == "supported", len(h.evidence_ids)))
+    return {"hypothesis_id": h.hypothesis_id, "misconception_id": h.misconception_id, "status": h.status}
+
+
+def build_input(s: StudentState, ctx: TurnContext, moves: list[Move] | None = None) -> str:
+    if moves is None:
+        moves = legal_moves(s, ctx)
     payload = {
         "state": s.model_dump(mode="json", exclude=_STATE_FIELDS_NOT_SENT),
         "context": ctx.model_dump(mode="json", include=_CONTEXT_FIELDS_SENT),
         "facts": facts(s, ctx),
+        "moves": [m.describe(ctx, s) for m in moves],
     }
     return json.dumps(payload, ensure_ascii=False, separators=(",", ":"))
 
@@ -326,9 +325,12 @@ class LLMProposer:
         return self.client.model
 
     def __call__(self, state: StudentState, ctx: TurnContext) -> ProposalOutcome:
+        moves = legal_moves(state, ctx)
+        if not moves:  # không có nước hợp lệ nào: để fallback xử lý, không gọi model
+            return ProposalOutcome(None, DecisionSource.AGENT, "agent_error")
         try:
-            call = self.client.complete_json(instructions=INSTRUCTIONS, input=build_input(state, ctx),
-                                             schema_name=SCHEMA_NAME, schema=OUTPUT_SCHEMA)
+            call = self.client.complete_json(instructions=INSTRUCTIONS, input=build_input(state, ctx, moves),
+                                             schema_name=SCHEMA_NAME, schema=choice_schema(moves))
         except LLMTimeout as error:
             return self._failed("agent_timeout", "timeout", error.latency_ms)
         except LLMCallFailed as error:
@@ -342,7 +344,7 @@ class LLMProposer:
             return ProposalOutcome(None, DecisionSource.AGENT, "agent_schema_error", usage.model_copy(
                 update={"error": f"incomplete:{call.incomplete_reason or 'empty'}"[:120]}))
         try:
-            proposal = parse_output(call.text)
+            proposal = parse_choice(call.text, moves)
         except (ValueError, ValidationError):
             return ProposalOutcome(None, DecisionSource.AGENT, "agent_schema_error", usage.model_copy(
                 update={"error": "invalid_output"}))
