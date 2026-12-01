@@ -4,10 +4,10 @@ from __future__ import annotations
 from typing import Literal
 from uuid import UUID
 
-from pydantic import Field, model_validator
+from pydantic import Field, model_serializer, model_validator
 
 from app.agent.decision import (
-    ACTION_SPECS, INTENT_ACTION, AssessmentView, Contract, CurrentTask, DecisionIntent, HintLevel, Identifier,
+    ACTION_SPECS, INTENT_ACTION, RECENT_INDEPENDENT_WINDOW, AssessmentView, Contract, CurrentTask, DecisionIntent, HintLevel, Identifier,
     PedagogicalAction, Probability, StudentState, SubmissionLine,
 )
 from app.agent.tools import ProblemRef, TurnContext
@@ -194,6 +194,15 @@ class ScenarioDraft(Contract):
     history: list[HistoryEvent] = Field(min_length=1)
     context: TurnContext
     labels: StrategyLabels | None = None
+    # Kết quả độc lập của các phiên trước theo skill (cũ → mới), như web nạp mastery từ DB lúc mở phiên.
+    prior_outcomes: dict[Identifier, list[bool]] = Field(default_factory=dict)
+
+    @model_serializer(mode="wrap")
+    def _omit_empty_prior(self, handler):
+        data = handler(self)
+        if not self.prior_outcomes:
+            data.pop("prior_outcomes", None)  # ca không có phiên trước giữ nguyên JSON cũ
+        return data
 
     @model_validator(mode="after")
     def ends_at_student_turn(self):
@@ -201,6 +210,8 @@ class ScenarioDraft(Contract):
             raise ValueError("Scenario must end before the tutor decision being evaluated")
         if self.labels is None and self.split != "test":
             raise ValueError("Only test scenarios may wait for labels")
+        if any(not 1 <= len(v) <= RECENT_INDEPENDENT_WINDOW for v in self.prior_outcomes.values()):
+            raise ValueError(f"prior_outcomes: 1 to {RECENT_INDEPENDENT_WINDOW} outcomes per skill")
         return self
 
 

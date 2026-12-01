@@ -41,12 +41,13 @@ from research.scenarios.contracts import (  # noqa: E402
 )
 
 OUT = ROOT / "contracts" / "scenarios" / "approved.dev.v1.json"
-DATASET_VERSION = "adaptive-approved-dev-0.5.0"
+DATASET_VERSION = "adaptive-approved-dev-0.6.0"
 SOURCE = ("AI-drafted scenarios under Member 3 on the 78 human-approved Member 2 problems (member2-v2). "
           "Every submission graded by the system validator. Strategy labels are drafts awaiting Member 3 review.")
 AUTHOR = "ai_draft"
 
 CONTENT = load_approved_content("member2-v2")
+TEAM = load_approved_content()  # kho chung 40 concept; chứa nguyên 78 bài của CONTENT, dùng cho bộ test
 KG = KGTool(include_drafts=True)
 
 
@@ -60,35 +61,40 @@ def P(concept: str, number: int) -> str:
 TEST_FAMILIES = {"A01": (2, 3), "A04": (2,), "A07": (2, 3), "A10": (3,), "E03": (3,), "E06": (2,),
                  "E09": (2, 3), "F02": (3,), "F05": (3,), "F08": (2, 3), "N02": (2, 3), "N05": (2, 3),
                  "N08": (2,)}
+# 27 concept của Member 1/3 (test v0.4.0): họ 2 và 3 cho test, họ 1 để dành cho dev.
+TEST_FAMILIES |= {concept: (2, 3) for concept in sorted({p.ref.concept_id for p in TEAM.problems.values()})
+                  if concept not in TEST_FAMILIES}
 
 
 def family_split(problem_id: str) -> str:
-    ref = CONTENT.problems[problem_id].ref
+    ref = TEAM.problems[problem_id].ref
     family = int(ref.template_family_id.rsplit("-", 1)[1])
     return "test" if family in TEST_FAMILIES[ref.concept_id] else "dev"
 
 
 # Họ mẫu và nhóm bài gốc của mỗi phía; ví dụ mẫu trong KB mang các mã này.
-LINEAGE_SPLIT = {key: family_split(pid) for pid, p in CONTENT.problems.items()
+LINEAGE_SPLIT = {key: family_split(pid) for pid, p in TEAM.problems.items()
                  for key in (p.ref.template_family_id, p.source_group)}
+CHUNKS = {c.content.content_id: c for c in TEAM.chunks}
 
 
 def content_split(content_id: str) -> str | None:
     """Phía của một nội dung KB: ví dụ mẫu thuộc họ nào thì thuộc phía đó; gợi ý và giải thích chung
     cho cả concept thì None (cả hai phía dùng được)."""
-    chunk = next(c for c in CONTENT.chunks if c.content.content_id == content_id)
+    chunk = CHUNKS[content_id]
     sides = {LINEAGE_SPLIT[k] for k in {chunk.family_id, chunk.source_group, *chunk.lineage_ids} if k in LINEAGE_SPLIT}
     if len(sides) > 1:
         raise ValueError(f"{content_id} links problem families on both sides")
     return next(iter(sides), None)
 
 
-@lru_cache(maxsize=2)
-def side_content(split: str) -> ApprovedContent:
+@lru_cache(maxsize=4)
+def side_content(split: str, source: str = "member2-v2") -> ApprovedContent:
     """Ngân hàng bài và KB mà công cụ thấy khi soạn ca của một phía: chỉ bài và ví dụ mẫu thuộc họ của
     phía đó. Nếu không, ca dev đưa bài hay lời giải mẫu của test cho hệ thống chọn và chép lại."""
-    problems = {pid: p for pid, p in CONTENT.problems.items() if family_split(pid) == split}
-    chunks = [c for c in CONTENT.chunks if content_split(c.content.content_id) in {None, split}]
+    content = TEAM if source == "team-v1" else CONTENT
+    problems = {pid: p for pid, p in content.problems.items() if family_split(pid) == split}
+    chunks = [c for c in content.chunks if content_split(c.content.content_id) in {None, split}]
     return ApprovedContent(problems, chunks)
 
 

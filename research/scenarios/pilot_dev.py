@@ -423,6 +423,30 @@ STATUS_TEXT = {"verified_correct": "đúng", "verified_incorrect": "sai", "unver
 STUDENT_TEXT = {"request_hint": "xin gợi ý", "message": "nhắn", "pause": "xin tạm dừng", "resume": "quay lại"}
 
 
+def _graph_lines(state, kg) -> list[str]:
+    """Kiến thức nền, concept kế tiếp, giả thuyết lỗi và điều kiện chuyển concept: cái người gán nhãn cần
+    để xét backtrack hay chuyển concept."""
+    def skill_text(skill_id: str) -> str:
+        k = state.skill(skill_id)
+        if k is None or not k.independent_observations:
+            return f"{skill_id} chưa có kết quả độc lập"
+        return f"{skill_id} BKT {k.p_mastery:.2f} sau {k.independent_observations} lần"
+
+    found = kg(state.current.concept_id)
+    pre = [e for e in found.edges if e.depth == 1 and e.target_concept_id == state.current.concept_id]
+    out = ["- Kiến thức nền trực tiếp: " + ("; ".join(
+        f"{e.source_concept_id} ({', '.join(map(skill_text, e.source_skill_ids))})" for e in pre) or "không có")]
+    out.append("- Concept kế tiếp: " + (", ".join(n.concept_id for n in found.next_concepts) or "không có"))
+    open_ = [h for h in state.hypotheses if h.status in {"suspected", "supported"}]
+    if open_:
+        out.append("- Giả thuyết lỗi đang mở: " + "; ".join(
+            f"{h.misconception_id} trên {h.skill_id} ({h.status}, {len(h.evidence_ids)} lần)" for h in open_))
+    readiness = state.readiness
+    out.append("- Đủ điều kiện chuyển concept: " + ("có" if readiness.ready_to_advance
+                                                   else f"chưa ({', '.join(readiness.unmet)})"))
+    return out
+
+
 def review_sheet(blind: bool = False, data: ScenarioDataset | None = None, kg: KGTool | None = None) -> str:
     """Phiếu rà soát bằng Markdown: mỗi ca có đề, lịch sử, state trước quyết định và nhãn.
     ``blind`` bỏ nhãn, lý do, tiêu đề và loại ca, để người thứ hai gán nhãn độc lập (plan §12). ``data`` mặc định là bộ
@@ -464,10 +488,16 @@ def review_sheet(blind: bool = False, data: ScenarioDataset | None = None, kg: K
         seen = [f"{k.skill_id}: {''.join('Đ' if r else 'S' for r in k.recent_independent)} "
                 f"(BKT {k.p_mastery:.2f}, đúng có hỗ trợ {k.assisted_correct})"
                 for k in state.skills if k.independent_observations or k.assisted_correct]
+        if draft.prior_outcomes:
+            lines.append("- Các phiên trước (kết quả độc lập, cũ → mới): " + "; ".join(
+                f"{k}: {''.join('Đ' if r else 'S' for r in v)}" for k, v in sorted(draft.prior_outcomes.items())))
         lines += [f"- Kết quả độc lập gần nhất (cũ → mới): {'; '.join(seen) or 'chưa có'}",
                   f"- Hỗ trợ trên bài này: mức hint {state.support.hint_level}, {state.support.support_turns_on_node} lượt "
                   f"hỗ trợ, {state.support.no_progress_turns} lượt chưa tiến bộ"
-                  + ("; đang trong nhánh ôn kiến thức nền" if state.return_stack else "")]
+                  + (f"; đang trong nhánh ôn kiến thức nền tầng {len(state.return_stack)}, quay lại lần lượt: "
+                     + " → ".join(prompts[f.problem_id] for f in reversed(state.return_stack))
+                     if state.return_stack else "")]
+        lines += _graph_lines(state, kg)
         if blind or draft.labels is None:
             lines += ["- Action chấp nhận được: ", "- Action bị cấm: ", "- Intent hoặc skill cần hướng tới (nếu cần): ",
                       "- Lý do: ", ""]

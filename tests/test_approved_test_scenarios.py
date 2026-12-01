@@ -15,6 +15,8 @@ from research.scenarios.contracts import ScenarioDataset, ScenarioDraft  # noqa:
 from research.scenarios.replay import replay  # noqa: E402
 
 CONTENT = approved_dev.CONTENT
+TEAM = approved_dev.TEAM
+M2_CONCEPTS = {p.ref.concept_id for p in CONTENT.problems.values()}
 
 
 @pytest.fixture(scope="module")
@@ -36,14 +38,33 @@ def test_the_committed_file_is_what_the_source_generates():
 
 
 def test_test_cases_wait_for_two_independent_raters(test):
-    assert len(test.scenarios) == 39
+    # v0.5.0: 93 ca một-hai lượt (≥ 3 ca/concept Member 2, ≥ 2 ca/concept Member 1/3) và 41 ca nhiều lượt.
+    assert len(test.scenarios) == 134
     assert all(s.split == "test" and s.labels is None for s in test.scenarios)
-    assert Counter(concept(s) for s in test.scenarios) == {c: 3 for c in approved_dev.TEST_FAMILIES}
+    counts = Counter(concept(s) for s in test.scenarios)
+    assert set(counts) == set(approved_dev.TEST_FAMILIES)
+    assert all(counts[c] >= (3 if c in M2_CONCEPTS else 2) for c in counts)
+
+
+def test_test_set_reaches_the_situations_kg_and_bkt_decide(test):
+    """Bộ test phải có những state mà KG và mức nắm vững làm đổi quyết định (RQ1b, RQ2), không chỉ lượt đầu."""
+    from app.agent.decision import MAX_BACKTRACK_DEPTH, MAX_SUPPORT_TURNS_PER_NODE
+
+    states = [replay(s, test, approved_dev.KG)[0] for s in test.scenarios]
+    def count(pred):
+        return sum(1 for st in states if pred(st))
+    assert count(lambda st: st.support.hint_level >= 3) >= 6
+    assert count(lambda st: st.support.support_turns_on_node >= MAX_SUPPORT_TURNS_PER_NODE) >= 1
+    assert count(lambda st: len(st.return_stack) == 1) >= 4
+    assert count(lambda st: len(st.return_stack) == MAX_BACKTRACK_DEPTH) >= 1
+    assert count(lambda st: st.readiness.ready_to_advance) >= 4
+    assert count(lambda st: st.trigger == "resume") >= 2
+    assert sum(bool(s.prior_outcomes) for s in test.scenarios) >= 15
 
 
 def test_every_concept_has_four_dev_cases(dev):
     counts = Counter(concept(s) for s in dev.scenarios)
-    assert set(counts) == set(approved_dev.TEST_FAMILIES) and min(counts.values()) >= 4
+    assert set(counts) == M2_CONCEPTS and min(counts.values()) >= 4
 
 
 def test_both_sets_cover_the_plan_situation_categories(dev, test):
@@ -53,7 +74,7 @@ def test_both_sets_cover_the_plan_situation_categories(dev, test):
 
 def test_each_concept_keeps_at_least_one_family_on_each_side():
     families = {}
-    for pid, p in CONTENT.problems.items():
+    for pid, p in TEAM.problems.items():
         families.setdefault(p.ref.concept_id, {}).setdefault(approved_dev.family_split(pid), set()).add(
             p.ref.template_family_id)
     assert set(families) == set(approved_dev.TEST_FAMILIES)
@@ -175,22 +196,47 @@ def test_every_test_submission_is_graded_by_the_system_validator(test):
     from app import math_validator
     from app.agent.validator_analyzer import ValidatorAnalyzer
 
-    analyzer = ValidatorAnalyzer(CONTENT.validator_task, validate=math_validator.validate)
+    analyzer = ValidatorAnalyzer(TEAM.validator_task, validate=math_validator.validate)
     submissions = [e for s in test.scenarios for e in s.history if e.kind == "submit"]
-    assert len(submissions) == 41
+    assert len(submissions) == 179
     for event in submissions:
         view = analyzer(SimpleNamespace(current=event.task), list(event.submission))
         assert (view.assessment_status, view.unfinished, view.final_answer_only) == (
             event.assessment.assessment_status, event.assessment.unfinished, event.assessment.final_answer_only)
 
 
-def test_test_cases_replay_with_at_most_one_observation(test):
+def test_each_problem_gives_at_most_one_observation(test):
     for draft in test.scenarios:
         state, trace = replay(draft, test, approved_dev.KG)
         problems = len({e.task.problem_id for e in draft.history if e.kind == "submit"})
-        assert all(k.independent_observations <= problems for k in state.skills), draft.scenario_id
+        prior = {skill: len(v) for skill, v in draft.prior_outcomes.items()}
+        assert all(k.independent_observations <= problems + prior.get(k.skill_id, 0) for k in state.skills),             draft.scenario_id
         assert sum(r.eligible for r in trace) <= problems, draft.scenario_id
-        assert not state.readiness.ready_to_advance
+
+
+def test_prior_outcomes_start_the_session_from_bkt_over_earlier_results(test):
+    """Kết quả các phiên trước đi qua đúng hàm cập nhật BKT, như mastery web nạp từ DB."""
+    from app import knowledge
+
+    draft = next(s for s in test.scenarios if s.scenario_id == "AT-117")  # A05: ĐĐ rồi đúng hôm nay
+    skill, outcomes = next(iter(draft.prior_outcomes.items()))
+    params = test.parameters[skill].model_dump()
+    expected = params["prior"]
+    for correct in [*outcomes, True]:
+        expected = knowledge.update(expected, correct, params)["mastery_after"]
+    state, _ = replay(draft, test, approved_dev.KG)
+    assert state.skill(skill).independent_observations == 3
+    assert state.skill(skill).p_mastery == pytest.approx(expected)
+    assert state.readiness.ready_to_advance
+
+
+def test_a_case_without_earlier_sessions_keeps_its_old_json(test):
+    raw = next(s for s in test.scenarios if not s.prior_outcomes).model_dump(mode="json")
+    assert "prior_outcomes" not in raw
+    with_prior = next(s for s in test.scenarios if s.prior_outcomes)
+    assert ScenarioDraft.model_validate(with_prior.model_dump(mode="json")) == with_prior
+    with pytest.raises(ValueError, match="prior outcomes for skills without BKT"):
+        replay(with_prior.model_copy(update={"prior_outcomes": {"SK-NOPE": [True]}}), test, approved_dev.KG)
 
 
 def test_unlabeled_cases_cannot_be_built_or_scored(test):

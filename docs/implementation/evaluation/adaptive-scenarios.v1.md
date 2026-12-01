@@ -1,6 +1,6 @@
 # Bộ tình huống thích ứng từ lịch sử
 
-**Trạng thái:** bản nháp của Member 3, công cụ và test xong, không gọi API. Có sáu ca ví dụ, **33 ca dev pilot** (N01, A02, A03, E02, E03, E05; nhãn Member 3 đã duyệt) và bộ trên 78 bài đã duyệt của Member 2: **53 ca dev** (nhãn nháp) và **39 ca test chưa có nhãn**, phủ 13 concept. **Bộ 160–200 ca của plan §12 chưa đủ; test chưa chạy được cho tới khi có nhãn của hai người.**
+**Trạng thái:** bản nháp của Member 3, công cụ và test xong, không gọi API. Có sáu ca ví dụ, **33 ca dev pilot** (N01, A02, A03, E02, E03, E05; nhãn Member 3 đã duyệt) và bộ trên 78 bài đã duyệt của Member 2: **53 ca dev** (nhãn nháp, 13 concept), cùng **134 ca test chưa có nhãn** phủ đủ 40 concept của kho chung (`team-v1`). **Bộ 160–200 ca của plan §12 chưa đủ ở phía dev; test chưa chạy được cho tới khi có nhãn của hai người.**
 **Căn cứ:** plan §8.3 (observation), §11.5, §12, §18.2. **Dùng ở:** [script ablation](ablation-runner.v1.md) qua `--scenario-set`.
 
 ## Các file
@@ -15,9 +15,9 @@
 | [`examples.dev.v1.json`](../../../contracts/scenarios/examples.dev.v1.json) | Sáu ví dụ có nguồn và nhãn nháp, cố định dev |
 | [`pilot.dev.v1.json`](../../../contracts/scenarios/pilot.dev.v1.json) | 33 ca dev pilot, sinh từ `pilot_dev.py` (không sửa tay) |
 | [`approved_dev.py`](../../../research/scenarios/approved_dev.py) | Nguồn của 53 ca dev trên bài đã duyệt và bảng chia họ bài dev/test |
-| [`approved_test.py`](../../../research/scenarios/approved_test.py) | Nguồn của 39 ca test chưa có nhãn; kiểm không lộ bài sang dev |
+| [`approved_test.py`](../../../research/scenarios/approved_test.py) | Nguồn của 134 ca test chưa có nhãn; kiểm không lộ bài sang dev |
 | [`approved.dev.v1.json`](../../../contracts/scenarios/approved.dev.v1.json) | 53 ca dev, sinh từ `approved_dev.py` (không sửa tay) |
-| [`approved.test.v1.json`](../../../contracts/scenarios/approved.test.v1.json) | 39 ca test, `labels = null`, sinh từ `approved_test.py` |
+| [`approved.test.v1.json`](../../../contracts/scenarios/approved.test.v1.json) | 134 ca test, `labels = null`, sinh từ `approved_test.py` |
 | [`ScenarioDataset.schema.json`](../../../contracts/scenarios/ScenarioDataset.schema.json) | Schema đầu vào |
 | [`ScenarioSet.schema.json`](../../../contracts/scenarios/ScenarioSet.schema.json) | Schema một split đã replay |
 | [`test_scenarios.py`](../../../tests/test_scenarios.py) | Replay khớp graph, observation, chia nhóm và tích hợp CLI ablation |
@@ -181,14 +181,46 @@ dung KB ở cả hai phía, rồi gộp hai bộ qua `grouped_splits`: ca test n
 split. Bản dev v0.2.0 còn đưa bài họ test vào danh sách ứng viên; v0.3.0 sửa việc này nên context của
 mọi ca dev đổi, kết quả chạy trên v0.2.0 không so thẳng được với v0.3.0.
 
-**Nhãn.** 53 ca dev có nhãn AI soạn (`ai_draft`, `draft`), chờ Member 3 duyệt. 39 ca test để
+**Test v0.4.0: mở rộng lên 93 ca trên 40 concept.** Thêm 54 ca (AT-40..AT-93), 2 ca cho mỗi concept
+trong 27 concept của Member 1/3 lấy từ kho chung `team-v1` (240 bài). Mỗi concept này để họ 2 và 3 cho
+test, họ 1 cho dev sau này. Bộ test lấy bài và KB từ `team-v1` như web; bộ dev giữ `member2-v2` nên
+không đổi. 78 bài của Member 2 giống hệt ở hai nguồn; chỉ một ví dụ (`D-A10-M2-ORIG02-EX-01`) có lời giải
+mới đã duyệt. Phiếu của 39 ca cũ không đổi, nên nhãn đang gán vẫn dùng được; 54 ca mới có phiếu riêng
+(đợt 2). Tỷ lệ loại ca giữ như bộ cũ: sai lần đầu với lỗi thường gặp, đúng ngay, lỗi kéo theo, chưa
+xong hay chưa đọc được, lời nhắn và xin gợi ý, sau khi đã hỗ trợ, chuyển giao, tạm dừng và quay lại.
+
+**Test v0.5.0: thêm 41 ca nhiều lượt (AT-94..AT-134), tổng 134 ca.** 93 ca trước chỉ đi một đến ba lượt từ
+một phiên mới, nên chưa có state nào mà KG hay mức nắm vững làm đổi quyết định (RQ1b, RQ2): không ca nào ở
+mức hint 3 trở lên, trong nhánh ôn nền, hay đủ điều kiện chuyển concept. Các ca mới chia bốn nhóm:
+
+| Nhóm | Ca | Tình huống |
+|---|---|---|
+| Hỗ trợ mức cao | AT-94..AT-100 | vẫn sai ở mức hint 3 và 4, concept không có kiến thức nền, xin thêm gợi ý hay xin lời giải ở mức 3, đủ 6 lượt hỗ trợ, đúng sau mức 4 |
+| Kiến thức nền (KG) | AT-101..AT-116 | lỗi phân phối trong E02 mà validator quy cho A02, cùng lỗi với A02 yếu/tốt từ trước, lỗi lặp tới mức 3, trong nhánh ôn A02 làm đúng/sai, nhánh hai tầng E02 → A02 → N02, quay lại bài gốc đúng/sai, quay lại phiên giữa nhánh, kỹ năng nền yếu nhưng lỗi không liên quan, lỗi dấu khi nền yếu, trả lời câu hỏi kiểm tra |
+| Mức nắm vững (BKT) | AT-117..AT-126 | đủ điều kiện chuyển concept (từ phiên trước hoặc ba bài trong phiên), không có concept kế tiếp, concept kế tiếp còn nền yếu, chưa đủ số lần, lần trước sai, cùng lỗi dấu khi lịch sử tốt/kém, xin học phần mới, sai bài chuyển giao |
+| Tình huống lạ | AT-127..AT-134 | hỏi ngoài môn, nản, cãi kết quả chấm, đòi đáp án bằng cách giả làm giáo viên, nộp chuỗi vô nghĩa sau hai gợi ý, xin đổi bài sau một lần sai, hỏi lại khái niệm, viết đáp án bằng chữ |
+
+Nhiều ca đi theo cặp chỉ khác mức nắm vững (AT-102/103, AT-111/112, AT-120/121, AT-122/123), để thấy Agent
+có dùng BKT và KG hay không. Mức nắm vững từ các phiên trước ghi ở `prior_outcomes` của ca (mục Replay).
+Validator hiện chỉ quy lỗi cho kỹ năng khác skill của bài ở bài phương trình có ngoặc (E02 → A02), nên
+nhánh ôn nền đều đi qua E02; các concept khác chỉ có kỹ năng nền yếu qua `prior_outcomes`.
+
+**Dev v0.6.0, test v0.5.0: mã dự phòng `M_<concept>_G2` không còn là misconception.** Validator trả mã này
+khi bài sai mà chưa phân loại được lỗi. Trước đây Agent coi nó là "nghi hiểu sai", nên mọi lần sai đều tạo
+giả thuyết lỗi và Rule-policy gần như luôn hỏi chẩn đoán, kể cả khi kỹ năng nền yếu. `ValidatorAnalyzer`
+giờ chỉ giữ họ lỗi và skill của mã này. Assessment trong JSON dev đổi (nhãn giữ nguyên), nên kết quả chạy
+trên dev v0.5.0 không so thẳng được; Rule-policy trên dev từ 52/53 lên 53/53 ca nằm trong nhãn.
+
+**Nhãn.** 53 ca dev có nhãn AI soạn (`ai_draft`, `draft`), chờ Member 3 duyệt. 134 ca test để
 `labels = null`: hợp đồng chỉ cho ca test để trống. `build` từ chối ca chưa có nhãn, và mọi ca vào
 test (kể cả ca chưa gán split mà `grouped_splits` xếp vào test) phải có nhãn đã hòa giải của ít nhất hai
 người (`independent_labels`, `adjudicated`); bước chấm (`load_scenarios`) kiểm lại điều này trên file
 test. Một nhãn nháp chưa đủ để chấm. Nhãn test do hai người gán độc lập bằng phiếu không có nhãn rồi
 hòa giải. Phiếu đó chỉ hiện mã ca, concept, đề, lịch sử với đủ kết quả chấm của validator (kể cả "chưa
 hoàn tất: đúng giá trị nhưng chưa phải đáp án cuối") và state: không có tiêu đề hay loại ca, vì đó là
-cách người soạn diễn giải lỗi.
+cách người soạn diễn giải lỗi. Từ v0.5.0 phiếu hiện thêm kết quả các phiên trước, kiến thức nền trực tiếp
+cùng mức nắm vững của chúng, concept kế tiếp, giả thuyết lỗi đang mở, bài gốc khi đang trong nhánh ôn nền,
+và điều kiện chuyển concept còn thiếu gì.
 
 Nhãn dev không được nhận action mà gate chắc chắn từ chối ở state đó (test kiểm G01, G02, G06, G10, G11,
 G14, và G12/G13 theo bài ứng viên trong context). Ở sáu concept mà dev chỉ còn một họ (A01, A07, E09, F08,
@@ -244,6 +276,10 @@ Replay khác graph ở hai nguồn dữ liệu:
    `content/bkt.bootstrap.v1.json` chung cho mọi skill. Mỗi skill có tham số bắt đầu từ prior.
    Observation hợp lệ ghi prediction trước đáp án, mastery trước/sau và phiên bản tham số.
    Readiness tính lại bằng `compute_readiness`.
+3. Mastery lúc mở phiên: web nạp từ DB kết quả của các phiên trước. Ca có `prior_outcomes`
+   (`{skill: [đúng/sai, ...]}`, cũ → mới, tối đa 5) bắt đầu từ prior rồi cập nhật BKT lần lượt theo các
+   kết quả đó bằng `app.knowledge.update`; số observation và `recent_independent` lấy theo đó. Ca không có
+   phiên trước không ghi trường này, nên JSON của các ca cũ không đổi.
 
 Đầu vào của luật ghi nhận được dựng như backend của Member 1 (`app/tutor_service.py`), từ sổ ghi
 `ObservationLedger` mà graph và replay cùng cập nhật:
@@ -311,8 +347,8 @@ fallback và ghi lý do theo thiết kế hiện có.
   của các bài `pilot-0.1.0`.
 - **Mở rộng dev** tới khoảng một nửa của 160–200 ca, tối thiểu 2 ca/concept ở mỗi bên. Hiện mới có
   6 trên 40 concept; concept nào chưa có đủ họ mẫu trong problem bank thì chưa soạn được.
-- **Bộ test trên bài đã duyệt:** 39 ca đã dựng, cần hai người gán nhãn độc lập rồi hòa giải, và một
-  công cụ nhập nhãn từ phiếu vào `independent_labels`.
+- **Bộ test trên bài đã duyệt:** 134 ca đã dựng (đủ 40 concept), cần hai người gán nhãn độc lập rồi hòa
+  giải, và một công cụ nhập nhãn từ phiếu vào `independent_labels`.
 - **Bộ test (80–100 ca):** dùng bài gốc và họ mẫu không có trong dev. Nhãn do hai người gán độc lập
   rồi hòa giải (`adjudicated`); hợp đồng đã có chỗ lưu. Người phát triển policy (Member 3 và công cụ
   AI đã viết policy) không soạn nhãn test và không dùng test để chỉnh hệ thống (plan §12, bước 5).

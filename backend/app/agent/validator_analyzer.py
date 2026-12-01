@@ -119,6 +119,9 @@ _G2_SKILL_FAMILY = {
     "F09": ("logarithm_error", "SK-F09-PRIMARY"),
     "F10": ("exponential_equation_error", "SK-F10-PRIMARY"),
 }
+# Mã dự phòng ``M_<concept>_G2`` chỉ nói bài sai, chưa phân loại được lỗi: Agent dùng họ lỗi và skill của nó
+# nhưng không coi là misconception, nếu không mọi lần sai đều thành giả thuyết lỗi.
+GENERIC_SUFFIX = "_G2"
 for _concept_id, (_family, _skill_id) in _G2_SKILL_FAMILY.items():
     MISCONCEPTION_FAMILY[f"M_{_concept_id}_G2"] = (_family, _skill_id)
     if _concept_id in {"N02", "N03", "N04", "N05", "N06", "N08", "N09", "N10",
@@ -176,6 +179,8 @@ class ValidatorAnalyzer:
         candidate = raw.get("misconception_candidate")
         candidate = None if candidate in (None, "", "unknown") else candidate
         family, skill = MISCONCEPTION_FAMILY.get(candidate, (None, None)) if candidate else (None, None)
+        if candidate is not None and candidate.endswith(GENERIC_SUFFIX):
+            candidate = None  # mã dự phòng: chỉ biết họ lỗi, không phải một hiểu sai cụ thể
         skill = skill or raw.get("primary_skill_id") or state.current.target_skill_id
         step = raw.get("first_error_step")
         # Chỉ validator biết dòng duy nhất là đáp án cuối (x = ...) hay là một bước biến đổi.

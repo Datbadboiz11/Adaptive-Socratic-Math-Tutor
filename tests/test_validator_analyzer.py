@@ -142,3 +142,16 @@ def test_copied_system_prompt_given_as_list_keeps_step_numbers():
     copied = sys_analyze(s, ["x + y = 5; x - y = 1", "x = 3; y = 2", "x = 4; y = 2"])
     assert direct.first_error_step is not None
     assert copied.first_error_step == direct.first_error_step + 1
+
+
+def test_generic_fallback_code_keeps_family_but_is_not_a_misconception():
+    """Mã ``M_<concept>_G2`` chỉ nói bài sai: không tạo giả thuyết lỗi, nếu không mọi lần sai đều thành
+    'nghi hiểu sai' và Agent luôn bị đẩy về hỏi chẩn đoán."""
+    raw = {"assessment": {"assessment_status": "verified_incorrect", "misconception_candidate": "M_A10_G2",
+                          "primary_skill_id": "SK-A10-PRIMARY", "first_error_step": 1,
+                          "reason_code": "wrong_final_answer"}}
+    analyzer = ValidatorAnalyzer(lambda _pid: {"concept_id": "A10"}, validate=lambda task, lines: raw)
+    current = SimpleNamespace(problem_id="X", target_skill_id="SK-A10-PRIMARY")
+    a = analyzer(SimpleNamespace(current=current), ["x"])
+    assert (a.error_family, a.primary_skill_id) == ("rational_simplification_error", "SK-A10-PRIMARY")
+    assert a.misconception_candidate is None and a.diagnosis_status == "unknown"
