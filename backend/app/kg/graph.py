@@ -1,6 +1,7 @@
 """Knowledge Graph đọc từ registry (plan §8.4, PRD FR-08).
 
-``content/curriculum/registry.v1.json`` là nguồn chuẩn; Neo4j là bản đồng bộ để truy vấn
+``content/curriculum/registry.v3.json`` là nguồn chuẩn (concept của v2 và 68 cạnh đã duyệt ngày
+30/11/2026; v1 và v2 giữ nguyên vì hồ sơ xác nhận của Member 2 ghim hash); Neo4j là bản đồng bộ để truy vấn
 (``neo4j_store.py``). Module này chỉ đọc các trường KG cần, tự kiểm tra đồ thị và trả kết quả
 truy vấn cùng kiểu với bản Neo4j, nên dùng làm dự phòng khi Neo4j không chạy.
 
@@ -18,7 +19,7 @@ from typing import Literal
 
 from pydantic import BaseModel, ConfigDict
 
-REGISTRY_PATH = Path(__file__).resolve().parents[3] / "content" / "curriculum" / "registry.v1.json"
+REGISTRY_PATH = Path(__file__).resolve().parents[3] / "content" / "curriculum" / "registry.v3.json"
 PREREQUISITE = "PREREQUISITE_OF"
 RELATIONS = ("PREREQUISITE_OF", "RELATED_TO", "PART_OF")
 ReviewStatus = Literal["draft", "machine_checked", "human_approved"]

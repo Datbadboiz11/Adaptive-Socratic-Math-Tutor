@@ -94,7 +94,7 @@ def content():
 
 @lru_cache(maxsize=1)
 def knowledge_graph() -> KGTool:
-    return KGTool(include_drafts=True)  # registry còn cạnh nháp, như chế độ dev của Agent
+    return KGTool()  # chỉ cạnh đã duyệt (registry.v3: 68 cạnh duyệt ngày 30/11/2026)
 
 
 def applies(state: dict) -> bool:

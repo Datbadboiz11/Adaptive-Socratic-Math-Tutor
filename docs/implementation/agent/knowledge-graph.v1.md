@@ -1,13 +1,13 @@
 # Knowledge Graph nối Agent, bản v1
 
-**Trạng thái:** chạy được với registry thật (40 concept, 68 cạnh), cả bản đọc từ file lẫn Neo4j. **Cả 68 cạnh và 40 concept vẫn là nháp, chưa có người duyệt**, nên hệ thống hiện chỉ dùng được KG ở chế độ dev (xem §3).
+**Trạng thái:** chạy được với registry thật (40 concept, 68 cạnh), cả bản đọc từ file lẫn Neo4j. Từ 30/11/2026 KG đọc `registry.v3.json`: 40 concept đã duyệt (giữ nguyên từ v2) và **68 cạnh đã duyệt** (Member 1 và Member 2 duyệt, giữ nguyên cả 68 cạnh, lead xác nhận). Agent trên web dùng chế độ mặc định, chỉ cạnh đã duyệt (xem §3, §7).
 **Căn cứ:** plan §8.4, PRD FR-08. **Hợp đồng dữ liệu:** [pedagogical-decision.v1.md](pedagogical-decision.v1.md). **Luồng một lượt:** [langgraph-skeleton.v1.md](langgraph-skeleton.v1.md).
 
 ## 1. Thành phần
 
 | File | Việc |
 |---|---|
-| `backend/app/kg/graph.py` | Đọc `content/curriculum/registry.v1.json`, kiểm tra đồ thị, truy vấn trong bộ nhớ |
+| `backend/app/kg/graph.py` | Đọc `content/curriculum/registry.v3.json`, kiểm tra đồ thị, truy vấn trong bộ nhớ. `registry.v1` và `v2` giữ nguyên vì hồ sơ xác nhận của Member 2 ghim hash hai file này |
 | `backend/app/kg/neo4j_store.py` | Đồng bộ registry sang Neo4j, truy vấn bằng Cypher; trả cùng kiểu kết quả với bản đọc từ file |
 | `backend/app/agent/kg_tool.py` | Tool của Agent: Neo4j trước, lỗi thì rơi về bản đọc từ file; đổi kết quả sang `GraphEdge` / `NextConcept` của `TurnContext` |
 | `scripts/checks/check_kg.py` | Báo cáo kiểm tra đồ thị; xuất bảng rà soát cạnh |
@@ -41,7 +41,7 @@ Kết quả trên registry hiện tại (14/11/2026): **0 lỗi**. Cảnh báo: 
 
 Một cạnh chỉ được coi là đã duyệt khi **cạnh và cả hai concept ở hai đầu** đều có trạng thái `human_approved`.
 
-- Mặc định, mọi truy vấn và `KGTool` chỉ trả cạnh đã duyệt. Với registry hiện tại, kết quả là **không có cạnh nào**: Agent không backtrack và không chuyển concept qua KG được.
+- Mặc định, mọi truy vấn và `KGTool` chỉ trả cạnh đã duyệt. Với `registry.v3`, cả 68 cạnh đều đã duyệt nên Agent backtrack và gợi ý concept kế tiếp qua KG được. Trên `registry.v1` (cạnh và concept còn nháp), kết quả vẫn là không có cạnh nào; test dùng v1 để giữ kiểm tra này.
 - `KGTool(include_drafts=True)` trả cả cạnh nháp. Đây là lựa chọn phải bật tường minh, dành cho dev và đánh giá nội bộ. `StubTools` trong khung LangGraph đang bật chế độ này.
 - Mỗi cạnh trả về mang `review_status`, và decision log ghi `graph_version`, nên luôn truy được quyết định nào dựa trên cạnh nháp.
 
@@ -120,7 +120,9 @@ Mật khẩu mặc định `local-dev-only` trong `compose.yaml` và `neo4j_stor
 
 Chạy lại `check_kg.py --worksheet` trên file đã có sẽ **giữ nguyên các cột người duyệt đã điền** (ghép theo `edge_id`) và chỉ cập nhật các cột thông tin. Cạnh đã bị gỡ khỏi registry mà có nội dung duyệt được giữ ở cuối bảng với trạng thái `removed_from_registry`. Nếu file không đọc lại được (sai mã hóa, thiếu cột, trùng `edge_id`) thì script từ chối ghi đè.
 
-**Hiện trạng (14/11/2026): 0/68 cạnh có căn cứ chương trình.** Bảng mới chỉ là danh sách cần rà soát. Việc còn lại là đọc chương trình môn Toán 2018, ghi mục/trang và lý do cho từng quan hệ, và đánh dấu quan hệ nào là suy luận thiết kế của nhóm để người khác review.
+**Kết quả duyệt (30/11/2026):** Member 1 (Cường) và Member 2 (Hoàng) duyệt, quyết định **giữ cả 68 cạnh**; lead xác nhận. Cột người duyệt và ngày đã điền, trạng thái trong `registry.v3.json` là `human_approved`. Cột căn cứ chương trình (văn bản, trang) chưa điền.
+
+**Hiện trạng trước đó (14/11/2026): 0/68 cạnh có căn cứ chương trình.** Bảng mới chỉ là danh sách cần rà soát. Việc còn lại là đọc chương trình môn Toán 2018, ghi mục/trang và lý do cho từng quan hệ, và đánh dấu quan hệ nào là suy luận thiết kế của nhóm để người khác review.
 
 Việc duyệt là của người: script không tự đổi trạng thái. Sau khi duyệt, cập nhật `review` của cạnh và concept trong registry (kèm `human_reviewer`, `reviewed_at`), sửa `rationale` thành căn cứ riêng của cạnh, rồi chạy lại kiểm tra và đồng bộ.
 
@@ -133,7 +135,8 @@ Việc duyệt là của người: script không tự đổi trạng thái. Sau 
 
 | Giới hạn | Ảnh hưởng | Khi nào xử lý |
 |---|---|---|
-| Chưa có cạnh nào được duyệt | KG chỉ dùng được ở chế độ dev (`include_drafts=True`) | Sau khi rà soát theo §7 |
+| Cạnh đã duyệt nhưng chưa ghi căn cứ chương trình (mục/trang) và `rationale` riêng từng cạnh | Truy vết căn cứ chuyên môn còn yếu khi bảo vệ | Bổ sung vào CSV rồi ra registry bản sau |
+| Neo4j cần đồng bộ lại theo `registry.v3` | Trước khi đồng bộ, `KGTool` báo `kg_neo4j:stale_sync` và dùng bản đọc từ file | Chạy `scripts/dev/sync_kg_neo4j.py` |
 | Chưa có bộ xác minh câu trả lời cho câu hỏi kiểm tra prerequisite (stub luôn trả `unverified`) | Hỏi kiểm tra chưa tạo được bằng chứng, nên chưa dẫn tới backtrack; prerequisite chỉ được ôn khi có bằng chứng loại khác | Bước LLM extraction (Member 3), chốt định dạng với Member 1 |
 | Học sinh trả lời câu hỏi kiểm tra bằng lượt `message`; UI chưa có quy ước này | Nếu UI gửi câu trả lời dưới dạng bài nộp thì câu hỏi bị đóng là `unverified` | Chốt với Member 2 |
 | Problem bank giả chỉ có bài của E02, A02, N01, E03 | Backtrack và chuyển concept chỉ thử được trên các concept này | Khi Member 2 có problem bank thật |
