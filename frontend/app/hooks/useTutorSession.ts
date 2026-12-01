@@ -1,6 +1,6 @@
 "use client";
 import { useCallback, useEffect, useRef, useState } from "react";
-import type { SessionView as Session, TopicView as Topic, Report } from "../lib/api-types";
+import type { SessionView as Session, TopicView as Topic, Report, ProgressSummary } from "../lib/api-types";
 import { api, ApiFailure } from "../lib/api";
 type Profile = { student_id: string; display_name: string };
 type History = { session_id: string; status: string; created_at: string };
@@ -15,6 +15,7 @@ export function useTutorSession(initialReady: boolean) {
   const [session, setSession] = useState<Session | null>(null);
   const [draft, setDraft] = useState("");
   const [report, setReport] = useState<Report | null>(null);
+  const [progressSummary, setProgressSummary] = useState<ProgressSummary | null>(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   const [notice, setNotice] = useState("");
@@ -44,14 +45,19 @@ export function useTutorSession(initialReady: boolean) {
     setSelectedTopic(current => available.some(topic => topic.topic_id === current && topic.internal_demo_available)
       ? current : available.find(topic => topic.internal_demo_available)?.topic_id || "");
   }, []);
+  const refreshProgress = useCallback(async () => {
+    const epoch = identityEpoch.current;
+    const summary = await api<ProgressSummary>("progress");
+    if (epoch === identityEpoch.current) setProgressSummary(summary);
+  }, []);
   useEffect(() => {
     api<Profile[]>("demo/profiles").then(setProfiles).catch(e => setError(e.message));
     const epoch = identityEpoch.current;
     api<Profile>("me").then(p => {
       if (epoch !== identityEpoch.current) return;
-      setProfile(p); return Promise.all([refreshHistory(), refreshTopics()]);
+      setProfile(p); return Promise.all([refreshHistory(), refreshTopics(), refreshProgress()]);
     }).catch(() => {});
-  }, [refreshHistory, refreshTopics]);
+  }, [refreshHistory, refreshTopics, refreshProgress]);
   const dirty = Boolean(session && draft !== session.draft);
   useEffect(() => {
     if (!dirty && !pending) return;
@@ -84,6 +90,7 @@ export function useTutorSession(initialReady: boolean) {
       }
       setNotice(request.apply === "turn" ? "Phản hồi đã được lưu trong nhật ký." : "Đã lưu trên máy chủ.");
       refreshHistory().catch(() => {});
+      refreshProgress().catch(() => {});
       return next;
     } catch (e) { if ((e as ApiFailure).retryable) setPending(request); else setPending(null); throw e; }
   };
@@ -135,8 +142,8 @@ export function useTutorSession(initialReady: boolean) {
       await saveCurrentDraft();
       identityEpoch.current += 1;
       const data = await api<{ profile: Profile }>("demo/login", "POST", { demo_profile_id: id });
-      setProfile(data.profile); setHistory([]); setSession(null); setDraft(""); setReport(null);
-      await Promise.all([refreshHistory(), refreshTopics()]);
+      setProfile(data.profile); setHistory([]); setSession(null); setDraft(""); setReport(null); setProgressSummary(null);
+      await Promise.all([refreshHistory(), refreshTopics(), refreshProgress()]);
     });
   };
   const startSession = () => act(async () => {
@@ -146,7 +153,7 @@ export function useTutorSession(initialReady: boolean) {
       request_id: crypto.randomUUID(), demo_profile_id: profile.student_id, topic_id: selectedTopic,
     }, apply: "session" });
   });
-  return { profiles, topics, selectedTopic, setSelectedTopic, selectedTopicData, profile, history,
+  return { profiles, topics, selectedTopic, setSelectedTopic, selectedTopicData, profile, history, progressSummary,
     session, draft, setDraft, report, busy, error, notice, conflict, pending, ready, dirty, locked,
     feedbackRef, retry, reconcile, selectProfile, startSession,
     openSession: (id: string) => act(() => openSession(id)),

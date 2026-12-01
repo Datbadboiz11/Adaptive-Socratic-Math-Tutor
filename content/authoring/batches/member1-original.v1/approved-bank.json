@@ -222,8 +222,8 @@
       ],
       "review": {
         "author": "AI-assisted authoring (Member 1)",
-        "human_reviewer": "Member 3",
-        "reviewed_at": "2026-11-30T14:14:55+07:00",
+        "human_reviewer": "Người dùng (xác nhận duyệt 13 concept Member 1)",
+        "reviewed_at": "2026-11-30T11:06:40+07:00",
         "source": "AI-assisted authoring draft; source IDs: SRC-MATH-2018",
         "status": "human_approved"
       }
@@ -241,7 +241,7 @@
           "hypothesis": "Có thể chỉ chia tử hoặc mẫu, làm thay đổi giá trị phân số.",
           "problem_id": "D-N04-M1-ORIG02-P-01",
           "response_steps": [
-            "14/28"
+            "14/42"
           ]
         },
         {
@@ -449,8 +449,8 @@
       ],
       "review": {
         "author": "AI-assisted authoring (Member 1)",
-        "human_reviewer": "Member 3",
-        "reviewed_at": "2026-11-30T14:14:55+07:00",
+        "human_reviewer": "Người dùng (xác nhận duyệt 13 concept Member 1)",
+        "reviewed_at": "2026-11-30T11:06:40+07:00",
         "source": "AI-assisted authoring draft; source IDs: SRC-MATH-2018",
         "status": "human_approved"
       }
@@ -465,10 +465,10 @@
           "error_id": "D-N07-M1-ORIG02-ERR-01",
           "family": "Nhân phân số và rút gọn chéo",
           "first_error_step": 1,
-          "hypothesis": "Có thể nhân tử với tử, mẫu với mẫu chưa chính xác.",
+          "hypothesis": "Có thể chỉ nhân mẫu số mà giữ nguyên tử số, thay vì nhân cả tử số lẫn mẫu số.",
           "problem_id": "D-N07-M1-ORIG02-P-01",
           "response_steps": [
-            "1/3"
+            "3/72"
           ]
         },
         {
@@ -676,8 +676,8 @@
       ],
       "review": {
         "author": "AI-assisted authoring (Member 1)",
-        "human_reviewer": "Member 3",
-        "reviewed_at": "2026-11-30T14:14:55+07:00",
+        "human_reviewer": "Người dùng (xác nhận duyệt 13 concept Member 1)",
+        "reviewed_at": "2026-11-30T11:06:40+07:00",
         "source": "AI-assisted authoring draft; source IDs: SRC-MATH-2018",
         "status": "human_approved"
       }
@@ -707,7 +707,7 @@
           "hypothesis": "Có thể đảo tử và mẫu khi lấy căn phân số.",
           "problem_id": "D-N10-M1-ORIG02-P-03",
           "response_steps": [
-            "15/13"
+            "8/7"
           ]
         },
         {
@@ -903,8 +903,8 @@
       ],
       "review": {
         "author": "AI-assisted authoring (Member 1)",
-        "human_reviewer": "Member 3",
-        "reviewed_at": "2026-11-30T14:14:55+07:00",
+        "human_reviewer": "Người dùng (xác nhận duyệt 13 concept Member 1)",
+        "reviewed_at": "2026-11-30T11:06:40+07:00",
         "source": "AI-assisted authoring draft; source IDs: SRC-MATH-2018",
         "status": "human_approved"
       }
@@ -1130,8 +1130,8 @@
       ],
       "review": {
         "author": "AI-assisted authoring (Member 1)",
-        "human_reviewer": "Member 3",
-        "reviewed_at": "2026-11-30T14:14:55+07:00",
+        "human_reviewer": "Người dùng (xác nhận duyệt 13 concept Member 1)",
+        "reviewed_at": "2026-11-30T11:06:40+07:00",
         "source": "AI-assisted authoring draft; source IDs: SRC-MATH-2018",
         "status": "human_approved"
       }
@@ -1357,8 +1357,8 @@
       ],
       "review": {
         "author": "AI-assisted authoring (Member 1)",
-        "human_reviewer": "Member 3",
-        "reviewed_at": "2026-11-30T14:14:55+07:00",
+        "human_reviewer": "Người dùng (xác nhận duyệt 13 concept Member 1)",
+        "reviewed_at": "2026-11-30T11:06:40+07:00",
         "source": "AI-assisted authoring draft; source IDs: SRC-MATH-2018",
         "status": "human_approved"
       }
@@ -1584,8 +1584,8 @@
       ],
       "review": {
         "author": "AI-assisted authoring (Member 1)",
-        "human_reviewer": "Member 3",
-        "reviewed_at": "2026-11-30T14:14:55+07:00",
+        "human_reviewer": "Người dùng (xác nhận duyệt 13 concept Member 1)",
+        "reviewed_at": "2026-11-30T11:06:40+07:00",
         "source": "AI-assisted authoring draft; source IDs: SRC-MATH-2018",
         "status": "human_approved"
       }
@@ -1612,10 +1612,10 @@
           "error_id": "D-E02-M1-ORIG02-ERR-02",
           "family": "Phân phối trước khi cô lập ẩn",
           "first_error_step": 1,
-          "hypothesis": "Có thể chỉ nhân hệ số ngoài ngoặc với một hạng tử hoặc làm sai dấu.",
+          "hypothesis": "Có thể phân phối hệ số 4 cho x nhưng quên nhân hệ số đó với −3: ghi 4x−3=20.",
           "problem_id": "D-E02-M1-ORIG02-P-03",
           "response_steps": [
-            "x=2"
+            "x=23/4"
           ]
         },
         {
@@ -1624,10 +1624,10 @@
           "error_id": "D-E02-M1-ORIG02-ERR-03",
           "family": "Ẩn ở cả hai vế",
           "first_error_step": 1,
-          "hypothesis": "Có thể chuyển hạng tử chứa ẩn nhưng không thực hiện phép biến đổi tương ứng ở hai vế.",
+          "hypothesis": "Có thể bỏ quên cộng 7 ở vế phải sau khi khử 4x, nên hai vế không được biến đổi tương đương.",
           "problem_id": "D-E02-M1-ORIG02-P-05",
           "response_steps": [
-            "x=25"
+            "x=18/5"
           ]
         }
       ],
@@ -1820,8 +1820,8 @@
       ],
       "review": {
         "author": "AI-assisted authoring (Member 1)",
-        "human_reviewer": "Member 3",
-        "reviewed_at": "2026-11-30T14:14:55+07:00",
+        "human_reviewer": "Người dùng (xác nhận duyệt 13 concept Member 1)",
+        "reviewed_at": "2026-11-30T11:06:40+07:00",
         "source": "AI-assisted authoring draft; source IDs: SRC-MATH-2018",
         "status": "human_approved"
       }
@@ -2047,8 +2047,8 @@
       ],
       "review": {
         "author": "AI-assisted authoring (Member 1)",
-        "human_reviewer": "Member 3",
-        "reviewed_at": "2026-11-30T14:14:55+07:00",
+        "human_reviewer": "Người dùng (xác nhận duyệt 13 concept Member 1)",
+        "reviewed_at": "2026-11-30T11:06:40+07:00",
         "source": "AI-assisted authoring draft; source IDs: SRC-MATH-2018",
         "status": "human_approved"
       }
@@ -2274,8 +2274,8 @@
       ],
       "review": {
         "author": "AI-assisted authoring (Member 1)",
-        "human_reviewer": "Member 3",
-        "reviewed_at": "2026-11-30T14:14:55+07:00",
+        "human_reviewer": "Người dùng (xác nhận duyệt 13 concept Member 1)",
+        "reviewed_at": "2026-11-30T11:06:40+07:00",
         "source": "AI-assisted authoring draft; source IDs: SRC-MATH-2018",
         "status": "human_approved"
       }
@@ -2501,8 +2501,8 @@
       ],
       "review": {
         "author": "AI-assisted authoring (Member 1)",
-        "human_reviewer": "Member 3",
-        "reviewed_at": "2026-11-30T14:14:55+07:00",
+        "human_reviewer": "Người dùng (xác nhận duyệt 13 concept Member 1)",
+        "reviewed_at": "2026-11-30T11:06:40+07:00",
         "source": "AI-assisted authoring draft; source IDs: SRC-MATH-2018",
         "status": "human_approved"
       }
@@ -2728,8 +2728,8 @@
       ],
       "review": {
         "author": "AI-assisted authoring (Member 1)",
-        "human_reviewer": "Member 3",
-        "reviewed_at": "2026-11-30T14:14:55+07:00",
+        "human_reviewer": "Người dùng (xác nhận duyệt 13 concept Member 1)",
+        "reviewed_at": "2026-11-30T11:06:40+07:00",
         "source": "AI-assisted authoring draft; source IDs: SRC-MATH-2018",
         "status": "human_approved"
       }
@@ -2955,8 +2955,8 @@
       ],
       "review": {
         "author": "AI-assisted authoring (Member 1)",
-        "human_reviewer": "Member 3",
-        "reviewed_at": "2026-11-30T14:14:55+07:00",
+        "human_reviewer": "Người dùng (xác nhận duyệt 13 concept Member 1)",
+        "reviewed_at": "2026-11-30T11:06:40+07:00",
         "source": "AI-assisted authoring draft; source IDs: SRC-MATH-2018",
         "status": "human_approved"
       }

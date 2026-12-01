@@ -1,0 +1,782 @@
+[
+  {
+    "case_id": "D-N01-M1-ORIG02-EX-01",
+    "content_version": "0.2.1-member1-kb-examples",
+    "difficulty": null,
+    "family_id": "FAM-N01-M1-ORIG02-1",
+    "lineage_ids": [
+      "GROUP-N01-M1-ORIG02-1",
+      "FAM-N01-M1-ORIG02-1"
+    ],
+    "pack_hash": "9f8d03060121ecd4d672c021a4e15b7d838f63ae4c98dc8319dc46dd421bb567",
+    "review": {
+      "author": "AI-assisted authoring (Member 1)",
+      "human_reviewer": "Người dùng (xác nhận duyệt 13 concept Member 1)",
+      "reviewed_at": "2026-11-30T11:06:40+07:00",
+      "source": "AI-assisted authoring draft; source IDs: SRC-MATH-2018",
+      "status": "human_approved"
+    },
+    "source_group": "EXAMPLE-M1-ORIG01-N01-1",
+    "teaching_text": "Tính −29+17.\n\nHai số khác dấu. Lấy 29−17=12 và giữ dấu âm vì 29 có giá trị tuyệt đối lớn hơn."
+  },
+  {
+    "case_id": "D-N01-M1-ORIG02-EX-02",
+    "content_version": "0.2.1-member1-kb-examples",
+    "difficulty": null,
+    "family_id": "FAM-N01-M1-ORIG02-2",
+    "lineage_ids": [
+      "GROUP-N01-M1-ORIG02-2",
+      "FAM-N01-M1-ORIG02-2"
+    ],
+    "pack_hash": "9f8d03060121ecd4d672c021a4e15b7d838f63ae4c98dc8319dc46dd421bb567",
+    "review": {
+      "author": "AI-assisted authoring (Member 1)",
+      "human_reviewer": "Người dùng (xác nhận duyệt 13 concept Member 1)",
+      "reviewed_at": "2026-11-30T11:06:40+07:00",
+      "source": "AI-assisted authoring draft; source IDs: SRC-MATH-2018",
+      "status": "human_approved"
+    },
+    "source_group": "EXAMPLE-M1-ORIG01-N01-2",
+    "teaching_text": "Tính −21−(−14).\n\nTrừ một số âm bằng cộng số đối: −21−(−14)=−21+14=−7."
+  },
+  {
+    "case_id": "D-N01-M1-ORIG02-EX-03",
+    "content_version": "0.2.1-member1-kb-examples",
+    "difficulty": null,
+    "family_id": "FAM-N01-M1-ORIG02-3",
+    "lineage_ids": [
+      "GROUP-N01-M1-ORIG02-3",
+      "FAM-N01-M1-ORIG02-3"
+    ],
+    "pack_hash": "9f8d03060121ecd4d672c021a4e15b7d838f63ae4c98dc8319dc46dd421bb567",
+    "review": {
+      "author": "AI-assisted authoring (Member 1)",
+      "human_reviewer": "Người dùng (xác nhận duyệt 13 concept Member 1)",
+      "reviewed_at": "2026-11-30T11:06:40+07:00",
+      "source": "AI-assisted authoring draft; source IDs: SRC-MATH-2018",
+      "status": "human_approved"
+    },
+    "source_group": "EXAMPLE-M1-ORIG01-N01-3",
+    "teaching_text": "Tính −45+27.\n\nHai số −45 và 27 trái dấu. Hiệu giá trị tuyệt đối là 18; phía có giá trị tuyệt đối lớn mang dấu âm."
+  },
+  {
+    "case_id": "D-N04-M1-ORIG02-EX-01",
+    "content_version": "0.2.1-member1-kb-examples",
+    "difficulty": null,
+    "family_id": "FAM-N04-M1-ORIG02-1",
+    "lineage_ids": [
+      "GROUP-N04-M1-ORIG02-1",
+      "FAM-N04-M1-ORIG02-1"
+    ],
+    "pack_hash": "fd493705861f8baab29111e261951e81f73f482d01ee1ccc9b23bfb5b40fe356",
+    "review": {
+      "author": "AI-assisted authoring (Member 1)",
+      "human_reviewer": "Người dùng (xác nhận duyệt 13 concept Member 1)",
+      "reviewed_at": "2026-11-30T11:06:40+07:00",
+      "source": "AI-assisted authoring draft; source IDs: SRC-MATH-2018",
+      "status": "human_approved"
+    },
+    "source_group": "EXAMPLE-M1-ORIG01-N04-1",
+    "teaching_text": "Rút gọn phân số 32/56 đến tối giản.\n\nƯớc chung lớn nhất của 32 và 56 là 8. Chia cả hai cho 8 được 4/7."
+  },
+  {
+    "case_id": "D-N04-M1-ORIG02-EX-02",
+    "content_version": "0.2.1-member1-kb-examples",
+    "difficulty": null,
+    "family_id": "FAM-N04-M1-ORIG02-2",
+    "lineage_ids": [
+      "GROUP-N04-M1-ORIG02-2",
+      "FAM-N04-M1-ORIG02-2"
+    ],
+    "pack_hash": "fd493705861f8baab29111e261951e81f73f482d01ee1ccc9b23bfb5b40fe356",
+    "review": {
+      "author": "AI-assisted authoring (Member 1)",
+      "human_reviewer": "Người dùng (xác nhận duyệt 13 concept Member 1)",
+      "reviewed_at": "2026-11-30T11:06:40+07:00",
+      "source": "AI-assisted authoring draft; source IDs: SRC-MATH-2018",
+      "status": "human_approved"
+    },
+    "source_group": "EXAMPLE-M1-ORIG01-N04-2",
+    "teaching_text": "Rút gọn phân số −42/70 đến tối giản.\n\nChia cả tử và mẫu cho 14: −42/70=−3/5. Dấu âm vẫn thuộc giá trị của phân số."
+  },
+  {
+    "case_id": "D-N04-M1-ORIG02-EX-03",
+    "content_version": "0.2.1-member1-kb-examples",
+    "difficulty": null,
+    "family_id": "FAM-N04-M1-ORIG02-3",
+    "lineage_ids": [
+      "GROUP-N04-M1-ORIG02-3",
+      "FAM-N04-M1-ORIG02-3"
+    ],
+    "pack_hash": "fd493705861f8baab29111e261951e81f73f482d01ee1ccc9b23bfb5b40fe356",
+    "review": {
+      "author": "AI-assisted authoring (Member 1)",
+      "human_reviewer": "Người dùng (xác nhận duyệt 13 concept Member 1)",
+      "reviewed_at": "2026-11-30T11:06:40+07:00",
+      "source": "AI-assisted authoring draft; source IDs: SRC-MATH-2018",
+      "status": "human_approved"
+    },
+    "source_group": "EXAMPLE-M1-ORIG01-N04-3",
+    "teaching_text": "Rút gọn phân số 72/120.\n\nƯớc chung lớn nhất của 72 và 120 là 24. Chia cả tử và mẫu cho 24 được 3/5."
+  },
+  {
+    "case_id": "D-N07-M1-ORIG02-EX-01",
+    "content_version": "0.2.1-member1-kb-examples",
+    "difficulty": null,
+    "family_id": "FAM-N07-M1-ORIG02-1",
+    "lineage_ids": [
+      "GROUP-N07-M1-ORIG02-1",
+      "FAM-N07-M1-ORIG02-1"
+    ],
+    "pack_hash": "97f41d56d9c9f924e268482578a1668d639b046d5abf304f476b9c1a7ebf3419",
+    "review": {
+      "author": "AI-assisted authoring (Member 1)",
+      "human_reviewer": "Người dùng (xác nhận duyệt 13 concept Member 1)",
+      "reviewed_at": "2026-11-30T11:06:40+07:00",
+      "source": "AI-assisted authoring draft; source IDs: SRC-MATH-2018",
+      "status": "human_approved"
+    },
+    "source_group": "EXAMPLE-M1-ORIG01-N07-1",
+    "teaching_text": "Tính 7/15 × 5/14; ghi phân số tối giản.\n\nRút gọn chéo 7 với 14 và 5 với 15, rồi nhân các tử và các mẫu còn lại để được 1/6."
+  },
+  {
+    "case_id": "D-N07-M1-ORIG02-EX-02",
+    "content_version": "0.2.1-member1-kb-examples",
+    "difficulty": null,
+    "family_id": "FAM-N07-M1-ORIG02-2",
+    "lineage_ids": [
+      "GROUP-N07-M1-ORIG02-2",
+      "FAM-N07-M1-ORIG02-2"
+    ],
+    "pack_hash": "97f41d56d9c9f924e268482578a1668d639b046d5abf304f476b9c1a7ebf3419",
+    "review": {
+      "author": "AI-assisted authoring (Member 1)",
+      "human_reviewer": "Người dùng (xác nhận duyệt 13 concept Member 1)",
+      "reviewed_at": "2026-11-30T11:06:40+07:00",
+      "source": "AI-assisted authoring draft; source IDs: SRC-MATH-2018",
+      "status": "human_approved"
+    },
+    "source_group": "EXAMPLE-M1-ORIG01-N07-2",
+    "teaching_text": "Tính 8/21 : 4/7; ghi phân số tối giản.\n\nĐổi phép chia thành 8/21 × 7/4. Rút gọn 8 với 4 và 7 với 21, được 2/3."
+  },
+  {
+    "case_id": "D-N07-M1-ORIG02-EX-03",
+    "content_version": "0.2.1-member1-kb-examples",
+    "difficulty": null,
+    "family_id": "FAM-N07-M1-ORIG02-3",
+    "lineage_ids": [
+      "GROUP-N07-M1-ORIG02-3",
+      "FAM-N07-M1-ORIG02-3"
+    ],
+    "pack_hash": "97f41d56d9c9f924e268482578a1668d639b046d5abf304f476b9c1a7ebf3419",
+    "review": {
+      "author": "AI-assisted authoring (Member 1)",
+      "human_reviewer": "Người dùng (xác nhận duyệt 13 concept Member 1)",
+      "reviewed_at": "2026-11-30T11:06:40+07:00",
+      "source": "AI-assisted authoring draft; source IDs: SRC-MATH-2018",
+      "status": "human_approved"
+    },
+    "source_group": "EXAMPLE-M1-ORIG01-N07-3",
+    "teaching_text": "Tính 4/15 : (−8/25); ghi phân số tối giản.\n\nĐổi phép chia thành 4/15 × (−25/8). Rút gọn chéo rồi xét dấu: tích mang dấu âm và bằng −5/6."
+  },
+  {
+    "case_id": "D-N10-M1-ORIG02-EX-01",
+    "content_version": "0.2.1-member1-kb-examples",
+    "difficulty": null,
+    "family_id": "FAM-N10-M1-ORIG02-1",
+    "lineage_ids": [
+      "GROUP-N10-M1-ORIG02-1",
+      "FAM-N10-M1-ORIG02-1"
+    ],
+    "pack_hash": "367541461b042f5123f86eb8f22542cec621c5af5428a55ea4f9d1ee0c0bbd41",
+    "review": {
+      "author": "AI-assisted authoring (Member 1)",
+      "human_reviewer": "Người dùng (xác nhận duyệt 13 concept Member 1)",
+      "reviewed_at": "2026-11-30T11:06:40+07:00",
+      "source": "AI-assisted authoring draft; source IDs: SRC-MATH-2018",
+      "status": "human_approved"
+    },
+    "source_group": "EXAMPLE-M1-ORIG01-N10-1",
+    "teaching_text": "Tính √676.\n\nVì 26 là số không âm và 26² = 676 nên √676 = 26."
+  },
+  {
+    "case_id": "D-N10-M1-ORIG02-EX-02",
+    "content_version": "0.2.1-member1-kb-examples",
+    "difficulty": null,
+    "family_id": "FAM-N10-M1-ORIG02-2",
+    "lineage_ids": [
+      "GROUP-N10-M1-ORIG02-2",
+      "FAM-N10-M1-ORIG02-2"
+    ],
+    "pack_hash": "367541461b042f5123f86eb8f22542cec621c5af5428a55ea4f9d1ee0c0bbd41",
+    "review": {
+      "author": "AI-assisted authoring (Member 1)",
+      "human_reviewer": "Người dùng (xác nhận duyệt 13 concept Member 1)",
+      "reviewed_at": "2026-11-30T11:06:40+07:00",
+      "source": "AI-assisted authoring draft; source IDs: SRC-MATH-2018",
+      "status": "human_approved"
+    },
+    "source_group": "EXAMPLE-M1-ORIG01-N10-2",
+    "teaching_text": "Tính √(169/225).\n\n√(169/225)=√169/√225=13/15 vì cả tử và mẫu đều lấy căn không âm."
+  },
+  {
+    "case_id": "D-N10-M1-ORIG02-EX-03",
+    "content_version": "0.2.1-member1-kb-examples",
+    "difficulty": null,
+    "family_id": "FAM-N10-M1-ORIG02-3",
+    "lineage_ids": [
+      "GROUP-N10-M1-ORIG02-3",
+      "FAM-N10-M1-ORIG02-3"
+    ],
+    "pack_hash": "367541461b042f5123f86eb8f22542cec621c5af5428a55ea4f9d1ee0c0bbd41",
+    "review": {
+      "author": "AI-assisted authoring (Member 1)",
+      "human_reviewer": "Người dùng (xác nhận duyệt 13 concept Member 1)",
+      "reviewed_at": "2026-11-30T11:06:40+07:00",
+      "source": "AI-assisted authoring draft; source IDs: SRC-MATH-2018",
+      "status": "human_approved"
+    },
+    "source_group": "EXAMPLE-M1-ORIG01-N10-3",
+    "teaching_text": "Tính √(9×49).\n\nTính dưới dấu căn: 9×49=441. Vì 21 không âm và 21²=441 nên √(9×49)=21."
+  },
+  {
+    "case_id": "D-A03-M1-ORIG02-EX-01",
+    "content_version": "0.2.1-member1-kb-examples",
+    "difficulty": null,
+    "family_id": "FAM-A03-M1-ORIG02-1",
+    "lineage_ids": [
+      "GROUP-A03-M1-ORIG02-1",
+      "FAM-A03-M1-ORIG02-1"
+    ],
+    "pack_hash": "715e04fbe51a6b62a0bd6bbccd8b5dd154e71bbb651a1a66156213d741287ae3",
+    "review": {
+      "author": "AI-assisted authoring (Member 1)",
+      "human_reviewer": "Người dùng (xác nhận duyệt 13 concept Member 1)",
+      "reviewed_at": "2026-11-30T11:06:40+07:00",
+      "source": "AI-assisted authoring draft; source IDs: SRC-MATH-2018",
+      "status": "human_approved"
+    },
+    "source_group": "EXAMPLE-M1-ORIG01-A03-1",
+    "teaching_text": "Thu gọn biểu thức 11x−4x.\n\nHai hạng tử cùng chứa x bậc nhất. Cộng hệ số 11−4=7 và giữ nguyên x."
+  },
+  {
+    "case_id": "D-A03-M1-ORIG02-EX-02",
+    "content_version": "0.2.1-member1-kb-examples",
+    "difficulty": null,
+    "family_id": "FAM-A03-M1-ORIG02-2",
+    "lineage_ids": [
+      "GROUP-A03-M1-ORIG02-2",
+      "FAM-A03-M1-ORIG02-2"
+    ],
+    "pack_hash": "715e04fbe51a6b62a0bd6bbccd8b5dd154e71bbb651a1a66156213d741287ae3",
+    "review": {
+      "author": "AI-assisted authoring (Member 1)",
+      "human_reviewer": "Người dùng (xác nhận duyệt 13 concept Member 1)",
+      "reviewed_at": "2026-11-30T11:06:40+07:00",
+      "source": "AI-assisted authoring draft; source IDs: SRC-MATH-2018",
+      "status": "human_approved"
+    },
+    "source_group": "EXAMPLE-M1-ORIG01-A03-2",
+    "teaching_text": "Thu gọn biểu thức 6x−7+2x+3.\n\nGom hạng tử chứa x: 6x+2x=8x. Gom hằng số: −7+3=−4. Kết quả là 8x−4."
+  },
+  {
+    "case_id": "D-A03-M1-ORIG02-EX-03",
+    "content_version": "0.2.1-member1-kb-examples",
+    "difficulty": null,
+    "family_id": "FAM-A03-M1-ORIG02-3",
+    "lineage_ids": [
+      "GROUP-A03-M1-ORIG02-3",
+      "FAM-A03-M1-ORIG02-3"
+    ],
+    "pack_hash": "715e04fbe51a6b62a0bd6bbccd8b5dd154e71bbb651a1a66156213d741287ae3",
+    "review": {
+      "author": "AI-assisted authoring (Member 1)",
+      "human_reviewer": "Người dùng (xác nhận duyệt 13 concept Member 1)",
+      "reviewed_at": "2026-11-30T11:06:40+07:00",
+      "source": "AI-assisted authoring draft; source IDs: SRC-MATH-2018",
+      "status": "human_approved"
+    },
+    "source_group": "EXAMPLE-M1-ORIG01-A03-3",
+    "teaching_text": "Thu gọn biểu thức 7x²−3x+2x²+6x.\n\nGom riêng x²: 7x²+2x²=9x²; gom riêng x: −3x+6x=3x. Không gộp hai loại phần biến với nhau."
+  },
+  {
+    "case_id": "D-A06-M1-ORIG02-EX-01",
+    "content_version": "0.2.1-member1-kb-examples",
+    "difficulty": null,
+    "family_id": "FAM-A06-M1-ORIG02-1",
+    "lineage_ids": [
+      "GROUP-A06-M1-ORIG02-1",
+      "FAM-A06-M1-ORIG02-1"
+    ],
+    "pack_hash": "472e321b1d14753c8dc4a2edfdf2f01e94560e51da971738e71b518b87a45089",
+    "review": {
+      "author": "AI-assisted authoring (Member 1)",
+      "human_reviewer": "Người dùng (xác nhận duyệt 13 concept Member 1)",
+      "reviewed_at": "2026-11-30T11:06:40+07:00",
+      "source": "AI-assisted authoring draft; source IDs: SRC-MATH-2018",
+      "status": "human_approved"
+    },
+    "source_group": "EXAMPLE-M1-ORIG01-A06-1",
+    "teaching_text": "Khai triển (2x+7)(2x−7) bằng hằng đẳng thức hiệu hai bình phương.\n\nĐặt A=2x, B=7. Tích hai liên hợp bằng A²−B²=(2x)²−7²=4x²−49."
+  },
+  {
+    "case_id": "D-A06-M1-ORIG02-EX-02",
+    "content_version": "0.2.1-member1-kb-examples",
+    "difficulty": null,
+    "family_id": "FAM-A06-M1-ORIG02-2",
+    "lineage_ids": [
+      "GROUP-A06-M1-ORIG02-2",
+      "FAM-A06-M1-ORIG02-2"
+    ],
+    "pack_hash": "472e321b1d14753c8dc4a2edfdf2f01e94560e51da971738e71b518b87a45089",
+    "review": {
+      "author": "AI-assisted authoring (Member 1)",
+      "human_reviewer": "Người dùng (xác nhận duyệt 13 concept Member 1)",
+      "reviewed_at": "2026-11-30T11:06:40+07:00",
+      "source": "AI-assisted authoring draft; source IDs: SRC-MATH-2018",
+      "status": "human_approved"
+    },
+    "source_group": "EXAMPLE-M1-ORIG01-A06-2",
+    "teaching_text": "Phân tích 4x²−121 thành nhân tử.\n\nNhận ra 4x²−121=(2x)²−11². Áp dụng hiệu hai bình phương để được (2x+11)(2x−11)."
+  },
+  {
+    "case_id": "D-A06-M1-ORIG02-EX-03",
+    "content_version": "0.2.1-member1-kb-examples",
+    "difficulty": null,
+    "family_id": "FAM-A06-M1-ORIG02-3",
+    "lineage_ids": [
+      "GROUP-A06-M1-ORIG02-3",
+      "FAM-A06-M1-ORIG02-3"
+    ],
+    "pack_hash": "472e321b1d14753c8dc4a2edfdf2f01e94560e51da971738e71b518b87a45089",
+    "review": {
+      "author": "AI-assisted authoring (Member 1)",
+      "human_reviewer": "Người dùng (xác nhận duyệt 13 concept Member 1)",
+      "reviewed_at": "2026-11-30T11:06:40+07:00",
+      "source": "AI-assisted authoring draft; source IDs: SRC-MATH-2018",
+      "status": "human_approved"
+    },
+    "source_group": "EXAMPLE-M1-ORIG01-A06-3",
+    "teaching_text": "Phân tích (3x+1)²−4 thành nhân tử.\n\nĐặt A=3x+1. Khi đó A²−4=A²−2²=(A−2)(A+2)=(3x−1)(3x+3)."
+  },
+  {
+    "case_id": "D-A09-M1-ORIG02-EX-01",
+    "content_version": "0.2.1-member1-kb-examples",
+    "difficulty": null,
+    "family_id": "FAM-A09-M1-ORIG02-1",
+    "lineage_ids": [
+      "GROUP-A09-M1-ORIG02-1",
+      "FAM-A09-M1-ORIG02-1"
+    ],
+    "pack_hash": "b051b6a560747f5868a0f2460c7ea9b26c2d9c1b5052fb2a41f73c173de9efbd",
+    "review": {
+      "author": "AI-assisted authoring (Member 1)",
+      "human_reviewer": "Người dùng (xác nhận duyệt 13 concept Member 1)",
+      "reviewed_at": "2026-11-30T11:06:40+07:00",
+      "source": "AI-assisted authoring draft; source IDs: SRC-MATH-2018",
+      "status": "human_approved"
+    },
+    "source_group": "EXAMPLE-M1-ORIG01-A09-1",
+    "teaching_text": "Rút gọn (4x+28)/(x+7) và ghi điều kiện xác định.\n\nTử số là 4(x+7). Triệt tiêu nhân tử chung x+7 sau khi nêu điều kiện x≠−7; kết quả là 4."
+  },
+  {
+    "case_id": "D-A09-M1-ORIG02-EX-02",
+    "content_version": "0.2.1-member1-kb-examples",
+    "difficulty": null,
+    "family_id": "FAM-A09-M1-ORIG02-2",
+    "lineage_ids": [
+      "GROUP-A09-M1-ORIG02-2",
+      "FAM-A09-M1-ORIG02-2"
+    ],
+    "pack_hash": "b051b6a560747f5868a0f2460c7ea9b26c2d9c1b5052fb2a41f73c173de9efbd",
+    "review": {
+      "author": "AI-assisted authoring (Member 1)",
+      "human_reviewer": "Người dùng (xác nhận duyệt 13 concept Member 1)",
+      "reviewed_at": "2026-11-30T11:06:40+07:00",
+      "source": "AI-assisted authoring draft; source IDs: SRC-MATH-2018",
+      "status": "human_approved"
+    },
+    "source_group": "EXAMPLE-M1-ORIG01-A09-2",
+    "teaching_text": "Rút gọn (x²−81)/(x+9) và ghi điều kiện xác định.\n\nPhân tích x²−81=(x−9)(x+9). Mẫu gốc yêu cầu x≠−9; sau khi rút gọn còn x−9."
+  },
+  {
+    "case_id": "D-A09-M1-ORIG02-EX-03",
+    "content_version": "0.2.1-member1-kb-examples",
+    "difficulty": null,
+    "family_id": "FAM-A09-M1-ORIG02-3",
+    "lineage_ids": [
+      "GROUP-A09-M1-ORIG02-3",
+      "FAM-A09-M1-ORIG02-3"
+    ],
+    "pack_hash": "b051b6a560747f5868a0f2460c7ea9b26c2d9c1b5052fb2a41f73c173de9efbd",
+    "review": {
+      "author": "AI-assisted authoring (Member 1)",
+      "human_reviewer": "Người dùng (xác nhận duyệt 13 concept Member 1)",
+      "reviewed_at": "2026-11-30T11:06:40+07:00",
+      "source": "AI-assisted authoring draft; source IDs: SRC-MATH-2018",
+      "status": "human_approved"
+    },
+    "source_group": "EXAMPLE-M1-ORIG01-A09-3",
+    "teaching_text": "Rút gọn (x²−5x+6)/(x²−4) và ghi đầy đủ điều kiện xác định.\n\nPhân tích tử thành (x−2)(x−3), mẫu thành (x−2)(x+2). Triệt tiêu x−2 nhưng điều kiện vẫn lấy từ mẫu gốc: x≠2 và x≠−2."
+  },
+  {
+    "case_id": "D-E02-M1-ORIG02-EX-01",
+    "content_version": "0.2.1-member1-kb-examples",
+    "difficulty": null,
+    "family_id": "FAM-E02-M1-ORIG02-1",
+    "lineage_ids": [
+      "GROUP-E02-M1-ORIG02-1",
+      "FAM-E02-M1-ORIG02-1"
+    ],
+    "pack_hash": "ab0c43858e668009bcce7a7c8f5861e32fb2ba05d890a83c5895bf4e3cf96bf5",
+    "review": {
+      "author": "AI-assisted authoring (Member 1)",
+      "human_reviewer": "Người dùng (xác nhận duyệt 13 concept Member 1)",
+      "reviewed_at": "2026-11-30T11:06:40+07:00",
+      "source": "AI-assisted authoring draft; source IDs: SRC-MATH-2018",
+      "status": "human_approved"
+    },
+    "source_group": "EXAMPLE-M1-ORIG01-E02-1",
+    "teaching_text": "Giải phương trình 9x+4=58.\n\nTrừ 4 ở hai vế rồi chia cả hai vế cho 9 để cô lập ẩn; thay nghiệm tìm được vào phương trình ban đầu để kiểm tra."
+  },
+  {
+    "case_id": "D-E02-M1-ORIG02-EX-02",
+    "content_version": "0.2.1-member1-kb-examples",
+    "difficulty": null,
+    "family_id": "FAM-E02-M1-ORIG02-2",
+    "lineage_ids": [
+      "GROUP-E02-M1-ORIG02-2",
+      "FAM-E02-M1-ORIG02-2"
+    ],
+    "pack_hash": "ab0c43858e668009bcce7a7c8f5861e32fb2ba05d890a83c5895bf4e3cf96bf5",
+    "review": {
+      "author": "AI-assisted authoring (Member 1)",
+      "human_reviewer": "Người dùng (xác nhận duyệt 13 concept Member 1)",
+      "reviewed_at": "2026-11-30T11:06:40+07:00",
+      "source": "AI-assisted authoring draft; source IDs: SRC-MATH-2018",
+      "status": "human_approved"
+    },
+    "source_group": "EXAMPLE-M1-ORIG01-E02-2",
+    "teaching_text": "Giải phương trình 3(x+4)=42.\n\nPhân phối 3 cho cả hai hạng tử trong ngoặc, sau đó dùng cùng phép biến đổi ở hai vế để cô lập x."
+  },
+  {
+    "case_id": "D-E02-M1-ORIG02-EX-03",
+    "content_version": "0.2.1-member1-kb-examples",
+    "difficulty": null,
+    "family_id": "FAM-E02-M1-ORIG02-3",
+    "lineage_ids": [
+      "GROUP-E02-M1-ORIG02-3",
+      "FAM-E02-M1-ORIG02-3"
+    ],
+    "pack_hash": "ab0c43858e668009bcce7a7c8f5861e32fb2ba05d890a83c5895bf4e3cf96bf5",
+    "review": {
+      "author": "AI-assisted authoring (Member 1)",
+      "human_reviewer": "Người dùng (xác nhận duyệt 13 concept Member 1)",
+      "reviewed_at": "2026-11-30T11:06:40+07:00",
+      "source": "AI-assisted authoring draft; source IDs: SRC-MATH-2018",
+      "status": "human_approved"
+    },
+    "source_group": "EXAMPLE-M1-ORIG01-E02-3",
+    "teaching_text": "Giải phương trình 7x−8=3x+24.\n\nTrừ 3x ở hai vế để gom các hạng tử chứa ẩn, rồi cộng 8 ở hai vế và chia cho hệ số còn lại."
+  },
+  {
+    "case_id": "D-E05-M1-ORIG02-EX-01",
+    "content_version": "0.2.1-member1-kb-examples",
+    "difficulty": null,
+    "family_id": "FAM-E05-M1-ORIG02-1",
+    "lineage_ids": [
+      "GROUP-E05-M1-ORIG02-1",
+      "FAM-E05-M1-ORIG02-1"
+    ],
+    "pack_hash": "6900590217dc851630b9de531ffc5627ad0b7b5f84d48944bf08efd4151f9e99",
+    "review": {
+      "author": "AI-assisted authoring (Member 1)",
+      "human_reviewer": "Người dùng (xác nhận duyệt 13 concept Member 1)",
+      "reviewed_at": "2026-11-30T11:06:40+07:00",
+      "source": "AI-assisted authoring draft; source IDs: SRC-MATH-2018",
+      "status": "human_approved"
+    },
+    "source_group": "EXAMPLE-M1-ORIG01-E05-1",
+    "teaching_text": "Giải phương trình (x+7)/(x−3)=2; ghi điều kiện và tập nghiệm.\n\nĐiều kiện là x≠3. Khử mẫu được x+7=2(x−3), suy ra nghiệm x=13; nghiệm này thỏa điều kiện."
+  },
+  {
+    "case_id": "D-E05-M1-ORIG02-EX-02",
+    "content_version": "0.2.1-member1-kb-examples",
+    "difficulty": null,
+    "family_id": "FAM-E05-M1-ORIG02-2",
+    "lineage_ids": [
+      "GROUP-E05-M1-ORIG02-2",
+      "FAM-E05-M1-ORIG02-2"
+    ],
+    "pack_hash": "6900590217dc851630b9de531ffc5627ad0b7b5f84d48944bf08efd4151f9e99",
+    "review": {
+      "author": "AI-assisted authoring (Member 1)",
+      "human_reviewer": "Người dùng (xác nhận duyệt 13 concept Member 1)",
+      "reviewed_at": "2026-11-30T11:06:40+07:00",
+      "source": "AI-assisted authoring draft; source IDs: SRC-MATH-2018",
+      "status": "human_approved"
+    },
+    "source_group": "EXAMPLE-M1-ORIG01-E05-2",
+    "teaching_text": "Giải phương trình (x²−16)/(x−4)=1; giữ điều kiện từ mẫu ban đầu.\n\nMẫu gốc cho x≠4. Phân tích tử và rút gọn trên miền đó thành x+4=1, nên x=−3; nghiệm không bị loại."
+  },
+  {
+    "case_id": "D-E05-M1-ORIG02-EX-03",
+    "content_version": "0.2.1-member1-kb-examples",
+    "difficulty": null,
+    "family_id": "FAM-E05-M1-ORIG02-3",
+    "lineage_ids": [
+      "GROUP-E05-M1-ORIG02-3",
+      "FAM-E05-M1-ORIG02-3"
+    ],
+    "pack_hash": "6900590217dc851630b9de531ffc5627ad0b7b5f84d48944bf08efd4151f9e99",
+    "review": {
+      "author": "AI-assisted authoring (Member 1)",
+      "human_reviewer": "Người dùng (xác nhận duyệt 13 concept Member 1)",
+      "reviewed_at": "2026-11-30T11:06:40+07:00",
+      "source": "AI-assisted authoring draft; source IDs: SRC-MATH-2018",
+      "status": "human_approved"
+    },
+    "source_group": "EXAMPLE-M1-ORIG01-E05-3",
+    "teaching_text": "Giải phương trình (x²−25)/(x−5)=10; đối chiếu nghiệm với điều kiện.\n\nĐiều kiện x≠5. Rút gọn trên miền xác định được x+5=10 nên giá trị ứng viên là 5; giá trị này bị loại, vậy phương trình vô nghiệm."
+  },
+  {
+    "case_id": "D-E08-M1-ORIG02-EX-01",
+    "content_version": "0.2.1-member1-kb-examples",
+    "difficulty": null,
+    "family_id": "FAM-E08-M1-ORIG02-1",
+    "lineage_ids": [
+      "GROUP-E08-M1-ORIG02-1",
+      "FAM-E08-M1-ORIG02-1"
+    ],
+    "pack_hash": "27d167c861de23144bcdb3f934439f5684b1814d319b50f753a0b425e8e6b723",
+    "review": {
+      "author": "AI-assisted authoring (Member 1)",
+      "human_reviewer": "Người dùng (xác nhận duyệt 13 concept Member 1)",
+      "reviewed_at": "2026-11-30T11:06:40+07:00",
+      "source": "AI-assisted authoring draft; source IDs: SRC-MATH-2018",
+      "status": "human_approved"
+    },
+    "source_group": "EXAMPLE-M1-ORIG01-E08-1",
+    "teaching_text": "Giải hệ 5x−y=13; 2x+3y=12 bằng phép biến đổi tương đương.\n\nTừ 5x−y=13 suy ra y=5x−13. Thế vào 2x+3y=12, được 17x=51 nên x=3; thế ngược được y=2. Cặp (3,2) thỏa cả hai phương trình."
+  },
+  {
+    "case_id": "D-E08-M1-ORIG02-EX-02",
+    "content_version": "0.2.1-member1-kb-examples",
+    "difficulty": null,
+    "family_id": "FAM-E08-M1-ORIG02-2",
+    "lineage_ids": [
+      "GROUP-E08-M1-ORIG02-2",
+      "FAM-E08-M1-ORIG02-2"
+    ],
+    "pack_hash": "27d167c861de23144bcdb3f934439f5684b1814d319b50f753a0b425e8e6b723",
+    "review": {
+      "author": "AI-assisted authoring (Member 1)",
+      "human_reviewer": "Người dùng (xác nhận duyệt 13 concept Member 1)",
+      "reviewed_at": "2026-11-30T11:06:40+07:00",
+      "source": "AI-assisted authoring draft; source IDs: SRC-MATH-2018",
+      "status": "human_approved"
+    },
+    "source_group": "EXAMPLE-M1-ORIG01-E08-2",
+    "teaching_text": "Giải hệ x−2y=−5; 4x+y=7 và kiểm tra nghiệm trong cả hai phương trình.\n\nTừ x−2y=−5 suy ra x=2y−5. Thế vào 4x+y=7: 4(2y−5)+y=7 nên 9y=27, y=3 và x=1. Kiểm tra: 1−2·3=−5 và 4·1+3=7, nên cặp (1,3) thỏa cả hai phương trình."
+  },
+  {
+    "case_id": "D-E08-M1-ORIG02-EX-03",
+    "content_version": "0.2.1-member1-kb-examples",
+    "difficulty": null,
+    "family_id": "FAM-E08-M1-ORIG02-3",
+    "lineage_ids": [
+      "GROUP-E08-M1-ORIG02-3",
+      "FAM-E08-M1-ORIG02-3"
+    ],
+    "pack_hash": "27d167c861de23144bcdb3f934439f5684b1814d319b50f753a0b425e8e6b723",
+    "review": {
+      "author": "AI-assisted authoring (Member 1)",
+      "human_reviewer": "Người dùng (xác nhận duyệt 13 concept Member 1)",
+      "reviewed_at": "2026-11-30T11:06:40+07:00",
+      "source": "AI-assisted authoring draft; source IDs: SRC-MATH-2018",
+      "status": "human_approved"
+    },
+    "source_group": "EXAMPLE-M1-ORIG01-E08-3",
+    "teaching_text": "Giải hệ 3x+2y=18; 5x−y=17; viết cặp nghiệm theo thứ tự (x,y).\n\nTừ 5x−y=17 suy ra y=5x−17. Thế vào 3x+2y=18, được 13x=52 nên x=4; thế ngược được y=3. Cặp (4,3) thỏa cả hai phương trình."
+  },
+  {
+    "case_id": "D-F01-M1-ORIG02-EX-01",
+    "content_version": "0.2.1-member1-kb-examples",
+    "difficulty": null,
+    "family_id": "FAM-F01-M1-ORIG02-1",
+    "lineage_ids": [
+      "GROUP-F01-M1-ORIG02-1",
+      "FAM-F01-M1-ORIG02-1"
+    ],
+    "pack_hash": "dbad96b97acbaa4ffeeb5cec4c8c2c12bea8f15753c740baa2302b20fe69fedc",
+    "review": {
+      "author": "AI-assisted authoring (Member 1)",
+      "human_reviewer": "Người dùng (xác nhận duyệt 13 concept Member 1)",
+      "reviewed_at": "2026-11-30T11:06:40+07:00",
+      "source": "AI-assisted authoring draft; source IDs: SRC-MATH-2018",
+      "status": "human_approved"
+    },
+    "source_group": "EXAMPLE-M1-ORIG01-F01-1",
+    "teaching_text": "Cho f(x)=4x+9 tại x=−3, tính giá trị hàm tại đầu vào đã cho.\n\nThay x=−3: 4(−3)+9=−12+9=−3."
+  },
+  {
+    "case_id": "D-F01-M1-ORIG02-EX-02",
+    "content_version": "0.2.1-member1-kb-examples",
+    "difficulty": null,
+    "family_id": "FAM-F01-M1-ORIG02-2",
+    "lineage_ids": [
+      "GROUP-F01-M1-ORIG02-2",
+      "FAM-F01-M1-ORIG02-2"
+    ],
+    "pack_hash": "dbad96b97acbaa4ffeeb5cec4c8c2c12bea8f15753c740baa2302b20fe69fedc",
+    "review": {
+      "author": "AI-assisted authoring (Member 1)",
+      "human_reviewer": "Người dùng (xác nhận duyệt 13 concept Member 1)",
+      "reviewed_at": "2026-11-30T11:06:40+07:00",
+      "source": "AI-assisted authoring draft; source IDs: SRC-MATH-2018",
+      "status": "human_approved"
+    },
+    "source_group": "EXAMPLE-M1-ORIG01-F01-2",
+    "teaching_text": "Cho f(x)=5x²−3x+2 tại x=−1, tính giá trị hàm.\n\nThay x=−1 rồi tính theo thứ tự: 5(−1)²−3(−1)+2=5+3+2=10."
+  },
+  {
+    "case_id": "D-F01-M1-ORIG02-EX-03",
+    "content_version": "0.2.1-member1-kb-examples",
+    "difficulty": null,
+    "family_id": "FAM-F01-M1-ORIG02-3",
+    "lineage_ids": [
+      "GROUP-F01-M1-ORIG02-3",
+      "FAM-F01-M1-ORIG02-3"
+    ],
+    "pack_hash": "dbad96b97acbaa4ffeeb5cec4c8c2c12bea8f15753c740baa2302b20fe69fedc",
+    "review": {
+      "author": "AI-assisted authoring (Member 1)",
+      "human_reviewer": "Người dùng (xác nhận duyệt 13 concept Member 1)",
+      "reviewed_at": "2026-11-30T11:06:40+07:00",
+      "source": "AI-assisted authoring draft; source IDs: SRC-MATH-2018",
+      "status": "human_approved"
+    },
+    "source_group": "EXAMPLE-M1-ORIG01-F01-3",
+    "teaching_text": "Cho f(x)=2x²−5x+1 tại x=−2, tính giá trị hàm.\n\nThay x=−2: 2×4−5(−2)+1=8+10+1=19."
+  },
+  {
+    "case_id": "D-F04-M1-ORIG02-EX-01",
+    "content_version": "0.2.1-member1-kb-examples",
+    "difficulty": null,
+    "family_id": "FAM-F04-M1-ORIG02-1",
+    "lineage_ids": [
+      "GROUP-F04-M1-ORIG02-1",
+      "FAM-F04-M1-ORIG02-1"
+    ],
+    "pack_hash": "fb227f41cb95b2d8d3e7e7808cde4b52b9c25f6aadbbeea60febc3033d781f1e",
+    "review": {
+      "author": "AI-assisted authoring (Member 1)",
+      "human_reviewer": "Người dùng (xác nhận duyệt 13 concept Member 1)",
+      "reviewed_at": "2026-11-30T11:06:40+07:00",
+      "source": "AI-assisted authoring draft; source IDs: SRC-MATH-2018",
+      "status": "human_approved"
+    },
+    "source_group": "EXAMPLE-M1-ORIG01-F04-1",
+    "teaching_text": "Với f(x)=3x−21, tìm nghiệm và xét dấu hàm số.\n\nCho f(x)=0 để tìm nghiệm. Hệ số góc dương nên hàm âm trước nghiệm và dương sau nghiệm."
+  },
+  {
+    "case_id": "D-F04-M1-ORIG02-EX-02",
+    "content_version": "0.2.1-member1-kb-examples",
+    "difficulty": null,
+    "family_id": "FAM-F04-M1-ORIG02-2",
+    "lineage_ids": [
+      "GROUP-F04-M1-ORIG02-2",
+      "FAM-F04-M1-ORIG02-2"
+    ],
+    "pack_hash": "fb227f41cb95b2d8d3e7e7808cde4b52b9c25f6aadbbeea60febc3033d781f1e",
+    "review": {
+      "author": "AI-assisted authoring (Member 1)",
+      "human_reviewer": "Người dùng (xác nhận duyệt 13 concept Member 1)",
+      "reviewed_at": "2026-11-30T11:06:40+07:00",
+      "source": "AI-assisted authoring draft; source IDs: SRC-MATH-2018",
+      "status": "human_approved"
+    },
+    "source_group": "EXAMPLE-M1-ORIG01-F04-2",
+    "teaching_text": "Với f(x)=−2x+18, tìm nghiệm và xét dấu hàm số.\n\nGiải f(x)=0 để tìm giao điểm. Vì hệ số góc âm, hàm giảm: dấu dương nằm bên trái nghiệm."
+  },
+  {
+    "case_id": "D-F04-M1-ORIG02-EX-03",
+    "content_version": "0.2.1-member1-kb-examples",
+    "difficulty": null,
+    "family_id": "FAM-F04-M1-ORIG02-3",
+    "lineage_ids": [
+      "GROUP-F04-M1-ORIG02-3",
+      "FAM-F04-M1-ORIG02-3"
+    ],
+    "pack_hash": "fb227f41cb95b2d8d3e7e7808cde4b52b9c25f6aadbbeea60febc3033d781f1e",
+    "review": {
+      "author": "AI-assisted authoring (Member 1)",
+      "human_reviewer": "Người dùng (xác nhận duyệt 13 concept Member 1)",
+      "reviewed_at": "2026-11-30T11:06:40+07:00",
+      "source": "AI-assisted authoring draft; source IDs: SRC-MATH-2018",
+      "status": "human_approved"
+    },
+    "source_group": "EXAMPLE-M1-ORIG01-F04-3",
+    "teaching_text": "Với f(x)=⅔x+4, tìm nghiệm và viết các khoảng dấu.\n\nGiải phương trình tuyến tính f(x)=0 bằng phép biến đổi tương đương. Xét riêng dấu hệ số của x để đặt hai khoảng."
+  },
+  {
+    "case_id": "D-F07-M1-ORIG02-EX-01",
+    "content_version": "0.2.1-member1-kb-examples",
+    "difficulty": null,
+    "family_id": "FAM-F07-M1-ORIG02-1",
+    "lineage_ids": [
+      "GROUP-F07-M1-ORIG02-1",
+      "FAM-F07-M1-ORIG02-1"
+    ],
+    "pack_hash": "dc12c8159f38d7976787aa9b1e7a623049067e5aaab8e2845f300097409e722a",
+    "review": {
+      "author": "AI-assisted authoring (Member 1)",
+      "human_reviewer": "Người dùng (xác nhận duyệt 13 concept Member 1)",
+      "reviewed_at": "2026-11-30T11:06:40+07:00",
+      "source": "AI-assisted authoring draft; source IDs: SRC-MATH-2018",
+      "status": "human_approved"
+    },
+    "source_group": "EXAMPLE-M1-ORIG01-F07-1",
+    "teaching_text": "Lập bảng dấu cho tam thức x²−2x−8.\n\nPhân tích x²−2x−8=(x−4)(x+2), nên hai nghiệm là −2 và 4. Hệ số bậc hai dương nên tam thức dương ngoài khoảng giữa hai nghiệm và âm ở trong khoảng đó."
+  },
+  {
+    "case_id": "D-F07-M1-ORIG02-EX-02",
+    "content_version": "0.2.1-member1-kb-examples",
+    "difficulty": null,
+    "family_id": "FAM-F07-M1-ORIG02-2",
+    "lineage_ids": [
+      "GROUP-F07-M1-ORIG02-2",
+      "FAM-F07-M1-ORIG02-2"
+    ],
+    "pack_hash": "dc12c8159f38d7976787aa9b1e7a623049067e5aaab8e2845f300097409e722a",
+    "review": {
+      "author": "AI-assisted authoring (Member 1)",
+      "human_reviewer": "Người dùng (xác nhận duyệt 13 concept Member 1)",
+      "reviewed_at": "2026-11-30T11:06:40+07:00",
+      "source": "AI-assisted authoring draft; source IDs: SRC-MATH-2018",
+      "status": "human_approved"
+    },
+    "source_group": "EXAMPLE-M1-ORIG01-F07-2",
+    "teaching_text": "Giải bất phương trình x²−9>0.\n\nHai nghiệm của x²−9 là −3 và 3. Hệ số đầu dương nên biểu thức dương ở ngoài khoảng giữa hai nghiệm; vì bất đẳng thức nghiêm, hai đầu mút không được lấy."
+  },
+  {
+    "case_id": "D-F07-M1-ORIG02-EX-03",
+    "content_version": "0.2.1-member1-kb-examples",
+    "difficulty": null,
+    "family_id": "FAM-F07-M1-ORIG02-3",
+    "lineage_ids": [
+      "GROUP-F07-M1-ORIG02-3",
+      "FAM-F07-M1-ORIG02-3"
+    ],
+    "pack_hash": "dc12c8159f38d7976787aa9b1e7a623049067e5aaab8e2845f300097409e722a",
+    "review": {
+      "author": "AI-assisted authoring (Member 1)",
+      "human_reviewer": "Người dùng (xác nhận duyệt 13 concept Member 1)",
+      "reviewed_at": "2026-11-30T11:06:40+07:00",
+      "source": "AI-assisted authoring draft; source IDs: SRC-MATH-2018",
+      "status": "human_approved"
+    },
+    "source_group": "EXAMPLE-M1-ORIG01-F07-3",
+    "teaching_text": "Xét dấu hoặc giải bất phương trình x²+2x+1≤0.\n\nBiểu thức là (x+1)². Nó không âm với mọi x và bằng 0 tại x=−1, nên điều kiện không dương chỉ nhận điểm đó."
+  }
+]

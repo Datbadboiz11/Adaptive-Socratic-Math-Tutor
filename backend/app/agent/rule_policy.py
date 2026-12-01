@@ -225,6 +225,15 @@ def rule_policy(s: StudentState, ctx: TurnContext) -> DecisionProposal:
         return _proposal(A.MINIMAL_HINT, I.RECALL_RULE, "Học sinh xin gợi ý trước khi nộp bài.",
                          skill=s.current.target_skill_id, level=level, evidence=_message_ref(s),
                          content=_pick_content(ctx, s.current.target_skill_id, {"hint"}, level))
+    if s.trigger == "request_hint" and a.assessment_status in {"unverified", "needs_clarification"}:
+        # Yêu cầu gợi ý là một hành động riêng: không bắt học sinh nộp lại
+        # cú pháp chưa chấm được trước khi nhận gợi ý nền đã duyệt.
+        level = min(max(support.hint_level + 1, 1), 2)
+        skill_id = s.current.target_skill_id
+        return _proposal(A.MINIMAL_HINT, I.RECALL_RULE,
+                         "Học sinh xin gợi ý sau lượt chưa xác minh; đưa gợi ý nền đã duyệt.",
+                         skill=skill_id, level=level, evidence=_assessment_ref(s),
+                         content=_pick_content(ctx, skill_id, {"hint"}, level))
     if a.assessment_status in {"unverified", "needs_clarification"}:
         return _proposal(A.CLARIFY, I.RESOLVE_INPUT, "Bài làm chưa chấm được; cần học sinh viết rõ hơn.",
                          evidence=_assessment_ref(s))

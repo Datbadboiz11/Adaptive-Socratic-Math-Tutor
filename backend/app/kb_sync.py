@@ -151,6 +151,7 @@ def sync_projection(projection, embedder, *, activate=False, connection_factory=
     p, summary = plan_sync(projection, connection_factory)
     if embedder.profile.profile_id != p.profile.profile_id:
         raise ValueError("Embedding provider/profile mismatch")
+    summary["embedding_strategy"] = getattr(embedder, "strategy", embedder.profile.provider)
     run_id = uuid4()
     with connection_factory() as c:
         c.execute("INSERT INTO kb_sync_runs(run_id,namespace,snapshot_id,status,summary) VALUES (%s,%s,%s,'preparing',%s)",

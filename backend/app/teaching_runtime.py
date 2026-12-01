@@ -30,6 +30,18 @@ def trusted_context(row,op):
             'difficulty':op['public_payload']['difficulty'],'content_version':op['content_version']}
 
 
+def withdrawn_pack(trusted):
+    """Return True/False for the active withdrawal ledger, or None if unavailable."""
+    try:
+        with connect() as connection:
+            row = connection.execute('''SELECT 1 FROM kb_withdrawals WHERE namespace='runtime'
+                AND concept_id=%s AND pack_version=%s''',
+                (trusted['concept_id'], trusted['content_version'])).fetchone()
+        return bool(row)
+    except Exception:
+        return None
+
+
 def retrieve_context(state):
     """Known hint/explanation IDs use direct lookup; examples use metadata filters."""
     trusted = state.get('teaching',{})
@@ -42,6 +54,13 @@ def retrieve_context(state):
         return empty
     purpose = {'hint':'hint','explanation':'explanation','different_example':'example'}.get(state['policy']['action'])
     if not purpose:
+        return empty
+    withdrawal = withdrawn_pack(trusted)
+    if withdrawal is True:
+        receipt['fallback_reason']='withdrawn_pack_version'
+        return empty
+    if withdrawal is None:
+        receipt['fallback_reason']='retrieval_unavailable'
         return empty
     snapshot = trusted.get('snapshot_id')
     if not snapshot:
@@ -79,6 +98,11 @@ def retrieve_context(state):
         receipt['retrieved_refs']=[{'content_id':ch.content_id,'content_version':ch.content_version} for ch in result.chunks]
         if not chunks:
             receipt['fallback_reason']=receipt['fallback_reason'] or 'pack_version_mismatch'
+            withdrawal = withdrawn_pack(trusted)
+            if withdrawal is True:
+                receipt['fallback_reason']='withdrawn_pack_version'
+            elif withdrawal is None:
+                receipt['fallback_reason']='retrieval_unavailable'
             return empty
         selected = chunks[0]
         receipt['generator_refs']=[{'content_id':selected.content_id,'content_version':selected.content_version}]
@@ -115,6 +139,13 @@ def delivery_receipt(state):
 
 
 def delivery_still_authorized(connection,prepared):
+    fallback = prepared.get('pack_fallback')
+    if fallback:
+        namespace_lock(connection,'runtime')
+        row=connection.execute('''SELECT 1 FROM kb_withdrawals WHERE namespace='runtime'
+            AND concept_id=%s AND pack_version=%s''',
+            (fallback['concept_id'],fallback['pack_version'])).fetchone()
+        return not bool(row)
     if not prepared['response'].get('content_refs'):
         return True
     # Serialize the final delivery check with a concurrent approval withdrawal.

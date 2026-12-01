@@ -93,6 +93,11 @@ class KBRetriever:
                     eligible_count = rows[0]["candidate_count"] if rows else 0
             reason = "snapshot_unavailable" if not snapshot else "no_eligible_content"
             if snapshot and eligible_count and request.method == "semantic":
+                fixture_semantic = (request.scope.namespace != "runtime"
+                                    and snapshot["manifest"]["synthetic_fixture"]
+                                    and snapshot["configuration"]["provider"] == "synthetic_fixture")
+                if snapshot["configuration"]["provider"] != "fastembed" and not fixture_semantic:
+                    raise ValueError("Semantic retrieval requires a real pinned embedding model")
                 if not self.embedder or self.embedder.profile.profile_id != snapshot["profile_id"]:
                     raise ValueError("Query embedding profile differs from snapshot")
                 vector = checked_vector(self.embedder.embed_query(request.query.query), self.embedder.profile.dimension)

@@ -192,6 +192,61 @@ def load_approved_content() -> ApprovedContent:
     return ApprovedContent(problems, chunks)
 
 
+@lru_cache(maxsize=1)
+def load_web_approved_content() -> ApprovedContent:
+    """Load Agent problem and KB context from all 40 checksum-verified release concepts.
+
+    ``load_approved_content`` intentionally remains the 13-concept Member 2 fixture used by
+    the standalone Agent contract tests. The web runtime needs the complete three-member bank.
+    """
+    from app import kb_projection
+    from app.member2_runtime import all_demo_catalog
+
+    batches = kb_projection.load_approved_batches()
+    answers = {
+        problem.case_id: problem.reference_answer
+        for batch in batches
+        for pack in batch.bank.packs
+        for problem in pack.problems
+    }
+    catalog = all_demo_catalog()
+    problems = {}
+    for (problem_id, version), item in catalog.items():
+        public = item.public
+        ref = ProblemRef(
+            problem_id=problem_id,
+            problem_version=version,
+            concept_id=public["concept_id"],
+            target_skill_id=public["primary_skill_id"],
+            template_family_id=public["family_id"],
+            difficulty=DIFFICULTY.get(public["difficulty"], 3),
+        )
+        problems[problem_id] = ApprovedProblem(
+            ref, public["prompt"], dict(item.private), item.source_group, answers[problem_id]
+        )
+
+    projection = kb_projection.project_all(
+        batches,
+        kb_projection.load_profile(),
+        examples=kb_projection.load_example_publications("all"),
+    )
+    chunks = []
+    for chunk in projection.chunks:
+        level = 4 if chunk.kind == "explanation" else chunk.hint_level
+        content = RetrievedContent(
+            content_id=chunk.content_id,
+            skill_id=_skill(chunk.skill_ids),
+            content_type=CONTENT_TYPE[chunk.kind],
+            disclosure_level=level,
+            text=chunk.text,
+        )
+        chunks.append(ApprovedChunk(content, chunk.family_id, chunk.source_group,
+                                    frozenset(chunk.lineage_ids or ())))
+    if len(problems) != 240 or len({problem.ref.concept_id for problem in problems.values()}) != 40:
+        raise ValueError("Web Agent content must cover all 40 approved concepts and 240 problems")
+    return ApprovedContent(problems, chunks)
+
+
 @dataclass
 class ApprovedTools:
     """Tools của Agent trên nội dung thật: KG (registry), RAG (KB đã duyệt) và problem bank đã duyệt.

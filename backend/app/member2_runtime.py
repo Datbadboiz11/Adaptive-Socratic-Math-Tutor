@@ -11,8 +11,11 @@ from app.curriculum import CurriculumRegistry, PilotBank
 from app.manage import digest, seed_problem
 from app.member2_foundation import load_workboard
 from app.member2_problem_contract import project_curriculum_problem
+from app.runtime_demo_contract import project_demo_problem
 
 RELEASE = Path(__file__).resolve().parents[2] / 'content/authoring/batches/member2-original.v2'
+MEMBER1_RELEASE = Path(__file__).resolve().parents[2] / 'content/authoring/batches/member1-original.v1'
+MEMBER3_RELEASE = Path(__file__).resolve().parents[2] / 'content/authoring/batches/member3-original.v1'
 
 
 @dataclass(frozen=True)
@@ -23,6 +26,31 @@ class DemoProblem:
     public: dict
     private: dict
     content_hash: str
+    approved_teaching: dict
+
+
+def _approved_teaching_for_pack(pack, publications):
+    by_case = {item.case_id: item for item in publications}
+    examples = []
+    for example in pack.examples:
+        item = by_case.get(example.case_id)
+        if item is None or item.pack_hash != digest(pack.model_dump(mode='json')):
+            raise ValueError(f'Missing approved example publication: {example.case_id}')
+        examples.append({
+            'content_id': item.case_id,
+            'content_version': item.content_version or pack.content_version,
+            'family_id': item.family_id,
+            'source_group': item.source_group,
+            'lineage_ids': item.lineage_ids,
+            'text': item.teaching_text,
+        })
+    return {
+        'concept_id': pack.concept_id,
+        'pack_version': pack.content_version,
+        'review_status': pack.review.status,
+        'explanation': pack.explanation,
+        'examples': examples,
+    }
 
 
 @lru_cache(maxsize=1)
@@ -41,6 +69,8 @@ def demo_catalog():
             or {pack.concept_id for pack in bank.packs} != assigned or set(manifest['packs']) != assigned):
         raise ValueError('Member 2 release is outside the confirmed scope')
     concepts = {concept.concept_id: concept for concept in registry.concepts}
+    from app.kb_projection import load_example_publications
+    publications = load_example_publications('member2-v2')
     catalog = {}
     for pack in bank.packs:
         concept = concepts[pack.concept_id]
@@ -65,13 +95,87 @@ def demo_catalog():
                        'review': pack.review.model_dump(mode='json')}
             catalog[(problem.case_id, pack.content_version)] = DemoProblem(
                 f'TOPIC-{pack.concept_id}', concept.title, problem.source_group, public, private, digest(private),
+                _approved_teaching_for_pack(pack, publications),
             )
+    return catalog
+
+
+def _catalog_from_user_confirmed_release(release: Path, owner: str):
+    manifest = json.loads((release / 'manifest.json').read_bytes())
+    files = {name: (release / name).read_bytes() for name in ('registry-snapshot.json', 'approved-bank.json')}
+    if (manifest.get('basis') != 'user_confirmed_approval'
+            or manifest.get('review_status') != 'human_approved'
+            or manifest.get('files_sha256') != {name: sha256(raw).hexdigest() for name, raw in files.items()}):
+        raise ValueError(f'{owner} release approval or checksum mismatch')
+    registry = CurriculumRegistry.model_validate_json(files['registry-snapshot.json'])
+    bank = PilotBank.model_validate_json(files['approved-bank.json'])
+    assignment = next(item for item in load_workboard().assignments if item.owner == owner)
+    assigned = set(assignment.concept_ids)
+    if (registry.content_version != bank.content_version or bank.content_version != manifest.get('content_version')
+            or {pack.concept_id for pack in bank.packs} != assigned
+            or set(manifest.get('packs', {})) != assigned):
+        raise ValueError(f'{owner} release is outside the confirmed scope')
+    concepts = {concept.concept_id: concept for concept in registry.concepts}
+    from app.kb_projection import load_example_publications
+    source = 'member1-v1' if owner == 'Member 1' else 'member3-v1'
+    publications = load_example_publications(source)
+    catalog = {}
+    for pack in bank.packs:
+        concept = concepts[pack.concept_id]
+        item = manifest['packs'][pack.concept_id]
+        review = ContentReview.model_validate(item['review'])
+        record_id = manifest.get('record_ids', {}).get(pack.concept_id, manifest.get('record_id'))
+        if (concept.review.status != 'human_approved' or concept.alignment.status != 'human_approved'
+                or pack.review.status != 'human_approved' or len(pack.problems) != 6
+                or review.decision != 'approved' or review.reviewer != pack.review.human_reviewer
+                or review.reviewed_at != pack.review.reviewed_at or review.review_id != record_id
+                or item.get('approved_pack_sha256') != digest(pack.model_dump(mode='json'))):
+            raise ValueError(f'Unsupported or unapproved demo pack: {pack.concept_id}')
+        skills = {skill.skill_id for skill in concept.skills}
+        allowed = set(concept.authoring_task_kinds) & TASK_KINDS
+        for problem in pack.problems:
+            if problem.primary_skill_id not in skills or problem.task.kind not in allowed:
+                raise ValueError(f'Problem falls outside the demo validator scope: {problem.case_id}')
+            public = project_demo_problem(problem, pack.content_version).model_dump(mode='json')
+            if problem.task.kind == 'word_equation' and '=' in public['task']['expression']:
+                raise ValueError('A word problem cannot publish its target equation')
+            private = {**public, 'assessment_mode': ASSESSMENT_MODE,
+                       'hint_ladder': [hint.text for hint in pack.hints],
+                       'review': pack.review.model_dump(mode='json')}
+            key = (problem.case_id, pack.content_version)
+            if key in catalog:
+                raise ValueError(f'Duplicate demo problem identity: {problem.case_id}')
+            catalog[key] = DemoProblem(
+                f'TOPIC-{pack.concept_id}', concept.title, problem.source_group, public, private, digest(private),
+                _approved_teaching_for_pack(pack, publications),
+            )
+    return catalog
+
+
+@lru_cache(maxsize=1)
+def demo_catalog_member1():
+    return _catalog_from_user_confirmed_release(MEMBER1_RELEASE, 'Member 1')
+
+
+@lru_cache(maxsize=1)
+def demo_catalog_member3():
+    return _catalog_from_user_confirmed_release(MEMBER3_RELEASE, 'Member 3')
+
+
+@lru_cache(maxsize=1)
+def all_demo_catalog():
+    catalog = {}
+    for batch in (demo_catalog(), demo_catalog_member1(), demo_catalog_member3()):
+        overlap = catalog.keys() & batch.keys()
+        if overlap:
+            raise ValueError(f'Demo batches contain duplicate problem identities: {sorted(overlap)[:3]}')
+        catalog.update(batch)
     return catalog
 
 
 def approved_demo_problem(row):
     """Match the persisted identity and public/private digests to the approved release."""
-    item = demo_catalog().get((row['problem_id'], row['content_version']))
+    item = all_demo_catalog().get((row['problem_id'], row['content_version']))
     if (item and row['topic_id'] == item.topic_id and row['review_status'] == 'human_approved'
             and row['primary_skill_id'] == item.public['primary_skill_id'] and row['content_hash'] == item.content_hash
             and row['public_payload'] == item.public):
@@ -81,7 +185,25 @@ def approved_demo_problem(row):
 
 @lru_cache(maxsize=1)
 def demo_topic_ids():
-    return frozenset(item.topic_id for item in demo_catalog().values())
+    return frozenset(item.topic_id for item in all_demo_catalog().values())
+
+
+def _seed_catalog(connection, catalog):
+    topics = {item.topic_id: item.title for item in catalog.values()}
+    connection.execute('SELECT pg_advisory_xact_lock(791202)')
+    for topic_id, title in topics.items():
+        connection.execute('INSERT INTO topics VALUES (%s,%s) ON CONFLICT DO NOTHING', (topic_id, title))
+    inserted = sum(seed_problem(connection, item.topic_id, item.source_group, item.public, item.private)
+                   for item in catalog.values())
+    return {'topics': len(topics), 'problems': len(catalog), 'inserted': inserted}
+
+
+def seed_member1(connection):
+    return _seed_catalog(connection, demo_catalog_member1())
+
+
+def seed_member3(connection):
+    return _seed_catalog(connection, demo_catalog_member3())
 
 
 def seed_member2(connection):

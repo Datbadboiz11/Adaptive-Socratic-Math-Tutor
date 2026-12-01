@@ -20,6 +20,12 @@ def context(c, row):
         if item is None or item.topic_id != row['topic_id'] or op['target_skill_id'] != item.public['primary_skill_id']:
             raise ApiError(409, 'content_not_ready', 'Bài này hiện không có bộ chấm khả dụng.')
         op['private_payload'] = item.private
+        if row['rag_mode'] == 'full':
+            withdrawal = c.execute('''SELECT 1 FROM kb_withdrawals
+                WHERE namespace='runtime' AND concept_id=%s AND pack_version=%s''',
+                (item.approved_teaching['concept_id'], item.approved_teaching['pack_version'])).fetchone()
+            if not withdrawal:
+                op['private_payload'] = {**item.private, '_approved_teaching': item.approved_teaching}
     observed=c.execute('SELECT 1 FROM observations WHERE opportunity_id=%s AND skill_id=%s',
                        (op['opportunity_id'],op['target_skill_id'])).fetchone() is not None
     near=c.execute('''SELECT 1 FROM opportunities o JOIN problems p USING(problem_id,content_version)
@@ -65,7 +71,9 @@ def agent_context(c, row, op, body, student):
 
 def persist_evidence(c, row, op, turn_id, a, allowed):
     if not allowed['eligible']: return None
-    params=progress.parameters_for(c,op['target_skill_id'])
+    parameter_version = (knowledge.VIETNAMESE_INIT_VERSION
+                         if a.get('validator_version') == 'g2-v1' else None)
+    params=progress.parameters_for(c,op['target_skill_id'],parameter_version)
     version=params['parameter_version']
     # Serialize mastery across DIFFERENT sessions for one student/skill as well.
     c.execute('''INSERT INTO knowledge_states(student_id,skill_id,mastery,evidence_count,parameter_version)
@@ -73,7 +81,12 @@ def persist_evidence(c, row, op, turn_id, a, allowed):
         (row['student_id'],op['target_skill_id'],params['prior'],version))
     before=c.execute('SELECT * FROM knowledge_states WHERE student_id=%s AND skill_id=%s FOR UPDATE',
                      (row['student_id'],op['target_skill_id'])).fetchone()
-    if before['parameter_version']!=version: raise ValueError('Parameter version migration required')
+    if before['parameter_version']!=version:
+        progress.replay_skill_mastery(c,row['student_id'],op['target_skill_id'],version)
+        before=c.execute('SELECT * FROM knowledge_states WHERE student_id=%s AND skill_id=%s FOR UPDATE',
+                         (row['student_id'],op['target_skill_id'])).fetchone()
+        if before['parameter_version']!=version:
+            raise ValueError('Parameter version migration required')
     correct=a['assessment_status']=='verified_correct'
     values=knowledge.update(before['mastery'],correct,params)
     oid=uuid4(); count=before['evidence_count']+1
@@ -153,11 +166,16 @@ def process(session_id, body, student):
         a=prepared['validation']['assessment']; policy=prepared['policy']; response=prepared['response']
         if not teaching_runtime.delivery_still_authorized(c,prepared):
             raise service.ApiError(409,'teaching_content_changed','Nội dung hỗ trợ vừa thay đổi. Bài làm vẫn được giữ; hãy gửi một yêu cầu mới.')
-        final_answer = op['private_payload'].get('assessment_mode') == ASSESSMENT_MODE
+        g2_steps = a.get('validator_version') == 'g2-v1'
+        final_answer = (op['private_payload'].get('assessment_mode') == ASSESSMENT_MODE
+                        and not g2_steps)
         allowed = tutor.outcome_eligibility(op['private_payload'], a, op, observed, near)
         turn_id=uuid4()
-        pipeline={'pipeline_version':tutor.PIPELINE_VERSION,'parameter_version':knowledge.VERSION,
-            'protocol_version':'g2-v1','evidence_scope':'final_answer' if final_answer else 'solution_steps',
+        pipeline={'pipeline_version':tutor.PIPELINE_VERSION,
+            'parameter_version':(knowledge.VIETNAMESE_INIT_VERSION if g2_steps else
+                                 (None if final_answer else knowledge.VERSION)),
+            'protocol_version':'g2-v1' if g2_steps else ('final-answer-demo-v1' if final_answer else 'g2-v1'),
+            'evidence_scope':'solution_steps' if g2_steps else 'final_answer',
             'validation':prepared['validation'],'eligibility':allowed,'policy':{k:v for k,v in policy.items() if k!='candidates'},
             'checkpoint_thread':thread,'nodes':['validate','eligibility','policy','retrieve','respond','guard','commit'],
             'retrieval':prepared.get('retrieval',{})}
