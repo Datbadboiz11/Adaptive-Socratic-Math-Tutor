@@ -1,4 +1,4 @@
-"""Browser journey on the running tutor; up to 6 model calls if locally enabled."""
+﻿"""Browser journey on the running tutor; up to 6 model calls if locally enabled."""
 from datetime import datetime,timezone
 import json
 from pathlib import Path
@@ -13,7 +13,7 @@ with sync_playwright() as p:
         page.on('pageerror',lambda e:errors.append(str(e)))
         page.goto(BASE,wait_until='networkidle')
         page.locator('#profile').select_option('DEMO-STUDENT-02')
-        page.get_by_role('button',name='Bắt đầu phiên thử').click()
+        page.get_by_role('button',name='Bắt đầu học').click()
         draft=page.locator('#draft'); expect(draft).to_be_enabled()
         draft.fill('3x = 15')
         page.get_by_role('button',name='Tạm dừng',exact=True).click()

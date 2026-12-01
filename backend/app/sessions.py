@@ -19,7 +19,7 @@ from app import progress
 from app.manage import digest
 from app.contracts import CreateSession, TurnRequest, Assessment
 from app.member2_problem_contract import demo_validator_task
-from app.member2_runtime import approved_demo_problem, demo_topic_ids
+from app.member2_runtime import approved_demo_problem, demo_topic_ids, expansion_topics
 from app.session_contracts import (DemoLogin, Mutation, SaveDraft, SessionView, TurnResult, Report,
     ApiErrorBody, TopicView, TeachingTurnRequest, ProgressSummary)
 
@@ -113,12 +113,16 @@ def topics(student=Depends(principal)):
         problems = [row for row in group if row['primary_skill_id'] is not None]
         kinds = topic_validator_tasks(topic_id, problems, enabled)
         approved_demo = topic_id in demo_topic_ids()
+        pending_review = topic_id in expansion_topics() and not approved_demo
         reason = 'Chủ đề chưa có bộ chấm khả dụng trong demo nội bộ.'
+        if pending_review:
+            reason = 'Nội dung đã nhập và đang chờ duyệt để mở luyện tập.'
         if kinds:
             reason = ('Pack đã duyệt. Bộ chấm xác minh tuần tự các bước.' if approved_demo
                       else 'Có bộ chấm phương trình bậc nhất trong demo nội bộ.')
-        results.append(TopicView(topic_id=topic_id, title=title, problem_count=len(problems),
-            tutoring_ready=approved_demo and bool(kinds), internal_demo_available=bool(kinds if approved_demo else problems),
+        results.append(TopicView(topic_id=topic_id, title=title, problem_count=0 if pending_review else len(problems),
+            tutoring_ready=approved_demo and bool(kinds),
+            internal_demo_available=not pending_review and bool(kinds if approved_demo else problems),
             validator_available=bool(kinds), validator_task_kinds=kinds, reason=reason))
     return results
 
@@ -235,6 +239,8 @@ def add_opportunity(connection, row, problem, opportunity_id, ordinal, relation,
 def create(body: CreateSession, student=Depends(principal)):
     if body.demo_profile_id != student:
         raise ApiError(403, 'forbidden', 'Hồ sơ không khớp phiên đăng nhập demo.')
+    if body.topic_id in expansion_topics() and body.topic_id not in demo_topic_ids():
+        raise ApiError(409, 'content_not_ready', 'Chủ đề đang chờ duyệt nội dung.')
     def operation(connection):
         problems = connection.execute('''SELECT DISTINCT ON (problem_id)
             problem_id,content_version,topic_id,primary_skill_id,public_payload,review_status,content_hash FROM problems

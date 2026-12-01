@@ -1,6 +1,17 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { mathLayout } from "../app/lib/math-layout.ts";
+import { fractionLayout, mathLayout } from "../app/lib/math-layout.ts";
+
+test("given fractions omit only redundant outer grouping and retain internal precedence", () => {
+  const layout = fractionLayout("((x+1))", "(x-2)");
+  assert.equal(layout.tag, "mfrac");
+  assert.equal(layout.children[0].children[1].text, "+");
+  assert.equal(layout.children[1].children[1].text, "−");
+  const internal = JSON.stringify(fractionLayout("(x+1)*(x-2)", "x"));
+  assert.match(internal, /"text":"\("/);
+  assert.match(internal, /"text":"\)"/);
+  assert.equal(fractionLayout("<script>", "x"), null);
+});
 
 test("nested fractions preserve numerator and denominator structure", () => {
   const layout = mathLayout("(x+1)/(x-2)");

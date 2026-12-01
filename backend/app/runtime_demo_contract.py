@@ -5,6 +5,7 @@ from typing import Annotated, Literal
 from pydantic import Field
 
 from app.curriculum import AuthoredProblem, DraftMathTask
+from app.member2_contracts import ConceptId
 from app.member2_problem_contract import PublicProblemV3
 
 
@@ -19,9 +20,16 @@ class RuntimeDemoProblem(PublicProblemV3):
     task: RuntimeDemoTask
 
 
-def project_demo_problem(problem: AuthoredProblem, content_version: str) -> RuntimeDemoProblem:
+class PublicProblemV4(RuntimeDemoProblem):
+    """Expanded proposal shape used by the team intake."""
+
+    contract_version: Literal["member2-proposal-0.4.0"] = "member2-proposal-0.4.0"
+    concept_id: ConceptId
+
+
+def project_demo_problem(problem: AuthoredProblem, content_version: str, *, model=RuntimeDemoProblem) -> RuntimeDemoProblem:
     """Project a reviewed final-answer demo task without widening PublicProblemV3."""
-    return RuntimeDemoProblem(
+    return model(
         problem_id=problem.case_id,
         content_version=content_version,
         concept_id=problem.concept_id,

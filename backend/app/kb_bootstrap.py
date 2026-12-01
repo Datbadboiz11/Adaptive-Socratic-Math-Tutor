@@ -4,7 +4,7 @@ import os
 from pathlib import Path
 
 from app.embeddings import DeterministicBootstrapEmbedder, LocalEmbedder
-from app.kb_projection import ROOT, load_approved_batches, load_example_publications, load_profile, project_all
+from app.kb_projection import ROOT, load_example_publications, load_profile, load_source, project
 from app.kb_sync import sync_projection
 
 
@@ -42,10 +42,10 @@ def sync_runtime_snapshot(*, model_dir=None):
     else:
         embedder = DeterministicBootstrapEmbedder(source_profile)
 
-    batches = load_approved_batches()
-    examples = load_example_publications("all")
-    projection = project_all(batches, embedder.profile, namespace="runtime", examples=examples)
-    if len(projection.registry.concepts) != 40 or len(projection.chunks) != 280 or projection.blocked:
-        raise ValueError("Combined approved runtime snapshot must contain 40 concepts and 280 teaching chunks")
+    registry, bank, origin = load_source("team-v1")
+    examples = load_example_publications("team-v1")
+    projection = project(registry, bank, embedder.profile, origin=origin, examples=examples)
+    if len(registry.concepts) != 40 or len(projection.chunks) != 7 * len(bank.packs) or projection.blocked:
+        raise ValueError("Each approved runtime pack must have seven teaching chunks")
     result = sync_projection(projection, embedder, activate=True)
     return {**result, "embedding_strategy": getattr(embedder, "strategy", embedder.profile.provider)}

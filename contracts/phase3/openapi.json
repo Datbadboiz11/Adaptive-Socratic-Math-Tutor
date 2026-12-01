@@ -672,6 +672,79 @@
         "title": "PublicProblemV3",
         "type": "object"
       },
+      "PublicProblemV4": {
+        "additionalProperties": false,
+        "description": "Expanded proposal shape used by the team intake.",
+        "properties": {
+          "concept_id": {
+            "pattern": "^[NAEF](0[1-9]|10)$",
+            "title": "Concept Id",
+            "type": "string"
+          },
+          "content_version": {
+            "maxLength": 80,
+            "minLength": 1,
+            "title": "Content Version",
+            "type": "string"
+          },
+          "contract_version": {
+            "const": "member2-proposal-0.4.0",
+            "default": "member2-proposal-0.4.0",
+            "title": "Contract Version",
+            "type": "string"
+          },
+          "difficulty": {
+            "enum": [
+              "introductory",
+              "standard"
+            ],
+            "title": "Difficulty",
+            "type": "string"
+          },
+          "domain": {
+            "const": "real_numbers",
+            "default": "real_numbers",
+            "title": "Domain",
+            "type": "string"
+          },
+          "family_id": {
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,79}$",
+            "title": "Family Id",
+            "type": "string"
+          },
+          "primary_skill_id": {
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,79}$",
+            "title": "Primary Skill Id",
+            "type": "string"
+          },
+          "problem_id": {
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,79}$",
+            "title": "Problem Id",
+            "type": "string"
+          },
+          "prompt": {
+            "maxLength": 2000,
+            "minLength": 1,
+            "title": "Prompt",
+            "type": "string"
+          },
+          "task": {
+            "$ref": "#/components/schemas/RuntimeDemoTask"
+          }
+        },
+        "required": [
+          "problem_id",
+          "content_version",
+          "concept_id",
+          "primary_skill_id",
+          "family_id",
+          "prompt",
+          "task",
+          "difficulty"
+        ],
+        "title": "PublicProblemV4",
+        "type": "object"
+      },
       "PublicTask": {
         "additionalProperties": false,
         "properties": {
@@ -1088,6 +1161,9 @@
               },
               {
                 "$ref": "#/components/schemas/PublicProblemV3"
+              },
+              {
+                "$ref": "#/components/schemas/PublicProblemV4"
               },
               {
                 "$ref": "#/components/schemas/RuntimeDemoProblem"

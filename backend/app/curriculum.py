@@ -15,15 +15,11 @@ AuthoringTaskKind = Literal[
     'word_equation', 'quadratic_roots', 'linear_elimination', 'function_domain', 'quadratic_axis',
     'exponent_numeric',
 ]
-# Dạng kiểm của Member 3 (app.member3_math). Không gộp vào AuthoringTaskKind: hợp đồng bài công khai
-# v0.3.0 (PublicTask kế thừa AuthoringMathTask) đã được nhóm xác nhận. Các dạng này chỉ dùng cho nháp
-# và review; đưa lên hợp đồng công khai cần nhóm xác nhận lại.
+# The original authoring contract remains available for existing exports and fixtures.
 Member3TaskKind = Literal[
     'linear_inequality', 'log_value', 'exp_log_equation', 'vieta', 'quadratic_monotonic', 'slope_intercept',
     'special_factoring', 'product_equation',
 ]
-# Review-only checkers authored for Member 1. These kinds are deliberately kept
-# out of the public AuthoringMathTask contract until the group approves them.
 Member1TaskKind = Literal[
     'square_root', 'rational_simplify', 'rational_equation', 'linear_substitution',
     'linear_function_sign', 'quadratic_sign',
@@ -229,17 +225,24 @@ class ConceptPack(Contract):
         return self
 
 
-class PilotBank(Contract):
+class CurriculumBank(Contract):
+    """A catalog with independently versioned packs."""
     schema_version: Literal['1.0.0']
     content_version: str
     packs: list[ConceptPack] = Field(min_length=1)
 
     @model_validator(mode='after')
-    def unique_ids_and_versions(self):
+    def unique_ids(self):
         ids = [p.concept_id for p in self.packs]
         records = [r.case_id for p in self.packs for r in [*p.problems, *p.examples]]
         if len(ids) != len(set(ids)) or len(records) != len(set(records)):
             raise ValueError('Duplicate pilot concept or record ID')
+        return self
+
+
+class PilotBank(CurriculumBank):
+    @model_validator(mode='after')
+    def uniform_pack_version(self):
         if any(p.content_version != self.content_version for p in self.packs):
             raise ValueError('Mixed pilot versions')
         return self

@@ -1,4 +1,4 @@
-"""Stage 4 end-to-end acceptance on a fresh schema and private local web processes."""
+﻿"""Stage 4 end-to-end acceptance on a fresh schema and private local web processes."""
 from datetime import datetime,timezone
 import json
 import os
@@ -90,7 +90,7 @@ def main():
             def start(concept):
                 page.locator('#topic').select_option('TOPIC-'+concept)
                 with page.expect_response(lambda r:r.url.endswith('/api/sessions') and r.request.method=='POST') as pending:
-                    page.get_by_role('button',name='Bắt đầu phiên thử').click()
+                    page.get_by_role('button',name='Bắt đầu học').click()
                 assert pending.value.status==201
                 expect(page.locator('#draft')).to_be_enabled()
                 return pending.value.json()

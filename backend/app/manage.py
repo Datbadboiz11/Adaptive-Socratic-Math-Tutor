@@ -175,10 +175,9 @@ if __name__ == '__main__':
     if args.command in ('seed', 'bootstrap'):
         with connect() as connection:
             result['seed'] = seed(connection)
-            from app.member2_runtime import seed_member1, seed_member2, seed_member3
-            result['member1_seed'] = seed_member1(connection)
+            from app.member2_runtime import seed_member2, seed_team_expansion
             result['member2_seed'] = seed_member2(connection)
-            result['member3_seed'] = seed_member3(connection)
+            result['team_expansion_seed'] = seed_team_expansion(connection)
     if args.command == 'bootstrap':
         from app.kb_bootstrap import sync_runtime_snapshot
         result['kb_sync'] = sync_runtime_snapshot()
