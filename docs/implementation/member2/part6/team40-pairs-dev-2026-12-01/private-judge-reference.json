@@ -1,0 +1,970 @@
+{
+  "PAIR-0001": {
+    "answer": "x; 1; (2,3)",
+    "steps": [
+      "x; 1; (2,3)"
+    ]
+  },
+  "PAIR-0002": {
+    "answer": "roots={3,4}; signs=+,0,-,0,+",
+    "steps": [
+      "roots={3,4}; signs=+,0,-,0,+"
+    ]
+  },
+  "PAIR-0003": {
+    "answer": "1/6",
+    "steps": [
+      "1/6"
+    ]
+  },
+  "PAIR-0004": {
+    "answer": "roots={2,3}; signs=+,0,-,0,+; solution=(2,3)",
+    "steps": [
+      "roots={2,3}; signs=+,0,-,0,+; solution=(2,3)"
+    ]
+  },
+  "PAIR-0005": {
+    "answer": "6*(3*x+5)",
+    "steps": [
+      "6*(3*x+5)"
+    ]
+  },
+  "PAIR-0006": {
+    "answer": "2|1; {-5}",
+    "steps": [
+      "2|1; {-5}"
+    ]
+  },
+  "PAIR-0007": {
+    "answer": "0.325",
+    "steps": [
+      "0.325"
+    ]
+  },
+  "PAIR-0008": {
+    "answer": "18.4%",
+    "steps": [
+      "18.4%"
+    ]
+  },
+  "PAIR-0009": {
+    "answer": "x=2",
+    "steps": [
+      "x=2"
+    ]
+  },
+  "PAIR-0010": {
+    "answer": "x<6",
+    "steps": [
+      "x<6"
+    ]
+  },
+  "PAIR-0011": {
+    "answer": "20",
+    "steps": [
+      "20"
+    ]
+  },
+  "PAIR-0012": {
+    "answer": "-7",
+    "steps": [
+      "-7"
+    ]
+  },
+  "PAIR-0013": {
+    "answer": "-39",
+    "steps": [
+      "-39"
+    ]
+  },
+  "PAIR-0014": {
+    "answer": "18",
+    "steps": [
+      "18"
+    ]
+  },
+  "PAIR-0015": {
+    "answer": "{6; -4}",
+    "steps": [
+      "{6; -4}"
+    ]
+  },
+  "PAIR-0016": {
+    "answer": "nghịch biến trên (-inf; 3), đồng biến trên (3; +inf)",
+    "steps": [
+      "nghịch biến trên (-inf; 3), đồng biến trên (3; +inf)"
+    ]
+  },
+  "PAIR-0017": {
+    "answer": "{6; -4}",
+    "steps": [
+      "{6; -4}"
+    ]
+  },
+  "PAIR-0018": {
+    "answer": "a=-2; b=7",
+    "steps": [
+      "a=-2; b=7"
+    ]
+  },
+  "PAIR-0019": {
+    "answer": "52",
+    "steps": [
+      "52"
+    ]
+  },
+  "PAIR-0020": {
+    "answer": "S=9; P=14",
+    "steps": [
+      "S=9; P=14"
+    ]
+  },
+  "PAIR-0021": {
+    "answer": "4^-2=1/16",
+    "steps": [
+      "4^-2=1/16"
+    ]
+  },
+  "PAIR-0022": {
+    "answer": "x=3/2",
+    "steps": [
+      "x=3/2"
+    ]
+  },
+  "PAIR-0023": {
+    "answer": "2/3",
+    "steps": [
+      "2/3"
+    ]
+  },
+  "PAIR-0024": {
+    "answer": "2/3",
+    "steps": [
+      "2/3"
+    ]
+  },
+  "PAIR-0025": {
+    "answer": "3^3=27;R",
+    "steps": [
+      "3^3=27;R"
+    ]
+  },
+  "PAIR-0026": {
+    "answer": "2/3",
+    "steps": [
+      "2/3"
+    ]
+  },
+  "PAIR-0027": {
+    "answer": "đồng biến trên (-inf; 2), nghịch biến trên (2; +inf)",
+    "steps": [
+      "đồng biến trên (-inf; 2), nghịch biến trên (2; +inf)"
+    ]
+  },
+  "PAIR-0028": {
+    "answer": "25;{1/2,3}",
+    "steps": [
+      "25;{1/2,3}"
+    ]
+  },
+  "PAIR-0029": {
+    "answer": "-13",
+    "steps": [
+      "-13"
+    ]
+  },
+  "PAIR-0030": {
+    "answer": "(3,-20)",
+    "steps": [
+      "(3,-20)"
+    ]
+  },
+  "PAIR-0031": {
+    "answer": "4^-2=1/16",
+    "steps": [
+      "4^-2=1/16"
+    ]
+  },
+  "PAIR-0032": {
+    "answer": "(3,-20)",
+    "steps": [
+      "(3,-20)"
+    ]
+  },
+  "PAIR-0033": {
+    "answer": "x=7; positive:x>7; negative:x<7",
+    "steps": [
+      "x=7; positive:x>7; negative:x<7"
+    ]
+  },
+  "PAIR-0034": {
+    "answer": "-39",
+    "steps": [
+      "-39"
+    ]
+  },
+  "PAIR-0035": {
+    "answer": "21",
+    "steps": [
+      "21"
+    ]
+  },
+  "PAIR-0036": {
+    "answer": "-48/176 > -55/176",
+    "steps": [
+      "-48/176 > -55/176"
+    ]
+  },
+  "PAIR-0037": {
+    "answer": "roots={3,4}; signs=+,0,-,0,+",
+    "steps": [
+      "roots={3,4}; signs=+,0,-,0,+"
+    ]
+  },
+  "PAIR-0038": {
+    "answer": "3/4",
+    "steps": [
+      "3/4"
+    ]
+  },
+  "PAIR-0039": {
+    "answer": "x*x+12*x+36",
+    "steps": [
+      "x*x+12*x+36"
+    ]
+  },
+  "PAIR-0040": {
+    "answer": "{6; -4}",
+    "steps": [
+      "{6; -4}"
+    ]
+  },
+  "PAIR-0041": {
+    "answer": "30*x+24",
+    "steps": [
+      "30*x+24"
+    ]
+  },
+  "PAIR-0042": {
+    "answer": "45/126 < 49/126",
+    "steps": [
+      "45/126 < 49/126"
+    ]
+  },
+  "PAIR-0043": {
+    "answer": "13*x",
+    "steps": [
+      "13*x"
+    ]
+  },
+  "PAIR-0044": {
+    "answer": "18",
+    "steps": [
+      "18"
+    ]
+  },
+  "PAIR-0045": {
+    "answer": "36",
+    "steps": [
+      "36"
+    ]
+  },
+  "PAIR-0046": {
+    "answer": "6",
+    "steps": [
+      "6"
+    ]
+  },
+  "PAIR-0047": {
+    "answer": "x>-5",
+    "steps": [
+      "x>-5"
+    ]
+  },
+  "PAIR-0048": {
+    "answer": "(3,-20)",
+    "steps": [
+      "(3,-20)"
+    ]
+  },
+  "PAIR-0049": {
+    "answer": "45/126 < 49/126",
+    "steps": [
+      "45/126 < 49/126"
+    ]
+  },
+  "PAIR-0050": {
+    "answer": "x=2",
+    "steps": [
+      "x=2"
+    ]
+  },
+  "PAIR-0051": {
+    "answer": "2^-5=1/32",
+    "steps": [
+      "2^-5=1/32"
+    ]
+  },
+  "PAIR-0052": {
+    "answer": "x=5",
+    "steps": [
+      "7*x=35",
+      "x=5"
+    ]
+  },
+  "PAIR-0053": {
+    "answer": "(x+5)*(x-5)",
+    "steps": [
+      "(x+5)*(x-5)"
+    ]
+  },
+  "PAIR-0054": {
+    "answer": "x=7; positive:x>7; negative:x<7",
+    "steps": [
+      "x=7; positive:x>7; negative:x<7"
+    ]
+  },
+  "PAIR-0055": {
+    "answer": "3*x+3|x-3;{3}",
+    "steps": [
+      "3*x+3|x-3;{3}"
+    ]
+  },
+  "PAIR-0056": {
+    "answer": "52",
+    "steps": [
+      "52"
+    ]
+  },
+  "PAIR-0057": {
+    "answer": "-4*x+9",
+    "steps": [
+      "-4*x+9"
+    ]
+  },
+  "PAIR-0058": {
+    "answer": "x=5",
+    "steps": [
+      "7*x=35",
+      "x=5"
+    ]
+  },
+  "PAIR-0059": {
+    "answer": "x; 1; (2,3)",
+    "steps": [
+      "x; 1; (2,3)"
+    ]
+  },
+  "PAIR-0060": {
+    "answer": "-12*x*x+18*x-42",
+    "steps": [
+      "-12*x*x+18*x-42"
+    ]
+  },
+  "PAIR-0061": {
+    "answer": "roots={3,4}; signs=+,0,-,0,+",
+    "steps": [
+      "roots={3,4}; signs=+,0,-,0,+"
+    ]
+  },
+  "PAIR-0062": {
+    "answer": "-39",
+    "steps": [
+      "-39"
+    ]
+  },
+  "PAIR-0063": {
+    "answer": "0.325",
+    "steps": [
+      "0.325"
+    ]
+  },
+  "PAIR-0064": {
+    "answer": "-7",
+    "steps": [
+      "-7"
+    ]
+  },
+  "PAIR-0065": {
+    "answer": "-7",
+    "steps": [
+      "-7"
+    ]
+  },
+  "PAIR-0066": {
+    "answer": "3^3=27;R",
+    "steps": [
+      "3^3=27;R"
+    ]
+  },
+  "PAIR-0067": {
+    "answer": "65",
+    "steps": [
+      "65"
+    ]
+  },
+  "PAIR-0068": {
+    "answer": "0.325",
+    "steps": [
+      "0.325"
+    ]
+  },
+  "PAIR-0069": {
+    "answer": "1,1;(3,2)",
+    "steps": [
+      "1,1;(3,2)"
+    ]
+  },
+  "PAIR-0070": {
+    "answer": "(x-7)*(x+7)",
+    "steps": [
+      "(x-7)*(x+7)"
+    ]
+  },
+  "PAIR-0071": {
+    "answer": "a=3; b=-1",
+    "steps": [
+      "a=3; b=-1"
+    ]
+  },
+  "PAIR-0072": {
+    "answer": "29/36",
+    "steps": [
+      "29/36"
+    ]
+  },
+  "PAIR-0073": {
+    "answer": "x!=2; S={9}",
+    "steps": [
+      "x!=2; S={9}"
+    ]
+  },
+  "PAIR-0074": {
+    "answer": "a=-2; b=7",
+    "steps": [
+      "a=-2; b=7"
+    ]
+  },
+  "PAIR-0075": {
+    "answer": "R\\{19}",
+    "steps": [
+      "R\\{19}"
+    ]
+  },
+  "PAIR-0076": {
+    "answer": "x-5|1; {-5}",
+    "steps": [
+      "x-5|1; {-5}"
+    ]
+  },
+  "PAIR-0077": {
+    "answer": "(x-7)*(x+7)",
+    "steps": [
+      "(x-7)*(x+7)"
+    ]
+  },
+  "PAIR-0078": {
+    "answer": "x!=2; S={-1}",
+    "steps": [
+      "x!=2; S={-1}"
+    ]
+  },
+  "PAIR-0079": {
+    "answer": "x=-4; positive:x<-4; negative:x>-4",
+    "steps": [
+      "x=-4; positive:x<-4; negative:x>-4"
+    ]
+  },
+  "PAIR-0080": {
+    "answer": "1,1;(3,2)",
+    "steps": [
+      "1,1;(3,2)"
+    ]
+  },
+  "PAIR-0081": {
+    "answer": "0;{-5/3}",
+    "steps": [
+      "0;{-5/3}"
+    ]
+  },
+  "PAIR-0082": {
+    "answer": "6",
+    "steps": [
+      "6"
+    ]
+  },
+  "PAIR-0083": {
+    "answer": "12*x*x-28*x",
+    "steps": [
+      "12*x*x-28*x"
+    ]
+  },
+  "PAIR-0084": {
+    "answer": "29/36",
+    "steps": [
+      "29/36"
+    ]
+  },
+  "PAIR-0085": {
+    "answer": "1/6",
+    "steps": [
+      "1/6"
+    ]
+  },
+  "PAIR-0086": {
+    "answer": "a=-2; b=7",
+    "steps": [
+      "a=-2; b=7"
+    ]
+  },
+  "PAIR-0087": {
+    "answer": "1/6",
+    "steps": [
+      "1/6"
+    ]
+  },
+  "PAIR-0088": {
+    "answer": "1,-1;(2,4)",
+    "steps": [
+      "1,-1;(2,4)"
+    ]
+  },
+  "PAIR-0089": {
+    "answer": "R\\{19}",
+    "steps": [
+      "R\\{19}"
+    ]
+  },
+  "PAIR-0090": {
+    "answer": "S=9; P=14",
+    "steps": [
+      "S=9; P=14"
+    ]
+  },
+  "PAIR-0091": {
+    "answer": "13*x",
+    "steps": [
+      "13*x"
+    ]
+  },
+  "PAIR-0092": {
+    "answer": "52",
+    "steps": [
+      "52"
+    ]
+  },
+  "PAIR-0093": {
+    "answer": "12*x*x-28*x",
+    "steps": [
+      "12*x*x-28*x"
+    ]
+  },
+  "PAIR-0094": {
+    "answer": "x=-5",
+    "steps": [
+      "4*x=-20",
+      "x=-5"
+    ]
+  },
+  "PAIR-0095": {
+    "answer": "(x+5)*(x+5)",
+    "steps": [
+      "(x+5)*(x+5)"
+    ]
+  },
+  "PAIR-0096": {
+    "answer": "30*x+24",
+    "steps": [
+      "30*x+24"
+    ]
+  },
+  "PAIR-0097": {
+    "answer": "7/8",
+    "steps": [
+      "7/8"
+    ]
+  },
+  "PAIR-0098": {
+    "answer": "18",
+    "steps": [
+      "18"
+    ]
+  },
+  "PAIR-0099": {
+    "answer": "-3/4",
+    "steps": [
+      "-3/4"
+    ]
+  },
+  "PAIR-0100": {
+    "answer": "x*x-18*x+81",
+    "steps": [
+      "x*x-18*x+81"
+    ]
+  },
+  "PAIR-0101": {
+    "answer": "1,1;(3,2)",
+    "steps": [
+      "1,1;(3,2)"
+    ]
+  },
+  "PAIR-0102": {
+    "answer": "x; 1; (2,3)",
+    "steps": [
+      "x; 1; (2,3)"
+    ]
+  },
+  "PAIR-0103": {
+    "answer": "(x-7)*(x+7)",
+    "steps": [
+      "(x-7)*(x+7)"
+    ]
+  },
+  "PAIR-0104": {
+    "answer": "{3/2; -4/3}",
+    "steps": [
+      "{3/2; -4/3}"
+    ]
+  },
+  "PAIR-0105": {
+    "answer": "x; quyển; positive_integer; 4*x+7=39",
+    "steps": [
+      "x; quyển; positive_integer; 4*x+7=39"
+    ]
+  },
+  "PAIR-0106": {
+    "answer": "-13",
+    "steps": [
+      "-13"
+    ]
+  },
+  "PAIR-0107": {
+    "answer": "2|1; {-5}",
+    "steps": [
+      "2|1; {-5}"
+    ]
+  },
+  "PAIR-0108": {
+    "answer": "6",
+    "steps": [
+      "6"
+    ]
+  },
+  "PAIR-0109": {
+    "answer": "-13",
+    "steps": [
+      "-13"
+    ]
+  },
+  "PAIR-0110": {
+    "answer": "S=9; P=14",
+    "steps": [
+      "S=9; P=14"
+    ]
+  },
+  "PAIR-0111": {
+    "answer": "6*(3*x+5)",
+    "steps": [
+      "6*(3*x+5)"
+    ]
+  },
+  "PAIR-0112": {
+    "answer": "x*x-16",
+    "steps": [
+      "x*x-16"
+    ]
+  },
+  "PAIR-0113": {
+    "answer": "3^3=27;R",
+    "steps": [
+      "3^3=27;R"
+    ]
+  },
+  "PAIR-0114": {
+    "answer": "x; quyển; positive_integer; 4*x+7=39",
+    "steps": [
+      "x; quyển; positive_integer; 4*x+7=39"
+    ]
+  },
+  "PAIR-0115": {
+    "answer": "29/36",
+    "steps": [
+      "29/36"
+    ]
+  },
+  "PAIR-0116": {
+    "answer": "R\\{19}",
+    "steps": [
+      "R\\{19}"
+    ]
+  },
+  "PAIR-0117": {
+    "answer": "x=12",
+    "steps": [
+      "1/3*x=4",
+      "x=12"
+    ]
+  },
+  "PAIR-0118": {
+    "answer": "21",
+    "steps": [
+      "21"
+    ]
+  },
+  "PAIR-0119": {
+    "answer": "x; cây; positive_integer; x+(x+7)=43",
+    "steps": [
+      "x; cây; positive_integer; x+(x+7)=43"
+    ]
+  },
+  "PAIR-0120": {
+    "answer": "-7/24",
+    "steps": [
+      "-7/24"
+    ]
+  },
+  "PAIR-0121": {
+    "answer": "x*x+12*x+36",
+    "steps": [
+      "x*x+12*x+36"
+    ]
+  },
+  "PAIR-0122": {
+    "answer": "12*x*x-28*x",
+    "steps": [
+      "12*x*x-28*x"
+    ]
+  },
+  "PAIR-0123": {
+    "answer": "25;{1/2,3}",
+    "steps": [
+      "25;{1/2,3}"
+    ]
+  },
+  "PAIR-0124": {
+    "answer": "3*x+3|x-3;{3}",
+    "steps": [
+      "3*x+3|x-3;{3}"
+    ]
+  },
+  "PAIR-0125": {
+    "answer": "x*x-16",
+    "steps": [
+      "x*x-16"
+    ]
+  },
+  "PAIR-0126": {
+    "answer": "x=12",
+    "steps": [
+      "1/3*x=4",
+      "x=12"
+    ]
+  },
+  "PAIR-0127": {
+    "answer": "65",
+    "steps": [
+      "65"
+    ]
+  },
+  "PAIR-0128": {
+    "answer": "nghịch biến trên (-inf; 3), đồng biến trên (3; +inf)",
+    "steps": [
+      "nghịch biến trên (-inf; 3), đồng biến trên (3; +inf)"
+    ]
+  },
+  "PAIR-0129": {
+    "answer": "2*x+11",
+    "steps": [
+      "2*x+11"
+    ]
+  },
+  "PAIR-0130": {
+    "answer": "5^-2=1/25;R",
+    "steps": [
+      "5^-2=1/25;R"
+    ]
+  },
+  "PAIR-0131": {
+    "answer": "x=5",
+    "steps": [
+      "7*x=35",
+      "x=5"
+    ]
+  },
+  "PAIR-0132": {
+    "answer": "x<6",
+    "steps": [
+      "x<6"
+    ]
+  },
+  "PAIR-0133": {
+    "answer": "x; 1; (3,-1)",
+    "steps": [
+      "x; 1; (3,-1)"
+    ]
+  },
+  "PAIR-0134": {
+    "answer": "30*x+24",
+    "steps": [
+      "30*x+24"
+    ]
+  },
+  "PAIR-0135": {
+    "answer": "2",
+    "steps": [
+      "2"
+    ]
+  },
+  "PAIR-0136": {
+    "answer": "x=7; positive:x>7; negative:x<7",
+    "steps": [
+      "x=7; positive:x>7; negative:x<7"
+    ]
+  },
+  "PAIR-0137": {
+    "answer": "65",
+    "steps": [
+      "65"
+    ]
+  },
+  "PAIR-0138": {
+    "answer": "6*(3*x+5)",
+    "steps": [
+      "6*(3*x+5)"
+    ]
+  },
+  "PAIR-0139": {
+    "answer": "x=2",
+    "steps": [
+      "x=2"
+    ]
+  },
+  "PAIR-0140": {
+    "answer": "nghịch biến trên (-inf; 3), đồng biến trên (3; +inf)",
+    "steps": [
+      "nghịch biến trên (-inf; 3), đồng biến trên (3; +inf)"
+    ]
+  },
+  "PAIR-0141": {
+    "answer": "x=9",
+    "steps": [
+      "x=9"
+    ]
+  },
+  "PAIR-0142": {
+    "answer": "[-7,+inf)",
+    "steps": [
+      "[-7,+inf)"
+    ]
+  },
+  "PAIR-0143": {
+    "answer": "45/126 < 49/126",
+    "steps": [
+      "45/126 < 49/126"
+    ]
+  },
+  "PAIR-0144": {
+    "answer": "4^-2=1/16",
+    "steps": [
+      "4^-2=1/16"
+    ]
+  },
+  "PAIR-0145": {
+    "answer": "x<6",
+    "steps": [
+      "x<6"
+    ]
+  },
+  "PAIR-0146": {
+    "answer": "x*(7*x+11)",
+    "steps": [
+      "x*(7*x+11)"
+    ]
+  },
+  "PAIR-0147": {
+    "answer": "x=8",
+    "steps": [
+      "4*x=32",
+      "x=8"
+    ]
+  },
+  "PAIR-0148": {
+    "answer": "x=3/2",
+    "steps": [
+      "x=3/2"
+    ]
+  },
+  "PAIR-0149": {
+    "answer": "13*x",
+    "steps": [
+      "13*x"
+    ]
+  },
+  "PAIR-0150": {
+    "answer": "-13",
+    "steps": [
+      "-13"
+    ]
+  },
+  "PAIR-0151": {
+    "answer": "2|1; {-5}",
+    "steps": [
+      "2|1; {-5}"
+    ]
+  },
+  "PAIR-0152": {
+    "answer": "x!=2; S={9}",
+    "steps": [
+      "x!=2; S={9}"
+    ]
+  },
+  "PAIR-0153": {
+    "answer": "x*x-16",
+    "steps": [
+      "x*x-16"
+    ]
+  },
+  "PAIR-0154": {
+    "answer": "x*x+12*x+36",
+    "steps": [
+      "x*x+12*x+36"
+    ]
+  },
+  "PAIR-0155": {
+    "answer": "x=12",
+    "steps": [
+      "1/3*x=4",
+      "x=12"
+    ]
+  },
+  "PAIR-0156": {
+    "answer": "x; quyển; positive_integer; 4*x+7=39",
+    "steps": [
+      "x; quyển; positive_integer; 4*x+7=39"
+    ]
+  },
+  "PAIR-0157": {
+    "answer": "x!=2; S={9}",
+    "steps": [
+      "x!=2; S={9}"
+    ]
+  },
+  "PAIR-0158": {
+    "answer": "3*x+3|x-3;{3}",
+    "steps": [
+      "3*x+3|x-3;{3}"
+    ]
+  },
+  "PAIR-0159": {
+    "answer": "25;{1/2,3}",
+    "steps": [
+      "25;{1/2,3}"
+    ]
+  },
+  "PAIR-0160": {
+    "answer": "x-2|x-5;{-4,5}",
+    "steps": [
+      "x-2|x-5;{-4,5}"
+    ]
+  }
+}

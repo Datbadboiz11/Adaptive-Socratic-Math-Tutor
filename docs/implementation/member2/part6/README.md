@@ -1,5 +1,9 @@
 # Chặng 6 — Đánh giá dev và bàn giao 13 concept Member 2
 
+Ngày 01/12/2026 đã chạy thêm đánh giá retrieval dev trên đủ **40 concept**, 280 đoạn KB và 200 truy vấn. Lượt mới có kết quả theo từng concept và hồ sơ gán nhãn cho hai người chấm. Các kết quả dưới đây ghi lượt 13 concept ngày 27/11, gồm bộ cặp phản hồi riêng. [Báo cáo 40 concept](team40-dev-2026-12-01/report.md)
+
+Đã sinh thêm 160 cặp Full/No-RAG trên luồng KB có kiểm soát cho 40 concept, gồm 80 cặp phản hồi giống nhau. Bộ chấm API dùng 320 mục relevance và bộ cặp này. [Hồ sơ cặp 40 concept](team40-pairs-dev-2026-12-01/report.json) · [Cách chạy chấm API](../../../../research/retrieval/stage6/README.md#gán-nhãn-và-chấm-cặp-bằng-api)
+
 Ngày **27/11/2026**, đã hoàn tất phần triển khai và nghiệm thu kỹ thuật Chặng 6 trong phạm vi 13 concept của Member 2: runner tái lập, phép so retrieval, phân tích lỗi/latency/cache, đầu ra Full/No-RAG và công cụ xử lý review độc lập. Kết quả hiện là **dev**, chưa phải nghiệm thu RQ3 chính thức vì thiếu nhãn được xác nhận và test độc lập.
 
 Không chờ 27 concept của hai thành viên khác để chạy gói này. Không gọi API model trả phí; dùng PostgreSQL 16.15, pgvector 0.8.6 và model CPU 384 chiều đã ghim checksum. Không sửa runtime/frontend hoặc dữ liệu nội dung đã duyệt.
@@ -50,6 +54,31 @@ Công cụ kiểm toàn bộ manifest/packet hash, rubric, danh tính/thời đi
 
 Production hiện dùng direct cho hint/explanation và metadata cho ví dụ. Khuyến nghị nghiên cứu chưa tự thay đổi policy sản phẩm; kết quả semantic không được diễn giải thành cải thiện chất lượng hint thực tế. 12 ca semantic trượt hint ở K=1 củng cố việc dùng ID chính xác khi server đã biết mức hint. Bốn ca ví dụ còn lại cần review nhãn/wording trước khi cân nhắc hybrid.
 
+## Rà 16 lỗi semantic ở hạng đầu
+
+Ngày 01/12/2026, đối chiếu từng truy vấn, bài đang làm và nội dung của hai chunk trong [bản ghi lỗi](dev-2026-11-27/ranking-errors.json) và [corpus dev](../../../../research/retrieval/dev/member2-13.v1/corpus.json). Bảng ghi nhận nhận định kỹ thuật để sửa dữ liệu dev. Nhãn gốc và điểm đã công bố của lượt dev được giữ theo manifest.
+
+| Ca dev | Lý do xếp trượt hoặc nhãn cần rà | Việc nên thử trên dev |
+|---|---|---|
+| `M2-A01-HINT-2` | Bài thế số âm vào biểu thức bậc nhất. Hint 2 hướng đến vị trí có bình phương, vốn không xuất hiện trong bài. Hint 1 hỏi được thao tác cần làm. | Đổi query và ngữ cảnh sang bài có bình phương nếu muốn đo việc đặt số âm vào ngoặc tại vị trí đó. |
+| `M2-A01-HINT-3` | Query đòi một khung bước. Bài hiện tại cần thế rồi tính tích và hiệu. Hint 3 còn nêu thao tác với lũy thừa. | Nêu bước học sinh đã làm, hỏi thứ tự tính sau khi thế và rà lại grade của hint 1. |
+| `M2-A04-HINT-3` | Hint 2 yêu cầu viết riêng các tích, hợp khi mới khai triển. Hint 3 hợp khi đã có các tích nhưng còn nhầm dấu hoặc thu gọn. | Cho query biết học sinh đã nhân xong và đang gộp hạng tử. |
+| `M2-A10-HINT-3` | Bài cộng hai phân thức cùng mẫu. Hint 3 hướng đến khử nhân tử và kiểm điều kiện loại, còn query hỏi chung về khung bước. | Dùng ngữ cảnh đã thu gọn và hỏi vì sao vẫn giữ điều kiện loại. Với query hỏi cách cộng, rà nhãn theo phép cộng. |
+| `M2-F02-HINT-3` | Bài phân thức cần loại một điểm. Hint 2 đưa điều kiện mẫu khác 0. Hint 3 nói về đầu mút, phù hợp với bài cho miền dạng khoảng. | Gắn bài căn thức hoặc miền khoảng cho query hỏi có lấy đầu mút. Giữ bài phân thức cho query hỏi điểm loại. |
+| `M2-F05-HINT-2` | Bài đã nêu rõ cần tọa độ đỉnh. Hint 1 hỏi lại mục tiêu. Hint 2 đưa cách tìm hoành độ. | Nói rõ đã biết cần tìm đỉnh và đang thiếu cách tìm hoành độ từ hệ số. |
+| `M2-F05-HINT-3` | Hint 3 nêu bước tính tung độ. Query chỉ nói đang mắc kẹt nên chưa cho biết học sinh đã tìm được hoành độ. | Cho query biết hoành độ đã có và hỏi bước tìm tung độ. |
+| `M2-F08-HINT-2` | Bài gồm cả tích hai lũy thừa cùng cơ số và tìm tập xác định. Hint 1 thiên về điều kiện cơ số. Hint 2 phù hợp với phần rút gọn tích. | Nêu rõ học sinh đang ở phần tích và phân vân cộng hay nhân số mũ. |
+| `M2-N02-HINT-3` | Bài đang làm chỉ có một phép nhân. Hint 3 giả định nhiều phép tính trong ngoặc. Hint 2 hướng dẫn tách dấu khỏi giá trị tuyệt đối. | Gắn hint 3 với bài nhiều phép tính và gán lại relevance cho ca một tích. |
+| `M2-N05-HINT-2` | Cả chọn mẫu chung và nhân tử/mẫu đều liên quan. Query chưa cho biết học sinh đã chọn mẫu chung, khiến hint 1 được xếp cao. | Nói rõ đã chọn mẫu chung và hỏi cần nhân các tử/mẫu thế nào. |
+| `M2-N08-HINT-2` | Dạng đích đã là số thập phân. Hint 1 hỏi lại dạng đích. Hint 2 nhắc số trên một trăm, trong khi 100 không chia hết cho mẫu 40. | Thử bài đổi phần trăm cho hint 2. Với mẫu 40, viết truy vấn và hint bám phép chia hoặc chuyển mẫu thích hợp. |
+| `M2-N08-HINT-3` | Hint 3 là bước kiểm tra ngược sau khi đổi. Query xin khung bước để bắt đầu đổi nên chưa khớp giai đoạn. | Viết query cho tình huống đã có kết quả và muốn tự kiểm tra bằng phép đổi ngược. |
+| `M2-A04-EXAMPLE-3` | Chunk hạng đầu là tích đơn thức–đa thức. Đích minh họa tích hai nhị thức, nhưng query chép biểu thức của ví dụ đích. | Mô tả hai nhị thức, bốn tích và bước thu gọn bằng lời. Dùng đề khác họ bài đang đo. |
+| `M2-E03-EXAMPLE-2` | Query nêu chuỗi `difference;11;55;vé`. Đích là bài biết tổng và chênh lệch. Chunk hạng đầu là bài nhiều nhóm bằng nhau cộng phần dư. | Viết tiếng Việt tự nhiên về hai nhóm biết tổng và số lượng chênh lệch, bỏ số liệu chép từ ví dụ. |
+| `M2-E09-EXAMPLE-3` | Cả hai chunk giải hệ bằng phương pháp cộng đại số. Khác biệt cần đo là đích phải nhân cả hai hàng, còn hạng đầu có thể khử ngay bằng phép trừ. | Hỏi ví dụ phải nhân cả hai phương trình rồi cộng. Rà lại mức hữu ích của hạng đầu. |
+| `M2-F08-EXAMPLE-1` | Chuỗi `function;product;5;-1;3` yếu về ngữ cảnh tiếng Việt. Đích cộng số mũ khi nhân hai lũy thừa, hạng đầu nhân số mũ khi lũy thừa một lũy thừa. | Hỏi ví dụ nhân hai lũy thừa cùng cơ số, gồm một số mũ âm, bằng tiếng Việt. |
+
+Trong 12 ca hint, hướng xử lý trước là đối chiếu mức hỗ trợ với bước học sinh đã làm. Trong 4 ca ví dụ, hướng xử lý trước là thử query mô tả cấu trúc bài bằng tiếng Việt và gán lại nhãn trên bản dev mới. Đo lại bốn ca ví dụ trước khi cân nhắc đổi cách xếp hạng. Nguồn đã duyệt và policy sản phẩm chỉ cần chỉnh nếu kết quả dev mới cho thấy lỗi còn tồn tại.
+
 ## Chạy lại và bằng chứng
 
 Sau khi cài dependencies backend/RAG và chuẩn bị weights theo [runbook KB](../../../../content/kb/README.md):
@@ -69,4 +98,4 @@ Nghiệm thu local: **92 test offline/hồi quy liên quan và 1 test tích hợ
 
 [Trạng thái bàn giao](completion-status-2026-11-27.json) đánh dấu kỹ thuật/dev đã hoàn tất, `formal_rq3_complete: false`. Phần còn thiếu là nhãn relevance và chấm cặp độc lập, hòa giải bất đồng, bộ scenario test độc lập chưa dùng tuning cùng cấu hình/snapshot đã khóa trước chạy test. Bằng chứng remote CI, browser/toàn lượt và tải đồng thời cũng chưa được thu trong lượt nghiên cứu này.
 
-Các điều kiện trên không được thay bằng điểm dev hoặc chữ ký AI. 27 concept của Member 1/3 vẫn chờ chủ sở hữu bàn giao theo phạm vi đã chốt; chúng không chặn gói kỹ thuật 13 concept này.
+Ngày 01/12/2026 đã bổ sung [bộ kiểm đầu vào chính thức](../../../../research/retrieval/stage6/README.md#kiểm-bộ-đầu-vào-rq3-chính-thức). Công cụ kiểm hồ sơ đóng băng, độ phủ, trùng dev/test, nguồn corpus và nhãn relevance. Sau khi có bundle đạt, vẫn cần chạy phép đo và thực hiện chấm cặp độc lập. Danh mục web 40 concept đã có [ma trận nghiệm thu](../team-readiness.md); các điểm dev tại trang này vẫn dùng bộ 13 concept được ghim ngày 27/11.

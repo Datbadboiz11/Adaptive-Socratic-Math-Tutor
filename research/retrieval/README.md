@@ -1,8 +1,10 @@
-# Đánh giá retrieval cho 13 concept
+# Đánh giá retrieval
+
+Ngày 01/12/2026, phạm vi dev toàn nhóm dùng snapshot 40 concept, 280 đoạn KB và 200 truy vấn. Hồ sơ lưu độ phủ, xếp hạng, nhãn kỹ thuật và hai phiếu gán nhãn cho người chấm. Đọc [kết quả 40 concept](../../docs/implementation/member2/part6/team40-dev-2026-12-01/report.md) và [cách chạy lại](stage6/README.md#chạy-đánh-giá-dev-trên-40-concept).
 
 **Chặng 6, 27/11/2026:** đã hoàn tất pipeline/dev local, có so metadata/semantic, cold/warm cache, bootstrap theo concept, EXPLAIN và 104 cặp Full/No-RAG. Đọc [phương pháp](stage6/README.md) và [bàn giao cùng kết quả](../../docs/implementation/member2/part6/README.md). Đầu ra dev không thay thế nhãn/test độc lập hoặc human ratings.
 
-**Chặng 5, phạm vi người dùng chốt ngày 26/11/2026:** gói hiện hành là [member2-13.v1](stage5/member2-13.v1/manifest.json), có 156 query dev cho đúng 13 concept, 195 judgment chưa chấm và [pilot 26 query](stage5/member2-13.v1/pilot-review.md). Không có query thiếu nội dung trong phạm vi này; 27 concept khác chờ chủ sở hữu bàn giao sau. Xem [ma trận](stage5/member2-13.v1/coverage.md), [guideline](stage5/ANNOTATION_GUIDE.md) và [bàn giao](../../docs/implementation/member2/part5/README.md). Bộ coverage40 cũ được giữ làm lịch sử; chưa có test RQ3 chính thức.
+**Chặng 5, mốc ngày 26/11/2026:** gói 13 concept có 156 query dev, 195 judgment chưa chấm và pilot 26 query. Bộ 40 concept ở trên dùng snapshot toàn nhóm đã tiếp nhận thêm 27 pack. Bộ `coverage40.v1` vẫn ghi mốc khởi tạo với corpus 13 concept. [Gói 13 concept](stage5/member2-13.v1/manifest.json) · [Pilot](stage5/member2-13.v1/pilot-review.md) · [Hướng dẫn gán nhãn](stage5/ANNOTATION_GUIDE.md)
 
 Bộ [member2-13.v1](dev/member2-13.v1/README.md) hiện có 91 document, 104 query và 169 judgment, phủ đủ 13 concept Member 2 được duyệt. Nhãn dev dùng để kiểm tra kỹ thuật; chưa phải human gold hoặc kết quả RQ3 cuối.
 
