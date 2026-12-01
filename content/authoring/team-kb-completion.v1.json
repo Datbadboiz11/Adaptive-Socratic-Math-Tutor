@@ -1,0 +1,50 @@
+{
+  "schema_version": "1.0.0",
+  "content_version": "0.1.0-team-kb-completion-draft",
+  "base_snapshot_id": "KB-1d1f8b46338958a59596e905ee289d022ce1f875ce1c306e296d4057bcacce2d",
+  "status": "draft",
+  "author": "Codex assisted completion",
+  "note": "Bổ sung 8 lời giải còn thiếu bước hoặc kết luận. Nội dung mới chưa được con người duyệt; không kế thừa quyết định duyệt của bản gốc.",
+  "examples": [
+    {
+      "case_id": "D-A09-M1-ORIG02-EX-03",
+      "answer": "x-3|x+2; {-2,2}",
+      "worked": "Điều kiện xác định lấy từ mẫu ban đầu: x² − 4 ≠ 0, tức x ≠ −2 và x ≠ 2. Phân tích tử x² − 5x + 6 = (x − 2)(x − 3) và mẫu x² − 4 = (x − 2)(x + 2). Trên miền xác định, rút gọn nhân tử x − 2 để được (x − 3)/(x + 2). Kết luận: phân thức rút gọn là (x − 3)/(x + 2), với x ≠ −2 và x ≠ 2; vẫn giữ cả hai giá trị loại từ mẫu gốc."
+    },
+    {
+      "case_id": "D-A10-M2-ORIG02-EX-01",
+      "answer": "3*x*x+15*x+11|(x-4)*(x+3); {4,-3}",
+      "worked": "Điều kiện: x ≠ 4 và x ≠ −3. Quy đồng hai phân thức theo mẫu chung (x − 4)(x + 3). Tử mới là (4x + 1)(x + 3) − (x + 2)(x − 4). Khai triển từng tích: (4x + 1)(x + 3) = 4x² + 13x + 3 và (x + 2)(x − 4) = x² − 2x − 8. Trừ cả đa thức thứ hai được 3x² + 15x + 11. Tử có giá trị 119 tại x = 4 và −7 tại x = −3, nên không chứa nhân tử x − 4 hoặc x + 3 để rút gọn tiếp. Kết quả là (3x² + 15x + 11)/((x − 4)(x + 3)), với x ≠ 4 và x ≠ −3."
+    },
+    {
+      "case_id": "D-E02-M1-ORIG02-EX-01",
+      "answer": "x=6",
+      "worked": "Trừ 4 ở cả hai vế: 9x + 4 = 58 tương đương 9x = 54. Chia cả hai vế cho 9, được x = 6. Thử lại: 9 · 6 + 4 = 54 + 4 = 58, đúng bằng vế phải. Vậy phương trình có nghiệm duy nhất x = 6."
+    },
+    {
+      "case_id": "D-E02-M1-ORIG02-EX-02",
+      "answer": "x=10",
+      "worked": "Phân phối 3 vào cả hai hạng tử trong ngoặc: 3(x + 4) = 42 tương đương 3x + 12 = 42. Trừ 12 ở cả hai vế, được 3x = 30. Chia cả hai vế cho 3, được x = 10. Thử lại: 3(10 + 4) = 3 · 14 = 42. Vậy nghiệm duy nhất là x = 10."
+    },
+    {
+      "case_id": "D-E02-M1-ORIG02-EX-03",
+      "answer": "x=8",
+      "worked": "Từ 7x − 8 = 3x + 24, trừ 3x ở cả hai vế để được 4x − 8 = 24. Cộng 8 vào cả hai vế: 4x = 32. Chia cả hai vế cho 4: x = 8. Thử lại: vế trái là 7 · 8 − 8 = 48 và vế phải là 3 · 8 + 24 = 48. Vậy nghiệm duy nhất là x = 8."
+    },
+    {
+      "case_id": "D-F04-M1-ORIG02-EX-01",
+      "answer": "x=7; positive:x>7; negative:x<7",
+      "worked": "Giải f(x) = 0: 3x − 21 = 0 tương đương 3x = 21, nên x = 7. Viết f(x) = 3(x − 7). Vì 3 > 0, dấu của f(x) là dấu của x − 7: f(x) < 0 khi x < 7; f(x) = 0 khi x = 7; f(x) > 0 khi x > 7. Kết luận: nghiệm là 7, khoảng âm là (−∞; 7), khoảng dương là (7; +∞)."
+    },
+    {
+      "case_id": "D-F04-M1-ORIG02-EX-02",
+      "answer": "x=9; positive:x<9; negative:x>9",
+      "worked": "Giải f(x) = 0: −2x + 18 = 0 tương đương −2x = −18, nên x = 9. Viết f(x) = −2(x − 9). Khi x < 9, x − 9 âm nên f(x) dương; tại x = 9, f(x) = 0; khi x > 9, x − 9 dương nên f(x) âm. Kết luận: nghiệm là 9, khoảng dương là (−∞; 9), khoảng âm là (9; +∞)."
+    },
+    {
+      "case_id": "D-F04-M1-ORIG02-EX-03",
+      "answer": "x=-6; positive:x>-6; negative:x<-6",
+      "worked": "Giải f(x) = 0: (2/3)x + 4 = 0 tương đương (2/3)x = −4. Nhân hai vế với 3/2, được x = −6. Viết f(x) = (2/3)(x + 6). Vì 2/3 > 0, f(x) < 0 khi x < −6; f(x) = 0 khi x = −6; f(x) > 0 khi x > −6. Kết luận: nghiệm là −6, khoảng âm là (−∞; −6), khoảng dương là (−6; +∞)."
+    }
+  ]
+}

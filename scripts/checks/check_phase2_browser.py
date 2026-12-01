@@ -1,4 +1,4 @@
-"""Real browser journey against Compose; creates one internal-demo session."""
+﻿"""Real browser journey against Compose; creates one internal-demo session."""
 from datetime import datetime, timezone
 import json
 from pathlib import Path
@@ -16,7 +16,7 @@ with sync_playwright() as p:
         page.on('pageerror', lambda e: errors.append(str(e)))
         page.goto(BASE, wait_until='networkidle')
         page.locator('#profile').select_option('DEMO-STUDENT-01')
-        page.get_by_role('button', name='Bắt đầu phiên thử').click()
+        page.get_by_role('button', name='Bắt đầu học').click()
         draft = page.locator('#draft')
         expect(draft).to_be_enabled()
         text = '  3x = 15\n\nx = 5  '

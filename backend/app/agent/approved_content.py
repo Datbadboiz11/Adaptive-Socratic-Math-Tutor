@@ -1,10 +1,10 @@
-"""Nội dung đã duyệt cho Agent: thay bài mẫu và RAG giả của ``stubs`` bằng dữ liệu thật của Member 2.
+"""Nội dung đã duyệt cho Agent, dùng chung danh mục và nguồn KB với web.
 
-- **Problem bank:** 78 bài của 13 pack M2-ORIG02 đã được người dùng duyệt (``member2_runtime.demo_catalog``,
-  đã kiểm checksum và trạng thái duyệt). Chấm bằng chế độ đáp án cuối của validator
+- **Problem bank:** gói M2-ORIG02 và các pack mở rộng đã duyệt (``member2_runtime.runtime_catalog``).
+  Chấm bằng chế độ đáp án cuối của validator
   (``assessment_mode``), đúng như web của Member 2.
-- **RAG:** 91 chunk KB (13 giải thích, 39 hint, 39 ví dụ có lời giải) chiếu từ chính các pack đó bằng
-  ``kb_projection.project``, là cùng dữ liệu Member 2 nạp vào PostgreSQL. Ở đây lọc trong bộ nhớ, không
+- **RAG:** giải thích, hint và ví dụ có lời giải chiếu từ các pack bằng ``kb_projection.project``,
+  là cùng dữ liệu đồng bộ vào PostgreSQL. Ở đây lọc trong bộ nhớ, không
   cần cơ sở dữ liệu và không dùng embedding: lấy theo skill rồi theo mức tiết lộ. Khi chạy với DB thì
   thay bằng ``kb_tool.bind_runtime_tool``.
 - **Luật chống lộ đáp án của KB** được giữ: không lấy ví dụ cùng họ mẫu, cùng source group hoặc cùng
@@ -14,18 +14,20 @@ Mức tiết lộ (``disclosure_level``) theo quy ước của Agent: hint giữ
 thích khái niệm của KB có mức 0 trong KB nhưng được xếp mức 4 cho Agent, vì hành động giải thích của
 Agent là mức tiết lộ cao nhất (``stubs.DEMO_CONTENT`` dùng cùng quy ước).
 
-Concept Member 3 chưa được duyệt nên không có ở đây; ``include`` cho phép thêm pack khác khi đã duyệt.
+Gói mở rộng chỉ vào kho sau khi hồ sơ duyệt khớp với nội dung và ví dụ.
 """
 from __future__ import annotations
 
 from dataclasses import dataclass, field
 from functools import lru_cache
 import re
+from typing import get_args
 
 from app.agent.decision import MAX_HINT_LEVEL, DecisionConfig, ExperimentConfiguration, StudentState
 from app.agent.kg_tool import KGTool
 from app.agent.stubs import retrieval_skills
 from app.agent.tools import ProblemRef, RetrievedContent, TurnContext
+from app.curriculum import Member1TaskKind, Member3TaskKind
 from app.generation.verifier import AnswerKey
 
 DIFFICULTY = {"introductory": 1, "standard": 2}
@@ -65,6 +67,8 @@ def checkable_answer_forms(task: dict, reference_answer: str) -> tuple[str, ...]
     ẩn trong bài lập phương trình (``positive_integer``: câu "x là số nguyên dương"), nghiệm chứa căn
     (verifier chưa đọc được ``sqrt``)."""
     kind = task["kind"]
+    if kind in (*get_args(Member1TaskKind), *get_args(Member3TaskKind)):
+        return None  # The free-text verifier does not cover every part of the expanded answer formats.
     if "sqrt" in reference_answer or kind in ("fraction_compare", "word_equation"):
         return None
     if re.search(r"\{\s*\}", reference_answer):
@@ -161,17 +165,17 @@ def _skill(skill_ids: list[str]) -> str:
     return skill_ids[0]
 
 
-@lru_cache(maxsize=1)
-def load_approved_content() -> ApprovedContent:
-    """Nạp 13 pack đã duyệt và KB chiếu từ chúng; mọi bước kiểm checksum và duyệt nằm ở code Member 2."""
+@lru_cache(maxsize=2)
+def load_approved_content(source="team-v1") -> ApprovedContent:
+    """Load the web curriculum or the pinned Member 2 research corpus."""
     from app import kb_projection
-    from app.authoring_runs import load_authoring_source
-    from app.member2_runtime import demo_catalog
+    from app.member2_runtime import demo_catalog, runtime_catalog
 
-    _, bank = load_authoring_source("member2-v2")
+    registry, bank, origin = kb_projection.load_source(source)
+    catalog = runtime_catalog() if source == "team-v1" else demo_catalog()
     answers = {case.case_id: case.reference_answer for pack in bank.packs for case in pack.problems}
     problems = {}
-    for (problem_id, version), item in demo_catalog().items():
+    for (problem_id, version), item in catalog.items():
         public = item.public
         ref = ProblemRef(problem_id=problem_id, problem_version=version, concept_id=public["concept_id"],
                          target_skill_id=public["primary_skill_id"], template_family_id=public["family_id"],
@@ -179,9 +183,8 @@ def load_approved_content() -> ApprovedContent:
         problems[problem_id] = ApprovedProblem(ref, public["prompt"], dict(item.private), item.source_group,
                                                answers[problem_id])
 
-    registry, kb_bank, origin = kb_projection.load_source("member2-v2")
-    projection = kb_projection.project(registry, kb_bank, kb_projection.load_profile(), origin=origin,
-                                       examples=kb_projection.load_example_publications("member2-v2"))
+    projection = kb_projection.project(registry, bank, kb_projection.load_profile(), origin=origin,
+                                       examples=kb_projection.load_example_publications(source))
     chunks = []
     for chunk in projection.chunks:
         level = 4 if chunk.kind == "explanation" else chunk.hint_level
@@ -189,61 +192,6 @@ def load_approved_content() -> ApprovedContent:
                                    content_type=CONTENT_TYPE[chunk.kind], disclosure_level=level, text=chunk.text)
         chunks.append(ApprovedChunk(content, chunk.family_id, chunk.source_group,
                                     frozenset(chunk.lineage_ids or ())))
-    return ApprovedContent(problems, chunks)
-
-
-@lru_cache(maxsize=1)
-def load_web_approved_content() -> ApprovedContent:
-    """Load Agent problem and KB context from all 40 checksum-verified release concepts.
-
-    ``load_approved_content`` intentionally remains the 13-concept Member 2 fixture used by
-    the standalone Agent contract tests. The web runtime needs the complete three-member bank.
-    """
-    from app import kb_projection
-    from app.member2_runtime import all_demo_catalog
-
-    batches = kb_projection.load_approved_batches()
-    answers = {
-        problem.case_id: problem.reference_answer
-        for batch in batches
-        for pack in batch.bank.packs
-        for problem in pack.problems
-    }
-    catalog = all_demo_catalog()
-    problems = {}
-    for (problem_id, version), item in catalog.items():
-        public = item.public
-        ref = ProblemRef(
-            problem_id=problem_id,
-            problem_version=version,
-            concept_id=public["concept_id"],
-            target_skill_id=public["primary_skill_id"],
-            template_family_id=public["family_id"],
-            difficulty=DIFFICULTY.get(public["difficulty"], 3),
-        )
-        problems[problem_id] = ApprovedProblem(
-            ref, public["prompt"], dict(item.private), item.source_group, answers[problem_id]
-        )
-
-    projection = kb_projection.project_all(
-        batches,
-        kb_projection.load_profile(),
-        examples=kb_projection.load_example_publications("all"),
-    )
-    chunks = []
-    for chunk in projection.chunks:
-        level = 4 if chunk.kind == "explanation" else chunk.hint_level
-        content = RetrievedContent(
-            content_id=chunk.content_id,
-            skill_id=_skill(chunk.skill_ids),
-            content_type=CONTENT_TYPE[chunk.kind],
-            disclosure_level=level,
-            text=chunk.text,
-        )
-        chunks.append(ApprovedChunk(content, chunk.family_id, chunk.source_group,
-                                    frozenset(chunk.lineage_ids or ())))
-    if len(problems) != 240 or len({problem.ref.concept_id for problem in problems.values()}) != 40:
-        raise ValueError("Web Agent content must cover all 40 approved concepts and 240 problems")
     return ApprovedContent(problems, chunks)
 
 

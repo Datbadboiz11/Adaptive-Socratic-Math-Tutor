@@ -1,0 +1,885 @@
+{
+  "base_snapshot_id": "KB-1d1f8b46338958a59596e905ee289d022ce1f875ce1c306e296d4057bcacce2d",
+  "blocked": [],
+  "by_owner": {
+    "Member 1": {
+      "chunk_count": 91,
+      "concept_count": 13,
+      "counts": {
+        "example": 39,
+        "explanation": 13,
+        "hint": 39
+      }
+    },
+    "Member 2": {
+      "chunk_count": 91,
+      "concept_count": 13,
+      "counts": {
+        "example": 39,
+        "explanation": 13,
+        "hint": 39
+      }
+    },
+    "Member 3": {
+      "chunk_count": 98,
+      "concept_count": 14,
+      "counts": {
+        "example": 42,
+        "explanation": 14,
+        "hint": 42
+      }
+    }
+  },
+  "checks": {
+    "completion_reference_math": 8,
+    "example_final_form": 120,
+    "example_prompt_and_worked_solution": 120,
+    "example_reference_math": 120,
+    "progressive_hint_sets": 40
+  },
+  "chunk_count": 280,
+  "concept_count": 40,
+  "concepts": [
+    {
+      "chunk_count": 7,
+      "concept_id": "N01",
+      "content_ids": [
+        "D-N01-M1-ORIG02-EX-01",
+        "D-N01-M1-ORIG02-EX-02",
+        "D-N01-M1-ORIG02-EX-03",
+        "N01-explanation",
+        "N01-hint-1",
+        "N01-hint-2",
+        "N01-hint-3"
+      ],
+      "counts": {
+        "example": 3,
+        "explanation": 1,
+        "hint": 3
+      },
+      "owner": "Member 1",
+      "title": "Cộng trừ số có dấu"
+    },
+    {
+      "chunk_count": 7,
+      "concept_id": "N02",
+      "content_ids": [
+        "D-N02-M2-ORIG02-EX-01",
+        "D-N02-M2-ORIG02-EX-02",
+        "D-N02-M2-ORIG02-EX-03",
+        "N02-explanation",
+        "N02-hint-1",
+        "N02-hint-2",
+        "N02-hint-3"
+      ],
+      "counts": {
+        "example": 3,
+        "explanation": 1,
+        "hint": 3
+      },
+      "owner": "Member 2",
+      "title": "Nhân chia số có dấu"
+    },
+    {
+      "chunk_count": 7,
+      "concept_id": "N03",
+      "content_ids": [
+        "D-N03-M3-ORIG01-EX-01",
+        "D-N03-M3-ORIG01-EX-02",
+        "D-N03-M3-ORIG01-EX-03",
+        "N03-explanation",
+        "N03-hint-1",
+        "N03-hint-2",
+        "N03-hint-3"
+      ],
+      "counts": {
+        "example": 3,
+        "explanation": 1,
+        "hint": 3
+      },
+      "owner": "Member 3",
+      "title": "Thứ tự phép tính"
+    },
+    {
+      "chunk_count": 7,
+      "concept_id": "N04",
+      "content_ids": [
+        "D-N04-M1-ORIG02-EX-01",
+        "D-N04-M1-ORIG02-EX-02",
+        "D-N04-M1-ORIG02-EX-03",
+        "N04-explanation",
+        "N04-hint-1",
+        "N04-hint-2",
+        "N04-hint-3"
+      ],
+      "counts": {
+        "example": 3,
+        "explanation": 1,
+        "hint": 3
+      },
+      "owner": "Member 1",
+      "title": "Phân số tương đương và rút gọn"
+    },
+    {
+      "chunk_count": 7,
+      "concept_id": "N05",
+      "content_ids": [
+        "D-N05-M2-ORIG02-EX-01",
+        "D-N05-M2-ORIG02-EX-02",
+        "D-N05-M2-ORIG02-EX-03",
+        "N05-explanation",
+        "N05-hint-1",
+        "N05-hint-2",
+        "N05-hint-3"
+      ],
+      "counts": {
+        "example": 3,
+        "explanation": 1,
+        "hint": 3
+      },
+      "owner": "Member 2",
+      "title": "Quy đồng và so sánh phân số"
+    },
+    {
+      "chunk_count": 7,
+      "concept_id": "N06",
+      "content_ids": [
+        "D-N06-M3-ORIG01-EX-01",
+        "D-N06-M3-ORIG01-EX-02",
+        "D-N06-M3-ORIG01-EX-03",
+        "N06-explanation",
+        "N06-hint-1",
+        "N06-hint-2",
+        "N06-hint-3"
+      ],
+      "counts": {
+        "example": 3,
+        "explanation": 1,
+        "hint": 3
+      },
+      "owner": "Member 3",
+      "title": "Cộng trừ phân số"
+    },
+    {
+      "chunk_count": 7,
+      "concept_id": "N07",
+      "content_ids": [
+        "D-N07-M1-ORIG02-EX-01",
+        "D-N07-M1-ORIG02-EX-02",
+        "D-N07-M1-ORIG02-EX-03",
+        "N07-explanation",
+        "N07-hint-1",
+        "N07-hint-2",
+        "N07-hint-3"
+      ],
+      "counts": {
+        "example": 3,
+        "explanation": 1,
+        "hint": 3
+      },
+      "owner": "Member 1",
+      "title": "Nhân chia phân số"
+    },
+    {
+      "chunk_count": 7,
+      "concept_id": "N08",
+      "content_ids": [
+        "D-N08-M2-ORIG02-EX-01",
+        "D-N08-M2-ORIG02-EX-02",
+        "D-N08-M2-ORIG02-EX-03",
+        "N08-explanation",
+        "N08-hint-1",
+        "N08-hint-2",
+        "N08-hint-3"
+      ],
+      "counts": {
+        "example": 3,
+        "explanation": 1,
+        "hint": 3
+      },
+      "owner": "Member 2",
+      "title": "Chuyển đổi phân số–thập phân–phần trăm"
+    },
+    {
+      "chunk_count": 7,
+      "concept_id": "N09",
+      "content_ids": [
+        "D-N09-M3-ORIG01-EX-01",
+        "D-N09-M3-ORIG01-EX-02",
+        "D-N09-M3-ORIG01-EX-03",
+        "N09-explanation",
+        "N09-hint-1",
+        "N09-hint-2",
+        "N09-hint-3"
+      ],
+      "counts": {
+        "example": 3,
+        "explanation": 1,
+        "hint": 3
+      },
+      "owner": "Member 3",
+      "title": "Lũy thừa với số mũ nguyên"
+    },
+    {
+      "chunk_count": 7,
+      "concept_id": "N10",
+      "content_ids": [
+        "D-N10-M1-ORIG02-EX-01",
+        "D-N10-M1-ORIG02-EX-02",
+        "D-N10-M1-ORIG02-EX-03",
+        "N10-explanation",
+        "N10-hint-1",
+        "N10-hint-2",
+        "N10-hint-3"
+      ],
+      "counts": {
+        "example": 3,
+        "explanation": 1,
+        "hint": 3
+      },
+      "owner": "Member 1",
+      "title": "Căn bậc hai số học"
+    },
+    {
+      "chunk_count": 7,
+      "concept_id": "A01",
+      "content_ids": [
+        "A01-explanation",
+        "A01-hint-1",
+        "A01-hint-2",
+        "A01-hint-3",
+        "D-A01-M2-ORIG02-EX-01",
+        "D-A01-M2-ORIG02-EX-02",
+        "D-A01-M2-ORIG02-EX-03"
+      ],
+      "counts": {
+        "example": 3,
+        "explanation": 1,
+        "hint": 3
+      },
+      "owner": "Member 2",
+      "title": "Thay giá trị vào biểu thức"
+    },
+    {
+      "chunk_count": 7,
+      "concept_id": "A02",
+      "content_ids": [
+        "A02-explanation",
+        "A02-hint-1",
+        "A02-hint-2",
+        "A02-hint-3",
+        "D-A02-M3-ORIG01-EX-01",
+        "D-A02-M3-ORIG01-EX-02",
+        "D-A02-M3-ORIG01-EX-03"
+      ],
+      "counts": {
+        "example": 3,
+        "explanation": 1,
+        "hint": 3
+      },
+      "owner": "Member 3",
+      "title": "Tính phân phối"
+    },
+    {
+      "chunk_count": 7,
+      "concept_id": "A03",
+      "content_ids": [
+        "A03-explanation",
+        "A03-hint-1",
+        "A03-hint-2",
+        "A03-hint-3",
+        "D-A03-M1-ORIG02-EX-01",
+        "D-A03-M1-ORIG02-EX-02",
+        "D-A03-M1-ORIG02-EX-03"
+      ],
+      "counts": {
+        "example": 3,
+        "explanation": 1,
+        "hint": 3
+      },
+      "owner": "Member 1",
+      "title": "Thu gọn hạng tử đồng dạng"
+    },
+    {
+      "chunk_count": 7,
+      "concept_id": "A04",
+      "content_ids": [
+        "A04-explanation",
+        "A04-hint-1",
+        "A04-hint-2",
+        "A04-hint-3",
+        "D-A04-M2-ORIG02-EX-01",
+        "D-A04-M2-ORIG02-EX-02",
+        "D-A04-M2-ORIG02-EX-03"
+      ],
+      "counts": {
+        "example": 3,
+        "explanation": 1,
+        "hint": 3
+      },
+      "owner": "Member 2",
+      "title": "Nhân đơn thức và đa thức"
+    },
+    {
+      "chunk_count": 7,
+      "concept_id": "A05",
+      "content_ids": [
+        "A05-explanation",
+        "A05-hint-1",
+        "A05-hint-2",
+        "A05-hint-3",
+        "D-A05-M3-ORIG01-EX-01",
+        "D-A05-M3-ORIG01-EX-02",
+        "D-A05-M3-ORIG01-EX-03"
+      ],
+      "counts": {
+        "example": 3,
+        "explanation": 1,
+        "hint": 3
+      },
+      "owner": "Member 3",
+      "title": "Bình phương một tổng/hiệu"
+    },
+    {
+      "chunk_count": 7,
+      "concept_id": "A06",
+      "content_ids": [
+        "A06-explanation",
+        "A06-hint-1",
+        "A06-hint-2",
+        "A06-hint-3",
+        "D-A06-M1-ORIG02-EX-01",
+        "D-A06-M1-ORIG02-EX-02",
+        "D-A06-M1-ORIG02-EX-03"
+      ],
+      "counts": {
+        "example": 3,
+        "explanation": 1,
+        "hint": 3
+      },
+      "owner": "Member 1",
+      "title": "Hiệu hai bình phương"
+    },
+    {
+      "chunk_count": 7,
+      "concept_id": "A07",
+      "content_ids": [
+        "A07-explanation",
+        "A07-hint-1",
+        "A07-hint-2",
+        "A07-hint-3",
+        "D-A07-M2-ORIG02-EX-01",
+        "D-A07-M2-ORIG02-EX-02",
+        "D-A07-M2-ORIG02-EX-03"
+      ],
+      "counts": {
+        "example": 3,
+        "explanation": 1,
+        "hint": 3
+      },
+      "owner": "Member 2",
+      "title": "Phân tích nhân tử bằng đặt nhân tử chung"
+    },
+    {
+      "chunk_count": 7,
+      "concept_id": "A08",
+      "content_ids": [
+        "A08-explanation",
+        "A08-hint-1",
+        "A08-hint-2",
+        "A08-hint-3",
+        "D-A08-M3-ORIG01-EX-01",
+        "D-A08-M3-ORIG01-EX-02",
+        "D-A08-M3-ORIG01-EX-03"
+      ],
+      "counts": {
+        "example": 3,
+        "explanation": 1,
+        "hint": 3
+      },
+      "owner": "Member 3",
+      "title": "Phân tích nhân tử bằng hằng đẳng thức/nhóm"
+    },
+    {
+      "chunk_count": 7,
+      "concept_id": "A09",
+      "content_ids": [
+        "A09-explanation",
+        "A09-hint-1",
+        "A09-hint-2",
+        "A09-hint-3",
+        "D-A09-M1-ORIG02-EX-01",
+        "D-A09-M1-ORIG02-EX-02",
+        "D-A09-M1-ORIG02-EX-03"
+      ],
+      "counts": {
+        "example": 3,
+        "explanation": 1,
+        "hint": 3
+      },
+      "owner": "Member 1",
+      "title": "Rút gọn phân thức và điều kiện xác định"
+    },
+    {
+      "chunk_count": 7,
+      "concept_id": "A10",
+      "content_ids": [
+        "A10-explanation",
+        "A10-hint-1",
+        "A10-hint-2",
+        "A10-hint-3",
+        "D-A10-M2-ORIG02-EX-01",
+        "D-A10-M2-ORIG02-EX-02",
+        "D-A10-M2-ORIG02-EX-03"
+      ],
+      "counts": {
+        "example": 3,
+        "explanation": 1,
+        "hint": 3
+      },
+      "owner": "Member 2",
+      "title": "Cộng trừ nhân chia phân thức"
+    },
+    {
+      "chunk_count": 7,
+      "concept_id": "E01",
+      "content_ids": [
+        "D-E01-M3-ORIG01-EX-01",
+        "D-E01-M3-ORIG01-EX-02",
+        "D-E01-M3-ORIG01-EX-03",
+        "E01-explanation",
+        "E01-hint-1",
+        "E01-hint-2",
+        "E01-hint-3"
+      ],
+      "counts": {
+        "example": 3,
+        "explanation": 1,
+        "hint": 3
+      },
+      "owner": "Member 3",
+      "title": "Phép biến đổi tương đương và điều kiện"
+    },
+    {
+      "chunk_count": 7,
+      "concept_id": "E02",
+      "content_ids": [
+        "D-E02-M1-ORIG02-EX-01",
+        "D-E02-M1-ORIG02-EX-02",
+        "D-E02-M1-ORIG02-EX-03",
+        "E02-explanation",
+        "E02-hint-1",
+        "E02-hint-2",
+        "E02-hint-3"
+      ],
+      "counts": {
+        "example": 3,
+        "explanation": 1,
+        "hint": 3
+      },
+      "owner": "Member 1",
+      "title": "Phương trình bậc nhất một ẩn"
+    },
+    {
+      "chunk_count": 7,
+      "concept_id": "E03",
+      "content_ids": [
+        "D-E03-M2-ORIG02-EX-01",
+        "D-E03-M2-ORIG02-EX-02",
+        "D-E03-M2-ORIG02-EX-03",
+        "E03-explanation",
+        "E03-hint-1",
+        "E03-hint-2",
+        "E03-hint-3"
+      ],
+      "counts": {
+        "example": 3,
+        "explanation": 1,
+        "hint": 3
+      },
+      "owner": "Member 2",
+      "title": "Lập phương trình từ bài toán bằng lời"
+    },
+    {
+      "chunk_count": 7,
+      "concept_id": "E04",
+      "content_ids": [
+        "D-E04-M3-ORIG01-EX-01",
+        "D-E04-M3-ORIG01-EX-02",
+        "D-E04-M3-ORIG01-EX-03",
+        "E04-explanation",
+        "E04-hint-1",
+        "E04-hint-2",
+        "E04-hint-3"
+      ],
+      "counts": {
+        "example": 3,
+        "explanation": 1,
+        "hint": 3
+      },
+      "owner": "Member 3",
+      "title": "Phương trình tích"
+    },
+    {
+      "chunk_count": 7,
+      "concept_id": "E05",
+      "content_ids": [
+        "D-E05-M1-ORIG02-EX-01",
+        "D-E05-M1-ORIG02-EX-02",
+        "D-E05-M1-ORIG02-EX-03",
+        "E05-explanation",
+        "E05-hint-1",
+        "E05-hint-2",
+        "E05-hint-3"
+      ],
+      "counts": {
+        "example": 3,
+        "explanation": 1,
+        "hint": 3
+      },
+      "owner": "Member 1",
+      "title": "Phương trình chứa ẩn ở mẫu"
+    },
+    {
+      "chunk_count": 7,
+      "concept_id": "E06",
+      "content_ids": [
+        "D-E06-M2-ORIG02-EX-01",
+        "D-E06-M2-ORIG02-EX-02",
+        "D-E06-M2-ORIG02-EX-03",
+        "E06-explanation",
+        "E06-hint-1",
+        "E06-hint-2",
+        "E06-hint-3"
+      ],
+      "counts": {
+        "example": 3,
+        "explanation": 1,
+        "hint": 3
+      },
+      "owner": "Member 2",
+      "title": "Phương trình bậc hai và biệt thức"
+    },
+    {
+      "chunk_count": 7,
+      "concept_id": "E07",
+      "content_ids": [
+        "D-E07-M3-ORIG01-EX-01",
+        "D-E07-M3-ORIG01-EX-02",
+        "D-E07-M3-ORIG01-EX-03",
+        "E07-explanation",
+        "E07-hint-1",
+        "E07-hint-2",
+        "E07-hint-3"
+      ],
+      "counts": {
+        "example": 3,
+        "explanation": 1,
+        "hint": 3
+      },
+      "owner": "Member 3",
+      "title": "Hệ thức Viète cơ bản"
+    },
+    {
+      "chunk_count": 7,
+      "concept_id": "E08",
+      "content_ids": [
+        "D-E08-M1-ORIG02-EX-01",
+        "D-E08-M1-ORIG02-EX-02",
+        "D-E08-M1-ORIG02-EX-03",
+        "E08-explanation",
+        "E08-hint-1",
+        "E08-hint-2",
+        "E08-hint-3"
+      ],
+      "counts": {
+        "example": 3,
+        "explanation": 1,
+        "hint": 3
+      },
+      "owner": "Member 1",
+      "title": "Giải hệ bậc nhất bằng thế"
+    },
+    {
+      "chunk_count": 7,
+      "concept_id": "E09",
+      "content_ids": [
+        "D-E09-M2-ORIG02-EX-01",
+        "D-E09-M2-ORIG02-EX-02",
+        "D-E09-M2-ORIG02-EX-03",
+        "E09-explanation",
+        "E09-hint-1",
+        "E09-hint-2",
+        "E09-hint-3"
+      ],
+      "counts": {
+        "example": 3,
+        "explanation": 1,
+        "hint": 3
+      },
+      "owner": "Member 2",
+      "title": "Giải hệ bậc nhất bằng cộng đại số"
+    },
+    {
+      "chunk_count": 7,
+      "concept_id": "E10",
+      "content_ids": [
+        "D-E10-M3-ORIG01-EX-01",
+        "D-E10-M3-ORIG01-EX-02",
+        "D-E10-M3-ORIG01-EX-03",
+        "E10-explanation",
+        "E10-hint-1",
+        "E10-hint-2",
+        "E10-hint-3"
+      ],
+      "counts": {
+        "example": 3,
+        "explanation": 1,
+        "hint": 3
+      },
+      "owner": "Member 3",
+      "title": "Bất phương trình bậc nhất và quy tắc đổi chiều"
+    },
+    {
+      "chunk_count": 7,
+      "concept_id": "F01",
+      "content_ids": [
+        "D-F01-M1-ORIG02-EX-01",
+        "D-F01-M1-ORIG02-EX-02",
+        "D-F01-M1-ORIG02-EX-03",
+        "F01-explanation",
+        "F01-hint-1",
+        "F01-hint-2",
+        "F01-hint-3"
+      ],
+      "counts": {
+        "example": 3,
+        "explanation": 1,
+        "hint": 3
+      },
+      "owner": "Member 1",
+      "title": "Khái niệm hàm số và giá trị hàm"
+    },
+    {
+      "chunk_count": 7,
+      "concept_id": "F02",
+      "content_ids": [
+        "D-F02-M2-ORIG02-EX-01",
+        "D-F02-M2-ORIG02-EX-02",
+        "D-F02-M2-ORIG02-EX-03",
+        "F02-explanation",
+        "F02-hint-1",
+        "F02-hint-2",
+        "F02-hint-3"
+      ],
+      "counts": {
+        "example": 3,
+        "explanation": 1,
+        "hint": 3
+      },
+      "owner": "Member 2",
+      "title": "Tập xác định"
+    },
+    {
+      "chunk_count": 7,
+      "concept_id": "F03",
+      "content_ids": [
+        "D-F03-M3-ORIG01-EX-01",
+        "D-F03-M3-ORIG01-EX-02",
+        "D-F03-M3-ORIG01-EX-03",
+        "F03-explanation",
+        "F03-hint-1",
+        "F03-hint-2",
+        "F03-hint-3"
+      ],
+      "counts": {
+        "example": 3,
+        "explanation": 1,
+        "hint": 3
+      },
+      "owner": "Member 3",
+      "title": "Hệ số góc và giá trị ban đầu của hàm bậc nhất"
+    },
+    {
+      "chunk_count": 7,
+      "concept_id": "F04",
+      "content_ids": [
+        "D-F04-M1-ORIG02-EX-01",
+        "D-F04-M1-ORIG02-EX-02",
+        "D-F04-M1-ORIG02-EX-03",
+        "F04-explanation",
+        "F04-hint-1",
+        "F04-hint-2",
+        "F04-hint-3"
+      ],
+      "counts": {
+        "example": 3,
+        "explanation": 1,
+        "hint": 3
+      },
+      "owner": "Member 1",
+      "title": "Nghiệm và dấu hàm bậc nhất"
+    },
+    {
+      "chunk_count": 7,
+      "concept_id": "F05",
+      "content_ids": [
+        "D-F05-M2-ORIG02-EX-01",
+        "D-F05-M2-ORIG02-EX-02",
+        "D-F05-M2-ORIG02-EX-03",
+        "F05-explanation",
+        "F05-hint-1",
+        "F05-hint-2",
+        "F05-hint-3"
+      ],
+      "counts": {
+        "example": 3,
+        "explanation": 1,
+        "hint": 3
+      },
+      "owner": "Member 2",
+      "title": "Đỉnh và trục đối xứng của hàm bậc hai"
+    },
+    {
+      "chunk_count": 7,
+      "concept_id": "F06",
+      "content_ids": [
+        "D-F06-M3-ORIG01-EX-01",
+        "D-F06-M3-ORIG01-EX-02",
+        "D-F06-M3-ORIG01-EX-03",
+        "F06-explanation",
+        "F06-hint-1",
+        "F06-hint-2",
+        "F06-hint-3"
+      ],
+      "counts": {
+        "example": 3,
+        "explanation": 1,
+        "hint": 3
+      },
+      "owner": "Member 3",
+      "title": "Khoảng đồng biến/nghịch biến của hàm bậc hai"
+    },
+    {
+      "chunk_count": 7,
+      "concept_id": "F07",
+      "content_ids": [
+        "D-F07-M1-ORIG02-EX-01",
+        "D-F07-M1-ORIG02-EX-02",
+        "D-F07-M1-ORIG02-EX-03",
+        "F07-explanation",
+        "F07-hint-1",
+        "F07-hint-2",
+        "F07-hint-3"
+      ],
+      "counts": {
+        "example": 3,
+        "explanation": 1,
+        "hint": 3
+      },
+      "owner": "Member 1",
+      "title": "Dấu tam thức bậc hai và bất phương trình bậc hai"
+    },
+    {
+      "chunk_count": 7,
+      "concept_id": "F08",
+      "content_ids": [
+        "D-F08-M2-ORIG02-EX-01",
+        "D-F08-M2-ORIG02-EX-02",
+        "D-F08-M2-ORIG02-EX-03",
+        "F08-explanation",
+        "F08-hint-1",
+        "F08-hint-2",
+        "F08-hint-3"
+      ],
+      "counts": {
+        "example": 3,
+        "explanation": 1,
+        "hint": 3
+      },
+      "owner": "Member 2",
+      "title": "Hàm số mũ và quy tắc lũy thừa với điều kiện áp dụng"
+    },
+    {
+      "chunk_count": 7,
+      "concept_id": "F09",
+      "content_ids": [
+        "D-F09-M3-ORIG01-EX-01",
+        "D-F09-M3-ORIG01-EX-02",
+        "D-F09-M3-ORIG01-EX-03",
+        "F09-explanation",
+        "F09-hint-1",
+        "F09-hint-2",
+        "F09-hint-3"
+      ],
+      "counts": {
+        "example": 3,
+        "explanation": 1,
+        "hint": 3
+      },
+      "owner": "Member 3",
+      "title": "Logarit và quy tắc logarit"
+    },
+    {
+      "chunk_count": 7,
+      "concept_id": "F10",
+      "content_ids": [
+        "D-F10-M3-ORIG01-EX-01",
+        "D-F10-M3-ORIG01-EX-02",
+        "D-F10-M3-ORIG01-EX-03",
+        "F10-explanation",
+        "F10-hint-1",
+        "F10-hint-2",
+        "F10-hint-3"
+      ],
+      "counts": {
+        "example": 3,
+        "explanation": 1,
+        "hint": 3
+      },
+      "owner": "Member 3",
+      "title": "Phương trình mũ/logarit cơ bản"
+    }
+  ],
+  "counts": {
+    "example": 120,
+    "explanation": 40,
+    "hint": 120
+  },
+  "files_sha256": {
+    "chunks.json": "31247aaa7c40e8bd01e88e8086fca816f5d26fc84ffa8749e2470ff7eb75db0d",
+    "knowledge.md": "0a1c3dbc05c8b3c747e8285dbc10119ed69cd3a16cda366682f6326db3837d10"
+  },
+  "pending_review_content_ids": [
+    "D-A09-M1-ORIG02-EX-03",
+    "D-A10-M2-ORIG02-EX-01",
+    "D-E02-M1-ORIG02-EX-01",
+    "D-E02-M1-ORIG02-EX-02",
+    "D-E02-M1-ORIG02-EX-03",
+    "D-F04-M1-ORIG02-EX-01",
+    "D-F04-M1-ORIG02-EX-02",
+    "D-F04-M1-ORIG02-EX-03"
+  ],
+  "profile_id": "b91dc530d438749338cd9f5817acd79d6878d2af805470459b12232673d9eae0",
+  "registry_version": "team-7626bbe4fd0a1a9cedbbd99f",
+  "review_counts": {
+    "human_approved": 272,
+    "machine_checked": 8
+  },
+  "review_status": "pending_human_review_of_8_completed_examples",
+  "schema_version": "1.0.0",
+  "source": "team-v1",
+  "source_file_sha256": {
+    "content/authoring/batches/member2-original.v2/approved-bank.json": "b19cb0230767b3763ceeba65dff7fa9fb9c161216dd309b76a790d3e1a63e848",
+    "content/authoring/batches/member2-original.v2/manifest.json": "c0768d6c9c2117b1add612bcabfb0ef4b4965c1c8a40f2aa459742971f04d313",
+    "content/authoring/batches/member2-original.v2/registry-snapshot.json": "9b112bf8bbd3d887c2a94d021cbe8ef31dcba1ee5fc78178ac9fa6cc8131996b",
+    "content/authoring/batches/team-expansion.v1/intake.json": "68d673e0368f1276b167d00765e11b005fe242b13a555b5759487ef66e6b9444",
+    "content/authoring/batches/team-expansion.v1/reviews.json": "3614be189591d56f11eb3f1e8d1f547624dad7b71e982bd049c304dd68edb016",
+    "content/authoring/team-kb-completion.v1.json": "21e40a44bbe2833e858e02d02e44addb2ffd52da4338a32c0ae2313c937c3db3",
+    "content/curriculum/member2-workboard.v1.json": "635042f7cefb17d86b874f2d89fe3ccf3a2416f8bfc702ccf76c003f773be9e3",
+    "content/kb/embedding-profile.v1.json": "6d68fc9851d5525a526c0014beb10e1162fbc70bae3d84a4df29c1c90fded949",
+    "content/kb/member2-v2/example-publications.json": "ccea85530c4cffb261221cee56c55d03fc824f5d9fefb43bb893fd176fdaca29",
+    "content/kb/member2-v2/manifest.json": "730c7966b90c5a90da406055d6e96dcdddb5e6b65b2cec9ec52b2971b1c9cf17"
+  },
+  "usage": "editorial_preview_not_runtime_authorization"
+}

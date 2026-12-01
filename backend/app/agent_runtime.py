@@ -29,7 +29,7 @@ Giới hạn của bản đầu, ghi rõ để không hiểu nhầm là đã có
   chưa backtrack hay chuyển concept trên web.
 - ``next_problem``/``check_transfer`` không tự đổi bài: web trả lời xác nhận và ghi bài Agent chọn
   (``recommended_problem_id``); khi học sinh bấm "Bài tiếp", web giao bài đó nếu còn khả dụng.
-- Chỉ áp cho lượt nộp bài và xin gợi ý trên 78 bài đã duyệt của Member 2; giải thích/ví dụ theo yêu
+- Chỉ áp cho lượt nộp bài và xin gợi ý trên bài đã duyệt trong danh mục; giải thích/ví dụ theo yêu
   cầu và bài mẫu cũ vẫn đi đường cũ.
 """
 from __future__ import annotations
@@ -39,7 +39,7 @@ from functools import lru_cache
 import os
 from uuid import UUID, uuid4
 
-from app.agent.approved_content import ApprovedTools, approved_services, load_web_approved_content
+from app.agent.approved_content import ApprovedTools, approved_services, load_approved_content
 from app.agent.decide import RulePolicyProposer
 from app.agent.decision import (
     ACTION_SPECS, DecisionIntent as I, ExperimentConfiguration, PedagogicalAction as A, SkillState,
@@ -89,7 +89,7 @@ def mode(env=os.environ) -> str:
 
 @lru_cache(maxsize=1)
 def content():
-    return load_web_approved_content()
+    return load_approved_content()
 
 
 @lru_cache(maxsize=1)
@@ -99,8 +99,11 @@ def knowledge_graph() -> KGTool:
 
 def applies(state: dict) -> bool:
     """Lượt này do Agent quyết định: nộp bài hoặc xin gợi ý, trên bài đã duyệt, web có đủ context."""
-    return (mode() != "off" and state.get("action") in TRIGGERS and state.get("agent_context") is not None
-            and state["problem"].get("problem_id") in content().problems)
+    if mode() == "off" or state.get("action") not in TRIGGERS or state.get("agent_context") is None:
+        return False
+    problem = state["problem"]
+    approved = content().problems.get(problem.get("problem_id"))
+    return approved is not None and problem.get("content_version", approved.ref.problem_version) == approved.ref.problem_version
 
 
 def _checkpointer():

@@ -16,20 +16,24 @@ from build_member2_stage3_assets import build_examples
 from kb_support import approved_source,fake_profile
 
 
-def test_default_cli_selects_complete_approved_source_without_loading_model(monkeypatch,capsys):
+@pytest.mark.parametrize("source,concept_count,chunk_count", [(None,40,280),("member2-v2",13,91)])
+def test_cli_selects_complete_approved_source_without_loading_model(monkeypatch,capsys,source,concept_count,chunk_count):
     def plan(projection):
-        assert len(projection.chunks)==91 and not projection.blocked
-        assert projection.registry.content_version=="0.4.0-member2-review"
-        assert len({chunk.concept_id for chunk in projection.chunks})==13
-        return projection,{"snapshot_id":projection.snapshot_id,"chunks":91}
+        assert len(projection.chunks)==chunk_count and not projection.blocked
+        if source=="member2-v2":
+            assert projection.registry.content_version=="0.4.0-member2-review"
+        else:
+            assert projection.origin=="content/authoring/batches/team-expansion.v1"
+        assert len({chunk.concept_id for chunk in projection.chunks})==concept_count
+        return projection,{"snapshot_id":projection.snapshot_id,"chunks":chunk_count}
     def no_model(*args,**kwargs):
         raise AssertionError("Dry-run instantiated an embedding model")
     monkeypatch.setattr(kb_cli,"plan_sync",plan)
     monkeypatch.setattr(kb_cli,"LocalEmbedder",no_model)
-    monkeypatch.setattr(sys,"argv",["sync_kb","sync","--dry-run"])
+    monkeypatch.setattr(sys,"argv",["sync_kb","sync","--dry-run"]+(["--source",source] if source else []))
     kb_cli.main()
     result = json.loads(capsys.readouterr().out)
-    assert result["chunks"]==91 and result["embedding_calls"]==result["database_writes"]==0
+    assert result["chunks"]==chunk_count and result["embedding_calls"]==result["database_writes"]==0
     assert not result["activated"]
 
 

@@ -3,6 +3,20 @@ export type MathNode = { tag: string; text?: string; children?: MathNode[] };
 const node = (tag: string, ...children: MathNode[]): MathNode => ({ tag, children });
 const token = (tag: string, text: string): MathNode => ({ tag, text });
 
+// A fraction bar already groups the complete numerator and denominator.
+// Preserve internal parentheses; remove only a whole operand's outer grouping.
+export function fractionLayout(numerator: string, denominator: string): MathNode | null {
+  const top = mathLayout(numerator), bottom = mathLayout(denominator);
+  if (!top || !bottom) return null;
+  const ungroup = (value: MathNode): MathNode => {
+    while (value.tag === "mrow" && value.children?.length === 3 &&
+      value.children[0].tag === "mo" && value.children[0].text === "(" &&
+      value.children[2].tag === "mo" && value.children[2].text === ")") value = value.children[1];
+    return value;
+  };
+  return node("mfrac", ungroup(top), ungroup(bottom));
+}
+
 export function mathLayout(input: string): MathNode | null {
   if (!input || input.length > 500) return null;
   const source = input.replace(/−/g, "-").replace(/×|·/g, "*").replace(/÷/g, "/").replace(/²/g, "^2").replace(/³/g, "^3");

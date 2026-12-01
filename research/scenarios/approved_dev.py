@@ -46,7 +46,7 @@ SOURCE = ("AI-drafted scenarios under Member 3 on the 78 human-approved Member 2
           "Every submission graded by the system validator. Strategy labels are drafts awaiting Member 3 review.")
 AUTHOR = "ai_draft"
 
-CONTENT = load_approved_content()
+CONTENT = load_approved_content("member2-v2")
 KG = KGTool(include_drafts=True)
 
 

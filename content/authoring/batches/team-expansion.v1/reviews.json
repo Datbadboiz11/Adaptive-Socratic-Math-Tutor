@@ -1,0 +1,515 @@
+{
+  "A02": {
+    "material_sha256": "7c60688d17868888ab40fdf2024d52b41b29ca1738db3e55c131d7b740a79819",
+    "review": {
+      "checklist": {
+        "curriculum_scope": "pass",
+        "disclosure": "pass",
+        "mathematics": "pass",
+        "pedagogy_language": "pass",
+        "source_rights": "pass"
+      },
+      "comments": "Ghi nh?n ph? duy?t c?p nh?m theo x?c nh?n tr?c ti?p c?a ng??i d?ng cho g?i 27 concept hi?n h?nh v? y?u c?u m? luy?n t?p. Th?i ?i?m ghi nh?n l? th?i ?i?m x?c nh?n trong phi?n l?m vi?c; h? s? n?y kh?ng g?n ch? k? ri?ng cho t?ng th?nh vi?n.",
+      "decision": "approved",
+      "pack_sha256": "619d2ed9da400ac881b6b719e1836718345a78a563a2c1253814fbda01962752",
+      "protocol_version": "authoring-1.0.0",
+      "review_id": "TEAM-SIGNOFF-20261130-A02",
+      "reviewed_at": "2026-11-30T16:42:26+07:00",
+      "reviewer": "Nh?m d? ?n (ng??i d?ng x?c nh?n thay m?t nh?m)"
+    }
+  },
+  "A03": {
+    "material_sha256": "2aa1db023c84f8fe30dfeb23ca3d98730aaba509a4dabb41984c3889b6aa57eb",
+    "review": {
+      "checklist": {
+        "curriculum_scope": "pass",
+        "disclosure": "pass",
+        "mathematics": "pass",
+        "pedagogy_language": "pass",
+        "source_rights": "pass"
+      },
+      "comments": "Ghi nh?n ph? duy?t c?p nh?m theo x?c nh?n tr?c ti?p c?a ng??i d?ng cho g?i 27 concept hi?n h?nh v? y?u c?u m? luy?n t?p. Th?i ?i?m ghi nh?n l? th?i ?i?m x?c nh?n trong phi?n l?m vi?c; h? s? n?y kh?ng g?n ch? k? ri?ng cho t?ng th?nh vi?n.",
+      "decision": "approved",
+      "pack_sha256": "516c2c881c632035bf96870241b0373d535ff45dfc2f908b58fdcfc54facf959",
+      "protocol_version": "authoring-1.0.0",
+      "review_id": "TEAM-SIGNOFF-20261130-A03",
+      "reviewed_at": "2026-11-30T16:42:26+07:00",
+      "reviewer": "Nh?m d? ?n (ng??i d?ng x?c nh?n thay m?t nh?m)"
+    }
+  },
+  "A05": {
+    "material_sha256": "7aba546e38199551bebe0ada38e107179dd8c7826db52fe13e886750c6d65569",
+    "review": {
+      "checklist": {
+        "curriculum_scope": "pass",
+        "disclosure": "pass",
+        "mathematics": "pass",
+        "pedagogy_language": "pass",
+        "source_rights": "pass"
+      },
+      "comments": "Ghi nh?n ph? duy?t c?p nh?m theo x?c nh?n tr?c ti?p c?a ng??i d?ng cho g?i 27 concept hi?n h?nh v? y?u c?u m? luy?n t?p. Th?i ?i?m ghi nh?n l? th?i ?i?m x?c nh?n trong phi?n l?m vi?c; h? s? n?y kh?ng g?n ch? k? ri?ng cho t?ng th?nh vi?n.",
+      "decision": "approved",
+      "pack_sha256": "b37a52d84b9fee4399e3b67472fbf56a151a63e045bb4808f8f27750f5abb64b",
+      "protocol_version": "authoring-1.0.0",
+      "review_id": "TEAM-SIGNOFF-20261130-A05",
+      "reviewed_at": "2026-11-30T16:42:26+07:00",
+      "reviewer": "Nh?m d? ?n (ng??i d?ng x?c nh?n thay m?t nh?m)"
+    }
+  },
+  "A06": {
+    "material_sha256": "6069f2da41a493f5eced5c5f1ed7c091cbaaa40fe3b7855f0f79ce8f812882b8",
+    "review": {
+      "checklist": {
+        "curriculum_scope": "pass",
+        "disclosure": "pass",
+        "mathematics": "pass",
+        "pedagogy_language": "pass",
+        "source_rights": "pass"
+      },
+      "comments": "Ghi nh?n ph? duy?t c?p nh?m theo x?c nh?n tr?c ti?p c?a ng??i d?ng cho g?i 27 concept hi?n h?nh v? y?u c?u m? luy?n t?p. Th?i ?i?m ghi nh?n l? th?i ?i?m x?c nh?n trong phi?n l?m vi?c; h? s? n?y kh?ng g?n ch? k? ri?ng cho t?ng th?nh vi?n.",
+      "decision": "approved",
+      "pack_sha256": "a7b934c718fcd6f99fd4735a39a0c77fe831a107383e6d41dcd5f892f244e644",
+      "protocol_version": "authoring-1.0.0",
+      "review_id": "TEAM-SIGNOFF-20261130-A06",
+      "reviewed_at": "2026-11-30T16:42:26+07:00",
+      "reviewer": "Nh?m d? ?n (ng??i d?ng x?c nh?n thay m?t nh?m)"
+    }
+  },
+  "A08": {
+    "material_sha256": "c872583be92aa653a407fd7239f9221207bd115c8046146a0d6bdd02bb406be1",
+    "review": {
+      "checklist": {
+        "curriculum_scope": "pass",
+        "disclosure": "pass",
+        "mathematics": "pass",
+        "pedagogy_language": "pass",
+        "source_rights": "pass"
+      },
+      "comments": "Ghi nh?n ph? duy?t c?p nh?m theo x?c nh?n tr?c ti?p c?a ng??i d?ng cho g?i 27 concept hi?n h?nh v? y?u c?u m? luy?n t?p. Th?i ?i?m ghi nh?n l? th?i ?i?m x?c nh?n trong phi?n l?m vi?c; h? s? n?y kh?ng g?n ch? k? ri?ng cho t?ng th?nh vi?n.",
+      "decision": "approved",
+      "pack_sha256": "0839ab8ed7b45b7f596a5a665bb15c6581276804c926484d9bca967f5e214978",
+      "protocol_version": "authoring-1.0.0",
+      "review_id": "TEAM-SIGNOFF-20261130-A08",
+      "reviewed_at": "2026-11-30T16:42:26+07:00",
+      "reviewer": "Nh?m d? ?n (ng??i d?ng x?c nh?n thay m?t nh?m)"
+    }
+  },
+  "A09": {
+    "material_sha256": "e3c9bb3ec94a9222951e87d42f8713ab0fdd0e55f585e3c04e3dac23999b3723",
+    "review": {
+      "checklist": {
+        "curriculum_scope": "pass",
+        "disclosure": "pass",
+        "mathematics": "pass",
+        "pedagogy_language": "pass",
+        "source_rights": "pass"
+      },
+      "comments": "Ghi nh?n ph? duy?t c?p nh?m theo x?c nh?n tr?c ti?p c?a ng??i d?ng cho g?i 27 concept hi?n h?nh v? y?u c?u m? luy?n t?p. Th?i ?i?m ghi nh?n l? th?i ?i?m x?c nh?n trong phi?n l?m vi?c; h? s? n?y kh?ng g?n ch? k? ri?ng cho t?ng th?nh vi?n.",
+      "decision": "approved",
+      "pack_sha256": "6073d9efdb5bb02dd5979e0b9b66906f0c70af0f843b11a923da15b18529e4f8",
+      "protocol_version": "authoring-1.0.0",
+      "review_id": "TEAM-SIGNOFF-20261130-A09",
+      "reviewed_at": "2026-11-30T16:42:26+07:00",
+      "reviewer": "Nh?m d? ?n (ng??i d?ng x?c nh?n thay m?t nh?m)"
+    }
+  },
+  "E01": {
+    "material_sha256": "e455b6b1ab870cfd852eff14192a0a562b59e2f1c7393ac69cd82c6f523ce85e",
+    "review": {
+      "checklist": {
+        "curriculum_scope": "pass",
+        "disclosure": "pass",
+        "mathematics": "pass",
+        "pedagogy_language": "pass",
+        "source_rights": "pass"
+      },
+      "comments": "Ghi nh?n ph? duy?t c?p nh?m theo x?c nh?n tr?c ti?p c?a ng??i d?ng cho g?i 27 concept hi?n h?nh v? y?u c?u m? luy?n t?p. Th?i ?i?m ghi nh?n l? th?i ?i?m x?c nh?n trong phi?n l?m vi?c; h? s? n?y kh?ng g?n ch? k? ri?ng cho t?ng th?nh vi?n.",
+      "decision": "approved",
+      "pack_sha256": "f6b1f70306b5a10abbcdef2f60ce76873d72aac06aa41124bba13f974c004bd6",
+      "protocol_version": "authoring-1.0.0",
+      "review_id": "TEAM-SIGNOFF-20261130-E01",
+      "reviewed_at": "2026-11-30T16:42:26+07:00",
+      "reviewer": "Nh?m d? ?n (ng??i d?ng x?c nh?n thay m?t nh?m)"
+    }
+  },
+  "E02": {
+    "material_sha256": "106c8f2841617e8373dff0d6c6c28ea0433c17ae6600d7c3cb3bbc90a34792a4",
+    "review": {
+      "checklist": {
+        "curriculum_scope": "pass",
+        "disclosure": "pass",
+        "mathematics": "pass",
+        "pedagogy_language": "pass",
+        "source_rights": "pass"
+      },
+      "comments": "Ghi nh?n ph? duy?t c?p nh?m theo x?c nh?n tr?c ti?p c?a ng??i d?ng cho g?i 27 concept hi?n h?nh v? y?u c?u m? luy?n t?p. Th?i ?i?m ghi nh?n l? th?i ?i?m x?c nh?n trong phi?n l?m vi?c; h? s? n?y kh?ng g?n ch? k? ri?ng cho t?ng th?nh vi?n.",
+      "decision": "approved",
+      "pack_sha256": "4d22a5db1fa05a030bdee3ef2b88ec212b81cb82386adff3abfb6e503c235eba",
+      "protocol_version": "authoring-1.0.0",
+      "review_id": "TEAM-SIGNOFF-20261130-E02",
+      "reviewed_at": "2026-11-30T16:42:26+07:00",
+      "reviewer": "Nh?m d? ?n (ng??i d?ng x?c nh?n thay m?t nh?m)"
+    }
+  },
+  "E04": {
+    "material_sha256": "1d166679ddb042fee345a5466ebda6b0d32ff049603aaf2b8d50fbffe260f2af",
+    "review": {
+      "checklist": {
+        "curriculum_scope": "pass",
+        "disclosure": "pass",
+        "mathematics": "pass",
+        "pedagogy_language": "pass",
+        "source_rights": "pass"
+      },
+      "comments": "Ghi nh?n ph? duy?t c?p nh?m theo x?c nh?n tr?c ti?p c?a ng??i d?ng cho g?i 27 concept hi?n h?nh v? y?u c?u m? luy?n t?p. Th?i ?i?m ghi nh?n l? th?i ?i?m x?c nh?n trong phi?n l?m vi?c; h? s? n?y kh?ng g?n ch? k? ri?ng cho t?ng th?nh vi?n.",
+      "decision": "approved",
+      "pack_sha256": "7889a40388da3ae34ad6a7b0391a3482748f7b4c823d1f462112b7f2a9c64ef1",
+      "protocol_version": "authoring-1.0.0",
+      "review_id": "TEAM-SIGNOFF-20261130-E04",
+      "reviewed_at": "2026-11-30T16:42:26+07:00",
+      "reviewer": "Nh?m d? ?n (ng??i d?ng x?c nh?n thay m?t nh?m)"
+    }
+  },
+  "E05": {
+    "material_sha256": "cac45d0708bf463fb2c3a992f67a6411766d13aba0749fd1687ac92ee07480a3",
+    "review": {
+      "checklist": {
+        "curriculum_scope": "pass",
+        "disclosure": "pass",
+        "mathematics": "pass",
+        "pedagogy_language": "pass",
+        "source_rights": "pass"
+      },
+      "comments": "Ghi nh?n ph? duy?t c?p nh?m theo x?c nh?n tr?c ti?p c?a ng??i d?ng cho g?i 27 concept hi?n h?nh v? y?u c?u m? luy?n t?p. Th?i ?i?m ghi nh?n l? th?i ?i?m x?c nh?n trong phi?n l?m vi?c; h? s? n?y kh?ng g?n ch? k? ri?ng cho t?ng th?nh vi?n.",
+      "decision": "approved",
+      "pack_sha256": "e5465311b3f8e1f2a654cbd4edd3f9dc9936d551c3abfa4fbfeba3671222f33d",
+      "protocol_version": "authoring-1.0.0",
+      "review_id": "TEAM-SIGNOFF-20261130-E05",
+      "reviewed_at": "2026-11-30T16:42:26+07:00",
+      "reviewer": "Nh?m d? ?n (ng??i d?ng x?c nh?n thay m?t nh?m)"
+    }
+  },
+  "E07": {
+    "material_sha256": "e969cb68e4d79ae38aa3bcc64f1615f5559ef6c56d48c603a61d898aeb581cb6",
+    "review": {
+      "checklist": {
+        "curriculum_scope": "pass",
+        "disclosure": "pass",
+        "mathematics": "pass",
+        "pedagogy_language": "pass",
+        "source_rights": "pass"
+      },
+      "comments": "Ghi nh?n ph? duy?t c?p nh?m theo x?c nh?n tr?c ti?p c?a ng??i d?ng cho g?i 27 concept hi?n h?nh v? y?u c?u m? luy?n t?p. Th?i ?i?m ghi nh?n l? th?i ?i?m x?c nh?n trong phi?n l?m vi?c; h? s? n?y kh?ng g?n ch? k? ri?ng cho t?ng th?nh vi?n.",
+      "decision": "approved",
+      "pack_sha256": "6b6086ecc07ccf77af98110d395b6df72dd042aace60d22d93823d62e57f4abf",
+      "protocol_version": "authoring-1.0.0",
+      "review_id": "TEAM-SIGNOFF-20261130-E07",
+      "reviewed_at": "2026-11-30T16:42:26+07:00",
+      "reviewer": "Nh?m d? ?n (ng??i d?ng x?c nh?n thay m?t nh?m)"
+    }
+  },
+  "E08": {
+    "material_sha256": "475a0d83802123254302cdebefd612d80e5a8c5b393094ffaa681cda969581e7",
+    "review": {
+      "checklist": {
+        "curriculum_scope": "pass",
+        "disclosure": "pass",
+        "mathematics": "pass",
+        "pedagogy_language": "pass",
+        "source_rights": "pass"
+      },
+      "comments": "Ghi nh?n ph? duy?t c?p nh?m theo x?c nh?n tr?c ti?p c?a ng??i d?ng cho g?i 27 concept hi?n h?nh v? y?u c?u m? luy?n t?p. Th?i ?i?m ghi nh?n l? th?i ?i?m x?c nh?n trong phi?n l?m vi?c; h? s? n?y kh?ng g?n ch? k? ri?ng cho t?ng th?nh vi?n.",
+      "decision": "approved",
+      "pack_sha256": "d9237032fb360ec7ea5e5379fd35ba8beb3904db60c7a860090ccbb89523d96b",
+      "protocol_version": "authoring-1.0.0",
+      "review_id": "TEAM-SIGNOFF-20261130-E08",
+      "reviewed_at": "2026-11-30T16:42:26+07:00",
+      "reviewer": "Nh?m d? ?n (ng??i d?ng x?c nh?n thay m?t nh?m)"
+    }
+  },
+  "E10": {
+    "material_sha256": "cdf0dc8c1bfdfa7ed9e98e2e4d9d14b6aaac097955eb14e54950b63aa887b796",
+    "review": {
+      "checklist": {
+        "curriculum_scope": "pass",
+        "disclosure": "pass",
+        "mathematics": "pass",
+        "pedagogy_language": "pass",
+        "source_rights": "pass"
+      },
+      "comments": "Ghi nh?n ph? duy?t c?p nh?m theo x?c nh?n tr?c ti?p c?a ng??i d?ng cho g?i 27 concept hi?n h?nh v? y?u c?u m? luy?n t?p. Th?i ?i?m ghi nh?n l? th?i ?i?m x?c nh?n trong phi?n l?m vi?c; h? s? n?y kh?ng g?n ch? k? ri?ng cho t?ng th?nh vi?n.",
+      "decision": "approved",
+      "pack_sha256": "0ec8b5a0324f0d416532a70aa5a80713580b8db27bdc3fee43c1880bf616ceaa",
+      "protocol_version": "authoring-1.0.0",
+      "review_id": "TEAM-SIGNOFF-20261130-E10",
+      "reviewed_at": "2026-11-30T16:42:26+07:00",
+      "reviewer": "Nh?m d? ?n (ng??i d?ng x?c nh?n thay m?t nh?m)"
+    }
+  },
+  "F01": {
+    "material_sha256": "add7cc07f5210a966841a62bc05da969ad0122a8d76d6e218f0bf9ba99ca86a7",
+    "review": {
+      "checklist": {
+        "curriculum_scope": "pass",
+        "disclosure": "pass",
+        "mathematics": "pass",
+        "pedagogy_language": "pass",
+        "source_rights": "pass"
+      },
+      "comments": "Ghi nh?n ph? duy?t c?p nh?m theo x?c nh?n tr?c ti?p c?a ng??i d?ng cho g?i 27 concept hi?n h?nh v? y?u c?u m? luy?n t?p. Th?i ?i?m ghi nh?n l? th?i ?i?m x?c nh?n trong phi?n l?m vi?c; h? s? n?y kh?ng g?n ch? k? ri?ng cho t?ng th?nh vi?n.",
+      "decision": "approved",
+      "pack_sha256": "1fd8fe44011eef007f8f26224583c0b589bcfde35da36bd5aaaa3c7e9e5d799e",
+      "protocol_version": "authoring-1.0.0",
+      "review_id": "TEAM-SIGNOFF-20261130-F01",
+      "reviewed_at": "2026-11-30T16:42:26+07:00",
+      "reviewer": "Nh?m d? ?n (ng??i d?ng x?c nh?n thay m?t nh?m)"
+    }
+  },
+  "F03": {
+    "material_sha256": "ffb8624265b06cebcece72c65a979385b2dbfc21c92e561f44fd9ba842513a6c",
+    "review": {
+      "checklist": {
+        "curriculum_scope": "pass",
+        "disclosure": "pass",
+        "mathematics": "pass",
+        "pedagogy_language": "pass",
+        "source_rights": "pass"
+      },
+      "comments": "Ghi nh?n ph? duy?t c?p nh?m theo x?c nh?n tr?c ti?p c?a ng??i d?ng cho g?i 27 concept hi?n h?nh v? y?u c?u m? luy?n t?p. Th?i ?i?m ghi nh?n l? th?i ?i?m x?c nh?n trong phi?n l?m vi?c; h? s? n?y kh?ng g?n ch? k? ri?ng cho t?ng th?nh vi?n.",
+      "decision": "approved",
+      "pack_sha256": "d79425c5613bb487c849ec97aac907bae96edf22864c07a08f046d42c00de671",
+      "protocol_version": "authoring-1.0.0",
+      "review_id": "TEAM-SIGNOFF-20261130-F03",
+      "reviewed_at": "2026-11-30T16:42:26+07:00",
+      "reviewer": "Nh?m d? ?n (ng??i d?ng x?c nh?n thay m?t nh?m)"
+    }
+  },
+  "F04": {
+    "material_sha256": "09b8ecd98d68eac777e0ca63f8eb596ab247c6915f84f1392f0c5c4f72a1f14a",
+    "review": {
+      "checklist": {
+        "curriculum_scope": "pass",
+        "disclosure": "pass",
+        "mathematics": "pass",
+        "pedagogy_language": "pass",
+        "source_rights": "pass"
+      },
+      "comments": "Ghi nh?n ph? duy?t c?p nh?m theo x?c nh?n tr?c ti?p c?a ng??i d?ng cho g?i 27 concept hi?n h?nh v? y?u c?u m? luy?n t?p. Th?i ?i?m ghi nh?n l? th?i ?i?m x?c nh?n trong phi?n l?m vi?c; h? s? n?y kh?ng g?n ch? k? ri?ng cho t?ng th?nh vi?n.",
+      "decision": "approved",
+      "pack_sha256": "27510dcaa72b20d60891700703299164051ca591aaae4f6260fd5dcc5114e9ea",
+      "protocol_version": "authoring-1.0.0",
+      "review_id": "TEAM-SIGNOFF-20261130-F04",
+      "reviewed_at": "2026-11-30T16:42:26+07:00",
+      "reviewer": "Nh?m d? ?n (ng??i d?ng x?c nh?n thay m?t nh?m)"
+    }
+  },
+  "F06": {
+    "material_sha256": "81fc3505dca741b6b8c7493f5298f5e29288156c97490d1e351169f068dfa669",
+    "review": {
+      "checklist": {
+        "curriculum_scope": "pass",
+        "disclosure": "pass",
+        "mathematics": "pass",
+        "pedagogy_language": "pass",
+        "source_rights": "pass"
+      },
+      "comments": "Ghi nh?n ph? duy?t c?p nh?m theo x?c nh?n tr?c ti?p c?a ng??i d?ng cho g?i 27 concept hi?n h?nh v? y?u c?u m? luy?n t?p. Th?i ?i?m ghi nh?n l? th?i ?i?m x?c nh?n trong phi?n l?m vi?c; h? s? n?y kh?ng g?n ch? k? ri?ng cho t?ng th?nh vi?n.",
+      "decision": "approved",
+      "pack_sha256": "21fb4ee59df499eb5777500076ed9bdeb0f45d37d27d3523bf44c66e88b3cf3c",
+      "protocol_version": "authoring-1.0.0",
+      "review_id": "TEAM-SIGNOFF-20261130-F06",
+      "reviewed_at": "2026-11-30T16:42:26+07:00",
+      "reviewer": "Nh?m d? ?n (ng??i d?ng x?c nh?n thay m?t nh?m)"
+    }
+  },
+  "F07": {
+    "material_sha256": "212e823a5c7dbdf8f0a5e120b4543c7acefc94a8edeb69af79a846a6c688d52f",
+    "review": {
+      "checklist": {
+        "curriculum_scope": "pass",
+        "disclosure": "pass",
+        "mathematics": "pass",
+        "pedagogy_language": "pass",
+        "source_rights": "pass"
+      },
+      "comments": "Ghi nh?n ph? duy?t c?p nh?m theo x?c nh?n tr?c ti?p c?a ng??i d?ng cho g?i 27 concept hi?n h?nh v? y?u c?u m? luy?n t?p. Th?i ?i?m ghi nh?n l? th?i ?i?m x?c nh?n trong phi?n l?m vi?c; h? s? n?y kh?ng g?n ch? k? ri?ng cho t?ng th?nh vi?n.",
+      "decision": "approved",
+      "pack_sha256": "73bdeb1505b303dd294c0d8ab6a275ad0a76b05a8e668ba413330c845063c9e2",
+      "protocol_version": "authoring-1.0.0",
+      "review_id": "TEAM-SIGNOFF-20261130-F07",
+      "reviewed_at": "2026-11-30T16:42:26+07:00",
+      "reviewer": "Nh?m d? ?n (ng??i d?ng x?c nh?n thay m?t nh?m)"
+    }
+  },
+  "F09": {
+    "material_sha256": "92515e816c7a354f7fff7e93e84b4ee71506510d801b29aa8db79b74c684ee71",
+    "review": {
+      "checklist": {
+        "curriculum_scope": "pass",
+        "disclosure": "pass",
+        "mathematics": "pass",
+        "pedagogy_language": "pass",
+        "source_rights": "pass"
+      },
+      "comments": "Ghi nh?n ph? duy?t c?p nh?m theo x?c nh?n tr?c ti?p c?a ng??i d?ng cho g?i 27 concept hi?n h?nh v? y?u c?u m? luy?n t?p. Th?i ?i?m ghi nh?n l? th?i ?i?m x?c nh?n trong phi?n l?m vi?c; h? s? n?y kh?ng g?n ch? k? ri?ng cho t?ng th?nh vi?n.",
+      "decision": "approved",
+      "pack_sha256": "c7c66b529f6f83f619a9ce855835fa4418118d0ab2916bf8b3bdf1a0d3a32609",
+      "protocol_version": "authoring-1.0.0",
+      "review_id": "TEAM-SIGNOFF-20261130-F09",
+      "reviewed_at": "2026-11-30T16:42:26+07:00",
+      "reviewer": "Nh?m d? ?n (ng??i d?ng x?c nh?n thay m?t nh?m)"
+    }
+  },
+  "F10": {
+    "material_sha256": "26c1003e235c6c9e38a5773259cac49d05000c198b9d31b3a157baaa42d5679b",
+    "review": {
+      "checklist": {
+        "curriculum_scope": "pass",
+        "disclosure": "pass",
+        "mathematics": "pass",
+        "pedagogy_language": "pass",
+        "source_rights": "pass"
+      },
+      "comments": "Ghi nh?n ph? duy?t c?p nh?m theo x?c nh?n tr?c ti?p c?a ng??i d?ng cho g?i 27 concept hi?n h?nh v? y?u c?u m? luy?n t?p. Th?i ?i?m ghi nh?n l? th?i ?i?m x?c nh?n trong phi?n l?m vi?c; h? s? n?y kh?ng g?n ch? k? ri?ng cho t?ng th?nh vi?n.",
+      "decision": "approved",
+      "pack_sha256": "7aa3a573661ff7385481713f8e09de9bc9b68de37cf730b159f7596680c1f313",
+      "protocol_version": "authoring-1.0.0",
+      "review_id": "TEAM-SIGNOFF-20261130-F10",
+      "reviewed_at": "2026-11-30T16:42:26+07:00",
+      "reviewer": "Nh?m d? ?n (ng??i d?ng x?c nh?n thay m?t nh?m)"
+    }
+  },
+  "N01": {
+    "material_sha256": "b8dc98f766beff2402640434a8b4acf00aabc32a4928d5373ef3803bb859af83",
+    "review": {
+      "checklist": {
+        "curriculum_scope": "pass",
+        "disclosure": "pass",
+        "mathematics": "pass",
+        "pedagogy_language": "pass",
+        "source_rights": "pass"
+      },
+      "comments": "Ghi nh?n ph? duy?t c?p nh?m theo x?c nh?n tr?c ti?p c?a ng??i d?ng cho g?i 27 concept hi?n h?nh v? y?u c?u m? luy?n t?p. Th?i ?i?m ghi nh?n l? th?i ?i?m x?c nh?n trong phi?n l?m vi?c; h? s? n?y kh?ng g?n ch? k? ri?ng cho t?ng th?nh vi?n.",
+      "decision": "approved",
+      "pack_sha256": "5e8d0f119549d0eda4089d9602246a03cad6b04ced8637769b03a933deaf6127",
+      "protocol_version": "authoring-1.0.0",
+      "review_id": "TEAM-SIGNOFF-20261130-N01",
+      "reviewed_at": "2026-11-30T16:42:26+07:00",
+      "reviewer": "Nh?m d? ?n (ng??i d?ng x?c nh?n thay m?t nh?m)"
+    }
+  },
+  "N03": {
+    "material_sha256": "d3516f1da74650bb614c2e500a67bcbe533ba734069045d4ee42c5a8cc41891f",
+    "review": {
+      "checklist": {
+        "curriculum_scope": "pass",
+        "disclosure": "pass",
+        "mathematics": "pass",
+        "pedagogy_language": "pass",
+        "source_rights": "pass"
+      },
+      "comments": "Ghi nh?n ph? duy?t c?p nh?m theo x?c nh?n tr?c ti?p c?a ng??i d?ng cho g?i 27 concept hi?n h?nh v? y?u c?u m? luy?n t?p. Th?i ?i?m ghi nh?n l? th?i ?i?m x?c nh?n trong phi?n l?m vi?c; h? s? n?y kh?ng g?n ch? k? ri?ng cho t?ng th?nh vi?n.",
+      "decision": "approved",
+      "pack_sha256": "620bc40675c63a780e2a893c739da8172b3a9a5169d0feb3c87ed780540ef97b",
+      "protocol_version": "authoring-1.0.0",
+      "review_id": "TEAM-SIGNOFF-20261130-N03",
+      "reviewed_at": "2026-11-30T16:42:26+07:00",
+      "reviewer": "Nh?m d? ?n (ng??i d?ng x?c nh?n thay m?t nh?m)"
+    }
+  },
+  "N04": {
+    "material_sha256": "f2458e39f3837caa63f500b276c63498fac87ed8c75cba4de68d6458b7679948",
+    "review": {
+      "checklist": {
+        "curriculum_scope": "pass",
+        "disclosure": "pass",
+        "mathematics": "pass",
+        "pedagogy_language": "pass",
+        "source_rights": "pass"
+      },
+      "comments": "Ghi nh?n ph? duy?t c?p nh?m theo x?c nh?n tr?c ti?p c?a ng??i d?ng cho g?i 27 concept hi?n h?nh v? y?u c?u m? luy?n t?p. Th?i ?i?m ghi nh?n l? th?i ?i?m x?c nh?n trong phi?n l?m vi?c; h? s? n?y kh?ng g?n ch? k? ri?ng cho t?ng th?nh vi?n.",
+      "decision": "approved",
+      "pack_sha256": "0053a7b62d0debe44a4d7dd25a5c1e0ffc712e8b169964f0b5cbb5b082bb2dec",
+      "protocol_version": "authoring-1.0.0",
+      "review_id": "TEAM-SIGNOFF-20261130-N04",
+      "reviewed_at": "2026-11-30T16:42:26+07:00",
+      "reviewer": "Nh?m d? ?n (ng??i d?ng x?c nh?n thay m?t nh?m)"
+    }
+  },
+  "N06": {
+    "material_sha256": "dcf3196bb3071b21dd6ffc40315c948bc751de5ad210c207360f732cf75dd1bf",
+    "review": {
+      "checklist": {
+        "curriculum_scope": "pass",
+        "disclosure": "pass",
+        "mathematics": "pass",
+        "pedagogy_language": "pass",
+        "source_rights": "pass"
+      },
+      "comments": "Ghi nh?n ph? duy?t c?p nh?m theo x?c nh?n tr?c ti?p c?a ng??i d?ng cho g?i 27 concept hi?n h?nh v? y?u c?u m? luy?n t?p. Th?i ?i?m ghi nh?n l? th?i ?i?m x?c nh?n trong phi?n l?m vi?c; h? s? n?y kh?ng g?n ch? k? ri?ng cho t?ng th?nh vi?n.",
+      "decision": "approved",
+      "pack_sha256": "a983d52eb3cd369816613a78f7d80fd96d47b81bf00d9bf186d820c065409ba1",
+      "protocol_version": "authoring-1.0.0",
+      "review_id": "TEAM-SIGNOFF-20261130-N06",
+      "reviewed_at": "2026-11-30T16:42:26+07:00",
+      "reviewer": "Nh?m d? ?n (ng??i d?ng x?c nh?n thay m?t nh?m)"
+    }
+  },
+  "N07": {
+    "material_sha256": "d46c8ef87c9617c99581d24142730d226674f8c7b781d4269626d7f8eb6a51ec",
+    "review": {
+      "checklist": {
+        "curriculum_scope": "pass",
+        "disclosure": "pass",
+        "mathematics": "pass",
+        "pedagogy_language": "pass",
+        "source_rights": "pass"
+      },
+      "comments": "Ghi nh?n ph? duy?t c?p nh?m theo x?c nh?n tr?c ti?p c?a ng??i d?ng cho g?i 27 concept hi?n h?nh v? y?u c?u m? luy?n t?p. Th?i ?i?m ghi nh?n l? th?i ?i?m x?c nh?n trong phi?n l?m vi?c; h? s? n?y kh?ng g?n ch? k? ri?ng cho t?ng th?nh vi?n.",
+      "decision": "approved",
+      "pack_sha256": "550140efc724d3882efb8a78359c05e4504288ee1a39c884bec6c4ae837b3da8",
+      "protocol_version": "authoring-1.0.0",
+      "review_id": "TEAM-SIGNOFF-20261130-N07",
+      "reviewed_at": "2026-11-30T16:42:26+07:00",
+      "reviewer": "Nh?m d? ?n (ng??i d?ng x?c nh?n thay m?t nh?m)"
+    }
+  },
+  "N09": {
+    "material_sha256": "9da234ec70414995d2acdefe98cec7aba096dd05d73fd9e712e5f8fa171f03e0",
+    "review": {
+      "checklist": {
+        "curriculum_scope": "pass",
+        "disclosure": "pass",
+        "mathematics": "pass",
+        "pedagogy_language": "pass",
+        "source_rights": "pass"
+      },
+      "comments": "Ghi nh?n ph? duy?t c?p nh?m theo x?c nh?n tr?c ti?p c?a ng??i d?ng cho g?i 27 concept hi?n h?nh v? y?u c?u m? luy?n t?p. Th?i ?i?m ghi nh?n l? th?i ?i?m x?c nh?n trong phi?n l?m vi?c; h? s? n?y kh?ng g?n ch? k? ri?ng cho t?ng th?nh vi?n.",
+      "decision": "approved",
+      "pack_sha256": "fa7efa21f3e75da48d6f8c8af11365541dbfd73fbf96841aaa38eaa681437745",
+      "protocol_version": "authoring-1.0.0",
+      "review_id": "TEAM-SIGNOFF-20261130-N09",
+      "reviewed_at": "2026-11-30T16:42:26+07:00",
+      "reviewer": "Nh?m d? ?n (ng??i d?ng x?c nh?n thay m?t nh?m)"
+    }
+  },
+  "N10": {
+    "material_sha256": "22ddbe6df9deee2687be695be932ff4e57515561d190438a697ede70e452a451",
+    "review": {
+      "checklist": {
+        "curriculum_scope": "pass",
+        "disclosure": "pass",
+        "mathematics": "pass",
+        "pedagogy_language": "pass",
+        "source_rights": "pass"
+      },
+      "comments": "Ghi nh?n ph? duy?t c?p nh?m theo x?c nh?n tr?c ti?p c?a ng??i d?ng cho g?i 27 concept hi?n h?nh v? y?u c?u m? luy?n t?p. Th?i ?i?m ghi nh?n l? th?i ?i?m x?c nh?n trong phi?n l?m vi?c; h? s? n?y kh?ng g?n ch? k? ri?ng cho t?ng th?nh vi?n.",
+      "decision": "approved",
+      "pack_sha256": "161b321d9d6772fa21d36b24776c906d42902bac0fe5b24ba52c99bc7f0a8854",
+      "protocol_version": "authoring-1.0.0",
+      "review_id": "TEAM-SIGNOFF-20261130-N10",
+      "reviewed_at": "2026-11-30T16:42:26+07:00",
+      "reviewer": "Nh?m d? ?n (ng??i d?ng x?c nh?n thay m?t nh?m)"
+    }
+  }
+}

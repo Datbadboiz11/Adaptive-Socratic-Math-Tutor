@@ -1,0 +1,32 @@
+{
+  "approved_content_ids": [
+    "D-A09-M1-ORIG02-EX-03",
+    "D-A10-M2-ORIG02-EX-01",
+    "D-E02-M1-ORIG02-EX-01",
+    "D-E02-M1-ORIG02-EX-02",
+    "D-E02-M1-ORIG02-EX-03",
+    "D-F04-M1-ORIG02-EX-01",
+    "D-F04-M1-ORIG02-EX-02",
+    "D-F04-M1-ORIG02-EX-03"
+  ],
+  "base_snapshot_id": "KB-1d1f8b46338958a59596e905ee289d022ce1f875ce1c306e296d4057bcacce2d",
+  "basis": "user_confirmed_approval",
+  "content_version": "0.2.0-team-kb-completion-review",
+  "record_id": "TEAM-KB-COMPLETION-USER-20261130",
+  "recorded_by": "Codex — ghi nhận xác nhận của người dùng",
+  "review": {
+    "author": "Codex assisted completion",
+    "human_reviewer": "Người dùng (duyệt 8 lời giải bổ sung)",
+    "reviewed_at": "2026-11-30T17:47:08.614692+07:00",
+    "source": "Lời giải bổ sung từ content/authoring/team-kb-completion.v1.json; người dùng duyệt bản hoàn thiện 8 ví dụ trong phiên làm việc",
+    "status": "human_approved"
+  },
+  "schema_version": "1.0.0",
+  "source_file_sha256": {
+    "content/authoring/team-kb-completion.v1.json": "21e40a44bbe2833e858e02d02e44addb2ffd52da4338a32c0ae2313c937c3db3",
+    "content/kb/team-completion-v1/chunks.json": "31247aaa7c40e8bd01e88e8086fca816f5d26fc84ffa8749e2470ff7eb75db0d",
+    "content/kb/team-completion-v1/knowledge.md": "0a1c3dbc05c8b3c747e8285dbc10119ed69cd3a16cda366682f6326db3837d10",
+    "content/kb/team-completion-v1/manifest.json": "7f1cef231789b87d93d57fa7995c4a4227463a67128779f63e7db8edbbfe105a"
+  },
+  "user_statement": "mình duyệt rồi bạn thay vào đi"
+}

@@ -6,7 +6,7 @@ from pathlib import Path
 
 from pydantic import TypeAdapter
 
-from app.curriculum import CURRENT_CURRICULUM_REVISION, ConceptPack, CurriculumRegistry, PilotBank, load_curriculum
+from app.curriculum import CURRENT_CURRICULUM_REVISION, CurriculumRegistry, PilotBank, load_curriculum
 from app.kb_contracts import EmbeddingProfile, ExamplePublication, KBChunk, ChunkProvenance, KB_VERSION
 from app.manage import digest
 from app.member2_contracts import ContentSource
@@ -63,6 +63,11 @@ def _verified_member2_source():
 
 
 def load_source(source="member2-v2"):
+    if source == "team-v1":
+        from app.team_curriculum import team_source
+
+        registry, bank, origin, _ = team_source()
+        return registry, bank, origin
     if source == "member2-v2":
         registry, bank = _verified_member2_source()
         return registry, bank, "content/authoring/batches/member2-original.v2"
@@ -174,6 +179,10 @@ def load_approved_batches():
 
 def load_example_publications(source):
     """Load an explicit, hash-pinned publication set; draft sources have none."""
+    if source == "team-v1":
+        from app.team_curriculum import team_source
+
+        return team_source()[3]
     if source == "all":
         batches = []
         for owner, key in (("Member 1", "member1-v1"), ("Member 2", "member2-v2"), ("Member 3", "member3-v1")):
@@ -309,7 +318,8 @@ class Projection:
             KBChunk.model_validate(chunk.model_dump(mode="json"))
             concept = concepts[chunk.concept_id]
             if (chunk.provenance.registry_hash not in {self.registry_hash, *self.source_registry_hashes}
-                    or (chunk.kind != "example" and chunk.content_version != chunk.provenance.pack_version)
+                    or (chunk.kind != "example" and chunk.content_version not in
+                        (chunk.provenance.pack_version, rebuilt.content_version))
                     or concept.review.status != "human_approved" or concept.alignment.status != "human_approved"
                     or not set(chunk.skill_ids).issubset({s.skill_id for s in concept.skills})
                     or set(chunk.grade_levels) != set(concept.alignment.grade_levels)
@@ -321,7 +331,7 @@ class Projection:
 
 def project(registry, bank, profile, *, namespace="runtime", origin="versioned source", examples=()):
     registry = CurriculumRegistry.model_validate(registry.model_dump(mode="json"))
-    bank = PilotBank.model_validate(bank.model_dump(mode="json"))
+    bank = type(bank).model_validate(bank.model_dump(mode="json"))
     profile = EmbeddingProfile.model_validate(profile.model_dump(mode="json"))
     if registry.content_version != bank.content_version:
         raise ValueError("Registry/bank versions disagree")
@@ -337,6 +347,7 @@ def project(registry, bank, profile, *, namespace="runtime", origin="versioned s
     if set(publications).difference(known_examples):
         raise ValueError("Example publication references an unknown case")
     chunks, blocked = [], []
+    combined_version = None if isinstance(bank, PilotBank) else registry.content_version
     for pack in bank.packs:
         concept = concepts.get(pack.concept_id)
         if concept is None:
@@ -355,7 +366,7 @@ def project(registry, bank, profile, *, namespace="runtime", origin="versioned s
         provenance = ChunkProvenance(registry_hash=registry_hash, pack_hash=pack_hash, pack_version=pack.content_version,
             origin=origin, alignment_source_id=concept.alignment.source_id, alignment_locator=concept.alignment.locator)
         source = ContentSource(source_id="PACK-" + pack.concept_id, title=pack.review.source, locator=origin + "#" + pack.concept_id)
-        common = dict(content_version=pack.content_version, concept_id=pack.concept_id,
+        common = dict(content_version=combined_version or pack.content_version, concept_id=pack.concept_id,
             skill_ids=sorted(skills), grade_levels=concept.alignment.grade_levels, review=pack.review, source=source, provenance=provenance)
         chunks.append(KBChunk(**common, content_id=pack.concept_id + "-explanation", kind="explanation",
                               text=pack.explanation, hint_level=0, disclosure="conceptual"))
@@ -370,7 +381,7 @@ def project(registry, bank, profile, *, namespace="runtime", origin="versioned s
             if item.pack_hash != pack_hash:
                 raise ValueError("Example approval belongs to a different pack revision")
             metadata = {**common, "review": item.review,
-                        "content_version": item.content_version or pack.content_version}
+                        "content_version": combined_version or item.content_version or pack.content_version}
             chunks.append(KBChunk(**metadata, content_id=example.case_id, kind="example", text=item.teaching_text,
                 hint_level=3, disclosure="different_example", difficulty=item.difficulty, problem_id=example.case_id,
                 source_group=item.source_group, family_id=item.family_id, lineage_ids=item.lineage_ids))

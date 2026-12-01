@@ -35,7 +35,7 @@ def main():
     ]
     old_ids = [str(uuid4()) for _ in range(4)]
     history = [{"session_id": sid, "status": "completed" if i < 3 else "paused", "created_at": (now - timedelta(days=i + 1)).isoformat()} for i, sid in enumerate(old_ids)]
-    state = {"logged_in": False, "session": None, "fail_next": False, "retry_ids": []}
+    state = {"logged_in": False, "session": None, "fail_next": False, "retry_ids": [], "fail_profiles": True}
     mastery = [{"skill_id": "SK-LINEAR-01", "mastery": .72, "evidence_count": 4, "parameter_version": "fixture-v1"}]
     skills = [{"concept_id": "CON-LINEAR-01", "skill_id": "SK-LINEAR-01", "title": "Biến đổi phương trình tương đương", "problems_viewed": 2, "independent_correct": 1, "assisted_correct": 1, "repeat_or_near_correct": 0, "unverified_submissions": 0, "incorrect_submissions": 0, "observation_ids": ["fixture-observation"], "mastery_before": .4, "mastery_after": .72, "evidence_count_before": 3, "evidence_count_after": 4, "other_session_observations": 0, "parameter_version": "fixture-v1", "parameter_source": "Tham số khởi tạo dùng cho kiểm tra giao diện", "updated_at": now.isoformat(), "review_reason": None, "evidence_turn_ids": [], "diagnoses": []}]
 
@@ -53,7 +53,11 @@ def main():
         path = urlparse(route.request.url).path.removeprefix("/api/")
         body = route.request.post_data_json or {}
         status = 200
-        if path == "demo/profiles": data = [profile]
+        if path == "demo/profiles":
+            if state["fail_profiles"]:
+                route.fulfill(status=503, json={"code": "network_unavailable", "retryable": True, "message": "Chưa tải được hồ sơ. Hãy kết nối lại."})
+                return
+            data = [profile]
         elif path == "me":
             status = 200 if state["logged_in"] else 401
             data = profile if state["logged_in"] else {"message": "Chưa chọn hồ sơ"}
@@ -102,11 +106,24 @@ def main():
     errors, checks, accessibility = [], [], []
     with sync_playwright() as p:
         browser = p.chromium.launch(executable_path="C:/Program Files/Google/Chrome/Application/chrome.exe", headless=True)
+        recovery = browser.new_page(viewport={"width": 390, "height": 844})
+        recovery.route("**/api/**", handle)
+        recovery.goto(args.url, wait_until="networkidle")
+        expect(recovery.locator(".alert[role='alert']")).to_be_visible()
+        expect(recovery.locator("#study-profile")).to_be_disabled()
+        state["fail_profiles"] = False
+        recovery.get_by_role("button", name="Kết nối lại", exact=True).click()
+        expect(recovery.locator("#study-profile")).to_be_enabled()
+        expect(recovery.locator(".alert[role='alert']")).not_to_be_visible()
+        expect(recovery.locator(".connection")).to_contain_text("Đã kết nối")
+        recovery.close()
+        checks.append("Initial network failure recovers profile loading without reloading or replacing the page")
         page = browser.new_page(viewport={"width": 1440, "height": 1000}, reduced_motion="reduce")
         page.on("pageerror", lambda error: errors.append(str(error)))
         page.route("**/api/**", handle)
         page.goto(args.url, wait_until="networkidle")
-        assert page.evaluate("getComputedStyle(document.body).backgroundColor") == "rgb(247, 249, 250)", "Design tokens must load"
+        assert page.evaluate("window.scrollY") == 0, "Initial render must not scroll past the application header"
+        assert page.evaluate("getComputedStyle(document.body).backgroundColor") == "rgb(245, 246, 250)", "Design tokens must load"
         page.add_script_tag(path=str(ROOT / "artifacts/tooling/axe-4.10.3.min.js"))
 
         def capture(**options):
@@ -125,10 +142,10 @@ def main():
         capture(path=str(out / "overview-empty-1440.png"), full_page=True)
         audit("empty-overview")
         checks.append("Empty state and keyboard skip link")
-        page.locator("#profile").select_option(profile["student_id"])
+        page.locator("#study-profile").select_option(profile["student_id"])
         expect(page.locator("#topic option")).to_have_count(3)
         capture(path=str(out / "overview-1440.png"), full_page=True)
-        page.get_by_role("button", name="Bắt đầu phiên thử").click()
+        page.get_by_role("button", name="Bắt đầu học", exact=True).click()
         draft = page.locator("#draft")
         expect(draft).to_be_enabled()
         draft.fill("3x+6=21\n3x=15\nx=5")
@@ -212,12 +229,15 @@ def main():
         if page.locator(".session-topic-switch > summary").count():
             page.locator(".session-topic-switch > summary").click()
         expect(page.locator("#topic")).to_have_value("TOPIC-A10")
-        page.get_by_role("button", name="Bắt đầu phiên thử").click()
+        page.get_by_role("button", name="Bắt đầu học", exact=True).click()
         expect(page.locator(".problem-formula math mfrac")).to_have_count(2)
         for width in (1440, 390, 320):
             page.set_viewport_size({"width": width, "height": 1000})
             assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
-            if width != 320: capture(path=str(out / f"fractions-{width}.png"), full_page=True)
+            assert page.locator(".problem-formula").evaluate("e => e.scrollWidth <= e.clientWidth"), (width, "given fractions must be fully readable")
+            for operand in page.locator(".rational-expression math").all():
+                assert operand.evaluate("e => { const r=e.getBoundingClientRect(); const p=e.closest('.problem-formula').getBoundingClientRect(); return r.left>=p.left && r.right<=p.right; }"), (width, "fraction operand clipped")
+            capture(path=str(out / f"fractions-{width}.png"), full_page=True)
         checks.append("Topic search, unavailable actions, selection and structured fraction formula")
         assert not errors, errors
         browser.close()

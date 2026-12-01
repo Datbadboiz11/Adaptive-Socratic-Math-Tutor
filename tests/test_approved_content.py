@@ -1,4 +1,4 @@
-"""Agent chạy trên nội dung đã duyệt của Member 2 (backend/app/agent/approved_content.py)."""
+"""Agent chạy trên danh mục nội dung đã duyệt của nhóm."""
 from pathlib import Path
 import sys
 from uuid import uuid4
@@ -12,6 +12,7 @@ from app.agent.approved_content import (  # noqa: E402
 )
 from app.agent.decision import DecisionConfig  # noqa: E402
 from app.agent.graph import TurnInput, TutorEngine  # noqa: E402
+from app.member2_runtime import demo_catalog, runtime_catalog  # noqa: E402
 
 CONTENT = load_approved_content()
 E06 = "D-E06-M2-ORIG02-P-01"   # 2x² − 7x + 3 = 0, họ 1
@@ -27,12 +28,14 @@ def submit(e, sid, *steps):
     return e.turn(sid, TurnInput(request_id=uuid4(), trigger="submit", steps=list(steps)))
 
 
-def test_problem_bank_is_the_approved_member2_release():
-    assert len(CONTENT.problems) == 78
-    assert len({p.ref.concept_id for p in CONTENT.problems.values()}) == 13
+def test_problem_bank_matches_approved_runtime_catalog():
+    original = {problem_id for problem_id, _ in demo_catalog()}
+    approved = {problem_id for problem_id, _ in runtime_catalog()}
+    assert len(original) == 78 and original.issubset(approved)
+    assert set(CONTENT.problems) == approved
     assert all(p.validator_task["review"]["status"] == "human_approved"
                and p.validator_task["assessment_mode"] == "member2-final-answer-1.0.0" for p in CONTENT.problems.values())
-    assert len(CONTENT.chunks) == 91
+    assert len(CONTENT.chunks) == 7 * len({p.ref.concept_id for p in CONTENT.problems.values()})
 
 
 def test_public_problem_data_carries_no_answer():

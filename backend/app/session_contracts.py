@@ -4,7 +4,7 @@ from pydantic import ConfigDict, Field, AwareDatetime, model_validator
 from app.contracts import Contract, Identifier, ProblemPublic, SessionPublic, Assessment, Eligibility, TurnRequest
 from app.curriculum import DraftTaskKind
 from app.member2_problem_contract import PublicProblemV3
-from app.runtime_demo_contract import RuntimeDemoProblem
+from app.runtime_demo_contract import PublicProblemV4, RuntimeDemoProblem
 
 
 class DemoLogin(Contract):
@@ -88,7 +88,7 @@ class TurnPublic(Contract):
 
 class SessionView(SessionPublic):
     model_config = ConfigDict(extra='forbid', str_strip_whitespace=False)
-    problem: ProblemPublic | PublicProblemV3 | RuntimeDemoProblem
+    problem: ProblemPublic | PublicProblemV3 | PublicProblemV4 | RuntimeDemoProblem
     mode: Literal['internal_demo'] = 'internal_demo'
     review_status: str
     tutoring_enabled: bool = False
