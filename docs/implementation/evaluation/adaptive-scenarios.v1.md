@@ -16,6 +16,7 @@
 | [`pilot.dev.v1.json`](../../../contracts/scenarios/pilot.dev.v1.json) | 33 ca dev pilot, sinh từ `pilot_dev.py` (không sửa tay) |
 | [`approved_dev.py`](../../../research/scenarios/approved_dev.py) | Nguồn của 53 ca dev trên bài đã duyệt và bảng chia họ bài dev/test |
 | [`approved_test.py`](../../../research/scenarios/approved_test.py) | Nguồn của 134 ca test chưa có nhãn; kiểm không lộ bài sang dev |
+| [`rater_labels.py`](../../../research/scenarios/rater_labels.py) | Nhập phiếu nhãn test của từng người, đo đồng thuận, phiếu hòa giải và nhãn chốt (`research/scenarios/labels/`) |
 | [`approved.dev.v1.json`](../../../contracts/scenarios/approved.dev.v1.json) | 53 ca dev, sinh từ `approved_dev.py` (không sửa tay) |
 | [`approved.test.v1.json`](../../../contracts/scenarios/approved.test.v1.json) | 134 ca test, `labels = null`, sinh từ `approved_test.py` |
 | [`ScenarioDataset.schema.json`](../../../contracts/scenarios/ScenarioDataset.schema.json) | Schema đầu vào |
@@ -247,6 +248,30 @@ python -m research.scenarios.approved_dev --sheet data/scenarios/approved-dev-re
 python -m research.scenarios.approved_test --sheet data/scenarios/approved-test-blind.md   # phiếu cho hai người gán nhãn
 ```
 
+**Nhập nhãn test và hòa giải (`research/scenarios/rater_labels.py`).** Mỗi người điền bốn dòng cuối của
+từng ca trong bản phiếu của mình: action viết đúng tên, cách nhau bằng dấu phẩy; "không có" hoặc để trống
+nghĩa là không cấm gì; dòng intent/skill nhận tên intent (`elicit_reasoning`) hoặc mã skill
+(`SK-A02-DISTRIBUTE`); lý do bắt buộc và được viết tiếp ở dòng dưới. Ca để trống cả bốn dòng là chưa gán.
+
+```powershell
+python -m research.scenarios.rater_labels import cuong data/scenarios/labels-cuong.md   # → labels/approved_test.cuong.json
+python -m research.scenarios.rater_labels import hoang data/scenarios/labels-hoang.md
+python -m research.scenarios.rater_labels agree --sheet data/scenarios/hoa-giai.md      # đồng thuận + phiếu hòa giải
+python -m research.scenarios.rater_labels adjudicate data/scenarios/hoa-giai.md         # → labels/approved_test.adjudicated.json
+python -m research.scenarios.approved_test                                              # gắn nhãn chốt vào file JSON test
+```
+
+- `import` báo mọi lỗi một lần, kèm mã ca: action sai tên, thiếu lý do, intent thuộc action không được chấp
+  nhận, action vừa chấp nhận vừa cấm, phiếu của phiên bản bộ test khác. Nhãn ban đầu được lưu nguyên.
+- `agree` tính trên các ca cả hai cùng gán: số ca cùng tập action chấp nhận được, số ca giống hệt, Cohen's
+  kappa gộp và theo từng action (quyết định "chấp nhận hay không" của mỗi action ở mỗi ca), và số ca xung đột
+  (người này chấp nhận action người kia cấm). Phiếu hòa giải chỉ gồm ca khác nhau, có dữ kiện của ca, nhãn
+  từng người, chỗ khác nhau và các dòng trống cho nhãn chốt cùng ghi chú hòa giải.
+- `adjudicate` chốt luôn ca hai người gán giống hệt (lý do ghép từ hai người) và lấy nhãn đã điền trong phiếu
+  hòa giải cho ca còn lại; nhãn chốt là `adjudicated`, giữ `independent_labels` của cả hai.
+- Mọi file nhãn ghi phiên bản bộ test. Khi bộ test đổi phiên bản, nhãn cũ bị từ chối và
+  `approved_test.dataset()` báo lỗi, vì ca có thể đã đổi.
+
 ## Replay
 
 Replay không viết lại logic của graph. Lượt của học sinh đi qua `start_turn` →
@@ -348,7 +373,7 @@ fallback và ghi lý do theo thiết kế hiện có.
 - **Mở rộng dev** tới khoảng một nửa của 160–200 ca, tối thiểu 2 ca/concept ở mỗi bên. Hiện mới có
   6 trên 40 concept; concept nào chưa có đủ họ mẫu trong problem bank thì chưa soạn được.
 - **Bộ test trên bài đã duyệt:** 134 ca đã dựng (đủ 40 concept), cần hai người gán nhãn độc lập rồi hòa
-  giải, và một công cụ nhập nhãn từ phiếu vào `independent_labels`.
+  giải bằng `rater_labels`.
 - **Bộ test (80–100 ca):** dùng bài gốc và họ mẫu không có trong dev. Nhãn do hai người gán độc lập
   rồi hòa giải (`adjudicated`); hợp đồng đã có chỗ lưu. Người phát triển policy (Member 3 và công cụ
   AI đã viết policy) không soạn nhãn test và không dùng test để chỉnh hệ thống (plan §12, bước 5).

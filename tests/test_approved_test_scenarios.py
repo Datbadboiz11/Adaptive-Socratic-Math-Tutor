@@ -40,7 +40,9 @@ def test_the_committed_file_is_what_the_source_generates():
 def test_test_cases_wait_for_two_independent_raters(test):
     # v0.5.0: 93 ca một-hai lượt (≥ 3 ca/concept Member 2, ≥ 2 ca/concept Member 1/3) và 41 ca nhiều lượt.
     assert len(test.scenarios) == 134
-    assert all(s.split == "test" and s.labels is None for s in test.scenarios)
+    # Nhãn chỉ đến từ rater_labels sau khi hòa giải; người dựng không viết nhãn nháp nào.
+    assert all(s.split == "test" and (s.labels is None or s.labels.review_status == "adjudicated")
+               for s in test.scenarios)
     counts = Counter(concept(s) for s in test.scenarios)
     assert set(counts) == set(approved_dev.TEST_FAMILIES)
     assert all(counts[c] >= (3 if c in M2_CONCEPTS else 2) for c in counts)

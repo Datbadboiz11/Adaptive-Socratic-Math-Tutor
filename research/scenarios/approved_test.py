@@ -8,9 +8,9 @@ thống chấm, context lấy bằng ``ApprovedTools``. Khác ở hai chỗ:
   viên để giao tiếp và nội dung KB trong context cũng không sang phía kia. ``leaks()`` kiểm cả lịch sử,
   bài ứng viên lẫn nội dung KB của hai phía, và gộp hai bộ qua ``build.grouped_splits`` để chắc không ca
   test nào nối với ca dev qua bài gốc, họ mẫu hay lịch sử.
-- Không có nhãn. Theo plan §12, nhãn test do hai người gán độc lập rồi hòa giải; người dựng tình huống
-  không viết nhãn. ``build`` chỉ nhận ca test có nhãn đã hòa giải từ ít nhất hai người
-  (``review_status = adjudicated``), nên chưa ai chạy hay chấm được bộ này.
+- Không có nhãn trong nguồn. Theo plan §12, nhãn test do hai người gán độc lập rồi hòa giải; người dựng tình
+  huống không viết nhãn. Nhãn được nhập và hòa giải bằng ``rater_labels``, rồi ``dataset()`` gắn vào ca.
+  ``build`` chỉ nhận ca test có nhãn đã hòa giải từ ít nhất hai người (``review_status = adjudicated``).
 
 v0.4.0: thêm 54 ca (AT-40..AT-93, 2 ca/concept) trên 27 concept của Member 1/3; context lấy từ kho chung team-v1.
 v0.5.0: thêm 41 ca nhiều lượt (AT-94..AT-134): mức hint 3–4 và giới hạn 6 lượt, nhánh ôn nền một và hai tầng,
@@ -401,8 +401,15 @@ def scenarios() -> list[ScenarioDraft]:
 
 @lru_cache(maxsize=1)
 def dataset() -> ScenarioDataset:
+    """Các ca test, gắn nhãn đã hòa giải (``rater_labels``) cho ca nào đã có; ca còn lại chưa có nhãn."""
+    from research.scenarios.rater_labels import load_final
+    final = load_final(DATASET_VERSION)
+    drafts = scenarios()
+    if unknown := sorted(set(final) - {d.scenario_id for d in drafts}):
+        raise ValueError(f"Adjudicated labels for scenarios not in the test set: {unknown}")
+    drafts = [d.model_copy(update={"labels": final[d.scenario_id]}) if d.scenario_id in final else d for d in drafts]
     return ScenarioDataset(dataset_version=DATASET_VERSION, parameters=PARAMETERS, problems=PROBLEMS,
-                           scenarios=scenarios())
+                           scenarios=drafts)
 
 
 def leaks(dev_data: ScenarioDataset, test_data: ScenarioDataset) -> list[str]:
