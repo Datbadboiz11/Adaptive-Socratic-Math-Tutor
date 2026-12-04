@@ -450,7 +450,7 @@ def test_settings_need_explicit_enable_and_key():
         LLMSettings.from_env({"LLM_ENABLED": "true", "OPENAI_API_KEY": "k", "LLM_PROVIDER": "other"})
     s = LLMSettings.from_env({"LLM_ENABLED": "True", "OPENAI_API_KEY": "sk-secret", "OPENAI_MODEL": "",
                               "AGENT_LLM_TIMEOUT_SECONDS": "5"})
-    assert (s.model, s.timeout_seconds) == ("gpt-4o-mini", 5.0)
+    assert (s.model, s.timeout_seconds) == ("gpt-5-mini", 5.0)
     assert "sk-secret" not in repr(s)
 
 
@@ -476,7 +476,7 @@ def _response(text="{}", output=(), incomplete=None):
 
 
 def complete(sdk):
-    client = OpenAIResponsesClient(LLMSettings(api_key="k"), sdk=sdk)
+    client = OpenAIResponsesClient(LLMSettings(api_key="k", model="gpt-4o-mini"), sdk=sdk)
     return client.complete_json(instructions="i", input="x", schema_name="n", schema={"type": "object"})
 
 
@@ -502,14 +502,17 @@ def test_reasoning_model_request_has_no_temperature_and_a_higher_token_cap():
     assert "temperature" not in sdk.kwargs and sdk.kwargs["reasoning"] == {"effort": "low"}
     assert sdk.kwargs["model"] == "gpt-5-mini" and sdk.kwargs["max_output_tokens"] == settings.max_output_tokens
     # Model thường giữ nguyên yêu cầu cũ.
-    assert LLMSettings(api_key="k").for_model("gpt-4o-mini") == LLMSettings(api_key="k")
+    small = LLMSettings(api_key="k", model="gpt-4o-mini")
+    assert small.for_model("gpt-4o-mini") == small
     assert cost_usd("gpt-5-mini-2025-08-07", 1_000_000, 0, 0) == 0.25
 
 
 def test_settings_from_env_pick_the_cap_for_the_model():
     env = {"LLM_ENABLED": "true", "OPENAI_API_KEY": "k"}
-    assert LLMSettings.from_env(env).max_output_tokens == 400
-    assert LLMSettings.from_env({**env, "OPENAI_MODEL": "gpt-5-mini"}).max_output_tokens >= 4000
+    small = LLMSettings.from_env({**env, "OPENAI_MODEL": "gpt-4o-mini"})
+    assert (small.max_output_tokens, small.timeout_seconds) == (400, 8.0)
+    reasoning = LLMSettings.from_env(env)
+    assert reasoning.model == "gpt-5-mini" and reasoning.max_output_tokens >= 4000 and reasoning.timeout_seconds == 30.0
 
 
 def test_openai_client_refusal_incomplete_and_errors():

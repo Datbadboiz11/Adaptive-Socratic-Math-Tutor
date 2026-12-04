@@ -24,7 +24,7 @@
       "description": "Ban đầu trừ đi số lượng giống nhau"
     }
   ],
-  "model": "gpt-4o-mini",
+  "model": "gpt-5-mini",
   "max_output_tokens": 8000,
   "timeout_seconds": 60
 }

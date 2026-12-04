@@ -41,7 +41,7 @@ def draft_request_for(concept_id, bank=None):
             source_group=problem.source_group, description='Canonical draft family ' + problem.family_id))
     return DraftRequest(concept_id=concept_id, revision='M2-R001', author='Member 2',
         content_version=bank.content_version, source_ids=['SRC-MATH-2018'],
-        families=list(families.values()), model='gpt-4o-mini', max_output_tokens=8000, timeout_seconds=45)
+        families=list(families.values()), model='gpt-5-mini', max_output_tokens=8000, timeout_seconds=45)
 
 
 def load_json(path):
