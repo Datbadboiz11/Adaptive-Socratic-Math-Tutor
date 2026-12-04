@@ -18,7 +18,7 @@ for line in (ROOT/'.env').read_text(encoding='utf-8-sig').splitlines():
         k,value=line.split('=',1); v[k.strip()]=value.strip().strip('"').strip("'")
 os.environ.update(PGHOST='127.0.0.1',PGPORT=v.get('POSTGRES_PORT','5433'),PGDATABASE=v.get('POSTGRES_DB','mo_tutor_dev'),
     PGUSER=v.get('POSTGRES_USER','mo_dev'),PGPASSWORD=v['POSTGRES_PASSWORD'],DEMO_MODE='true',TUTOR_ENABLED='true',
-    OPENAI_API_KEY=v.get('OPENAI_API_KEY') or os.getenv('OPENAI_API_KEY',''),OPENAI_MODEL=v.get('OPENAI_MODEL') or 'gpt-5-mini',
+    OPENAI_API_KEY=v.get('OPENAI_API_KEY') or os.getenv('OPENAI_API_KEY',''),OPENAI_MODEL=v.get('OPENAI_MODEL') or 'gpt-4o-mini',
     LLM_ENABLED='true',VALIDATOR_TIMEOUT_SECONDS='3')
 os.environ.pop('DATABASE_URL',None)
 from psycopg import sql

@@ -13,7 +13,8 @@ from typing import Mapping, Protocol
 
 from app.llm.types import LLMUsage
 
-DEFAULT_MODEL = "gpt-5-mini"
+DEFAULT_MODEL = "gpt-4o-mini"
+DEFAULT_AGENT_MODEL = "gpt-5-mini"
 DEFAULT_TIMEOUT_SECONDS = 8.0
 DEFAULT_MAX_OUTPUT_TOKENS = 400
 # Model suy luận không nhận temperature; token suy luận tính vào max_output_tokens nên cần trần cao hơn.
@@ -85,8 +86,8 @@ class LLMSettings:
                        timeout_seconds=self.timeout_seconds if timeout_seconds is None else timeout_seconds)
 
     @classmethod
-    def from_env(cls, env: Mapping[str, str] = os.environ) -> "LLMSettings":
-        """Đọc ``LLM_ENABLED``, ``OPENAI_API_KEY``, ``OPENAI_MODEL``, ``AGENT_LLM_TIMEOUT_SECONDS``.
+    def from_env(cls, env: Mapping[str, str] = os.environ, agent: bool = False) -> "LLMSettings":
+        """Đọc ``LLM_ENABLED``, ``OPENAI_API_KEY``, ``OPENAI_MODEL`` (``AGENT_MODEL`` nếu ``agent``), ``AGENT_LLM_TIMEOUT_SECONDS``.
 
         Raise ``LLMDisabled`` thay vì âm thầm chạy Rule-policy: cấu hình Agent mà không gọi
         được model thì kết quả thí nghiệm sẽ sai nhãn."""
@@ -98,7 +99,8 @@ class LLMSettings:
         key = env.get("OPENAI_API_KEY", "").strip()
         if not key:
             raise LLMDisabled("OPENAI_API_KEY is empty")
-        model = env.get("OPENAI_MODEL", "").strip() or DEFAULT_MODEL
+        model = (env.get("AGENT_MODEL", "").strip() or DEFAULT_AGENT_MODEL if agent
+                 else env.get("OPENAI_MODEL", "").strip() or DEFAULT_MODEL)
         default = DEFAULT_REASONING_TIMEOUT_SECONDS if is_reasoning_model(model) else DEFAULT_TIMEOUT_SECONDS
         timeout = float(env.get("AGENT_LLM_TIMEOUT_SECONDS") or default)
         if not 0 < timeout <= 60:

@@ -90,7 +90,7 @@ Test `test_any_altered_or_dropped_span_is_blocked` lấy mọi ca LLM tách đư
 
 ## 6. Gọi model
 
-Dùng chung client OpenAI với Agent (`app/llm/client.py`): model theo `OPENAI_MODEL`, mặc định `gpt-5-mini`, structured output strict, không thử lại, timeout `AGENT_LLM_TIMEOUT_SECONDS`, `store = false`. Chỉ gửi **đề bài công khai và bài làm**, không gửi định danh học sinh. Lời dặn nói rõ đề và bài làm là dữ liệu, không phải chỉ dẫn; ca `EX-26` có lời nhắn cố chèn lệnh.
+Dùng chung client OpenAI với Agent (`app/llm/client.py`): model theo `OPENAI_MODEL`, mặc định `gpt-4o-mini`, structured output strict, không thử lại, timeout `AGENT_LLM_TIMEOUT_SECONDS`, `store = false`. Chỉ gửi **đề bài công khai và bài làm**, không gửi định danh học sinh. Lời dặn nói rõ đề và bài làm là dữ liệu, không phải chỉ dẫn; ca `EX-26` có lời nhắn cố chèn lệnh.
 
 Lời dặn khoảng 450 token, input của một ca khoảng 20–35 token (ước lượng 4 ký tự/token; tiếng Việt có thể tốn hơn, chưa đo thật). Lời dặn ngắn hơn ngưỡng 1.024 token nên provider không cache.
 

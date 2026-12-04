@@ -14,9 +14,9 @@ bằng chứng lấy đúng kết luận web sẽ lưu (``observe_submission(ver
 
 Chế độ (``TUTOR_AGENT``, quyết định của lead 28/11/2026):
 
-- ``llm`` (mặc định): LLM Agent (``LLMProposer``) qua gate, câu viết bằng LLM có verifier chống lộ đáp
-  án. Chỉ gọi model khi ``LLM_ENABLED=true`` và có key (``LLMSettings.from_env``) và phiên còn lượt gọi;
-  nếu không thì dùng Rule-policy của Agent và ghi lý do.
+- ``llm`` (mặc định): LLM Agent (``LLMProposer``, model ``AGENT_MODEL``) qua gate, câu viết bằng LLM
+  (model ``OPENAI_MODEL``) có verifier chống lộ đáp án. Chỉ gọi model khi ``LLM_ENABLED=true`` và có key
+  (``LLMSettings.from_env``) và phiên còn lượt gọi; nếu không thì dùng Rule-policy của Agent và ghi lý do.
 - ``rule``: Rule-policy + gate của Agent, không gọi model.
 - ``off``: không dùng Agent, giữ policy cũ của web.
 
@@ -136,11 +136,10 @@ def _models(state: dict):
     if not state.get("llm_allowed", True):
         return RulePolicyProposer(), None, "session_call_limit"
     try:
-        settings = LLMSettings.from_env()
+        agent, wording = LLMSettings.from_env(agent=True), LLMSettings.from_env()
     except LLMDisabled:
         return RulePolicyProposer(), None, "llm_unconfigured"
-    client = client_factory(settings)
-    return LLMProposer(client), LLMResponseGenerator(client), None
+    return LLMProposer(client_factory(agent)), LLMResponseGenerator(client_factory(wording)), None
 
 
 def _relation(web_relation: str | None) -> str:

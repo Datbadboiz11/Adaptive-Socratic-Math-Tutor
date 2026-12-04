@@ -393,6 +393,34 @@ Hai lần chọn khác nhau ở 6/30 ca với Full (chủ yếu G4: `backtrack` 
 No-BKT. Ảnh hưởng của BKT có ý nghĩa ở cả hai lần và cả hai bộ nhãn; ảnh hưởng của KG có ý nghĩa với nhãn chốt
 nhưng không với nhãn của Cường (Cường chấp nhận `advance_difficulty`, lựa chọn của No-KG ở G1).
 
+### 5.12. Bộ test: mọi khâu dùng `gpt-5-mini`
+
+Sau khi đổi model mặc định (4/12/2026), chạy lại Full, Rule-policy và Socratic LLM trên 134 ca test, Agent và
+sinh câu cùng dùng `gpt-5-mini` (timeout 30 s), mỗi cấu hình một lần, chia phần ở foreground. File ở
+`data/ablation/test-g5all-<cấu hình>-part*` (không commit). Không lỗi API, tổng chi phí khoảng 0,59 USD.
+So với §5.9–§5.10 (Agent `gpt-5-mini`, sinh câu `gpt-4o-mini`):
+
+| Cấu hình | Sinh câu | Action trong nhãn | Khớp intent/skill | Câu LLM / template | Lượt trung vị; p95 | Chi phí (USD) |
+|---|---|---:|---:|---:|---:|---:|
+| Full | `gpt-5-mini` | 119 | 92 | 53 / 81 | 9,6 s; 24,1 s | 0,356 |
+| Full | `gpt-4o-mini` | 119 | 93 | 60 / 74 | 6,3 s; 11,2 s | 0,266 |
+| Rule-policy | `gpt-5-mini` | 113 | 87 | 55 / 79 | 4,5 s; 19,0 s | 0,106 |
+| Rule-policy | `gpt-4o-mini` | 113 | 87 | 63 / 71 | 1,7 s; 4,8 s | 0,021 |
+| Socratic LLM | `gpt-5-mini` | – | – | 69 / 65 câu hệ thống | 5,7 s; 17,8 s | 0,131 |
+| Socratic LLM | `gpt-4o-mini` | – | – | 71 / 63 câu hệ thống | 2,2 s; 6,1 s | 0,021 |
+
+Quyết định giữ nguyên. Sinh câu bằng `gpt-5-mini` bị verifier chặn nhiều hơn (Full: `math_unverified` 37 so với
+18, `answer_leak` 23 so với 10, `unsourced_expression` 12 so với 4; `missing_question` 0 so với 12), nên nhiều
+câu template hơn; p95 cả lượt vượt mục tiêu 10 s của plan §20.
+
+Quyết định của trưởng nhóm (4/12/2026): Agent dùng `gpt-5-mini` (`AGENT_MODEL`), sinh câu và tách bước dùng
+`gpt-4o-mini` (`OPENAI_MODEL`). Phiếu chấm rubric lấy từ lô §5.9–§5.10, đúng cấu hình triển khai.
+
+Bộ chấm `data/rating/test-01` (không commit): 40 ca chọn theo nhãn với seed 0, gồm lỗi cần chẩn đoán/gợi ý 16/69,
+chuyển bài 10/37, hỏi lại 7/18 và scaffold/backtrack 7/10. Mỗi ca có câu của Full, Rule-policy và Socratic LLM,
+tổng 120 câu và 80 cặp (`full:rule_policy`, `full:socratic_llm`). Mọi câu đã đối chiếu với `outputs.jsonl` của lô
+gốc. Danh sách ca ở `data/rating/test-01-selection.json`.
+
 ## 6. Giới hạn
 
 | Giới hạn | Ảnh hưởng | Hướng xử lý |

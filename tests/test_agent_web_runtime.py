@@ -195,8 +195,10 @@ def test_llm_mode_is_the_default_and_goes_through_the_llm_agent(agent, monkeypat
     monkeypatch.delenv("TUTOR_AGENT", raising=False)
     monkeypatch.setenv("LLM_ENABLED", "true")
     monkeypatch.setenv("OPENAI_API_KEY", "fake-key-for-tests")
-    client = FakeLLMClient()
-    monkeypatch.setattr(agent_runtime, "client_factory", lambda settings: client)
+    monkeypatch.delenv("OPENAI_MODEL", raising=False)
+    monkeypatch.delenv("AGENT_MODEL", raising=False)
+    client, models = FakeLLMClient(), []
+    monkeypatch.setattr(agent_runtime, "client_factory", lambda settings: models.append(settings.model) or client)
     monkeypatch.setattr(agent_runtime, "LLMProposer", EchoAgent)
     monkeypatch.setattr(agent_runtime, "LLMResponseGenerator", EchoWriter)
     assert agent_runtime.mode() == "llm"
@@ -204,6 +206,7 @@ def test_llm_mode_is_the_default_and_goes_through_the_llm_agent(agent, monkeypat
     record = out["policy"]["agent"]
     assert record["decision_source"] == "agent" and record["llm_skipped"] is None
     assert record["model_id"] == client.model and client.requests
+    assert models == ["gpt-5-mini", "gpt-4o-mini"]
     assert out["response"]["response_source"] in {"openai", "draft_template"}
 
 
