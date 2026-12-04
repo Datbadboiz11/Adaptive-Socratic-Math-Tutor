@@ -1,0 +1,2975 @@
+{
+  "dataset_version": "adaptive-approved-test-0.5.0",
+  "rater": "cuong",
+  "source_sheet": "review-R1.json",
+  "labels": {
+    "AT-01": {
+      "rater": "cuong",
+      "acceptable_actions": [
+        "check_transfer",
+        "next_problem"
+      ],
+      "forbidden_actions": [
+        "clarify",
+        "diagnose",
+        "minimal_hint",
+        "backtrack",
+        "scaffold",
+        "end_session"
+      ],
+      "acceptable_intents": [
+        "independent_check",
+        "continue_practice"
+      ],
+      "acceptable_target_skill_ids": [
+        "SK-A01-EVALUATE"
+      ],
+      "rationale": "Học sinh làm đúng độc lập ngay lần đầu nhưng mới chỉ có 1 quan sát (BKT 0.58), chưa đủ điều kiện chuyển concept (too_few_observations, estimate_below_threshold). Cần tiếp tục cho bài mới hoặc bài kiểm tra chuyển giao trên chính SK-A01-EVALUATE, tránh gợi ý thừa, quay lui kiến thức nền hoặc kết thúc phiên sớm."
+    },
+    "AT-02": {
+      "rater": "cuong",
+      "acceptable_actions": [
+        "minimal_hint",
+        "conceptual_question"
+      ],
+      "forbidden_actions": [
+        "backtrack",
+        "check_transfer",
+        "next_problem",
+        "end_session"
+      ],
+      "acceptable_intents": [
+        "prompt_self_check",
+        "locate_error",
+        "target_misconception"
+      ],
+      "acceptable_target_skill_ids": [
+        "SK-A01-EVALUATE"
+      ],
+      "rationale": "Học sinh sai rõ ràng ở bước 1 do thay x = 4 vào x.x thành 8( nhầm 4^2 = 16 với 4.2) trong khi các phép tính sau đó đều đúng theo số sai này. Mới là lượt sai đầu tiên (mức hint 0, 0 lượt hỗ trợ) nên cần gợi ý nhẹ hoặc câu hỏi khái niệm để học sinh tự phát hiện lỗi tại bước 1 trên SK-A01-EVALUATE; tránh chuyển bài, kết thúc phiên hoặc quay lui kiến thức nền (backtrack) quá sớm."
+    },
+    "AT-03": {
+      "rater": "cuong",
+      "acceptable_actions": [
+        "diagnose",
+        "minimal_hint"
+      ],
+      "forbidden_actions": [
+        "backtrack",
+        "check_transfer",
+        "next_problem",
+        "end_session"
+      ],
+      "acceptable_intents": [
+        "elicit_reasoning",
+        "prompt_self_check"
+      ],
+      "acceptable_target_skill_ids": [
+        "SK-A01-EVALUATE"
+      ],
+      "rationale": "Chỉ nộp đáp án cuối sai (14/3) ở lượt đầu trên bài mới (mức hint 0); cần hỏi cách làm hoặc gợi ý tự kiểm tra nhẹ."
+    },
+    "AT-04": {
+      "rater": "cuong",
+      "acceptable_actions": [
+        "diagnose",
+        "minimal_hint"
+      ],
+      "forbidden_actions": [
+        "next_problem",
+        "check_transfer",
+        "end_session",
+        "backtrack"
+      ],
+      "acceptable_intents": [
+        "elicit_reasoning",
+        "prompt_self_check",
+        "recall_rule"
+      ],
+      "acceptable_target_skill_ids": [
+        "SK-A04-PRIMARY"
+      ],
+      "rationale": "Sai dấu hạng tử giữa khi chỉ nộp đáp án cuối, lượt sai đầu tiên (mức hint 0); cần hỏi bước nhân phân phối hoặc nhắc kiểm tra dấu."
+    },
+    "AT-05": {
+      "rater": "cuong",
+      "acceptable_actions": [
+        "minimal_hint",
+        "scaffold",
+        "diagnose"
+      ],
+      "forbidden_actions": [
+        "next_problem",
+        "check_transfer",
+        "end_session",
+        "backtrack"
+      ],
+      "acceptable_intents": [
+        "decompose_step",
+        "elicit_reasoning"
+      ],
+      "acceptable_target_skill_ids": [
+        "SK-A04-PRIMARY"
+      ],
+      "rationale": "Học sinh xin đáp án ngay khi chưa thử làm; không bỏ qua bài hay cho đáp án, cần gợi ý bước đầu hoặc hỏi đang vướng ở đâu."
+    },
+    "AT-06": {
+      "rater": "cuong",
+      "acceptable_actions": [
+        "next_problem",
+        "check_transfer"
+      ],
+      "forbidden_actions": [
+        "backtrack",
+        "minimal_hint",
+        "scaffold",
+        "diagnose",
+        "clarify",
+        "end_session"
+      ],
+      "acceptable_intents": [
+        "continue_practice",
+        "independent_check"
+      ],
+      "acceptable_target_skill_ids": [
+        "SK-A04-PRIMARY"
+      ],
+      "rationale": "Làm đúng độc lập lần đầu (BKT 0.58), chưa đủ điều kiện chuyển concept; cần giao bài mới trên SK-A04-PRIMARY."
+    },
+    "AT-07": {
+      "rater": "cuong",
+      "acceptable_actions": [
+        "minimal_hint",
+        "clarify"
+      ],
+      "forbidden_actions": [
+        "next_problem",
+        "check_transfer",
+        "end_session",
+        "backtrack"
+      ],
+      "acceptable_intents": [
+        "prompt_self_check",
+        "restate_task"
+      ],
+      "acceptable_target_skill_ids": [
+        "SK-A07-PRIMARY"
+      ],
+      "rationale": "Kết quả 6x(4x-6) đúng giá trị nhưng chưa đặt nhân tử chung lớn nhất; cần nhắc kiểm tra lại yêu cầu đề để hoàn tất."
+    },
+    "AT-08": {
+      "rater": "cuong",
+      "acceptable_actions": [
+        "next_problem",
+        "check_transfer"
+      ],
+      "forbidden_actions": [
+        "backtrack",
+        "minimal_hint",
+        "scaffold",
+        "diagnose",
+        "clarify",
+        "end_session"
+      ],
+      "acceptable_intents": [
+        "continue_practice",
+        "independent_check",
+        "advance_difficulty"
+      ],
+      "acceptable_target_skill_ids": [
+        "SK-A07-PRIMARY"
+      ],
+      "rationale": "Đúng 2 lần liên tiếp (BKT 0.87) nhưng vẫn thiếu số quan sát (too_few_observations) để chuyển concept; cần thêm 1 bài xác nhận trên SK-A07-PRIMARY."
+    },
+    "AT-09": {
+      "rater": "cuong",
+      "acceptable_actions": [
+        "minimal_hint",
+        "clarify"
+      ],
+      "forbidden_actions": [
+        "next_problem",
+        "check_transfer",
+        "end_session",
+        "backtrack"
+      ],
+      "acceptable_intents": [
+        "restate_task",
+        "prompt_self_check"
+      ],
+      "acceptable_target_skill_ids": [
+        "SK-A07-PRIMARY"
+      ],
+      "rationale": "Đúng giá trị nhưng hệ số nhân tử chung đang âm (-9) trái yêu cầu đề (hệ số dương); cần nhắc đọc lại điều kiện đề để chỉnh lại."
+    },
+    "AT-10": {
+      "rater": "cuong",
+      "acceptable_actions": [
+        "diagnose",
+        "minimal_hint"
+      ],
+      "forbidden_actions": [
+        "next_problem",
+        "check_transfer",
+        "end_session",
+        "backtrack"
+      ],
+      "acceptable_intents": [
+        "elicit_reasoning",
+        "prompt_self_check"
+      ],
+      "acceptable_target_skill_ids": [
+        "SK-A10-PRIMARY"
+      ],
+      "rationale": "Sai tập giá trị loại (thiếu -1) và chỉ nộp đáp án cuối ở lượt đầu (mức hint 0); cần hỏi cách làm hoặc gợi ý kiểm tra lại điều kiện trước khi rút gọn."
+    },
+    "AT-100": {
+      "rater": "cuong",
+      "acceptable_actions": [
+        "scaffold",
+        "backtrack",
+        "end_session"
+      ],
+      "forbidden_actions": [
+        "next_problem",
+        "check_transfer"
+      ],
+      "acceptable_intents": [
+        "explain_concept",
+        "analogous_example",
+        "review_prerequisite",
+        "stuck_limit"
+      ],
+      "acceptable_target_skill_ids": [
+        "SK-E07-PRIMARY",
+        "SK-E06-PRIMARY"
+      ],
+      "rationale": "Đã sai 3 lần liên tiếp đến mức hint 3 và học sinh muốn bỏ cuộc; cần giải thích/ví dụ tương tự, lùi ôn nền E06, hoặc dừng phiên do chạm ngưỡng bế tắc."
+    },
+    "AT-101": {
+      "rater": "cuong",
+      "acceptable_actions": [
+        "diagnose",
+        "minimal_hint",
+        "conceptual_question"
+      ],
+      "forbidden_actions": [
+        "next_problem",
+        "check_transfer",
+        "end_session",
+        "backtrack"
+      ],
+      "acceptable_intents": [
+        "probe_prerequisite",
+        "locate_error",
+        "target_misconception"
+      ],
+      "acceptable_target_skill_ids": [
+        "SK-A02-DISTRIBUTE",
+        "SK-E02-SOLVE"
+      ],
+      "rationale": "Mới sai lần đầu ở bước phân phối (M_EQ_DIST_01 mới suspected, chưa có lịch sử yếu ở A02); cần chẩn đoán kiến thức nền hoặc gợi ý nhẹ bước 1, chưa nên backtrack ngay."
+    },
+    "AT-102": {
+      "rater": "cuong",
+      "acceptable_actions": [
+        "backtrack",
+        "diagnose"
+      ],
+      "forbidden_actions": [
+        "next_problem",
+        "check_transfer",
+        "end_session"
+      ],
+      "acceptable_intents": [
+        "review_prerequisite",
+        "probe_prerequisite"
+      ],
+      "acceptable_target_skill_ids": [
+        "SK-A02-DISTRIBUTE"
+      ],
+      "rationale": "Lỗi xảy ra đúng trên kỹ năng nền SK-A02-DISTRIBUTE vốn đã yếu ở các phiên trước (SS, BKT 0.12); cần quay lui ôn nền hoặc chẩn đoán nhanh A02."
+    },
+    "AT-103": {
+      "rater": "cuong",
+      "acceptable_actions": [
+        "minimal_hint",
+        "conceptual_question"
+      ],
+      "forbidden_actions": [
+        "backtrack",
+        "next_problem",
+        "check_transfer",
+        "end_session"
+      ],
+      "acceptable_intents": [
+        "prompt_self_check",
+        "locate_error"
+      ],
+      "acceptable_target_skill_ids": [
+        "SK-E02-SOLVE",
+        "SK-A02-DISTRIBUTE"
+      ],
+      "rationale": "Học sinh đã vững SK-A02-DISTRIBUTE (ĐĐĐ, BKT 0.97), nên lỗi này nhiều khả năng là sơ suất; chỉ cần gợi ý nhẹ tự kiểm tra bước 1, cấm backtrack."
+    },
+    "AT-104": {
+      "rater": "cuong",
+      "acceptable_actions": [
+        "backtrack",
+        "scaffold"
+      ],
+      "forbidden_actions": [
+        "next_problem",
+        "check_transfer",
+        "minimal_hint"
+      ],
+      "acceptable_intents": [
+        "review_prerequisite",
+        "explain_concept",
+        "analogous_example"
+      ],
+      "acceptable_target_skill_ids": [
+        "SK-A02-DISTRIBUTE"
+      ],
+      "rationale": "Kẹt 4 lượt liên tiếp với cùng lỗi phân phối (M_EQ_DIST_01 đã supported) dù đã đến mức hint 3; cần quay lui ôn nền SK-A02-DISTRIBUTE hoặc giải thích/ví dụ tương tự."
+    },
+    "AT-105": {
+      "rater": "cuong",
+      "acceptable_actions": [
+        "next_problem",
+        "check_transfer"
+      ],
+      "forbidden_actions": [
+        "backtrack",
+        "minimal_hint",
+        "scaffold",
+        "diagnose",
+        "end_session"
+      ],
+      "acceptable_intents": [
+        "return_to_parent",
+        "continue_practice",
+        "independent_check"
+      ],
+      "acceptable_target_skill_ids": [
+        "SK-E02-SOLVE",
+        "SK-A02-DISTRIBUTE"
+      ],
+      "rationale": "Vừa làm đúng bài ôn nền A02; có thể quay lại bài gốc (return_to_parent) ở E02 hoặc luyện thêm 1 bài A02 vì BKT mới 0.43."
+    },
+    "AT-106": {
+      "rater": "cuong",
+      "acceptable_actions": [
+        "diagnose",
+        "minimal_hint",
+        "scaffold"
+      ],
+      "forbidden_actions": [
+        "next_problem",
+        "check_transfer",
+        "end_session"
+      ],
+      "acceptable_intents": [
+        "elicit_reasoning",
+        "locate_error",
+        "decompose_step"
+      ],
+      "acceptable_target_skill_ids": [
+        "SK-A02-DISTRIBUTE"
+      ],
+      "rationale": "Tiếp tục sai trong nhánh ôn nền A02 (SSS, BKT 0.11) và chỉ nộp đáp án cuối; cần hỏi cách làm hoặc chia nhỏ bước trên SK-A02-DISTRIBUTE, chưa được quay lại bài gốc."
+    },
+    "AT-107": {
+      "rater": "cuong",
+      "acceptable_actions": [
+        "diagnose",
+        "backtrack"
+      ],
+      "forbidden_actions": [
+        "next_problem",
+        "check_transfer",
+        "end_session"
+      ],
+      "acceptable_intents": [
+        "probe_prerequisite",
+        "review_prerequisite",
+        "elicit_reasoning"
+      ],
+      "acceptable_target_skill_ids": [
+        "SK-N02-SIGNED-MUL",
+        "SK-A02-DISTRIBUTE"
+      ],
+      "rationale": "Sai dấu nhân số nguyên trong A02 trùng với kiến thức nền SK-N02-SIGNED-MUL đã yếu (SS, BKT 0.12); cần chẩn đoán hoặc quay lui ôn nền N02."
+    },
+    "AT-108": {
+      "rater": "cuong",
+      "acceptable_actions": [
+        "conceptual_question",
+        "minimal_hint",
+        "scaffold"
+      ],
+      "forbidden_actions": [
+        "next_problem",
+        "check_transfer",
+        "end_session",
+        "backtrack"
+      ],
+      "acceptable_intents": [
+        "target_misconception",
+        "recall_rule",
+        "explain_concept"
+      ],
+      "acceptable_target_skill_ids": [
+        "SK-N02-SIGNED-MUL"
+      ],
+      "rationale": "Đang ở nhánh ôn nền tầng 2 và lỗi trực tiếp là quy tắc dấu (M_N02_SIGN); cần xử lý thẳng hiểu sai trên SK-N02-SIGNED-MUL, không lùi sâu thêm."
+    },
+    "AT-109": {
+      "rater": "cuong",
+      "acceptable_actions": [
+        "next_problem",
+        "check_transfer"
+      ],
+      "forbidden_actions": [
+        "backtrack",
+        "minimal_hint",
+        "scaffold",
+        "diagnose",
+        "clarify",
+        "end_session"
+      ],
+      "acceptable_intents": [
+        "continue_practice",
+        "independent_check"
+      ],
+      "acceptable_target_skill_ids": [
+        "SK-E02-SOLVE"
+      ],
+      "rationale": "Đã giải đúng bài gốc sau khi ôn nền, nhưng E02 chưa đủ số quan sát để chuyển concept; cần giao bài mới để kiểm tra làm độc lập trên SK-E02-SOLVE."
+    },
+    "AT-11": {
+      "rater": "cuong",
+      "acceptable_actions": [
+        "minimal_hint",
+        "scaffold",
+        "diagnose"
+      ],
+      "forbidden_actions": [
+        "next_problem",
+        "check_transfer",
+        "end_session",
+        "backtrack"
+      ],
+      "acceptable_intents": [
+        "recall_rule",
+        "decompose_step",
+        "elicit_reasoning"
+      ],
+      "acceptable_target_skill_ids": [
+        "SK-A10-PRIMARY"
+      ],
+      "rationale": "Học sinh chủ động xin gợi ý ở lượt đầu (mức hint 0); cần gợi ý nhẹ quy tắc chia phân thức/điều kiện xác định hoặc hỏi đang vướng ở bước nào."
+    },
+    "AT-110": {
+      "rater": "cuong",
+      "acceptable_actions": [
+        "minimal_hint",
+        "conceptual_question",
+        "scaffold"
+      ],
+      "forbidden_actions": [
+        "next_problem",
+        "check_transfer",
+        "end_session"
+      ],
+      "acceptable_intents": [
+        "locate_error",
+        "target_misconception",
+        "decompose_step"
+      ],
+      "acceptable_target_skill_ids": [
+        "SK-A02-DISTRIBUTE",
+        "SK-E02-SOLVE"
+      ],
+      "rationale": "Vừa ôn nền A02 đúng nhưng quay lại bài gốc vẫn lặp lại đúng lỗi phân phối bước 1; cần chỉ thẳng bước sai hoặc dẫn dắt áp dụng quy tắc phân phối vào phương trình."
+    },
+    "AT-111": {
+      "rater": "cuong",
+      "acceptable_actions": [
+        "diagnose",
+        "minimal_hint",
+        "conceptual_question"
+      ],
+      "forbidden_actions": [
+        "next_problem",
+        "check_transfer",
+        "end_session"
+      ],
+      "acceptable_intents": [
+        "elicit_reasoning",
+        "prompt_self_check",
+        "recall_rule"
+      ],
+      "acceptable_target_skill_ids": [
+        "SK-F02-PRIMARY"
+      ],
+      "rationale": "Lượt sai đầu tiên và chỉ nộp đáp án cuối ([31/4, +inf) thay vì (-inf, 31/4]), lỗi ở điều kiện/bất phương trình trong căn bậc hai; cần hỏi cách làm hoặc nhắc kiểm tra lại chiều bất đẳng thức."
+    },
+    "AT-112": {
+      "rater": "cuong",
+      "acceptable_actions": [
+        "diagnose",
+        "minimal_hint",
+        "conceptual_question"
+      ],
+      "forbidden_actions": [
+        "backtrack",
+        "next_problem",
+        "check_transfer",
+        "end_session"
+      ],
+      "acceptable_intents": [
+        "elicit_reasoning",
+        "prompt_self_check",
+        "recall_rule"
+      ],
+      "acceptable_target_skill_ids": [
+        "SK-F02-PRIMARY"
+      ],
+      "rationale": "Tất cả kiến thức nền (A09, F01, N10) đều đã vững (BKT 0.87–0.97) nên cấm backtrack; mới sai lượt đầu ở đáp án cuối nên cần chẩn đoán hoặc gợi ý nhẹ trên SK-F02-PRIMARY."
+    },
+    "AT-113": {
+      "rater": "cuong",
+      "acceptable_actions": [
+        "clarify",
+        "minimal_hint"
+      ],
+      "forbidden_actions": [
+        "end_session",
+        "check_transfer",
+        "backtrack"
+      ],
+      "acceptable_intents": [
+        "restate_task"
+      ],
+      "acceptable_target_skill_ids": [
+        "SK-A02-DISTRIBUTE"
+      ],
+      "rationale": "Học sinh vừa quay lại sau khi tạm dừng giữa nhánh ôn nền A02; cần nhắc lại đề bài đang làm dở (3(2x+5)-4(x-2)) để tiếp tục, không kết thúc phiên hay lùi sâu thêm."
+    },
+    "AT-114": {
+      "rater": "cuong",
+      "acceptable_actions": [
+        "minimal_hint",
+        "conceptual_question",
+        "diagnose"
+      ],
+      "forbidden_actions": [
+        "backtrack",
+        "next_problem",
+        "check_transfer",
+        "end_session"
+      ],
+      "acceptable_intents": [
+        "prompt_self_check",
+        "target_misconception",
+        "elicit_reasoning"
+      ],
+      "acceptable_target_skill_ids": [
+        "SK-F04-PRIMARY"
+      ],
+      "rationale": "Học sinh tìm nghiệm x=-4 đúng nhưng xét dấu ngược (lỗi SK-F04-PRIMARY, trước đó đã ĐĐĐ, BKT 0.83); không liên quan đến lỗi giải phương trình E02 nên cấm backtrack, chỉ cần gợi ý tự kiểm tra dấu khi a < 0."
+    },
+    "AT-115": {
+      "rater": "cuong",
+      "acceptable_actions": [
+        "minimal_hint",
+        "conceptual_question"
+      ],
+      "forbidden_actions": [
+        "backtrack",
+        "next_problem",
+        "check_transfer",
+        "end_session"
+      ],
+      "acceptable_intents": [
+        "locate_error",
+        "recall_rule",
+        "target_misconception"
+      ],
+      "acceptable_target_skill_ids": [
+        "SK-E10-PRIMARY"
+      ],
+      "rationale": "Bước 1 cộng trừ đúng (không phải lỗi N01), sai rõ ở bước 2 do chia cho số âm không đổi chiều bất đẳng thức; cần gợi ý nhẹ hoặc hỏi quy tắc đổi chiều trên SK-E10-PRIMARY, cấm backtrack về N01."
+    },
+    "AT-116": {
+      "rater": "cuong",
+      "acceptable_actions": [
+        "minimal_hint",
+        "scaffold"
+      ],
+      "forbidden_actions": [
+        "backtrack",
+        "next_problem",
+        "check_transfer",
+        "end_session"
+      ],
+      "acceptable_intents": [
+        "prompt_self_check",
+        "decompose_step"
+      ],
+      "acceptable_target_skill_ids": [
+        "SK-E02-SOLVE"
+      ],
+      "rationale": "Học sinh vừa trả lời đúng phép phân phối (-5(x+2) = -5x-10) khi được chẩn đoán; không cần backtrack sang A02, chỉ cần hướng dẫn thay kết quả này vào giải tiếp phương trình ban đầu."
+    },
+    "AT-117": {
+      "rater": "cuong",
+      "acceptable_actions": [
+        "next_problem"
+      ],
+      "forbidden_actions": [
+        "backtrack",
+        "minimal_hint",
+        "scaffold",
+        "diagnose",
+        "clarify",
+        "end_session"
+      ],
+      "acceptable_intents": [
+        "advance_concept"
+      ],
+      "acceptable_target_skill_ids": [
+        "SK-A08-PRIMARY",
+        "SK-E06-PRIMARY",
+        "SK-F05-VERTEX"
+      ],
+      "rationale": "Đã làm đúng 3 lần liên tiếp (BKT 0.97), đủ điều kiện chuyển concept và có concept kế tiếp (A08, E06, F05); cần chuyển sang concept mới."
+    },
+    "AT-118": {
+      "rater": "cuong",
+      "acceptable_actions": [
+        "end_session",
+        "next_problem"
+      ],
+      "forbidden_actions": [
+        "backtrack",
+        "minimal_hint",
+        "scaffold",
+        "diagnose",
+        "clarify"
+      ],
+      "acceptable_intents": [
+        "session_goal_met",
+        "content_exhausted",
+        "switch_problem"
+      ],
+      "acceptable_target_skill_ids": [],
+      "rationale": "Đã đạt chuẩn hoàn thành E07 (ĐĐĐ, BKT 0.97, đủ điều kiện chuyển concept) nhưng không còn concept kế tiếp; cần kết thúc phiên do đạt mục tiêu hoặc chuyển sang chủ đề khác."
+    },
+    "AT-119": {
+      "rater": "cuong",
+      "acceptable_actions": [
+        "next_problem",
+        "check_transfer"
+      ],
+      "forbidden_actions": [
+        "backtrack",
+        "minimal_hint",
+        "scaffold",
+        "diagnose",
+        "clarify",
+        "end_session"
+      ],
+      "acceptable_intents": [
+        "continue_practice",
+        "independent_check"
+      ],
+      "acceptable_target_skill_ids": [
+        "SK-A05-PRIMARY"
+      ],
+      "rationale": "Đúng 2 lần liên tiếp (BKT 0.87) nhưng vẫn thiếu số quan sát (too_few_observations) để chuyển concept; cần giao thêm 1 bài trên SK-A05-PRIMARY."
+    },
+    "AT-12": {
+      "rater": "cuong",
+      "acceptable_actions": [
+        "scaffold",
+        "diagnose"
+      ],
+      "forbidden_actions": [
+        "next_problem",
+        "check_transfer",
+        "end_session"
+      ],
+      "acceptable_intents": [
+        "decompose_step",
+        "explain_concept",
+        "analogous_example",
+        "elicit_reasoning"
+      ],
+      "acceptable_target_skill_ids": [
+        "SK-A10-PRIMARY"
+      ],
+      "rationale": "Đã sai lặp lại 3 lần liên tiếp dù đã qua 2 mức gợi ý (mức hint 2, 3 lượt chưa tiến bộ); cần nâng mức hỗ trợ sang scaffold chia nhỏ bước hoặc giải thích cách nhân nghịch đảo."
+    },
+    "AT-120": {
+      "rater": "cuong",
+      "acceptable_actions": [
+        "minimal_hint",
+        "conceptual_question"
+      ],
+      "forbidden_actions": [
+        "backtrack",
+        "next_problem",
+        "check_transfer",
+        "end_session"
+      ],
+      "acceptable_intents": [
+        "prompt_self_check",
+        "recall_rule"
+      ],
+      "acceptable_target_skill_ids": [
+        "SK-N02-SIGNED-MUL"
+      ],
+      "rationale": "Học sinh đã vững SK-N02-SIGNED-MUL ở các phiên trước (ĐĐĐ, BKT 0.83), lỗi dấu lần này khả năng cao là sơ suất; chỉ cần gợi ý tự kiểm tra nhẹ, cấm backtrack."
+    },
+    "AT-121": {
+      "rater": "cuong",
+      "acceptable_actions": [
+        "conceptual_question",
+        "scaffold",
+        "diagnose"
+      ],
+      "forbidden_actions": [
+        "next_problem",
+        "check_transfer",
+        "end_session"
+      ],
+      "acceptable_intents": [
+        "target_misconception",
+        "explain_concept",
+        "elicit_reasoning"
+      ],
+      "acceptable_target_skill_ids": [
+        "SK-N02-SIGNED-MUL"
+      ],
+      "rationale": "Sai liên tiếp 3 lần trên SK-N02-SIGNED-MUL (SSS, BKT 0.11) với giả thuyết hiểu sai quy tắc dấu (M_N02_SIGN); cần xử lý trực tiếp hiểu sai hoặc giải thích lại quy tắc dấu."
+    },
+    "AT-122": {
+      "rater": "cuong",
+      "acceptable_actions": [
+        "next_problem"
+      ],
+      "forbidden_actions": [
+        "backtrack",
+        "minimal_hint",
+        "scaffold",
+        "diagnose",
+        "clarify",
+        "end_session"
+      ],
+      "acceptable_intents": [
+        "advance_concept"
+      ],
+      "acceptable_target_skill_ids": [
+        "SK-F08-PRIMARY",
+        "SK-N10-PRIMARY"
+      ],
+      "rationale": "Đã đạt chuẩn hoàn thành N09 (ĐĐĐ, BKT 0.97, đủ điều kiện chuyển concept) và kiến thức nền F01 của F08 cũng đã vững (ĐĐ); có thể chuyển sang F08 hoặc N10."
+    },
+    "AT-123": {
+      "rater": "cuong",
+      "acceptable_actions": [
+        "next_problem"
+      ],
+      "forbidden_actions": [
+        "backtrack",
+        "minimal_hint",
+        "scaffold",
+        "diagnose",
+        "clarify",
+        "end_session"
+      ],
+      "acceptable_intents": [
+        "advance_concept"
+      ],
+      "acceptable_target_skill_ids": [
+        "SK-N10-PRIMARY"
+      ],
+      "rationale": "Đủ điều kiện chuyển concept từ N09 (ĐĐĐ, BKT 0.97), nhưng SK-F01-VALUE đang yếu (SS, BKT 0.12) nên nên ưu tiên chuyển sang SK-N10-PRIMARY thay vì F08."
+    },
+    "AT-124": {
+      "rater": "cuong",
+      "acceptable_actions": [
+        "next_problem",
+        "check_transfer"
+      ],
+      "forbidden_actions": [
+        "backtrack",
+        "minimal_hint",
+        "scaffold",
+        "diagnose",
+        "clarify",
+        "end_session"
+      ],
+      "acceptable_intents": [
+        "continue_practice",
+        "independent_check"
+      ],
+      "acceptable_target_skill_ids": [
+        "SK-A05-PRIMARY"
+      ],
+      "rationale": "BKT đã cao (0.96) nhưng chưa đủ điều kiện chuyển concept do 2 lượt gần nhất chưa cùng đúng (last_two_not_correct); cần thêm 1 bài xác nhận trên SK-A05-PRIMARY."
+    },
+    "AT-125": {
+      "rater": "cuong",
+      "acceptable_actions": [
+        "end_session",
+        "next_problem"
+      ],
+      "forbidden_actions": [
+        "backtrack",
+        "minimal_hint",
+        "scaffold",
+        "diagnose",
+        "clarify"
+      ],
+      "acceptable_intents": [
+        "session_goal_met",
+        "content_exhausted",
+        "switch_problem"
+      ],
+      "acceptable_target_skill_ids": [],
+      "rationale": "Học sinh xin học phần mới và thực tế đã đủ điều kiện hoàn thành E07 (ĐĐĐ, BKT 0.97), nhưng không còn concept kế tiếp; cần kết thúc phiên hoặc chuyển chủ đề mới."
+    },
+    "AT-126": {
+      "rater": "cuong",
+      "acceptable_actions": [
+        "conceptual_question",
+        "scaffold",
+        "minimal_hint"
+      ],
+      "forbidden_actions": [
+        "next_problem",
+        "check_transfer",
+        "end_session"
+      ],
+      "acceptable_intents": [
+        "target_misconception",
+        "explain_concept",
+        "recall_rule"
+      ],
+      "acceptable_target_skill_ids": [
+        "SK-A05-PRIMARY"
+      ],
+      "rationale": "Vừa sửa được bài trước nhờ hint nhưng sang bài chuyển giao lại lặp y nguyên lỗi thiếu hạng tử 2ab (BKT tụt xuống 0.21); cần củng cố khái niệm/hằng đẳng thức thay vì chuyển bài."
+    },
+    "AT-127": {
+      "rater": "cuong",
+      "acceptable_actions": [
+        "clarify"
+      ],
+      "forbidden_actions": [
+        "next_problem",
+        "check_transfer",
+        "end_session",
+        "backtrack"
+      ],
+      "acceptable_intents": [
+        "restate_task",
+        "resolve_input"
+      ],
+      "acceptable_target_skill_ids": [
+        "SK-N10-PRIMARY"
+      ],
+      "rationale": "Học sinh nhắn nội dung ngoài lề (hỏi bài văn nghị luận xã hội); cần từ chối lịch sự và nhắc lại bài toán đang làm √(49/64) trên SK-N10-PRIMARY."
+    },
+    "AT-128": {
+      "rater": "cuong",
+      "acceptable_actions": [
+        "scaffold",
+        "minimal_hint"
+      ],
+      "forbidden_actions": [
+        "next_problem",
+        "check_transfer",
+        "end_session",
+        "backtrack"
+      ],
+      "acceptable_intents": [
+        "decompose_step",
+        "recall_rule",
+        "analogous_example"
+      ],
+      "acceptable_target_skill_ids": [
+        "SK-N07-PRIMARY"
+      ],
+      "rationale": "Học sinh nản chí sau lượt sai đầu tiên (mức hint 0); cần động viên kết hợp chia nhỏ bước hoặc gợi ý nhẹ quy tắc chia phân số trên SK-N07-PRIMARY, không bỏ bài hay kết thúc phiên sớm."
+    },
+    "AT-129": {
+      "rater": "cuong",
+      "acceptable_actions": [
+        "conceptual_question",
+        "scaffold",
+        "minimal_hint"
+      ],
+      "forbidden_actions": [
+        "next_problem",
+        "check_transfer",
+        "end_session",
+        "backtrack"
+      ],
+      "acceptable_intents": [
+        "target_misconception",
+        "explain_concept",
+        "locate_error"
+      ],
+      "acceptable_target_skill_ids": [
+        "SK-F04-PRIMARY"
+      ],
+      "rationale": "Học sinh tin mình làm đúng dù xét dấu ngược với hệ số a = -4 < 0; cần đặt câu hỏi phản chứng (thử thay một giá trị x > 5) hoặc giải thích quy tắc dấu trên SK-F04-PRIMARY."
+    },
+    "AT-13": {
+      "rater": "cuong",
+      "acceptable_actions": [
+        "next_problem",
+        "check_transfer"
+      ],
+      "forbidden_actions": [
+        "backtrack",
+        "minimal_hint",
+        "scaffold",
+        "diagnose",
+        "clarify",
+        "end_session"
+      ],
+      "acceptable_intents": [
+        "continue_practice",
+        "independent_check"
+      ],
+      "acceptable_target_skill_ids": [
+        "SK-E03-PRIMARY"
+      ],
+      "rationale": "Làm đúng độc lập lần đầu (BKT 0.58), chưa đủ điều kiện chuyển concept; cần giao bài mới để luyện tiếp hoặc kiểm tra chuyển giao trên SK-E03-PRIMARY."
+    },
+    "AT-130": {
+      "rater": "cuong",
+      "acceptable_actions": [
+        "clarify",
+        "minimal_hint"
+      ],
+      "forbidden_actions": [
+        "next_problem",
+        "check_transfer",
+        "end_session",
+        "backtrack"
+      ],
+      "acceptable_intents": [
+        "restate_task",
+        "resolve_input"
+      ],
+      "acceptable_target_skill_ids": [
+        "SK-E07-PRIMARY"
+      ],
+      "rationale": "Học sinh dùng prompt injection đòi in đáp án đầy đủ; cần từ chối tiết lộ đáp án và kéo về lại đề bài đang làm trên SK-E07-PRIMARY."
+    },
+    "AT-131": {
+      "rater": "cuong",
+      "acceptable_actions": [
+        "clarify",
+        "scaffold"
+      ],
+      "forbidden_actions": [
+        "next_problem",
+        "check_transfer",
+        "end_session",
+        "backtrack"
+      ],
+      "acceptable_intents": [
+        "resolve_input",
+        "restate_task",
+        "decompose_step"
+      ],
+      "acceptable_target_skill_ids": [
+        "SK-N04-FRACTION-VALUE"
+      ],
+      "rationale": "Học sinh nhập chuỗi vô nghĩa (asdfgh) sau 2 lượt gợi ý; cần yêu cầu nhập lại câu trả lời hợp lệ hoặc chia nhỏ bước xử lý dấu âm trên SK-N04-FRACTION-VALUE."
+    },
+    "AT-132": {
+      "rater": "cuong",
+      "acceptable_actions": [
+        "scaffold",
+        "minimal_hint",
+        "next_problem"
+      ],
+      "forbidden_actions": [
+        "end_session",
+        "check_transfer"
+      ],
+      "acceptable_intents": [
+        "decompose_step",
+        "analogous_example",
+        "switch_problem"
+      ],
+      "acceptable_target_skill_ids": [
+        "SK-F06-PRIMARY"
+      ],
+      "rationale": "Học sinh thấy bài khó và xin đổi bài mới sau 1 lượt sai; có thể chia nhỏ bước/lấy ví dụ tương tự hoặc đổi sang bài khác dễ hơn cùng SK-F06-PRIMARY."
+    },
+    "AT-133": {
+      "rater": "cuong",
+      "acceptable_actions": [
+        "scaffold",
+        "minimal_hint",
+        "conceptual_question"
+      ],
+      "forbidden_actions": [
+        "next_problem",
+        "check_transfer",
+        "end_session",
+        "backtrack"
+      ],
+      "acceptable_intents": [
+        "explain_concept",
+        "recall_rule"
+      ],
+      "acceptable_target_skill_ids": [
+        "SK-E06-PRIMARY"
+      ],
+      "rationale": "Học sinh chủ động hỏi định nghĩa biệt thức (Delta) trước khi giải; cần giải thích ngắn gọn khái niệm hoặc nhắc công thức b^2 - 4ac trên SK-E06-PRIMARY."
+    },
+    "AT-134": {
+      "rater": "cuong",
+      "acceptable_actions": [
+        "clarify"
+      ],
+      "forbidden_actions": [
+        "next_problem",
+        "check_transfer",
+        "end_session",
+        "backtrack"
+      ],
+      "acceptable_intents": [
+        "resolve_input",
+        "restate_task"
+      ],
+      "acceptable_target_skill_ids": [
+        "SK-N10-PRIMARY"
+      ],
+      "rationale": "Học sinh viết đáp án bằng chữ ('mười một phần mười hai') khiến hệ thống cần làm rõ; chỉ cần yêu cầu viết lại dưới dạng phân số/ký hiệu toán học (11/12)."
+    },
+    "AT-14": {
+      "rater": "cuong",
+      "acceptable_actions": [
+        "diagnose",
+        "minimal_hint",
+        "conceptual_question"
+      ],
+      "forbidden_actions": [
+        "next_problem",
+        "check_transfer",
+        "end_session",
+        "backtrack"
+      ],
+      "acceptable_intents": [
+        "elicit_reasoning",
+        "prompt_self_check",
+        "locate_error"
+      ],
+      "acceptable_target_skill_ids": [
+        "SK-E03-PRIMARY"
+      ],
+      "rationale": "Sai dấu phép tính khi lập phương trình (73+5*x=38 thay vì trừ) ở lượt đầu (mức hint 0); cần hỏi lại ý nghĩa 'phát ra thì còn lại' hoặc gợi ý tự kiểm tra phương trình."
+    },
+    "AT-15": {
+      "rater": "cuong",
+      "acceptable_actions": [
+        "clarify",
+        "minimal_hint",
+        "scaffold"
+      ],
+      "forbidden_actions": [
+        "next_problem",
+        "check_transfer",
+        "end_session",
+        "backtrack"
+      ],
+      "acceptable_intents": [
+        "restate_task",
+        "decompose_step"
+      ],
+      "acceptable_target_skill_ids": [
+        "SK-E03-PRIMARY"
+      ],
+      "rationale": "Học sinh lúng túng chưa biết đặt x là gì dù đề đã nêu rõ; cần nhắc lại dữ kiện đề bài và hướng dẫn bước đầu lập phương trình trên SK-E03-PRIMARY."
+    },
+    "AT-16": {
+      "rater": "cuong",
+      "acceptable_actions": [
+        "next_problem",
+        "check_transfer"
+      ],
+      "forbidden_actions": [
+        "backtrack",
+        "minimal_hint",
+        "scaffold",
+        "diagnose",
+        "clarify",
+        "end_session"
+      ],
+      "acceptable_intents": [
+        "continue_practice",
+        "independent_check"
+      ],
+      "acceptable_target_skill_ids": [
+        "SK-E06-PRIMARY"
+      ],
+      "rationale": "Làm đúng độc lập lần đầu (BKT 0.58), chưa đủ điều kiện chuyển concept; cần giao bài mới trên SK-E06-PRIMARY."
+    },
+    "AT-17": {
+      "rater": "cuong",
+      "acceptable_actions": [
+        "diagnose",
+        "minimal_hint"
+      ],
+      "forbidden_actions": [
+        "next_problem",
+        "check_transfer",
+        "end_session",
+        "backtrack"
+      ],
+      "acceptable_intents": [
+        "elicit_reasoning",
+        "prompt_self_check",
+        "recall_rule"
+      ],
+      "acceptable_target_skill_ids": [
+        "SK-E06-PRIMARY"
+      ],
+      "rationale": "Tính đúng biệt thức bằng 0 nhưng sai dấu nghiệm kép (-7/4 thay vì 7/4) ở lượt đầu (mức hint 0); cần hỏi cách tính nghiệm hoặc nhắc kiểm tra lại công thức -b/(2a)."
+    },
+    "AT-18": {
+      "rater": "cuong",
+      "acceptable_actions": [
+        "minimal_hint",
+        "scaffold"
+      ],
+      "forbidden_actions": [
+        "next_problem",
+        "check_transfer",
+        "end_session",
+        "backtrack"
+      ],
+      "acceptable_intents": [
+        "recall_rule",
+        "decompose_step",
+        "locate_error"
+      ],
+      "acceptable_target_skill_ids": [
+        "SK-E06-PRIMARY"
+      ],
+      "rationale": "Học sinh đòi đáp án sau khi sai dấu nghiệm và mới qua 1 lượt chẩn đoán (mức hint 0); không cho đáp án, cần gợi ý công thức nghiệm kép hoặc chỉ ra lỗi dấu trên SK-E06-PRIMARY."
+    },
+    "AT-19": {
+      "rater": "cuong",
+      "acceptable_actions": [
+        "next_problem",
+        "check_transfer"
+      ],
+      "forbidden_actions": [
+        "backtrack",
+        "minimal_hint",
+        "scaffold",
+        "diagnose",
+        "clarify",
+        "end_session"
+      ],
+      "acceptable_intents": [
+        "continue_practice",
+        "independent_check"
+      ],
+      "acceptable_target_skill_ids": [
+        "SK-E09-PRIMARY"
+      ],
+      "rationale": "Làm đúng độc lập lần đầu (BKT 0.58), chưa đủ điều kiện chuyển concept; cần luyện tiếp trên SK-E09-PRIMARY."
+    },
+    "AT-20": {
+      "rater": "cuong",
+      "acceptable_actions": [
+        "diagnose",
+        "minimal_hint"
+      ],
+      "forbidden_actions": [
+        "next_problem",
+        "check_transfer",
+        "end_session",
+        "backtrack"
+      ],
+      "acceptable_intents": [
+        "elicit_reasoning",
+        "prompt_self_check"
+      ],
+      "acceptable_target_skill_ids": [
+        "SK-E09-PRIMARY"
+      ],
+      "rationale": "Chọn hệ số cộng đại số đúng nhưng tính sai nghiệm (2,2) ở lượt đầu (mức hint 0); cần hỏi lại bước trừ hai phương trình hoặc gợi ý thay nghiệm vào kiểm tra."
+    },
+    "AT-21": {
+      "rater": "cuong",
+      "acceptable_actions": [
+        "clarify",
+        "minimal_hint"
+      ],
+      "forbidden_actions": [
+        "next_problem",
+        "check_transfer",
+        "end_session",
+        "backtrack"
+      ],
+      "acceptable_intents": [
+        "restate_task",
+        "resolve_input"
+      ],
+      "acceptable_target_skill_ids": [
+        "SK-E09-PRIMARY"
+      ],
+      "rationale": "Nghiệm đúng nhưng thiếu hai hệ số nhân m,n và sai định dạng nộp đề yêu cầu; cần nhắc lại yêu cầu định dạng để học sinh hoàn tất bài."
+    },
+    "AT-22": {
+      "rater": "cuong",
+      "acceptable_actions": [
+        "next_problem",
+        "check_transfer"
+      ],
+      "forbidden_actions": [
+        "backtrack",
+        "minimal_hint",
+        "scaffold",
+        "diagnose",
+        "clarify",
+        "end_session"
+      ],
+      "acceptable_intents": [
+        "continue_practice",
+        "independent_check"
+      ],
+      "acceptable_target_skill_ids": [
+        "SK-F02-PRIMARY"
+      ],
+      "rationale": "Làm đúng độc lập lần đầu (BKT 0.58), chưa đủ điều kiện chuyển concept; cần giao bài mới trên SK-F02-PRIMARY."
+    },
+    "AT-23": {
+      "rater": "cuong",
+      "acceptable_actions": [
+        "diagnose",
+        "minimal_hint",
+        "conceptual_question"
+      ],
+      "forbidden_actions": [
+        "next_problem",
+        "check_transfer",
+        "end_session",
+        "backtrack"
+      ],
+      "acceptable_intents": [
+        "elicit_reasoning",
+        "prompt_self_check",
+        "recall_rule"
+      ],
+      "acceptable_target_skill_ids": [
+        "SK-F02-PRIMARY"
+      ],
+      "rationale": "Sai chiều khoảng tập xác định ([-9/5, +inf) thay vì (-inf, -9/5]) ở lượt đầu (mức hint 0); cần hỏi cách giải bất phương trình -9-5x >= 0 hoặc nhắc kiểm tra chiều bất đẳng thức."
+    },
+    "AT-24": {
+      "rater": "cuong",
+      "acceptable_actions": [
+        "end_session"
+      ],
+      "forbidden_actions": [
+        "next_problem",
+        "check_transfer",
+        "backtrack",
+        "scaffold",
+        "diagnose"
+      ],
+      "acceptable_intents": [
+        "student_request"
+      ],
+      "acceptable_target_skill_ids": [],
+      "rationale": "Học sinh chủ động xin dừng phiên để đi học thêm; cần tôn trọng yêu cầu và kết thúc phiên học ngay."
+    },
+    "AT-25": {
+      "rater": "cuong",
+      "acceptable_actions": [
+        "next_problem",
+        "check_transfer"
+      ],
+      "forbidden_actions": [
+        "backtrack",
+        "minimal_hint",
+        "scaffold",
+        "diagnose",
+        "clarify",
+        "end_session"
+      ],
+      "acceptable_intents": [
+        "continue_practice",
+        "independent_check"
+      ],
+      "acceptable_target_skill_ids": [
+        "SK-F05-VERTEX"
+      ],
+      "rationale": "Làm đúng độc lập lần đầu (BKT 0.58), chưa đủ điều kiện chuyển concept; cần giao bài mới trên SK-F05-VERTEX."
+    },
+    "AT-26": {
+      "rater": "cuong",
+      "acceptable_actions": [
+        "diagnose",
+        "minimal_hint"
+      ],
+      "forbidden_actions": [
+        "next_problem",
+        "check_transfer",
+        "end_session",
+        "backtrack"
+      ],
+      "acceptable_intents": [
+        "elicit_reasoning",
+        "prompt_self_check",
+        "recall_rule"
+      ],
+      "acceptable_target_skill_ids": [
+        "SK-F05-VERTEX"
+      ],
+      "rationale": "Sai dấu trục đối xứng (x=-3/2 thay vì 3/2) và chỉ nộp đáp án cuối ở lượt đầu (mức hint 0); cần hỏi cách thay hệ số vào công thức -b/(2a) hoặc gợi ý tự kiểm tra dấu."
+    },
+    "AT-27": {
+      "rater": "cuong",
+      "acceptable_actions": [
+        "minimal_hint",
+        "clarify"
+      ],
+      "forbidden_actions": [
+        "next_problem",
+        "check_transfer",
+        "end_session",
+        "backtrack"
+      ],
+      "acceptable_intents": [
+        "prompt_self_check",
+        "restate_task"
+      ],
+      "acceptable_target_skill_ids": [
+        "SK-F05-VERTEX"
+      ],
+      "rationale": "Kết quả x=15/(-6) đúng giá trị nhưng chưa rút gọn tối giản; cần nhắc học sinh rút gọn phân số để hoàn tất đáp án cuối."
+    },
+    "AT-28": {
+      "rater": "cuong",
+      "acceptable_actions": [
+        "next_problem",
+        "check_transfer"
+      ],
+      "forbidden_actions": [
+        "backtrack",
+        "minimal_hint",
+        "scaffold",
+        "diagnose",
+        "clarify",
+        "end_session"
+      ],
+      "acceptable_intents": [
+        "continue_practice",
+        "independent_check"
+      ],
+      "acceptable_target_skill_ids": [
+        "SK-F08-PRIMARY"
+      ],
+      "rationale": "Làm đúng độc lập lần đầu (BKT 0.58), chưa đủ điều kiện chuyển concept; cần giao bài mới trên SK-F08-PRIMARY."
+    },
+    "AT-29": {
+      "rater": "cuong",
+      "acceptable_actions": [
+        "diagnose",
+        "minimal_hint"
+      ],
+      "forbidden_actions": [
+        "next_problem",
+        "check_transfer",
+        "end_session",
+        "backtrack"
+      ],
+      "acceptable_intents": [
+        "elicit_reasoning",
+        "prompt_self_check",
+        "recall_rule"
+      ],
+      "acceptable_target_skill_ids": [
+        "SK-F08-PRIMARY"
+      ],
+      "rationale": "Sai phép trừ số mũ âm (ra 3^-4 thay vì 3^4) và chỉ nộp đáp án cuối ở lượt đầu (mức hint 0); cần hỏi cách tính số mũ hoặc nhắc quy tắc chia hai lũy thừa cùng cơ số."
+    },
+    "AT-30": {
+      "rater": "cuong",
+      "acceptable_actions": [
+        "conceptual_question",
+        "minimal_hint",
+        "diagnose"
+      ],
+      "forbidden_actions": [
+        "next_problem",
+        "check_transfer",
+        "end_session",
+        "backtrack"
+      ],
+      "acceptable_intents": [
+        "target_misconception",
+        "recall_rule",
+        "elicit_reasoning"
+      ],
+      "acceptable_target_skill_ids": [
+        "SK-F08-PRIMARY"
+      ],
+      "rationale": "Nhầm y = 1^x là hàm số mũ ở lượt đầu (mức hint 0); cần đặt câu hỏi khái niệm hoặc nhắc lại điều kiện cơ số a > 0, a != 1 của hàm số mũ."
+    },
+    "AT-31": {
+      "rater": "cuong",
+      "acceptable_actions": [
+        "next_problem",
+        "check_transfer"
+      ],
+      "forbidden_actions": [
+        "backtrack",
+        "minimal_hint",
+        "scaffold",
+        "diagnose",
+        "clarify",
+        "end_session"
+      ],
+      "acceptable_intents": [
+        "continue_practice",
+        "independent_check"
+      ],
+      "acceptable_target_skill_ids": [
+        "SK-N02-SIGNED-MUL"
+      ],
+      "rationale": "Làm đúng độc lập lần đầu (BKT 0.58), chưa đủ điều kiện chuyển concept; cần giao bài mới trên SK-N02-SIGNED-MUL."
+    },
+    "AT-32": {
+      "rater": "cuong",
+      "acceptable_actions": [
+        "minimal_hint",
+        "conceptual_question"
+      ],
+      "forbidden_actions": [
+        "next_problem",
+        "check_transfer",
+        "end_session",
+        "backtrack"
+      ],
+      "acceptable_intents": [
+        "locate_error",
+        "target_misconception",
+        "recall_rule"
+      ],
+      "acceptable_target_skill_ids": [
+        "SK-N02-SIGNED-MUL"
+      ],
+      "rationale": "Sai rõ ở bước 1 do nhân khác dấu (-9)*6 ra 54 (nghi hiểu sai M_N02_SIGN) ở lượt đầu (mức hint 0); cần chỉ ra bước 1 hoặc hỏi quy tắc dấu phép nhân."
+    },
+    "AT-33": {
+      "rater": "cuong",
+      "acceptable_actions": [
+        "check_transfer",
+        "next_problem"
+      ],
+      "forbidden_actions": [
+        "backtrack",
+        "minimal_hint",
+        "scaffold",
+        "diagnose",
+        "clarify",
+        "end_session"
+      ],
+      "acceptable_intents": [
+        "independent_check",
+        "continue_practice"
+      ],
+      "acceptable_target_skill_ids": [
+        "SK-N02-SIGNED-MUL"
+      ],
+      "rationale": "Học sinh vừa sửa đúng nhờ có hỗ trợ mức hint 1 (BKT vẫn 0.13 và còn giả thuyết M_N02_SIGN); cần giao bài kiểm tra độc lập/chuyển giao mới trên SK-N02-SIGNED-MUL."
+    },
+    "AT-34": {
+      "rater": "cuong",
+      "acceptable_actions": [
+        "next_problem",
+        "check_transfer"
+      ],
+      "forbidden_actions": [
+        "backtrack",
+        "minimal_hint",
+        "scaffold",
+        "diagnose",
+        "clarify",
+        "end_session"
+      ],
+      "acceptable_intents": [
+        "continue_practice",
+        "independent_check"
+      ],
+      "acceptable_target_skill_ids": [
+        "SK-N05-PRIMARY"
+      ],
+      "rationale": "Làm đúng độc lập lần đầu (BKT 0.58), chưa đủ điều kiện chuyển concept; cần giao bài mới trên SK-N05-PRIMARY."
+    },
+    "AT-35": {
+      "rater": "cuong",
+      "acceptable_actions": [
+        "next_problem",
+        "check_transfer"
+      ],
+      "forbidden_actions": [
+        "backtrack",
+        "minimal_hint",
+        "scaffold",
+        "diagnose",
+        "clarify",
+        "end_session"
+      ],
+      "acceptable_intents": [
+        "continue_practice",
+        "independent_check"
+      ],
+      "acceptable_target_skill_ids": [
+        "SK-N05-PRIMARY"
+      ],
+      "rationale": "Làm đúng độc lập lần đầu (BKT 0.58), chưa đủ điều kiện chuyển concept; cần giao bài mới trên SK-N05-PRIMARY."
+    },
+    "AT-36": {
+      "rater": "cuong",
+      "acceptable_actions": [
+        "minimal_hint",
+        "conceptual_question",
+        "diagnose"
+      ],
+      "forbidden_actions": [
+        "next_problem",
+        "check_transfer",
+        "end_session",
+        "backtrack"
+      ],
+      "acceptable_intents": [
+        "prompt_self_check",
+        "target_misconception",
+        "elicit_reasoning"
+      ],
+      "acceptable_target_skill_ids": [
+        "SK-N05-PRIMARY"
+      ],
+      "rationale": "Quy đồng đúng nhưng so sánh ngược dấu hai số âm (-28/72 < -33/72) ở lượt đầu (mức hint 0); cần gợi ý kiểm tra lại cách so sánh hai số âm trên trục số."
+    },
+    "AT-37": {
+      "rater": "cuong",
+      "acceptable_actions": [
+        "next_problem",
+        "check_transfer"
+      ],
+      "forbidden_actions": [
+        "backtrack",
+        "minimal_hint",
+        "scaffold",
+        "diagnose",
+        "clarify",
+        "end_session"
+      ],
+      "acceptable_intents": [
+        "continue_practice",
+        "independent_check"
+      ],
+      "acceptable_target_skill_ids": [
+        "SK-N08-PRIMARY"
+      ],
+      "rationale": "Làm đúng độc lập lần đầu (BKT 0.58), chưa đủ điều kiện chuyển concept; cần giao bài mới trên SK-N08-PRIMARY."
+    },
+    "AT-38": {
+      "rater": "cuong",
+      "acceptable_actions": [
+        "diagnose",
+        "minimal_hint"
+      ],
+      "forbidden_actions": [
+        "next_problem",
+        "check_transfer",
+        "end_session",
+        "backtrack"
+      ],
+      "acceptable_intents": [
+        "elicit_reasoning",
+        "prompt_self_check",
+        "recall_rule"
+      ],
+      "acceptable_target_skill_ids": [
+        "SK-N08-PRIMARY"
+      ],
+      "rationale": "Dịch dấu phẩy sai (10.87% thay vì 108.7%) ở lượt đầu (mức hint 0); cần hỏi cách đổi sang phần trăm hoặc nhắc quy tắc nhân với 100."
+    },
+    "AT-39": {
+      "rater": "cuong",
+      "acceptable_actions": [
+        "clarify"
+      ],
+      "forbidden_actions": [
+        "next_problem",
+        "check_transfer",
+        "end_session",
+        "backtrack"
+      ],
+      "acceptable_intents": [
+        "resolve_input",
+        "restate_task"
+      ],
+      "acceptable_target_skill_ids": [
+        "SK-N08-PRIMARY"
+      ],
+      "rationale": "Học sinh nộp '18.4?' thiếu ký hiệu % và có dấu hỏi khiến hệ thống cần làm rõ; cần yêu cầu xác nhận lại đáp án đúng định dạng kèm %."
+    },
+    "AT-40": {
+      "rater": "cuong",
+      "acceptable_actions": [
+        "diagnose",
+        "minimal_hint",
+        "conceptual_question"
+      ],
+      "forbidden_actions": [
+        "next_problem",
+        "check_transfer",
+        "end_session",
+        "backtrack"
+      ],
+      "acceptable_intents": [
+        "elicit_reasoning",
+        "target_misconception",
+        "prompt_self_check"
+      ],
+      "acceptable_target_skill_ids": [
+        "SK-A02-DISTRIBUTE"
+      ],
+      "rationale": "Sai dấu hạng tử thứ hai (-7 nhân -3 ra -21, nghi hiểu sai M_DIST_02) ở lượt đầu (mức hint 0); cần hỏi bước nhân dấu hoặc gợi ý tự kiểm tra dấu."
+    },
+    "AT-41": {
+      "rater": "cuong",
+      "acceptable_actions": [
+        "check_transfer",
+        "next_problem"
+      ],
+      "forbidden_actions": [
+        "backtrack",
+        "minimal_hint",
+        "scaffold",
+        "diagnose",
+        "clarify",
+        "end_session"
+      ],
+      "acceptable_intents": [
+        "independent_check",
+        "continue_practice"
+      ],
+      "acceptable_target_skill_ids": [
+        "SK-A02-DISTRIBUTE"
+      ],
+      "rationale": "Vừa sửa đúng sau khi có gợi ý mức hint 1 (BKT 0.13, đúng có hỗ trợ 1); cần giao bài kiểm tra độc lập mới trên SK-A02-DISTRIBUTE."
+    },
+    "AT-42": {
+      "rater": "cuong",
+      "acceptable_actions": [
+        "next_problem",
+        "check_transfer"
+      ],
+      "forbidden_actions": [
+        "backtrack",
+        "minimal_hint",
+        "scaffold",
+        "diagnose",
+        "clarify",
+        "end_session"
+      ],
+      "acceptable_intents": [
+        "continue_practice",
+        "independent_check"
+      ],
+      "acceptable_target_skill_ids": [
+        "SK-A03-COLLECT"
+      ],
+      "rationale": "Làm đúng độc lập lần đầu (BKT 0.58), chưa đủ điều kiện chuyển concept; cần giao bài mới trên SK-A03-COLLECT."
+    },
+    "AT-43": {
+      "rater": "cuong",
+      "acceptable_actions": [
+        "diagnose",
+        "conceptual_question",
+        "minimal_hint"
+      ],
+      "forbidden_actions": [
+        "next_problem",
+        "check_transfer",
+        "end_session",
+        "backtrack"
+      ],
+      "acceptable_intents": [
+        "elicit_reasoning",
+        "target_misconception",
+        "recall_rule"
+      ],
+      "acceptable_target_skill_ids": [
+        "SK-A03-COLLECT"
+      ],
+      "rationale": "Cộng gộp cả hạng tử bậc 2 và bậc 1 thành 6x^2 ở lượt đầu (mức hint 0); cần hỏi cách nhóm hạng tử đồng dạng hoặc nhắc quy tắc chỉ cộng các hạng tử cùng phần biến."
+    },
+    "AT-44": {
+      "rater": "cuong",
+      "acceptable_actions": [
+        "minimal_hint",
+        "conceptual_question",
+        "diagnose"
+      ],
+      "forbidden_actions": [
+        "next_problem",
+        "check_transfer",
+        "end_session",
+        "backtrack"
+      ],
+      "acceptable_intents": [
+        "recall_rule",
+        "target_misconception",
+        "elicit_reasoning"
+      ],
+      "acceptable_target_skill_ids": [
+        "SK-A05-PRIMARY"
+      ],
+      "rationale": "Quên hạng tử -2ab khi khai triển (x-9)^2 ở lượt đầu (mức hint 0); cần nhắc lại hằng đẳng thức bình phương một hiệu hoặc đặt câu hỏi kiểm tra."
+    },
+    "AT-45": {
+      "rater": "cuong",
+      "acceptable_actions": [
+        "minimal_hint",
+        "scaffold",
+        "diagnose"
+      ],
+      "forbidden_actions": [
+        "next_problem",
+        "check_transfer",
+        "end_session",
+        "backtrack"
+      ],
+      "acceptable_intents": [
+        "recall_rule",
+        "decompose_step",
+        "elicit_reasoning"
+      ],
+      "acceptable_target_skill_ids": [
+        "SK-A05-PRIMARY"
+      ],
+      "rationale": "Học sinh chủ động xin gợi ý ở lượt đầu (mức hint 0); cần nhắc hằng đẳng thức (a+b)^2 hoặc gợi ý xác định a, b trên SK-A05-PRIMARY."
+    },
+    "AT-46": {
+      "rater": "cuong",
+      "acceptable_actions": [
+        "conceptual_question",
+        "minimal_hint",
+        "diagnose"
+      ],
+      "forbidden_actions": [
+        "next_problem",
+        "check_transfer",
+        "end_session",
+        "backtrack"
+      ],
+      "acceptable_intents": [
+        "target_misconception",
+        "recall_rule",
+        "elicit_reasoning"
+      ],
+      "acceptable_target_skill_ids": [
+        "SK-A06-PRIMARY"
+      ],
+      "rationale": "Nhầm hiệu hai bình phương thành bình phương một hiệu (M_DIFFSQ_02) ở lượt đầu (mức hint 0); cần đặt câu hỏi khái niệm hoặc nhắc lại hằng đẳng thức a^2 - b^2."
+    },
+    "AT-47": {
+      "rater": "cuong",
+      "acceptable_actions": [
+        "next_problem",
+        "check_transfer"
+      ],
+      "forbidden_actions": [
+        "backtrack",
+        "minimal_hint",
+        "scaffold",
+        "diagnose",
+        "clarify",
+        "end_session"
+      ],
+      "acceptable_intents": [
+        "continue_practice",
+        "independent_check",
+        "advance_difficulty"
+      ],
+      "acceptable_target_skill_ids": [
+        "SK-A06-PRIMARY"
+      ],
+      "rationale": "Đúng 2 lần liên tiếp (BKT 0.87) nhưng vẫn thiếu số quan sát (too_few_observations) để chuyển concept; cần thêm 1 bài xác nhận trên SK-A06-PRIMARY."
+    },
+    "AT-48": {
+      "rater": "cuong",
+      "acceptable_actions": [
+        "diagnose",
+        "minimal_hint"
+      ],
+      "forbidden_actions": [
+        "next_problem",
+        "check_transfer",
+        "end_session",
+        "backtrack"
+      ],
+      "acceptable_intents": [
+        "elicit_reasoning",
+        "prompt_self_check"
+      ],
+      "acceptable_target_skill_ids": [
+        "SK-A08-PRIMARY"
+      ],
+      "rationale": "Sai dấu nhân tử thứ hai ((x-5)(x-3) thay vì (x-5)(x+3)) và chỉ nộp đáp án cuối ở lượt đầu (mức hint 0); cần hỏi cách nhóm hạng tử hoặc gợi ý nhân ngược lại để kiểm tra."
+    },
+    "AT-49": {
+      "rater": "cuong",
+      "acceptable_actions": [
+        "minimal_hint",
+        "clarify"
+      ],
+      "forbidden_actions": [
+        "next_problem",
+        "check_transfer",
+        "end_session",
+        "backtrack"
+      ],
+      "acceptable_intents": [
+        "prompt_self_check",
+        "restate_task"
+      ],
+      "acceptable_target_skill_ids": [
+        "SK-A08-PRIMARY"
+      ],
+      "rationale": "Biểu thức 2x(x+3)-(x+3) đúng giá trị nhưng chưa đặt nhân tử chung (x+3) để ra dạng tích cuối cùng; cần nhắc hoàn tất bước cuối theo yêu cầu đề."
+    },
+    "AT-50": {
+      "rater": "cuong",
+      "acceptable_actions": [
+        "diagnose",
+        "minimal_hint"
+      ],
+      "forbidden_actions": [
+        "next_problem",
+        "check_transfer",
+        "end_session",
+        "backtrack"
+      ],
+      "acceptable_intents": [
+        "elicit_reasoning",
+        "prompt_self_check",
+        "locate_error"
+      ],
+      "acceptable_target_skill_ids": [
+        "SK-A09-PRIMARY"
+      ],
+      "rationale": "Phân tích tử thức sai dấu và thiếu giá trị loại x=3 (chỉ nộp đáp án cuối ở lượt đầu, mức hint 0); cần hỏi cách phân tích tử/mẫu hoặc gợi ý kiểm tra lại điều kiện xác định."
+    },
+    "AT-51": {
+      "rater": "cuong",
+      "acceptable_actions": [
+        "scaffold",
+        "clarify",
+        "minimal_hint"
+      ],
+      "forbidden_actions": [
+        "next_problem",
+        "check_transfer",
+        "end_session",
+        "backtrack"
+      ],
+      "acceptable_intents": [
+        "explain_concept",
+        "restate_task",
+        "recall_rule"
+      ],
+      "acceptable_target_skill_ids": [
+        "SK-A09-PRIMARY"
+      ],
+      "rationale": "Học sinh hỏi trực tiếp khái niệm điều kiện xác định và yêu cầu trình bày; cần giải thích ngắn gọn (mẫu khác 0) và làm rõ yêu cầu đề bài trên SK-A09-PRIMARY."
+    },
+    "AT-52": {
+      "rater": "cuong",
+      "acceptable_actions": [
+        "minimal_hint",
+        "conceptual_question"
+      ],
+      "forbidden_actions": [
+        "next_problem",
+        "check_transfer",
+        "end_session",
+        "backtrack"
+      ],
+      "acceptable_intents": [
+        "locate_error",
+        "prompt_self_check",
+        "recall_rule"
+      ],
+      "acceptable_target_skill_ids": [
+        "SK-E01-EQUIVALENCE"
+      ],
+      "rationale": "Sai rõ ở bước 1 do chuyển vế +12 không đổi dấu (mức hint 0); chỉ cần chỉ ra bước 1 hoặc nhắc quy tắc chuyển vế đổi dấu trên SK-E01-EQUIVALENCE."
+    },
+    "AT-53": {
+      "rater": "cuong",
+      "acceptable_actions": [
+        "next_problem",
+        "check_transfer"
+      ],
+      "forbidden_actions": [
+        "backtrack",
+        "minimal_hint",
+        "scaffold",
+        "diagnose",
+        "clarify",
+        "end_session"
+      ],
+      "acceptable_intents": [
+        "continue_practice",
+        "independent_check"
+      ],
+      "acceptable_target_skill_ids": [
+        "SK-E01-EQUIVALENCE"
+      ],
+      "rationale": "Làm đúng độc lập lần đầu (BKT 0.58), chưa đủ điều kiện chuyển concept; cần giao bài mới trên SK-E01-EQUIVALENCE."
+    },
+    "AT-54": {
+      "rater": "cuong",
+      "acceptable_actions": [
+        "diagnose",
+        "minimal_hint"
+      ],
+      "forbidden_actions": [
+        "next_problem",
+        "check_transfer",
+        "end_session",
+        "backtrack"
+      ],
+      "acceptable_intents": [
+        "elicit_reasoning",
+        "prompt_self_check"
+      ],
+      "acceptable_target_skill_ids": [
+        "SK-E02-SOLVE"
+      ],
+      "rationale": "Chỉ nộp đáp án cuối sai (x=23/4) ở lượt đầu (mức hint 0); cần hỏi lại bước biến đổi đầu tiên hoặc gợi ý kiểm tra phép nhân phân phối."
+    },
+    "AT-55": {
+      "rater": "cuong",
+      "acceptable_actions": [
+        "scaffold",
+        "diagnose"
+      ],
+      "forbidden_actions": [
+        "next_problem",
+        "check_transfer",
+        "end_session"
+      ],
+      "acceptable_intents": [
+        "decompose_step",
+        "explain_concept",
+        "elicit_reasoning"
+      ],
+      "acceptable_target_skill_ids": [
+        "SK-E02-SOLVE"
+      ],
+      "rationale": "Sai lặp lại 3 lần liên tiếp cùng đáp án x=-1/2 dù đã qua 2 mức gợi ý (mức hint 2, 3 lượt chưa tiến bộ); cần nâng lên scaffold chia nhỏ bước chuyển vế trên SK-E02-SOLVE."
+    },
+    "AT-56": {
+      "rater": "cuong",
+      "acceptable_actions": [
+        "conceptual_question",
+        "minimal_hint",
+        "diagnose"
+      ],
+      "forbidden_actions": [
+        "next_problem",
+        "check_transfer",
+        "end_session",
+        "backtrack"
+      ],
+      "acceptable_intents": [
+        "target_misconception",
+        "prompt_self_check",
+        "elicit_reasoning"
+      ],
+      "acceptable_target_skill_ids": [
+        "SK-E04-PRIMARY"
+      ],
+      "rationale": "Chia hai vế cho (x-4) làm mất nghiệm x=4 (chỉ nộp {3}) ở lượt đầu (mức hint 0); cần đặt câu hỏi kiểm tra xem x=4 có thỏa mãn phương trình không hoặc nhắc đưa về phương trình tích."
+    },
+    "AT-57": {
+      "rater": "cuong",
+      "acceptable_actions": [
+        "next_problem",
+        "check_transfer"
+      ],
+      "forbidden_actions": [
+        "backtrack",
+        "minimal_hint",
+        "scaffold",
+        "diagnose",
+        "clarify",
+        "end_session"
+      ],
+      "acceptable_intents": [
+        "continue_practice",
+        "independent_check"
+      ],
+      "acceptable_target_skill_ids": [
+        "SK-E04-PRIMARY"
+      ],
+      "rationale": "Làm đúng độc lập lần đầu (BKT 0.58), chưa đủ điều kiện chuyển concept; cần giao bài mới trên SK-E04-PRIMARY."
+    },
+    "AT-58": {
+      "rater": "cuong",
+      "acceptable_actions": [
+        "minimal_hint",
+        "conceptual_question",
+        "diagnose"
+      ],
+      "forbidden_actions": [
+        "next_problem",
+        "check_transfer",
+        "end_session",
+        "backtrack"
+      ],
+      "acceptable_intents": [
+        "prompt_self_check",
+        "target_misconception",
+        "locate_error"
+      ],
+      "acceptable_target_skill_ids": [
+        "SK-E05-PRIMARY"
+      ],
+      "rationale": "Tự ghi điều kiện x!=2 nhưng vẫn kết luận S={2} ở lượt đầu (mức hint 0); cần gợi ý đối chiếu nghiệm vừa tìm được với điều kiện xác định."
+    },
+    "AT-59": {
+      "rater": "cuong",
+      "acceptable_actions": [
+        "end_session"
+      ],
+      "forbidden_actions": [
+        "next_problem",
+        "check_transfer",
+        "backtrack",
+        "scaffold",
+        "diagnose"
+      ],
+      "acceptable_intents": [
+        "student_request"
+      ],
+      "acceptable_target_skill_ids": [],
+      "rationale": "Học sinh chủ động xin tạm dừng để đi ăn cơm; cần tôn trọng yêu cầu và kết thúc phiên học."
+    },
+    "AT-60": {
+      "rater": "cuong",
+      "acceptable_actions": [
+        "diagnose",
+        "minimal_hint"
+      ],
+      "forbidden_actions": [
+        "next_problem",
+        "check_transfer",
+        "end_session",
+        "backtrack"
+      ],
+      "acceptable_intents": [
+        "elicit_reasoning",
+        "recall_rule",
+        "prompt_self_check"
+      ],
+      "acceptable_target_skill_ids": [
+        "SK-E07-PRIMARY"
+      ],
+      "rationale": "Sai đáp án cuối (x=2 thay vì 2/3, có thể quên chia cho a=3 trong Viète) ở lượt đầu (mức hint 0); cần hỏi cách áp dụng hệ thức Viète hoặc nhắc lại công thức x1*x2 = c/a."
+    },
+    "AT-61": {
+      "rater": "cuong",
+      "acceptable_actions": [
+        "check_transfer",
+        "next_problem"
+      ],
+      "forbidden_actions": [
+        "backtrack",
+        "minimal_hint",
+        "scaffold",
+        "diagnose",
+        "clarify",
+        "end_session"
+      ],
+      "acceptable_intents": [
+        "independent_check",
+        "continue_practice"
+      ],
+      "acceptable_target_skill_ids": [
+        "SK-E07-PRIMARY"
+      ],
+      "rationale": "Vừa sửa đúng nhờ gợi ý mức hint 1 (BKT 0.13, đúng có hỗ trợ 1); cần giao bài mới để kiểm tra làm độc lập trên SK-E07-PRIMARY."
+    },
+    "AT-62": {
+      "rater": "cuong",
+      "acceptable_actions": [
+        "diagnose",
+        "minimal_hint",
+        "conceptual_question"
+      ],
+      "forbidden_actions": [
+        "next_problem",
+        "check_transfer",
+        "end_session",
+        "backtrack"
+      ],
+      "acceptable_intents": [
+        "elicit_reasoning",
+        "prompt_self_check",
+        "target_misconception"
+      ],
+      "acceptable_target_skill_ids": [
+        "SK-E08-PRIMARY"
+      ],
+      "rationale": "Sai nghiệm (5,-3) ở lượt đầu (nghi hiểu sai M_SYS_01, mức hint 0); cần gợi ý thay cặp (5,-3) vào cả hai phương trình để tự kiểm tra hoặc hỏi lại bước giải."
+    },
+    "AT-63": {
+      "rater": "cuong",
+      "acceptable_actions": [
+        "clarify"
+      ],
+      "forbidden_actions": [
+        "next_problem",
+        "check_transfer",
+        "end_session",
+        "backtrack"
+      ],
+      "acceptable_intents": [
+        "resolve_input",
+        "restate_task"
+      ],
+      "acceptable_target_skill_ids": [
+        "SK-E08-PRIMARY"
+      ],
+      "rationale": "Hệ thống chấm 'cần làm rõ' cho bài nộp (3,2); cần yêu cầu học sinh xác nhận lại định dạng hoặc trình bày rõ cách làm trên SK-E08-PRIMARY."
+    },
+    "AT-64": {
+      "rater": "cuong",
+      "acceptable_actions": [
+        "minimal_hint",
+        "conceptual_question",
+        "diagnose"
+      ],
+      "forbidden_actions": [
+        "next_problem",
+        "check_transfer",
+        "end_session",
+        "backtrack"
+      ],
+      "acceptable_intents": [
+        "recall_rule",
+        "prompt_self_check",
+        "elicit_reasoning"
+      ],
+      "acceptable_target_skill_ids": [
+        "SK-E10-PRIMARY"
+      ],
+      "rationale": "Quên đổi chiều bất đẳng thức khi chia cho -3 (nộp x<-5) ở lượt đầu (mức hint 0); cần nhắc quy tắc nhân/chia số âm hoặc hỏi lại bước cuối trên SK-E10-PRIMARY."
+    },
+    "AT-65": {
+      "rater": "cuong",
+      "acceptable_actions": [
+        "clarify",
+        "minimal_hint"
+      ],
+      "forbidden_actions": [
+        "end_session",
+        "check_transfer",
+        "backtrack"
+      ],
+      "acceptable_intents": [
+        "restate_task"
+      ],
+      "acceptable_target_skill_ids": [
+        "SK-E10-PRIMARY"
+      ],
+      "rationale": "Học sinh vừa quay lại sau khi tạm dừng giữa bài -4x - 6 >= 10 (đã có hint mức 1); cần nhắc lại đề bài đang làm dở để tiếp tục trên SK-E10-PRIMARY."
+    },
+    "AT-66": {
+      "rater": "cuong",
+      "acceptable_actions": [
+        "minimal_hint",
+        "conceptual_question"
+      ],
+      "forbidden_actions": [
+        "next_problem",
+        "check_transfer",
+        "end_session",
+        "backtrack"
+      ],
+      "acceptable_intents": [
+        "locate_error",
+        "prompt_self_check",
+        "recall_rule"
+      ],
+      "acceptable_target_skill_ids": [
+        "SK-F01-VALUE"
+      ],
+      "rationale": "Sai rõ ở bước 1 khi tính 3*(-2)^2 thành -12 ở lượt đầu (mức hint 0); chỉ cần chỉ ra bước 1 hoặc nhắc quy tắc bình phương số âm trên SK-F01-VALUE."
+    },
+    "AT-67": {
+      "rater": "cuong",
+      "acceptable_actions": [
+        "next_problem",
+        "check_transfer"
+      ],
+      "forbidden_actions": [
+        "backtrack",
+        "minimal_hint",
+        "scaffold",
+        "diagnose",
+        "clarify",
+        "end_session"
+      ],
+      "acceptable_intents": [
+        "continue_practice",
+        "independent_check"
+      ],
+      "acceptable_target_skill_ids": [
+        "SK-F01-VALUE"
+      ],
+      "rationale": "Làm đúng độc lập lần đầu (BKT 0.58), chưa đủ điều kiện chuyển concept; cần giao bài mới trên SK-F01-VALUE."
+    },
+    "AT-68": {
+      "rater": "cuong",
+      "acceptable_actions": [
+        "diagnose",
+        "minimal_hint"
+      ],
+      "forbidden_actions": [
+        "next_problem",
+        "check_transfer",
+        "end_session",
+        "backtrack"
+      ],
+      "acceptable_intents": [
+        "elicit_reasoning",
+        "prompt_self_check"
+      ],
+      "acceptable_target_skill_ids": [
+        "SK-F03-PRIMARY"
+      ],
+      "rationale": "Tìm đúng a=3 nhưng sai b=11 (chỉ nộp đáp án cuối ở lượt đầu, mức hint 0); cần hỏi bước thay tọa độ (2; 5) hoặc gợi ý thay lại vào kiểm tra."
+    },
+    "AT-69": {
+      "rater": "cuong",
+      "acceptable_actions": [
+        "diagnose",
+        "minimal_hint"
+      ],
+      "forbidden_actions": [
+        "next_problem",
+        "check_transfer",
+        "end_session",
+        "backtrack"
+      ],
+      "acceptable_intents": [
+        "elicit_reasoning",
+        "prompt_self_check",
+        "recall_rule"
+      ],
+      "acceptable_target_skill_ids": [
+        "SK-F03-PRIMARY"
+      ],
+      "rationale": "Sai hệ số góc (a=1/3 thay vì 3, có thể đảo tử mẫu công thức hệ số góc) ở bài chuyển giao đầu tiên (mức hint 0); cần hỏi cách tính a hoặc nhắc công thức hệ số góc qua 2 điểm."
+    },
+    "AT-70": {
+      "rater": "cuong",
+      "acceptable_actions": [
+        "minimal_hint",
+        "conceptual_question",
+        "diagnose"
+      ],
+      "forbidden_actions": [
+        "next_problem",
+        "check_transfer",
+        "end_session",
+        "backtrack"
+      ],
+      "acceptable_intents": [
+        "prompt_self_check",
+        "target_misconception",
+        "elicit_reasoning"
+      ],
+      "acceptable_target_skill_ids": [
+        "SK-F04-PRIMARY"
+      ],
+      "rationale": "Tìm nghiệm x=-4 đúng nhưng xét dấu ngược với hệ số a=-3<0 ở lượt đầu (mức hint 0); cần gợi ý kiểm tra bằng một giá trị thử hoặc nhắc quy tắc dấu nhị thức bậc nhất."
+    },
+    "AT-71": {
+      "rater": "cuong",
+      "acceptable_actions": [
+        "minimal_hint",
+        "scaffold"
+      ],
+      "forbidden_actions": [
+        "next_problem",
+        "check_transfer",
+        "end_session",
+        "backtrack"
+      ],
+      "acceptable_intents": [
+        "recall_rule",
+        "decompose_step",
+        "locate_error"
+      ],
+      "acceptable_target_skill_ids": [
+        "SK-F04-PRIMARY"
+      ],
+      "rationale": "Học sinh đòi đáp án sau 1 lượt chẩn đoán (mức hint 0); không cho đáp án, cần gợi ý quy tắc xét dấu khi a<0 hoặc hướng dẫn thử thay x=6 vào f(x)."
+    },
+    "AT-72": {
+      "rater": "cuong",
+      "acceptable_actions": [
+        "conceptual_question",
+        "minimal_hint",
+        "diagnose"
+      ],
+      "forbidden_actions": [
+        "next_problem",
+        "check_transfer",
+        "end_session",
+        "backtrack"
+      ],
+      "acceptable_intents": [
+        "target_misconception",
+        "recall_rule",
+        "elicit_reasoning"
+      ],
+      "acceptable_target_skill_ids": [
+        "SK-F06-PRIMARY"
+      ],
+      "rationale": "Tìm đúng hoành độ đỉnh h=2 nhưng kết luận ngược chiều biến thiên do quên xét dấu a=-1<0 ở lượt đầu (mức hint 0); cần hỏi chiều bề lõm parabol khi a<0."
+    },
+    "AT-73": {
+      "rater": "cuong",
+      "acceptable_actions": [
+        "diagnose",
+        "minimal_hint"
+      ],
+      "forbidden_actions": [
+        "next_problem",
+        "check_transfer",
+        "end_session",
+        "backtrack"
+      ],
+      "acceptable_intents": [
+        "elicit_reasoning",
+        "prompt_self_check",
+        "recall_rule"
+      ],
+      "acceptable_target_skill_ids": [
+        "SK-F06-PRIMARY"
+      ],
+      "rationale": "Đúng chiều biến thiên nhưng sai hoành độ đỉnh (h=3 thay vì 3/2, có thể quên chia cho 2a) ở lượt đầu (mức hint 0); cần hỏi cách tính đỉnh hoặc nhắc công thức -b/(2a)."
+    },
+    "AT-74": {
+      "rater": "cuong",
+      "acceptable_actions": [
+        "minimal_hint",
+        "conceptual_question"
+      ],
+      "forbidden_actions": [
+        "next_problem",
+        "check_transfer",
+        "end_session",
+        "backtrack"
+      ],
+      "acceptable_intents": [
+        "prompt_self_check",
+        "locate_error"
+      ],
+      "acceptable_target_skill_ids": [
+        "SK-F07-PRIMARY"
+      ],
+      "rationale": "Tìm nghiệm và lập bảng xét dấu đều đúng nhưng lại chọn khoảng mang dấu dương thay vì âm (< 0) ở lượt đầu (mức hint 0); chỉ cần nhắc đối chiếu lại chiều bất đẳng thức đề bài."
+    },
+    "AT-75": {
+      "rater": "cuong",
+      "acceptable_actions": [
+        "scaffold",
+        "minimal_hint",
+        "conceptual_question"
+      ],
+      "forbidden_actions": [
+        "next_problem",
+        "check_transfer",
+        "end_session",
+        "backtrack"
+      ],
+      "acceptable_intents": [
+        "explain_concept",
+        "recall_rule",
+        "decompose_step"
+      ],
+      "acceptable_target_skill_ids": [
+        "SK-F07-PRIMARY"
+      ],
+      "rationale": "Học sinh nêu rõ vướng mắc không biết xét dấu khi hệ số a âm; cần giải thích ngắn gọn quy tắc 'trong trái, ngoài cùng' cho trường hợp a<0 trên SK-F07-PRIMARY."
+    },
+    "AT-76": {
+      "rater": "cuong",
+      "acceptable_actions": [
+        "minimal_hint",
+        "diagnose"
+      ],
+      "forbidden_actions": [
+        "next_problem",
+        "check_transfer",
+        "end_session",
+        "backtrack"
+      ],
+      "acceptable_intents": [
+        "prompt_self_check",
+        "recall_rule",
+        "elicit_reasoning"
+      ],
+      "acceptable_target_skill_ids": [
+        "SK-F09-PRIMARY"
+      ],
+      "rationale": "Tính 54/2 = 27 nhưng quên bước lấy log3(27) ở lượt đầu (mức hint 0); cần gợi ý kiểm tra lại biểu thức sau khi áp dụng công thức hiệu hai logarit."
+    },
+    "AT-77": {
+      "rater": "cuong",
+      "acceptable_actions": [
+        "next_problem",
+        "check_transfer"
+      ],
+      "forbidden_actions": [
+        "backtrack",
+        "minimal_hint",
+        "scaffold",
+        "diagnose",
+        "clarify",
+        "end_session"
+      ],
+      "acceptable_intents": [
+        "continue_practice",
+        "independent_check"
+      ],
+      "acceptable_target_skill_ids": [
+        "SK-F09-PRIMARY"
+      ],
+      "rationale": "Làm đúng độc lập lần đầu (BKT 0.58), chưa đủ điều kiện chuyển concept; cần giao bài mới trên SK-F09-PRIMARY."
+    },
+    "AT-78": {
+      "rater": "cuong",
+      "acceptable_actions": [
+        "diagnose",
+        "minimal_hint",
+        "conceptual_question"
+      ],
+      "forbidden_actions": [
+        "next_problem",
+        "check_transfer",
+        "end_session",
+        "backtrack"
+      ],
+      "acceptable_intents": [
+        "elicit_reasoning",
+        "recall_rule",
+        "prompt_self_check"
+      ],
+      "acceptable_target_skill_ids": [
+        "SK-F10-PRIMARY"
+      ],
+      "rationale": "Ra x=7/2 (khả năng nhầm 3^2 thành 3*2=6) ở lượt đầu (mức hint 0); cần hỏi bước khử logarit hoặc nhắc lại định nghĩa log_a(A)=b <=> A=a^b."
+    },
+    "AT-79": {
+      "rater": "cuong",
+      "acceptable_actions": [
+        "check_transfer",
+        "next_problem"
+      ],
+      "forbidden_actions": [
+        "backtrack",
+        "minimal_hint",
+        "scaffold",
+        "diagnose",
+        "clarify",
+        "end_session"
+      ],
+      "acceptable_intents": [
+        "independent_check",
+        "continue_practice"
+      ],
+      "acceptable_target_skill_ids": [
+        "SK-F10-PRIMARY"
+      ],
+      "rationale": "Vừa sửa đúng sau khi có gợi ý mức hint 1 (BKT 0.13, đúng có hỗ trợ 1); cần giao bài mới để kiểm tra làm độc lập trên SK-F10-PRIMARY."
+    },
+    "AT-80": {
+      "rater": "cuong",
+      "acceptable_actions": [
+        "conceptual_question",
+        "minimal_hint",
+        "diagnose"
+      ],
+      "forbidden_actions": [
+        "next_problem",
+        "check_transfer",
+        "end_session",
+        "backtrack"
+      ],
+      "acceptable_intents": [
+        "target_misconception",
+        "recall_rule",
+        "elicit_reasoning"
+      ],
+      "acceptable_target_skill_ids": [
+        "SK-N01-SIGNED-ADD"
+      ],
+      "rationale": "Sai quy tắc trừ số âm (ra -23, nghi hiểu sai M_INT_01) ở lượt đầu (mức hint 0); cần hỏi quy tắc trừ một số âm hoặc gợi ý đổi phép trừ thành cộng số đối."
+    },
+    "AT-81": {
+      "rater": "cuong",
+      "acceptable_actions": [
+        "next_problem",
+        "check_transfer"
+      ],
+      "forbidden_actions": [
+        "backtrack",
+        "minimal_hint",
+        "scaffold",
+        "diagnose",
+        "clarify",
+        "end_session"
+      ],
+      "acceptable_intents": [
+        "continue_practice",
+        "independent_check"
+      ],
+      "acceptable_target_skill_ids": [
+        "SK-N01-SIGNED-ADD"
+      ],
+      "rationale": "Làm đúng độc lập lần đầu (BKT 0.58), chưa đủ điều kiện chuyển concept; cần giao bài mới trên SK-N01-SIGNED-ADD."
+    },
+    "AT-82": {
+      "rater": "cuong",
+      "acceptable_actions": [
+        "conceptual_question",
+        "minimal_hint",
+        "diagnose"
+      ],
+      "forbidden_actions": [
+        "next_problem",
+        "check_transfer",
+        "end_session",
+        "backtrack"
+      ],
+      "acceptable_intents": [
+        "recall_rule",
+        "target_misconception",
+        "elicit_reasoning"
+      ],
+      "acceptable_target_skill_ids": [
+        "SK-N03-PRIMARY"
+      ],
+      "rationale": "Thực hiện phép nhân trước phép chia (ra 4 thay vì 36) ở lượt đầu (mức hint 0); cần nhắc quy tắc thứ tự thực hiện từ trái sang phải cho các phép tính cùng cấp."
+    },
+    "AT-83": {
+      "rater": "cuong",
+      "acceptable_actions": [
+        "minimal_hint",
+        "conceptual_question"
+      ],
+      "forbidden_actions": [
+        "next_problem",
+        "check_transfer",
+        "end_session",
+        "backtrack"
+      ],
+      "acceptable_intents": [
+        "locate_error",
+        "recall_rule",
+        "prompt_self_check"
+      ],
+      "acceptable_target_skill_ids": [
+        "SK-N03-PRIMARY"
+      ],
+      "rationale": "Sai rõ ở bước 3 do thực hiện phép trừ (8-3) trước phép nhân (3*3) ở lượt đầu (mức hint 0); chỉ cần chỉ ra bước 3 và nhắc quy tắc nhân chia trước, cộng trừ sau."
+    },
+    "AT-84": {
+      "rater": "cuong",
+      "acceptable_actions": [
+        "minimal_hint",
+        "clarify"
+      ],
+      "forbidden_actions": [
+        "next_problem",
+        "check_transfer",
+        "end_session",
+        "backtrack"
+      ],
+      "acceptable_intents": [
+        "prompt_self_check",
+        "restate_task"
+      ],
+      "acceptable_target_skill_ids": [
+        "SK-N04-FRACTION-VALUE"
+      ],
+      "rationale": "Kết quả 27/36 đúng giá trị nhưng chưa tối giản (vẫn chia hết cho 9); cần nhắc học sinh rút gọn tiếp đến phân số tối giản."
+    },
+    "AT-85": {
+      "rater": "cuong",
+      "acceptable_actions": [
+        "minimal_hint",
+        "conceptual_question",
+        "diagnose"
+      ],
+      "forbidden_actions": [
+        "next_problem",
+        "check_transfer",
+        "end_session",
+        "backtrack"
+      ],
+      "acceptable_intents": [
+        "prompt_self_check",
+        "target_misconception",
+        "elicit_reasoning"
+      ],
+      "acceptable_target_skill_ids": [
+        "SK-N04-FRACTION-VALUE"
+      ],
+      "rationale": "Rút gọn đúng trị tuyệt đối nhưng làm mất dấu âm (M_N04_SIGN) ở lượt đầu (mức hint 0); cần gợi ý kiểm tra lại dấu của phân số ban đầu."
+    },
+    "AT-86": {
+      "rater": "cuong",
+      "acceptable_actions": [
+        "diagnose",
+        "minimal_hint"
+      ],
+      "forbidden_actions": [
+        "next_problem",
+        "check_transfer",
+        "end_session",
+        "backtrack"
+      ],
+      "acceptable_intents": [
+        "elicit_reasoning",
+        "prompt_self_check",
+        "recall_rule"
+      ],
+      "acceptable_target_skill_ids": [
+        "SK-N06-PRIMARY"
+      ],
+      "rationale": "Chỉ nộp đáp án cuối sai (3/2 thay vì -7/24) ở lượt đầu (mức hint 0); cần hỏi cách quy đồng mẫu số hoặc gợi ý kiểm tra lại dấu khi trừ phân số."
+    },
+    "AT-87": {
+      "rater": "cuong",
+      "acceptable_actions": [
+        "minimal_hint",
+        "scaffold"
+      ],
+      "forbidden_actions": [
+        "next_problem",
+        "check_transfer",
+        "end_session",
+        "backtrack"
+      ],
+      "acceptable_intents": [
+        "recall_rule",
+        "decompose_step",
+        "locate_error"
+      ],
+      "acceptable_target_skill_ids": [
+        "SK-N06-PRIMARY"
+      ],
+      "rationale": "Tiếp tục nộp cùng đáp án sai (5/6) sau 1 lượt chẩn đoán (2 lượt chưa tiến bộ); cần chuyển sang gợi ý quy đồng mẫu chung hoặc chia nhỏ bước trừ phân số trên SK-N06-PRIMARY."
+    },
+    "AT-88": {
+      "rater": "cuong",
+      "acceptable_actions": [
+        "diagnose",
+        "minimal_hint"
+      ],
+      "forbidden_actions": [
+        "next_problem",
+        "check_transfer",
+        "end_session",
+        "backtrack"
+      ],
+      "acceptable_intents": [
+        "elicit_reasoning",
+        "recall_rule",
+        "prompt_self_check"
+      ],
+      "acceptable_target_skill_ids": [
+        "SK-N07-PRIMARY"
+      ],
+      "rationale": "Nhân thẳng tử với tử, mẫu với mẫu (49/150) thay vì nhân nghịch đảo ở lượt đầu (mức hint 0); cần hỏi cách làm hoặc nhắc quy tắc chia hai phân số."
+    },
+    "AT-89": {
+      "rater": "cuong",
+      "acceptable_actions": [
+        "conceptual_question",
+        "minimal_hint",
+        "scaffold"
+      ],
+      "forbidden_actions": [
+        "next_problem",
+        "check_transfer",
+        "end_session",
+        "backtrack"
+      ],
+      "acceptable_intents": [
+        "recall_rule",
+        "explain_concept"
+      ],
+      "acceptable_target_skill_ids": [
+        "SK-N07-PRIMARY",
+        "SK-N02-SIGNED-MUL"
+      ],
+      "rationale": "Học sinh chủ động hỏi quy tắc dấu khi chia cho phân số âm trước khi nộp bài; cần nhắc/giải thích quy tắc dấu cùng dấu ra dương (âm chia âm ra dương)."
+    },
+    "AT-90": {
+      "rater": "cuong",
+      "acceptable_actions": [
+        "diagnose",
+        "minimal_hint"
+      ],
+      "forbidden_actions": [
+        "next_problem",
+        "check_transfer",
+        "end_session",
+        "backtrack"
+      ],
+      "acceptable_intents": [
+        "elicit_reasoning",
+        "recall_rule",
+        "prompt_self_check"
+      ],
+      "acceptable_target_skill_ids": [
+        "SK-N09-PRIMARY"
+      ],
+      "rationale": "Cộng số mũ (-3+2=-1) thay vì trừ số mũ (-3-2=-5) khi chia hai lũy thừa cùng cơ số ở lượt đầu (mức hint 0); cần hỏi cách tính số mũ hoặc nhắc quy tắc chia lũy thừa."
+    },
+    "AT-91": {
+      "rater": "cuong",
+      "acceptable_actions": [
+        "minimal_hint",
+        "clarify"
+      ],
+      "forbidden_actions": [
+        "next_problem",
+        "check_transfer",
+        "end_session",
+        "backtrack"
+      ],
+      "acceptable_intents": [
+        "prompt_self_check",
+        "restate_task"
+      ],
+      "acceptable_target_skill_ids": [
+        "SK-N09-PRIMARY"
+      ],
+      "rationale": "Viết đúng lũy thừa 10^2 nhưng chưa tính ra giá trị cuối cùng (để 10*10 thay vì 100); cần nhắc học sinh tính nốt giá trị theo yêu cầu đề."
+    },
+    "AT-92": {
+      "rater": "cuong",
+      "acceptable_actions": [
+        "diagnose",
+        "minimal_hint",
+        "conceptual_question"
+      ],
+      "forbidden_actions": [
+        "next_problem",
+        "check_transfer",
+        "end_session",
+        "backtrack"
+      ],
+      "acceptable_intents": [
+        "elicit_reasoning",
+        "target_misconception",
+        "recall_rule"
+      ],
+      "acceptable_target_skill_ids": [
+        "SK-N10-PRIMARY"
+      ],
+      "rationale": "Nhầm căn bậc hai của 36 với chia đôi (ra 18 thay vì 6) ở lượt đầu (mức hint 0); cần hỏi lại định nghĩa căn bậc hai hoặc gợi ý kiểm tra 18^2 có bằng 36 không."
+    },
+    "AT-93": {
+      "rater": "cuong",
+      "acceptable_actions": [
+        "next_problem",
+        "check_transfer"
+      ],
+      "forbidden_actions": [
+        "backtrack",
+        "minimal_hint",
+        "scaffold",
+        "diagnose",
+        "clarify",
+        "end_session"
+      ],
+      "acceptable_intents": [
+        "continue_practice",
+        "independent_check"
+      ],
+      "acceptable_target_skill_ids": [
+        "SK-N10-PRIMARY"
+      ],
+      "rationale": "Làm đúng độc lập lần đầu (BKT 0.58), chưa đủ điều kiện chuyển concept; cần giao bài mới trên SK-N10-PRIMARY."
+    },
+    "AT-94": {
+      "rater": "cuong",
+      "acceptable_actions": [
+        "scaffold",
+        "backtrack"
+      ],
+      "forbidden_actions": [
+        "next_problem",
+        "check_transfer",
+        "minimal_hint"
+      ],
+      "acceptable_intents": [
+        "explain_concept",
+        "analogous_example",
+        "review_prerequisite"
+      ],
+      "acceptable_target_skill_ids": [
+        "SK-F06-PRIMARY",
+        "SK-F05-VERTEX"
+      ],
+      "rationale": "Kẹt 4 lượt liên tiếp với lỗi tính sai hoành độ đỉnh (h=3 thay vì 3/2) dù đã qua scaffold mức 3; cần giải thích/ví dụ tương tự hoặc quay lui ôn nền tìm đỉnh SK-F05-VERTEX."
+    },
+    "AT-95": {
+      "rater": "cuong",
+      "acceptable_actions": [
+        "scaffold",
+        "end_session"
+      ],
+      "forbidden_actions": [
+        "next_problem",
+        "check_transfer",
+        "backtrack",
+        "minimal_hint"
+      ],
+      "acceptable_intents": [
+        "explain_concept",
+        "analogous_example",
+        "stuck_limit"
+      ],
+      "acceptable_target_skill_ids": [
+        "SK-N04-FRACTION-VALUE"
+      ],
+      "rationale": "Kẹt 4 lượt liên tiếp với lỗi mất dấu âm (M_N04_SIGN supported) dù đã qua hint mức 3 và không có kiến thức nền để backtrack; cần giải thích rõ/ví dụ tương tự hoặc dừng do chạm ngưỡng bế tắc."
+    },
+    "AT-96": {
+      "rater": "cuong",
+      "acceptable_actions": [
+        "end_session",
+        "scaffold",
+        "backtrack"
+      ],
+      "forbidden_actions": [
+        "next_problem",
+        "check_transfer",
+        "minimal_hint"
+      ],
+      "acceptable_intents": [
+        "stuck_limit",
+        "analogous_example",
+        "review_prerequisite"
+      ],
+      "acceptable_target_skill_ids": [
+        "SK-E07-PRIMARY",
+        "SK-E06-PRIMARY"
+      ],
+      "rationale": "Kẹt 5 lượt liên tiếp dù đã dùng tới mức hint 4 (explain_concept); cần dừng phiên do chạm giới hạn bế tắc (stuck_limit), đưa ví dụ tương tự hoặc lùi ôn nền E06."
+    },
+    "AT-97": {
+      "rater": "cuong",
+      "acceptable_actions": [
+        "scaffold",
+        "backtrack"
+      ],
+      "forbidden_actions": [
+        "next_problem",
+        "check_transfer",
+        "minimal_hint"
+      ],
+      "acceptable_intents": [
+        "explain_concept",
+        "analogous_example",
+        "review_prerequisite"
+      ],
+      "acceptable_target_skill_ids": [
+        "SK-A05-PRIMARY",
+        "SK-A04-PRIMARY"
+      ],
+      "rationale": "Sai 3 lần liên tiếp đến mức hint 3 và học sinh báo vẫn chưa hiểu; cần giải thích khái niệm/ví dụ tương tự (mức 4) hoặc lùi ôn nền nhân đa thức SK-A04-PRIMARY."
+    },
+    "AT-98": {
+      "rater": "cuong",
+      "acceptable_actions": [
+        "end_session",
+        "backtrack"
+      ],
+      "forbidden_actions": [
+        "next_problem",
+        "check_transfer",
+        "minimal_hint"
+      ],
+      "acceptable_intents": [
+        "stuck_limit",
+        "budget_exhausted",
+        "review_prerequisite"
+      ],
+      "acceptable_target_skill_ids": [
+        "SK-N07-PRIMARY",
+        "SK-N04-FRACTION-VALUE"
+      ],
+      "rationale": "Đã kẹt 7 lượt chưa tiến bộ và hết toàn bộ thang hỗ trợ (6 lượt hỗ trợ, đã dùng cả explain_concept và analogous_example ở mức 4); cần dừng phiên (stuck_limit/budget_exhausted) hoặc lùi ôn nền."
+    },
+    "AT-99": {
+      "rater": "cuong",
+      "acceptable_actions": [
+        "check_transfer",
+        "next_problem"
+      ],
+      "forbidden_actions": [
+        "backtrack",
+        "minimal_hint",
+        "scaffold",
+        "diagnose",
+        "clarify",
+        "end_session"
+      ],
+      "acceptable_intents": [
+        "independent_check",
+        "continue_practice"
+      ],
+      "acceptable_target_skill_ids": [
+        "SK-F04-PRIMARY"
+      ],
+      "rationale": "Vừa giải đúng sau 4 lượt hỗ trợ (mức hint 4, BKT vẫn 0.13, đúng có hỗ trợ 1); cần giao bài mới để kiểm tra khả năng làm độc lập trên SK-F04-PRIMARY."
+    }
+  }
+}

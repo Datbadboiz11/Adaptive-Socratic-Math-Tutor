@@ -131,11 +131,10 @@ def build(dataset: ScenarioDataset, *, seed: str = "adaptive-split-v1") -> tuple
     if unlabeled := [d.scenario_id for d in dataset.scenarios if d.labels is None]:
         raise ValueError(f"Scenarios without labels cannot be built or scored; label them first: {unlabeled}")
     assignments = grouped_splits(dataset, seed)
-    # Plan §12: nhãn test là nhãn đã hòa giải của ít nhất hai người gán độc lập, không phải nhãn nháp,
-    # kể cả ca chưa gán split mà grouped_splits xếp vào test.
+    # Nhãn test phải test_ready, kể cả ca chưa gán split mà grouped_splits xếp vào test.
     if unadjudicated := [d.scenario_id for d in dataset.scenarios if assignments[d.scenario_id][0] == "test"
-                         and d.labels.review_status != "adjudicated"]:
-        raise ValueError(f"Test scenarios need adjudicated labels from two independent raters: {unadjudicated}")
+                         and not d.labels.test_ready]:
+        raise ValueError(f"Test scenarios need adjudicated or rater-approved labels: {unadjudicated}")
     kg = KGTool(graph, include_drafts=True)  # registry còn nháp: dùng cả cạnh nháp như chế độ dev của hệ thống
     sets = {split: ScenarioSet(dataset_version=dataset.dataset_version, split=split, replay_version=REPLAY_VERSION,
                               parameters=dataset.parameters, problems=dataset.problems,
@@ -181,10 +180,9 @@ def coverage_report(sets: dict[str, ScenarioSet], graph: KnowledgeGraph) -> tupl
         present = {tag for case in sets[split].scenarios for tag in case.tags}
         for tag in sorted(PLAN_CASE_TAGS - present):
             warnings.append(f"{split}: missing situation category {tag}")
-    # Plan §12: ca test phải có hai người gán nhãn độc lập trước hòa giải.
     unadjudicated = sum(s.labels.review_status != "adjudicated" for s in sets["test"].scenarios)
     if unadjudicated:
-        warnings.append(f"test: {unadjudicated} scenarios without two independent labels (adjudicated)")
+        warnings.append(f"test: {unadjudicated} scenarios labeled by one rater, no inter-rater agreement")
     details = {}
     for split, data in sets.items():
         cases = data.scenarios

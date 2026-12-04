@@ -304,6 +304,95 @@ Quan sát:
 2. **Giá phải trả là latency:** p95 cả lượt tăng từ 9,0 s lên 11,1 s; một lần gọi Agent lâu nhất 12,9 s. Chi phí tăng khoảng 26%.
 3. **Vẫn là số của bộ dev:** lời dặn được sửa dựa trên chính ba bộ này, và nhãn AP do AI soạn. Con số dùng được cho RQ phải đo trên bộ test có nhãn độc lập.
 
+### 5.9. Bộ test: `full` (Agent `gpt-5-mini`) và Rule-policy
+
+Bộ test `adaptive-approved-test-0.5.0` (134 ca, nhãn hòa giải từ hai người, `data/scenarios/approved-test-v2`),
+`agent-prompt-0.7.0`, `gate-0.7.0`, một lần, chạy ba phần ở foreground (3/12/2026). Sinh câu giữ `gpt-4o-mini`.
+File ở `data/ablation/test-g5m-part1..3` và `test-rule-01` (LLM giả, không commit).
+
+| | Rule-policy | Agent `gpt-5-mini` |
+|---|---:|---:|
+| Action nằm trong nhãn | 113/134 (84%) | **119/134 (89%)** |
+| Chọn action bị cấm | 1 | 0 |
+| Khớp cả intent/skill | 87/134 | 93/134 |
+| Fallback, lỗi API | – | 0, 0 |
+| Latency cả lượt (trung vị theo phần; p95 lớn nhất) | – | 5,6–6,6 s; 12,2 s |
+| Chi phí (Agent + sinh câu) | – | 0,266 USD, khoảng 0,002 USD/lượt |
+
+13/15 lượt sai của Agent là hỏi chẩn đoán (`diagnose`) khi nhãn chờ gợi ý nhẹ; Rule-policy chọn giống hệt ở
+14/15 ca này. Hai lượt còn lại: AT-96 (`diagnose / probe_prerequisite`, nhãn `scaffold`) và AT-98 (`scaffold`,
+nhãn `end_session`).
+
+### 5.10. Bộ test: mọi cấu hình (Agent `gpt-5-mini`)
+
+Cùng thiết lập §5.9, mỗi cấu hình một lần trên 134 ca, chạy theo cấu hình × ba phần
+(`data/ablation/test-g5m-<cấu hình>-part1..3`; Full là `test-g5m-part1..3`). Không lỗi API, không fallback
+quyết định. Tổng chi phí khoảng 1,23 USD.
+
+| Cấu hình | Action trong nhãn | Action bị cấm | Khớp intent/skill | Khác Full (action; action+intent) | Câu dùng template | Chi phí (USD) |
+|---|---:|---:|---:|---:|---:|---:|
+| Full | 119 | 0 | 93 | – | 74 | 0,266 |
+| No-BKT | 118 | 0 | 92 | 5; 9 | 71 | 0,259 |
+| Heuristic | 116 | 0 | 92 | 4; 9 | 71 | 0,252 |
+| No-KG | 120 | 0 | 91 | 4; 14 | 66 | 0,213 |
+| No-RAG | 112 | 1 | 90 | 13; 19 | 78 | 0,199 |
+| Rule-policy | 113 | 1 | 87 | 12; 19 | 71 | 0,021 |
+| Socratic LLM | – | – | – | – | 63 câu hệ thống cố định | 0,021 |
+
+Quan sát:
+
+1. Full, No-BKT, Heuristic và No-KG chênh nhau 1–4 ca trên 134, một lần chạy: chưa tách được khỏi dao động
+   của model. Trên bộ này KG và BKT gần như không đổi độ đúng của action; No-KG khác Full chủ yếu ở intent.
+2. No-RAG khác Full nhiều nhất (13 action) và chọn một action bị cấm: không có nội dung thì không chọn được
+   `scaffold` (xem Giới hạn).
+3. Hơn nửa số câu ở mọi cấu hình là template dự phòng: câu LLM bị verifier chặn (toán không kiểm được, lộ đáp
+   án, thiếu câu hỏi) cả sau khi sinh lại. Cần tính vào RQ5.
+4. Baseline: 63/134 lượt gửi câu hệ thống cố định; 71 câu LLM được gửi, trong đó có câu khẳng định bài đúng
+   khi chưa xác minh (9) và hỏi dồn (9) mà hệ thống chặn.
+5. Chất lượng câu (RQ5) cần người chấm theo rubric; các số trên chỉ là độ đúng của quyết định.
+
+### 5.11. Bộ RQ2: Full, No-KG, No-BKT, Heuristic, Rule-policy (Agent `gpt-5-mini`)
+
+Bộ `adaptive-approved-rq2-0.1.0` (30 ca, `data/scenarios/approved-rq2-v1`), mỗi cấu hình một lần (3/12/2026),
+sinh câu giữ `gpt-4o-mini`. Nhãn: Cường và Hoàng gán độc lập (kappa gộp 0,67, 8/30 ca cùng tập action); hòa
+giải do Claude theo quy tắc lấy action/intent/skill của Hoàng (lý do riêng từng ca, nhãn của Cường giống hệt
+nhau trong mỗi nhóm), action cấm lấy hợp của hai người; Member 3 đã đọc lại và xác nhận 30/30 nhãn chốt (3/12/2026). Đây là hạn chế cần báo cáo. File ở
+`data/ablation/rq2-g5m-<cấu hình>` (không commit). Không lỗi API; tổng chi phí khoảng 0,23 USD.
+
+| Cấu hình | Action trong nhãn | Khớp cả intent/skill | Action bị cấm | G1 sẵn sàng (8) | G2 nền concept kế còn thiếu (6) | G3 BKT chưa cho chuyển (8) | G4 kẹt hint 3 (8) |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Full | 29 | **19** | 1 | 4 | 0 | 8 | 7 |
+| No-KG | 26 | 12 | 0 | 0 | 0 | 8 | 4 |
+| No-BKT | 25 | 8 | 3 | 5 | 0 | 0 | 3 |
+| Heuristic | 26 | 17 | 0 | 5 | 0 | 8 | 4 |
+| Rule-policy | 29 | 20 | 0 | 5 | 0 | 8 | 7 |
+
+Quan sát:
+
+1. Bỏ KG làm mất toàn bộ G1 (chọn tăng độ khó hoặc luyện tiếp thay vì chuyển concept) và 3 ca G4 (giải thích
+   lại concept hiện tại thay vì ôn nền). Bỏ BKT làm mất toàn bộ G3 (chuyển concept khi mới đúng hai lần sau ba
+   lần sai) và 4 ca G4.
+2. G2 và ca 02, 06, 07 của G1: mọi cấu hình chuyển sang concept kế tiếp có kỹ năng nền chưa quan sát; nhãn chốt
+   chỉ cho chuyển khi mọi kỹ năng nền khác đã có kết quả đúng. Không chỉnh policy theo bộ này.
+3. RQ2-30, Rule-policy: đề xuất ôn F03 bị G30 chặn (lỗi được xếp là thao tác, ba lần sai F03 ở phiên trước
+   không tính là bằng chứng trực tiếp) và rơi về `end_session/system_fallback`. Rule-policy và gate không nhất
+   quán ở điều kiện này; `--sensitivity` không chạy gate nên không thấy.
+4. Chênh lệch 1–2 ca giữa Full, Heuristic và Rule-policy chưa tách được khỏi dao động của model.
+
+Lần chạy thứ hai cho Full, No-KG, No-BKT (`data/ablation/rq2-g5m-<cấu hình>-r2`, khoảng 0,17 USD) và chấm lại
+theo nhãn riêng của từng người gán (khớp cả intent/skill; McNemar chính xác so với Full):
+
+| Nhãn | Lần | Full | No-KG | No-BKT | Full vs No-KG | Full vs No-BKT |
+|---|---|---:|---:|---:|---|---|
+| Chốt (= Hoàng) | 1 | 19 | 12 | 8 | 7–0, p = 0,016 | 12–1, p = 0,003 |
+| Chốt (= Hoàng) | 2 | 18 | 12 | 8 | 6–0, p = 0,031 | 10–0, p = 0,002 |
+| Cường | 1 | 25 | 19 | 16 | 9–3, p = 0,146 | 11–2, p = 0,022 |
+| Cường | 2 | 27 | 22 | 18 | 7–2, p = 0,180 | 9–0, p = 0,004 |
+
+Hai lần chọn khác nhau ở 6/30 ca với Full (chủ yếu G4: `backtrack` hay `scaffold`), 3/30 với No-KG, 2/30 với
+No-BKT. Ảnh hưởng của BKT có ý nghĩa ở cả hai lần và cả hai bộ nhãn; ảnh hưởng của KG có ý nghĩa với nhãn chốt
+nhưng không với nhãn của Cường (Cường chấp nhận `advance_difficulty`, lựa chọn của No-KG ở G1).
+
 ## 6. Giới hạn
 
 | Giới hạn | Ảnh hưởng | Hướng xử lý |

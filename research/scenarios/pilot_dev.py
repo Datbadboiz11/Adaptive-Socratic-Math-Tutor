@@ -423,31 +423,65 @@ STATUS_TEXT = {"verified_correct": "đúng", "verified_incorrect": "sai", "unver
 STUDENT_TEXT = {"request_hint": "xin gợi ý", "message": "nhắn", "pause": "xin tạm dừng", "resume": "quay lại"}
 
 
-def _graph_lines(state, kg) -> list[str]:
+def _outcomes(k) -> str:
+    return "".join("Đ" if r else "S" for r in k.recent_independent)
+
+
+def _graph_lines(state, kg, raw: bool = False) -> list[str]:
     """Kiến thức nền, concept kế tiếp, giả thuyết lỗi và điều kiện chuyển concept: cái người gán nhãn cần
     để xét backtrack hay chuyển concept."""
     def skill_text(skill_id: str) -> str:
         k = state.skill(skill_id)
         if k is None or not k.independent_observations:
             return f"{skill_id} chưa có kết quả độc lập"
+        if raw:
+            return f"{skill_id}: {_outcomes(k)}"
         return f"{skill_id} BKT {k.p_mastery:.2f} sau {k.independent_observations} lần"
 
     found = kg(state.current.concept_id)
     pre = [e for e in found.edges if e.depth == 1 and e.target_concept_id == state.current.concept_id]
     out = ["- Kiến thức nền trực tiếp: " + ("; ".join(
         f"{e.source_concept_id} ({', '.join(map(skill_text, e.source_skill_ids))})" for e in pre) or "không có")]
-    out.append("- Concept kế tiếp: " + (", ".join(n.concept_id for n in found.next_concepts) or "không có"))
+    out.append("- Concept kế tiếp: " + (", ".join(
+        n.concept_id + (f" (cần thêm {', '.join(map(skill_text, n.other_prerequisite_skill_ids))})"
+                        if n.other_prerequisite_skill_ids else "") for n in found.next_concepts) or "không có"))
     open_ = [h for h in state.hypotheses if h.status in {"suspected", "supported"}]
     if open_:
         out.append("- Giả thuyết lỗi đang mở: " + "; ".join(
             f"{h.misconception_id} trên {h.skill_id} ({h.status}, {len(h.evidence_ids)} lần)" for h in open_))
+    if raw:
+        return out
     readiness = state.readiness
     out.append("- Đủ điều kiện chuyển concept: " + ("có" if readiness.ready_to_advance
                                                    else f"chưa ({', '.join(readiness.unmet)})"))
     return out
 
 
-def review_sheet(blind: bool = False, data: ScenarioDataset | None = None, kg: KGTool | None = None) -> str:
+ACTION_GUIDE = [
+    "Các action (intent trong ngoặc; mức hint là mức hỗ trợ, từ 0 đến 4):",
+    "- clarify (resolve_input, restate_task), mức 0: bài nộp không đọc hoặc không chấm được, học sinh hiểu sai đề "
+    "hoặc nhắn tin cần làm rõ.",
+    "- diagnose (elicit_reasoning, distinguish_hypothesis, probe_prerequisite), mức 0: hỏi cách làm để tìm nguyên "
+    "nhân khi bằng chứng còn ít, chưa gợi ý gì.",
+    "- minimal_hint (prompt_self_check, locate_error, recall_rule), mức 1–2: gợi ý nhẹ để học sinh tự sửa.",
+    "- conceptual_question (target_misconception), mức 0–2: hỏi vào một hiểu sai đã có dấu hiệu (giả thuyết lỗi "
+    "đang mở).",
+    "- scaffold (decompose_step, analogous_example, explain_concept), mức 3–4: chia nhỏ bước, ví dụ tương tự, "
+    "giải thích khái niệm; chỉ dùng khi đã gợi ý tới mức 2 mà vẫn kẹt.",
+    "- backtrack (review_prerequisite): lùi về ôn một kiến thức nền trực tiếp; cần bằng chứng học sinh yếu chính "
+    "kiến thức nền đó (lỗi quy cho skill nền, hoặc đã sai skill nền ít nhất 2 lần).",
+    "- check_transfer (independent_check): vừa làm đúng sau khi được hỗ trợ, giao bài khác dạng để tự làm.",
+    "- next_problem (continue_practice, advance_difficulty, advance_concept, return_to_parent, switch_problem): "
+    "sang bài khác sau khi làm đúng, quay về bài gốc sau nhánh ôn nền, hoặc đổi bài khi đã kẹt nhiều lượt.",
+    "- end_session (student_request, session_goal_met, stuck_limit, content_exhausted, system_fallback): "
+    "kết thúc phiên.",
+    "Thang hint: 0 hỏi gợi mở; 1 nhắc kiến thức, tự kiểm tra; 2 gợi ý cụ thể hơn; 3 chia nhỏ bước, ví dụ khác; "
+    "4 giải thích khái niệm. Mỗi lượt tăng tối đa một mức.",
+]
+
+
+def review_sheet(blind: bool = False, data: ScenarioDataset | None = None, kg: KGTool | None = None,
+                 raw: bool = False) -> str:
     """Phiếu rà soát bằng Markdown: mỗi ca có đề, lịch sử, state trước quyết định và nhãn.
     ``blind`` bỏ nhãn, lý do, tiêu đề và loại ca, để người thứ hai gán nhãn độc lập (plan §12). ``data`` mặc định là bộ
     pilot này; bộ khác (``approved_dev``) truyền dataset của nó."""
@@ -455,9 +489,7 @@ def review_sheet(blind: bool = False, data: ScenarioDataset | None = None, kg: K
     data, kg = data or dataset(), kg or KG
     prompts = {p.problem.problem_id: p.prompt for p in data.problems}
     lines = [f"# Phiếu {'gán nhãn độc lập' if blind else 'rà soát nhãn'}: {data.dataset_version}", "",
-             "Mỗi ca kết thúc ở lượt của học sinh; cần chọn gia sư nên làm gì tiếp theo.",
-             "Action: clarify, diagnose, minimal_hint, conceptual_question, scaffold, backtrack, check_transfer, "
-             "next_problem, end_session.", ""]
+             "Mỗi ca kết thúc ở lượt của học sinh; cần chọn gia sư nên làm gì tiếp theo.", "", *ACTION_GUIDE, ""]
     for draft in data.scenarios:
         state, _ = replay(draft, data, kg)
         if blind:
@@ -485,8 +517,8 @@ def review_sheet(blind: bool = False, data: ScenarioDataset | None = None, kg: K
                 grade += "; chưa hoàn tất: đúng giá trị nhưng chưa phải đáp án cuối"
             lines.append(f"  - Học sinh nộp ({prompts[event.task.problem_id]}): {' → '.join(event.submission)}  "
                          f"[chấm: {grade}{'; chỉ có đáp án cuối' if a.final_answer_only else ''}]")
-        seen = [f"{k.skill_id}: {''.join('Đ' if r else 'S' for r in k.recent_independent)} "
-                f"(BKT {k.p_mastery:.2f}, đúng có hỗ trợ {k.assisted_correct})"
+        seen = [f"{k.skill_id}: {_outcomes(k)}" + ("" if raw else f" (BKT {k.p_mastery:.2f}, đúng có hỗ trợ "
+                                                                  f"{k.assisted_correct})")
                 for k in state.skills if k.independent_observations or k.assisted_correct]
         if draft.prior_outcomes:
             lines.append("- Các phiên trước (kết quả độc lập, cũ → mới): " + "; ".join(
@@ -497,7 +529,7 @@ def review_sheet(blind: bool = False, data: ScenarioDataset | None = None, kg: K
                   + (f"; đang trong nhánh ôn kiến thức nền tầng {len(state.return_stack)}, quay lại lần lượt: "
                      + " → ".join(prompts[f.problem_id] for f in reversed(state.return_stack))
                      if state.return_stack else "")]
-        lines += _graph_lines(state, kg)
+        lines += _graph_lines(state, kg, raw)
         if blind or draft.labels is None:
             lines += ["- Action chấp nhận được: ", "- Action bị cấm: ", "- Intent hoặc skill cần hướng tới (nếu cần): ",
                       "- Lý do: ", ""]
