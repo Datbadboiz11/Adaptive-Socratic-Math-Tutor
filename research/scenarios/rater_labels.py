@@ -1,26 +1,9 @@
-"""Nhập nhãn test của người gán độc lập, đo độ đồng thuận và ghi nhãn đã hòa giải (plan §12).
-
-Quy trình:
-
-1. Mỗi người điền một bản phiếu ``--sheet`` của ``approved_test`` (bốn dòng cuối mỗi ca), rồi nhập:
-   ``python -m research.scenarios.rater_labels import cuong data/scenarios/labels-cuong.md``.
-   Nhãn ban đầu của người đó được lưu nguyên vào ``labels/approved_test.<rater>.json``.
-2. ``python -m research.scenarios.rater_labels agree --sheet data/scenarios/hoa-giai.md`` in độ đồng
-   thuận (trùng khớp tập action, kappa theo từng action, số xung đột) và ghi phiếu hòa giải chỉ gồm các ca
-   hai người gán khác nhau, kèm nhãn của từng người.
-3. Hai người ngồi lại, điền nhãn chốt vào phiếu hòa giải, rồi
-   ``python -m research.scenarios.rater_labels adjudicate data/scenarios/hoa-giai.md``.
-   Ca hai người gán giống hệt được chốt luôn; ca trong phiếu lấy nhãn chốt đã điền. Kết quả ở
-   ``labels/approved_test.adjudicated.json``; ``approved_test.dataset()`` gắn các nhãn này vào ca test.
-
-Mọi file nhãn ghi phiên bản bộ test; nhãn của phiên bản khác bị từ chối, vì ca có thể đã đổi.
-"""
+"""Nhập nhãn test của người gán độc lập, đo đồng thuận, hòa giải hoặc duyệt nhãn một người."""
 from __future__ import annotations
 
 import argparse
-from collections import Counter
-from itertools import combinations
 import json
+from itertools import combinations
 from pathlib import Path
 import re
 import sys
@@ -35,14 +18,15 @@ from app.agent.decision import Contract, DecisionIntent, Identifier, Pedagogical
 from research.scenarios.contracts import RaterLabel, StrategyLabels  # noqa: E402
 
 LABEL_DIR = Path(__file__).with_name("labels")
-FINAL = LABEL_DIR / "approved_test.adjudicated.json"
+FINAL = LABEL_DIR / "approved_test.final.json"
+SETS = {"test": "approved_test", "rq2": "approved_rq2"}
 ADJUDICATOR = "adjudication"
 
 FIELDS = {"Action chấp nhận được": "acceptable", "Action bị cấm": "forbidden",
           "Intent hoặc skill cần hướng tới (nếu cần)": "detail", "Lý do": "rationale",
           "Ghi chú hòa giải": "note"}
 LABEL_LINES = tuple(f"- {name}:" for name in FIELDS)
-CASE = re.compile(r"^## (AT-\d+)\.")
+CASE = re.compile(r"^## ((?:AT|RQ2)-\d+)\.")
 FIELD = re.compile(r"^- \**(" + "|".join(re.escape(n) for n in FIELDS) + r")\**:\**\s*(.*)$")
 VERSION = re.compile(r"^# .*:\s*(\S+)\s*$")
 EMPTY = {"", "-", "—", "không", "không có", "khong", "none", "x"}
@@ -70,8 +54,7 @@ def _tokens(value: str) -> list[str]:
 
 
 def parse_sheet(text: str) -> tuple[str, dict[str, dict[str, str]]]:
-    """Phiên bản bộ test ghi ở dòng tiêu đề và, cho mỗi ca, các trường nhãn đã điền (chuỗi thô).
-    Dòng không bắt đầu bằng ``- `` ngay sau một trường được nối vào trường đó (lý do viết nhiều dòng)."""
+    """Trả phiên bản phiếu và các trường nhãn thô của từng ca."""
     lines = text.splitlines()
     match = VERSION.match(lines[0]) if lines else None
     if not match:
@@ -94,7 +77,7 @@ def parse_sheet(text: str) -> tuple[str, dict[str, dict[str, str]]]:
 
 
 def to_label(raw: dict[str, str], skills: set[str]) -> dict | None:
-    """Các trường của một nhãn từ chuỗi đã điền; ``None`` nếu ca còn để trống. Lỗi ghi rõ chỗ sai."""
+    """None nếu ca còn để trống."""
     acceptable, forbidden, detail = (_tokens(raw.get(k, "")) for k in ("acceptable", "forbidden", "detail"))
     rationale = raw.get("rationale", "").strip()
     if not (acceptable or forbidden or detail or rationale):
@@ -123,13 +106,27 @@ def to_label(raw: dict[str, str], skills: set[str]) -> dict | None:
               "acceptable_intents": list(dict.fromkeys(intents)),
               "acceptable_target_skill_ids": list(dict.fromkeys(targets)), "rationale": rationale}
     if note := raw.get("note", "").strip():
-        fields["note"] = note  # chỉ phiếu hòa giải có dòng này
+        fields["note"] = note
     return fields
 
 
+def parse_review(text: str) -> tuple[str, dict[str, dict[str, str]]]:
+    """Như parse_sheet, cho file JSON adaptive-scenario-review-1.0."""
+    data = json.loads(text)
+    if data.get("kind") == "ai_draft":
+        raise ValueError(f"File do AI gán ({data.get('reviewer')}), không phải người gán độc lập")
+    cases = {}
+    for entry in data["entries"]:
+        cases[entry["scenario_id"]] = {
+            "acceptable": ", ".join(entry.get("acceptable_actions", [])),
+            "forbidden": ", ".join(entry.get("forbidden_actions", [])),
+            "detail": " ".join([*entry.get("acceptable_intents", []), *entry.get("acceptable_target_skill_ids", [])]),
+            "rationale": entry.get("rationale", ""), "note": entry.get("correction", "")}
+    return data["dataset_version"], cases
+
+
 def read_labels(text: str, version: str, scenario_ids: set[str], skills: set[str]) -> tuple[dict[str, dict], list[str]]:
-    """Nhãn đã điền theo ca và danh sách ca còn trống. Phiếu khác phiên bản hay có lỗi thì báo hết một lần."""
-    sheet_version, cases = parse_sheet(text)
+    sheet_version, cases = parse_review(text) if text.lstrip().startswith("{") else parse_sheet(text)
     if sheet_version != version:
         raise ValueError(f"Phiếu làm cho {sheet_version}, bộ test hiện là {version}: cần phiếu mới")
     errors, labels = [], {}
@@ -151,8 +148,8 @@ def rater_label(rater: str, fields: dict) -> RaterLabel:
 
 
 def import_rater(rater: str, sheet: Path, version: str, scenario_ids: set[str], skills: set[str],
-                 out_dir: Path = LABEL_DIR) -> tuple[Path, list[str]]:
-    if f"approved_test.{rater}.json" == FINAL.name:
+                 out_dir: Path = LABEL_DIR, prefix: str = "approved_test") -> tuple[Path, list[str]]:
+    if rater == "final":
         raise ValueError(f"Tên người gán '{rater}' trùng tên file nhãn chốt")
     labels, missing = read_labels(sheet.read_text(encoding="utf-8"), version, scenario_ids, skills)
     errors = []
@@ -160,7 +157,7 @@ def import_rater(rater: str, sheet: Path, version: str, scenario_ids: set[str], 
     for sid, fields in labels.items():
         try:
             built[sid] = rater_label(rater, fields)
-        except ValueError as error:  # ví dụ intent của action không được chấp nhận, action vừa nhận vừa cấm
+        except ValueError as error:
             errors.append(f"{sid}: {_first_error(error)}")
     if errors:
         raise ValueError("Phiếu có lỗi:\n  " + "\n  ".join(errors))
@@ -168,7 +165,7 @@ def import_rater(rater: str, sheet: Path, version: str, scenario_ids: set[str], 
         raise ValueError("Phiếu chưa có ca nào được gán nhãn")
     record = RaterFile(dataset_version=version, rater=rater, source_sheet=sheet.name, labels=built)
     out_dir.mkdir(parents=True, exist_ok=True)
-    path = out_dir / f"approved_test.{rater}.json"
+    path = out_dir / f"{prefix}.{rater}.json"
     path.write_text(record.model_dump_json(indent=2) + "\n", encoding="utf-8", newline="\n")
     return path, missing
 
@@ -178,10 +175,10 @@ def _first_error(error: Exception) -> str:
     return errors()[0]["msg"] if callable(errors) else str(error)
 
 
-def load_raters(version: str, label_dir: Path = LABEL_DIR) -> dict[str, RaterFile]:
+def load_raters(version: str, label_dir: Path = LABEL_DIR, prefix: str = "approved_test") -> dict[str, RaterFile]:
     raters = {}
-    for path in sorted(label_dir.glob("approved_test.*.json")):
-        if path == label_dir / FINAL.name:
+    for path in sorted(label_dir.glob(f"{prefix}.*.json")):
+        if path.name == f"{prefix}.final.json":
             continue
         record = RaterFile.model_validate_json(path.read_text(encoding="utf-8"))
         if record.dataset_version != version:
@@ -196,7 +193,7 @@ def _key(label: RaterLabel) -> tuple:
 
 
 def kappa(pairs: list[tuple[bool, bool]]) -> float | None:
-    """Cohen's kappa cho hai người trên các quyết định có/không; ``None`` khi không xác định (cả hai luôn cùng một giá trị)."""
+    """Cohen's kappa; None khi không xác định."""
     n = len(pairs)
     if not n:
         return None
@@ -207,7 +204,6 @@ def kappa(pairs: list[tuple[bool, bool]]) -> float | None:
 
 
 def agreement(raters: dict[str, RaterFile]) -> dict:
-    """Đồng thuận từng cặp người gán trên các ca cả hai cùng gán, và các ca cần hòa giải."""
     if len(raters) < 2:
         raise ValueError(f"Cần nhãn của ít nhất hai người, mới có: {', '.join(raters) or 'chưa ai'}")
     shared = sorted(set.intersection(*(set(r.labels) for r in raters.values())))
@@ -253,8 +249,6 @@ def _differences(raters: dict[str, RaterFile], sid: str) -> str:
 
 
 def adjudication_sheet(raters: dict[str, RaterFile], disputed: list[str], blind_sheet: str, version: str) -> str:
-    """Phiếu hòa giải: với mỗi ca cần hòa giải, dữ kiện của ca (lấy từ phiếu gán nhãn), nhãn từng người,
-    chỗ khác nhau và các dòng trống cho nhãn chốt."""
     blocks = {}
     for block in blind_sheet.split("\n## ")[1:]:
         lines = [l for l in block.rstrip().splitlines() if not l.startswith(LABEL_LINES)]
@@ -271,8 +265,7 @@ def adjudication_sheet(raters: dict[str, RaterFile], disputed: list[str], blind_
 
 def adjudicate(raters: dict[str, RaterFile], version: str, sheet_text: str | None, skills: set[str],
                by: str = ADJUDICATOR) -> tuple[FinalFile, list[str]]:
-    """Nhãn chốt: ca mọi người gán giống hệt thì lấy nhãn đó; ca cần hòa giải lấy nhãn đã điền trong phiếu.
-    Trả kèm các ca còn chưa chốt."""
+    """Ca đồng thuận chốt luôn, ca khác lấy từ phiếu hòa giải; trả kèm ca còn chờ."""
     result = agreement(raters)
     filled = {}
     if sheet_text is not None:
@@ -303,8 +296,32 @@ def adjudicate(raters: dict[str, RaterFile], version: str, sheet_text: str | Non
     return FinalFile(dataset_version=version, labels=final), pending
 
 
+def approve(rater: RaterFile, version: str, corrected_text: str | None, skills: set[str],
+            by: str) -> FinalFile:
+    """Nhãn một người gán làm nhãn test, kèm bản sửa của người duyệt nếu có; giữ nhãn gốc."""
+    if by == rater.rater:
+        raise ValueError("Người duyệt phải khác người gán")
+    fixed = {}
+    if corrected_text is not None:
+        fixed, _ = read_labels(corrected_text, version, set(rater.labels), skills)
+    final, errors = {}, []
+    for sid, original in sorted(rater.labels.items()):
+        fields = dict(fixed[sid]) if sid in fixed else original.model_dump(exclude={"rater"})
+        note = fields.pop("note", None)
+        if note is None and _key(rater_label(rater.rater, fields)) != _key(original):
+            errors.append(f"{sid}: nhãn bị sửa nhưng không có ghi chú sửa")
+            continue
+        try:
+            final[sid] = StrategyLabels(**fields, review_status="human_approved", author=rater.rater, reviewer=by,
+                                        independent_labels=[original], adjudication_note=note)
+        except ValueError as error:
+            errors.append(f"{sid}: {_first_error(error)}")
+    if errors:
+        raise ValueError("Nhãn duyệt có lỗi:\n  " + "\n  ".join(errors))
+    return FinalFile(dataset_version=version, labels=final)
+
+
 def load_final(version: str, path: Path = FINAL) -> dict[str, StrategyLabels]:
-    """Nhãn đã hòa giải để gắn vào ca test; rỗng khi chưa có file."""
     if not path.exists():
         return {}
     record = FinalFile.model_validate_json(path.read_text(encoding="utf-8"))
@@ -339,14 +356,21 @@ def report(result: dict) -> str:
     return "\n".join(out)
 
 
-def _test_set():
-    from research.scenarios import approved_test
-    data = approved_test.dataset()
-    return approved_test, data, {s.scenario_id for s in data.scenarios}, set(data.parameters)
+def dev_kg():
+    from research.scenarios.approved_dev import KG
+    return KG
+
+
+def _test_set(name: str = "test"):
+    import importlib
+    module = importlib.import_module(f"research.scenarios.{SETS[name]}")
+    data = module.dataset()
+    return module, data, {s.scenario_id for s in data.scenarios}, set(data.parameters)
 
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    parser.add_argument("--set", choices=sorted(SETS), default="test", help="bộ tình huống (mặc định: test)")
     sub = parser.add_subparsers(dest="command", required=True)
     one = sub.add_parser("import", help="nhập phiếu đã điền của một người gán")
     one.add_argument("rater", help="tên người gán, viết không dấu, ví dụ cuong")
@@ -356,37 +380,50 @@ def main(argv: list[str] | None = None) -> int:
     final = sub.add_parser("adjudicate", help="ghi nhãn chốt từ ca đồng thuận và phiếu hòa giải đã điền")
     final.add_argument("sheet", type=Path, nargs="?", help="phiếu hòa giải đã điền; bỏ trống thì chỉ chốt ca đồng thuận")
     final.add_argument("--by", default=ADJUDICATOR, help="người chốt nhãn (mặc định: adjudication)")
+    single = sub.add_parser("approve", help="dùng nhãn của một người gán, kèm bản sửa của người duyệt nếu có")
+    single.add_argument("rater")
+    single.add_argument("corrected", type=Path, nargs="?", help="bản sửa, dạng phiếu hoặc JSON")
+    single.add_argument("--by", required=True, help="người duyệt, khác người gán")
     args = parser.parse_args(argv)
     for stream in (sys.stdout, sys.stderr):
         stream.reconfigure(encoding="utf-8", errors="replace")
-    approved_test, data, ids, skills = _test_set()
+    module, data, ids, skills = _test_set(args.set)
+    prefix = SETS[args.set]
+    final_path = LABEL_DIR / f"{prefix}.final.json"
     version = data.dataset_version
     try:
         if args.command == "import":
-            path, missing = import_rater(args.rater, args.sheet, version, ids, skills)
+            path, missing = import_rater(args.rater, args.sheet, version, ids, skills, prefix=prefix)
             print(f"Đã lưu {path.relative_to(ROOT)}: {len(ids) - len(missing)}/{len(ids)} ca có nhãn")
             if missing:
                 print(f"Còn trống: {', '.join(missing)}")
         elif args.command == "agree":
-            raters = load_raters(version)
+            raters = load_raters(version, prefix=prefix)
             result = agreement(raters)
             print(report(result))
             if args.sheet:
                 from research.scenarios.pilot_dev import review_sheet
-                blind = review_sheet(True, data, approved_test.dev.KG)
+                blind = review_sheet(True, data, dev_kg(), raw=getattr(module, "RAW_SHEET", False))
                 args.sheet.parent.mkdir(parents=True, exist_ok=True)
                 args.sheet.write_text(adjudication_sheet(raters, result["disputed"], blind, version) + "\n",
                                       encoding="utf-8", newline="\n")
                 print(f"Đã ghi phiếu hòa giải {args.sheet}")
         else:
-            text = args.sheet.read_text(encoding="utf-8") if args.sheet else None
-            record, pending = adjudicate(load_raters(version), version, text, skills, args.by)
-            FINAL.parent.mkdir(parents=True, exist_ok=True)
-            FINAL.write_text(record.model_dump_json(indent=2) + "\n", encoding="utf-8", newline="\n")
-            print(f"Đã lưu {FINAL.relative_to(ROOT)}: {len(record.labels)}/{len(ids)} ca có nhãn chốt")
+            if args.command == "approve":
+                raters = load_raters(version, prefix=prefix)
+                if args.rater not in raters:
+                    raise ValueError(f"Chưa nhập nhãn của {args.rater}")
+                text = args.corrected.read_text(encoding="utf-8") if args.corrected else None
+                record, pending = approve(raters[args.rater], version, text, skills, args.by), []
+            else:
+                text = args.sheet.read_text(encoding="utf-8") if args.sheet else None
+                record, pending = adjudicate(load_raters(version, prefix=prefix), version, text, skills, args.by)
+            final_path.parent.mkdir(parents=True, exist_ok=True)
+            final_path.write_text(record.model_dump_json(indent=2) + "\n", encoding="utf-8", newline="\n")
+            print(f"Đã lưu {final_path.relative_to(ROOT)}: {len(record.labels)}/{len(ids)} ca có nhãn chốt")
             if pending:
                 print(f"Còn chờ hòa giải: {', '.join(pending)}")
-            print("Chạy lại `python -m research.scenarios.approved_test` để gắn nhãn vào file JSON của bộ test")
+            print(f"Chạy lại `python -m {module.__name__}` để gắn nhãn vào file JSON của bộ này")
     except ValueError as error:
         print(f"FAIL: {error}")
         return 1

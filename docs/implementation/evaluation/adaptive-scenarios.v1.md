@@ -257,9 +257,16 @@ nghĩa là không cấm gì; dòng intent/skill nhận tên intent (`elicit_reas
 python -m research.scenarios.rater_labels import cuong data/scenarios/labels-cuong.md   # → labels/approved_test.cuong.json
 python -m research.scenarios.rater_labels import hoang data/scenarios/labels-hoang.md
 python -m research.scenarios.rater_labels agree --sheet data/scenarios/hoa-giai.md      # đồng thuận + phiếu hòa giải
-python -m research.scenarios.rater_labels adjudicate data/scenarios/hoa-giai.md         # → labels/approved_test.adjudicated.json
+python -m research.scenarios.rater_labels adjudicate data/scenarios/hoa-giai.md         # → labels/approved_test.final.json
+python -m research.scenarios.rater_labels approve cuong data/review-R1.corrected.json --by member3   # một người gán + duyệt
 python -m research.scenarios.approved_test                                              # gắn nhãn chốt vào file JSON test
 ```
+
+`import` nhận cả phiếu `.md` lẫn file JSON `adaptive-scenario-review-1.0`; file `kind = ai_draft` bị từ chối.
+`approve` dùng khi chỉ có một người gán: nhãn chốt là `human_approved` (tác giả là người gán, `reviewer` là
+người duyệt), giữ nhãn gốc trong `independent_labels`; ca bị sửa phải có `correction`, lưu vào
+`adjudication_note`. Test nhận nhãn `adjudicated` hoặc nhãn kiểu này (`StrategyLabels.test_ready`); `build`
+cảnh báo số ca chỉ có một người gán.
 
 - `import` báo mọi lỗi một lần, kèm mã ca: action sai tên, thiếu lý do, intent thuộc action không được chấp
   nhận, action vừa chấp nhận vừa cấm, phiếu của phiên bản bộ test khác. Nhãn ban đầu được lưu nguyên.
@@ -372,10 +379,24 @@ fallback và ghi lý do theo thiết kế hiện có.
   của các bài `pilot-0.1.0`.
 - **Mở rộng dev** tới khoảng một nửa của 160–200 ca, tối thiểu 2 ca/concept ở mỗi bên. Hiện mới có
   6 trên 40 concept; concept nào chưa có đủ họ mẫu trong problem bank thì chưa soạn được.
-- **Bộ test trên bài đã duyệt:** 134 ca đã dựng (đủ 40 concept), cần hai người gán nhãn độc lập rồi hòa
-  giải bằng `rater_labels`.
+- **Bộ test trên bài đã duyệt:** 134 ca có nhãn `adjudicated` (3/12/2026). Cường và Hoàng gán độc lập cả
+  134 ca (file của Hoàng ghi nhầm `ai_draft`/`codex-ai`, Hoàng xác nhận tự gán; bản dùng là
+  `data/review-hoang.json`). Đồng thuận: kappa gộp 0,66, cùng tập action chấp nhận được 33/134, 21 ca xung đột;
+  lệch nhiều nhất ở `conceptual_question`, `scaffold`, `check_transfer`. Member 3 hòa giải: lấy nhãn Cường,
+  bỏ action/intent hệ thống không được chọn ở lượt đó (`legal_moves`, 77 ca), giữ các action bị cấm, gán lại
+  AT-125. Member 3 là người viết policy nên đây là hạn chế cần báo cáo. Rule-policy trên test: 113/134 lượt nằm
+  trong nhãn, 1 lượt chọn action bị cấm (`data/ablation/test-rule-01`).
 - **Bộ test (80–100 ca):** dùng bài gốc và họ mẫu không có trong dev. Nhãn do hai người gán độc lập
   rồi hòa giải (`adjudicated`); hợp đồng đã có chỗ lưu. Người phát triển policy (Member 3 và công cụ
   AI đã viết policy) không soạn nhãn test và không dùng test để chỉnh hệ thống (plan §12, bước 5).
+- **Bộ RQ2** (`research/scenarios/approved_rq2.py`, `adaptive-approved-rq2-0.1.0`, 30 ca, chỉ họ bài test).
+  Làm thêm sau khi bộ test chính cho thấy chỉ 7/134 ca có nhãn liên quan KG và không ca nào bắt buộc
+  dùng KG. Bốn nhóm: đủ điều kiện chuyển concept (8, KG), chọn concept kế tiếp khi một kỹ năng nền của nó
+  yếu (6, KG và BKT), đúng hai lần sau ba lần sai (8, BKT), kẹt ở mức hint 3 với kỹ năng nền sai ba lần (8,
+  KG và BKT). Tiêu chí chọn ca: quyết định của Rule-policy đổi khi bỏ KG hoặc BKT (`--sensitivity`; cả 30
+  ca đều đổi). Phiếu gán nhãn (`--sheet`, `raw`) không ghi ước lượng BKT và kết luận "đủ điều kiện", chỉ ghi
+  chuỗi Đ/S, để nhãn không dựa vào BKT; phiếu ghi kỹ năng nền còn thiếu của từng concept kế tiếp. Nhập
+  nhãn: `rater_labels --set rq2 ...`. Đã hòa giải 30/30 ca; kết quả ở ablation-runner §5.11.
+  Lệnh: `python -m research.scenarios.approved_rq2` (ghi JSON), `--check`, `--sheet out.md`, `--sensitivity`.
 - Chốt quy tắc observation và bộ tham số BKT với Member 1 (bảng ở mục Replay).
 - Nối đáp án riêng và RAG thật của Member 1/2 cho ID bài mới.

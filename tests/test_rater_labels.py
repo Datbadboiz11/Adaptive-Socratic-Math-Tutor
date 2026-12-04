@@ -1,4 +1,5 @@
 """Nhập nhãn test của người gán độc lập, đo đồng thuận và hòa giải (research/scenarios/rater_labels.py)."""
+import json
 from pathlib import Path
 import sys
 
@@ -49,9 +50,14 @@ def test_a_filled_sheet_becomes_one_raters_labels(tmp_path):
     assert [a.value for a in first.acceptable_actions] == ["diagnose", "minimal_hint"]
     assert first.forbidden_actions == [] and first.acceptable_target_skill_ids == ["SK-A01-EVALUATE"]
     assert [i.value for i in first.acceptable_intents] == ["elicit_reasoning"]
-    assert first.rationale == "Sai một lần, chưa rõ vì sao."  # lý do viết hai dòng được nối lại
+    assert first.rationale == "Sai một lần, chưa rõ vì sao."
     assert [a.value for a in record.labels["AT-03"].forbidden_actions] == ["backtrack"]
 
+
+def test_rq2_case_ids_are_read_from_a_markdown_sheet():
+    text = sheet(case("RQ2-01", "backtrack", "next_problem", "review_prerequisite", "Nền sai ba lần."))
+    labels, missing = tl.read_labels(text, VERSION, {"RQ2-01", "RQ2-02"}, SKILLS)
+    assert list(labels) == ["RQ2-01"] and missing == ["RQ2-02"]
 
 @pytest.mark.parametrize("filled, message", [
     (case("AT-01", "diagnos", "", "", "x"), "action không có trong danh sách: diagnos"),
@@ -80,7 +86,7 @@ def test_a_sheet_for_another_version_is_refused(tmp_path):
 
 
 def test_kappa_is_cohens_kappa():
-    # Bảng 2x2: cả hai có 20, chỉ A 5, chỉ B 10, cả hai không 15 → po 0.7, pe 0.5 → kappa 0.4.
+    # po 0.7, pe 0.5 → kappa 0.4
     pairs = [(True, True)] * 20 + [(True, False)] * 5 + [(False, True)] * 10 + [(False, False)] * 15
     assert tl.kappa(pairs) == pytest.approx(0.4)
     assert tl.kappa([(True, True)] * 3) is None
@@ -109,10 +115,10 @@ def test_adjudication_sheet_round_trip_gives_adjudicated_labels(tmp_path):
     blank = tl.adjudication_sheet(raters, disputed, sheet(case("AT-01"), case("AT-02")), VERSION)
     assert "## AT-01" not in blank and "- Nhãn của hoang: chấp nhận diagnose; cấm minimal_hint" in blank
     assert "minimal_hint (cuong chấp nhận, hoang cấm)" in blank
-    assert blank.count("- Action chấp nhận được:") == 1  # dòng trống của người gán bị thay bằng dòng nhãn chốt
+    assert blank.count("- Action chấp nhận được:") == 1
 
     final, pending = tl.adjudicate(raters, VERSION, blank, SKILLS)
-    assert list(final.labels) == ["AT-01"] and pending == ["AT-02"]  # ca đồng thuận được chốt luôn
+    assert list(final.labels) == ["AT-01"] and pending == ["AT-02"]
     assert final.labels["AT-01"].rationale == "cuong: a | hoang: a2"
 
     filled = blank.replace("- Action chấp nhận được: ", "- Action chấp nhận được: diagnose, minimal_hint") \
@@ -131,6 +137,42 @@ def test_adjudication_sheet_round_trip_gives_adjudicated_labels(tmp_path):
     assert tl.load_final(VERSION, tmp_path / "missing.json") == {}
 
 
+def review_json(entries: dict[str, tuple], kind="independent_review", version=VERSION) -> str:
+    return json.dumps({"schema_version": "adaptive-scenario-review-1.0", "kind": kind, "dataset_version": version,
+                       "reviewer": "R1", "entries": [
+                           {"scenario_id": sid, "acceptable_actions": ok, "forbidden_actions": no,
+                            "acceptable_intents": intents, "acceptable_target_skill_ids": [], "rationale": "r",
+                            **({"correction": note} if note else {})}
+                           for sid, (ok, no, intents, note) in entries.items()]})
+
+
+def test_a_review_json_imports_like_a_sheet_and_ai_drafts_are_refused(tmp_path):
+    text = review_json({"AT-01": (["diagnose"], ["backtrack"], ["elicit_reasoning"], None)})
+    path, missing = tl.import_rater("cuong", write(tmp_path, "r.json", text), VERSION, IDS, SKILLS, tmp_path)
+    label = tl.load_raters(VERSION, tmp_path)["cuong"].labels["AT-01"]
+    assert missing == ["AT-02", "AT-03"] and [i.value for i in label.acceptable_intents] == ["elicit_reasoning"]
+    with pytest.raises(ValueError, match="AI gán"):
+        tl.import_rater("hoang", write(tmp_path, "a.json", review_json({}, kind="ai_draft")), VERSION, IDS, SKILLS,
+                        tmp_path)
+
+
+def test_one_raters_labels_are_approved_with_corrections_and_the_original_kept(tmp_path):
+    original = review_json({"AT-01": (["diagnose", "scaffold"], [], [], None), "AT-02": (["minimal_hint"], [], [], None)})
+    tl.import_rater("cuong", write(tmp_path, "r.json", original), VERSION, IDS, SKILLS, tmp_path)
+    rater = tl.load_raters(VERSION, tmp_path)["cuong"]
+    fixed = review_json({"AT-01": (["diagnose"], [], [], "bỏ scaffold ở mức 0"), "AT-02": (["minimal_hint"], [], [], None)})
+    final = tl.approve(rater, VERSION, fixed, SKILLS, by="member3").labels
+    assert all(l.test_ready and l.review_status == "human_approved" for l in final.values())
+    assert [a.value for a in final["AT-01"].acceptable_actions] == ["diagnose"]
+    assert final["AT-01"].adjudication_note == "bỏ scaffold ở mức 0" and final["AT-02"].adjudication_note is None
+    assert [a.value for a in final["AT-01"].independent_labels[0].acceptable_actions] == ["diagnose", "scaffold"]
+    silent = review_json({"AT-01": (["diagnose"], [], [], None)})
+    with pytest.raises(ValueError, match="không có ghi chú sửa"):
+        tl.approve(rater, VERSION, silent, SKILLS, by="member3")
+    with pytest.raises(ValueError, match="khác người gán"):
+        tl.approve(rater, VERSION, None, SKILLS, by="cuong")
+
+
 def test_agreement_needs_two_raters(tmp_path):
     tl.import_rater("cuong", write(tmp_path, "c.md", sheet(case("AT-01", "diagnose", "", "", "a"))),
                     VERSION, IDS, SKILLS, tmp_path)
@@ -139,7 +181,6 @@ def test_agreement_needs_two_raters(tmp_path):
 
 
 def test_the_real_blank_sheet_parses_as_all_cases_unlabeled():
-    """Phiếu thật mà người gán nhận: tiêu đề và trường đọc được, chưa ca nào có nhãn."""
     path = ROOT / "data" / "scenarios" / "test-blind-full.md"
     if not path.exists():
         pytest.skip("phiếu gán nhãn nằm trong data/, không có trong git")

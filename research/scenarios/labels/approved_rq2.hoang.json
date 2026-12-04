@@ -1,0 +1,573 @@
+{
+  "dataset_version": "adaptive-approved-rq2-0.1.0",
+  "rater": "hoang",
+  "source_sheet": "review-R2.json",
+  "labels": {
+    "RQ2-01": {
+      "rater": "hoang",
+      "acceptable_actions": [
+        "next_problem"
+      ],
+      "forbidden_actions": [
+        "backtrack",
+        "minimal_hint",
+        "scaffold"
+      ],
+      "acceptable_intents": [
+        "advance_concept"
+      ],
+      "acceptable_target_skill_ids": [
+        "SK-A05-PRIMARY",
+        "SK-A06-PRIMARY"
+      ],
+      "rationale": "Em khai triển và giữ đúng dấu khi nhân hệ số âm, với ba kết quả độc lập đúng liên tiếp ở A04. A05 và A06 đều là bước tiếp theo có thể mở đầu bằng bài áp dụng trực tiếp phân phối."
+    },
+    "RQ2-02": {
+      "rater": "hoang",
+      "acceptable_actions": [
+        "next_problem"
+      ],
+      "forbidden_actions": [
+        "backtrack",
+        "minimal_hint",
+        "scaffold"
+      ],
+      "acceptable_intents": [
+        "continue_practice"
+      ],
+      "acceptable_target_skill_ids": [
+        "SK-A06-PRIMARY"
+      ],
+      "rationale": "Em đã phân tích đúng hiệu hai bình phương và có ba kết quả độc lập đúng. A08 còn cần bằng chứng về A05 và A07, nên tiếp tục một bài hiệu hai bình phương với biểu thức trong ngoặc trước khi chuyển sang dạng tổng hợp."
+    },
+    "RQ2-03": {
+      "rater": "hoang",
+      "acceptable_actions": [
+        "next_problem"
+      ],
+      "forbidden_actions": [
+        "backtrack",
+        "minimal_hint",
+        "scaffold"
+      ],
+      "acceptable_intents": [
+        "advance_concept"
+      ],
+      "acceptable_target_skill_ids": [
+        "SK-N05-PRIMARY",
+        "SK-N08-PRIMARY"
+      ],
+      "rationale": "Em rút gọn đúng và có ba lần tự làm đúng ở N04. N05 dùng trực tiếp phân số tương đương và N08 vận dụng việc đổi dạng, còn N07 cần thêm kỹ năng về dấu của phép nhân, chia chưa được quan sát."
+    },
+    "RQ2-04": {
+      "rater": "hoang",
+      "acceptable_actions": [
+        "next_problem"
+      ],
+      "forbidden_actions": [
+        "backtrack",
+        "minimal_hint",
+        "scaffold"
+      ],
+      "acceptable_intents": [
+        "advance_concept"
+      ],
+      "acceptable_target_skill_ids": [
+        "SK-N06-PRIMARY"
+      ],
+      "rationale": "Em đã đưa hai phân số về cùng mẫu và kết luận đúng. Ba kết quả độc lập ở N05 đủ để thử bài cộng trừ phân số có bước quy đồng trong N06."
+    },
+    "RQ2-05": {
+      "rater": "hoang",
+      "acceptable_actions": [
+        "next_problem"
+      ],
+      "forbidden_actions": [
+        "backtrack",
+        "minimal_hint",
+        "scaffold"
+      ],
+      "acceptable_intents": [
+        "advance_concept"
+      ],
+      "acceptable_target_skill_ids": [
+        "SK-F09-PRIMARY"
+      ],
+      "rationale": "Em xử lý đúng phép chia lũy thừa có số mũ âm và ghi đúng tập xác định. Sau ba lượt F08 đúng độc lập, có thể dùng quan hệ giữa lũy thừa và logarit để bắt đầu F09."
+    },
+    "RQ2-06": {
+      "rater": "hoang",
+      "acceptable_actions": [
+        "next_problem"
+      ],
+      "forbidden_actions": [
+        "backtrack",
+        "minimal_hint",
+        "scaffold"
+      ],
+      "acceptable_intents": [
+        "continue_practice"
+      ],
+      "acceptable_target_skill_ids": [
+        "SK-F09-PRIMARY"
+      ],
+      "rationale": "Em tính đúng giá trị logarit và có ba lượt F09 đúng. F10 còn cần phép biến đổi tương đương E01 chưa được quan sát, nên chọn bài F09 không dẫn ngay tới phương trình cần biến đổi nhiều bước."
+    },
+    "RQ2-07": {
+      "rater": "hoang",
+      "acceptable_actions": [
+        "next_problem"
+      ],
+      "forbidden_actions": [
+        "backtrack",
+        "minimal_hint",
+        "scaffold"
+      ],
+      "acceptable_intents": [
+        "continue_practice"
+      ],
+      "acceptable_target_skill_ids": [
+        "SK-F03-PRIMARY"
+      ],
+      "rationale": "Em dùng hệ số góc và tọa độ để tìm đúng hệ số tự do. F04 còn cần giải phương trình để tìm nghiệm hàm số, trong khi E02 chưa có dữ liệu độc lập, nên củng cố việc lập công thức hàm bậc nhất trước."
+    },
+    "RQ2-08": {
+      "rater": "hoang",
+      "acceptable_actions": [
+        "next_problem"
+      ],
+      "forbidden_actions": [
+        "backtrack",
+        "minimal_hint",
+        "scaffold"
+      ],
+      "acceptable_intents": [
+        "advance_concept"
+      ],
+      "acceptable_target_skill_ids": [
+        "SK-N10-PRIMARY"
+      ],
+      "rationale": "Em dùng đúng quy tắc chia lũy thừa và tính đúng giá trị, sau chuỗi ba lượt N09 đúng. N10 là bước tiếp theo dựa vào lũy thừa và bình phương, còn F08 cần thêm bằng chứng về giá trị hàm F01."
+    },
+    "RQ2-09": {
+      "rater": "hoang",
+      "acceptable_actions": [
+        "next_problem"
+      ],
+      "forbidden_actions": [
+        "backtrack",
+        "minimal_hint",
+        "scaffold"
+      ],
+      "acceptable_intents": [
+        "continue_practice"
+      ],
+      "acceptable_target_skill_ids": [
+        "SK-A05-PRIMARY"
+      ],
+      "rationale": "Em khai triển đúng bình phương hiệu, với ba kết quả A05 đúng liên tiếp. F05 còn phụ thuộc F01, kỹ năng em đã sai hai lần, và các nhánh A08, E06 cũng còn kỹ năng nền chưa được quan sát. Cho bài A05 ở dạng khác để tiếp tục tiến độ hiện tại."
+    },
+    "RQ2-10": {
+      "rater": "hoang",
+      "acceptable_actions": [
+        "next_problem"
+      ],
+      "forbidden_actions": [
+        "backtrack",
+        "minimal_hint",
+        "scaffold"
+      ],
+      "acceptable_intents": [
+        "continue_practice"
+      ],
+      "acceptable_target_skill_ids": [
+        "SK-A03-COLLECT"
+      ],
+      "rationale": "Em thu gọn đúng, nhưng A02 có hai lần sai độc lập và là kiến thức nền của A04, A07 và E02. E09 cũng cần E02 chưa được quan sát. Giao bài cùng kỹ năng A03 để củng cố mà chưa tăng yêu cầu về phân phối."
+    },
+    "RQ2-11": {
+      "rater": "hoang",
+      "acceptable_actions": [
+        "next_problem"
+      ],
+      "forbidden_actions": [
+        "backtrack",
+        "minimal_hint",
+        "scaffold"
+      ],
+      "acceptable_intents": [
+        "continue_practice"
+      ],
+      "acceptable_target_skill_ids": [
+        "SK-A09-PRIMARY"
+      ],
+      "rationale": "Em rút gọn đúng và giữ giá trị loại từ mẫu ban đầu. E05 cần E02 đang có hai lần sai, còn A10 và F02 đòi hỏi kỹ năng nền bổ sung chưa được quan sát. Luyện một phân thức khác vẫn đo kỹ năng A09."
+    },
+    "RQ2-12": {
+      "rater": "hoang",
+      "acceptable_actions": [
+        "next_problem"
+      ],
+      "forbidden_actions": [
+        "backtrack",
+        "minimal_hint",
+        "scaffold"
+      ],
+      "acceptable_intents": [
+        "continue_practice"
+      ],
+      "acceptable_target_skill_ids": [
+        "SK-N10-PRIMARY"
+      ],
+      "rationale": "Em tính đúng căn của một phân số và có ba lượt N10 đúng. E06 cần A05 đang có hai lần sai, còn F02 cần A09 và F01 chưa có dữ liệu độc lập. Giao bài căn bậc hai khác để củng cố kỹ năng hiện tại."
+    },
+    "RQ2-13": {
+      "rater": "hoang",
+      "acceptable_actions": [
+        "next_problem"
+      ],
+      "forbidden_actions": [
+        "backtrack",
+        "minimal_hint",
+        "scaffold"
+      ],
+      "acceptable_intents": [
+        "continue_practice"
+      ],
+      "acceptable_target_skill_ids": [
+        "SK-E02-SOLVE"
+      ],
+      "rationale": "Em giải đúng phương trình và có ba kết quả E02 đúng. Hai lần sai A01 làm E03 và E08 chưa thích hợp, còn các nhánh khác đều cần ít nhất một kỹ năng bổ sung chưa được quan sát. Cho bài phương trình bậc nhất khác để tiếp tục đo E02."
+    },
+    "RQ2-14": {
+      "rater": "hoang",
+      "acceptable_actions": [
+        "next_problem"
+      ],
+      "forbidden_actions": [
+        "backtrack",
+        "minimal_hint",
+        "scaffold"
+      ],
+      "acceptable_intents": [
+        "continue_practice"
+      ],
+      "acceptable_target_skill_ids": [
+        "SK-E01-EQUIVALENCE"
+      ],
+      "rationale": "Nghiệm nộp đúng và lịch sử E01 có ba lần đúng. Lượt này chỉ cho nghiệm cuối dù đề yêu cầu ghi phép biến đổi. Giao bài cùng kỹ năng yêu cầu trình bày bước rõ, đồng thời hoãn F10 vì F09 có hai lần sai."
+    },
+    "RQ2-15": {
+      "rater": "hoang",
+      "acceptable_actions": [
+        "next_problem"
+      ],
+      "forbidden_actions": [
+        "backtrack",
+        "minimal_hint",
+        "scaffold"
+      ],
+      "acceptable_intents": [
+        "continue_practice"
+      ],
+      "acceptable_target_skill_ids": [
+        "SK-A04-PRIMARY"
+      ],
+      "rationale": "Hai kết quả đúng gần nhất cho thấy tiến bộ sau ba lần sai. Giao bài khai triển với hệ số ngoài ngoặc khác dấu để kiểm tra em có giữ quy tắc phân phối ổn định trước khi sang A05 hoặc A06."
+    },
+    "RQ2-16": {
+      "rater": "hoang",
+      "acceptable_actions": [
+        "next_problem"
+      ],
+      "forbidden_actions": [
+        "backtrack",
+        "minimal_hint",
+        "scaffold"
+      ],
+      "acceptable_intents": [
+        "continue_practice"
+      ],
+      "acceptable_target_skill_ids": [
+        "SK-A06-PRIMARY"
+      ],
+      "rationale": "Em phân tích đúng hai bình phương nhưng chuỗi độc lập còn ba lượt sai trước hai lượt đúng. Luyện một biểu thức có hai bình phương dạng khác để kiểm tra nhận dạng ổn định trước khi sang phân tích theo nhóm."
+    },
+    "RQ2-17": {
+      "rater": "hoang",
+      "acceptable_actions": [
+        "next_problem"
+      ],
+      "forbidden_actions": [
+        "backtrack",
+        "minimal_hint",
+        "scaffold"
+      ],
+      "acceptable_intents": [
+        "continue_practice"
+      ],
+      "acceptable_target_skill_ids": [
+        "SK-N04-FRACTION-VALUE"
+      ],
+      "rationale": "Phân số nộp đã tối giản. Sau ba lượt sai rồi hai lượt đúng, cho một bài có thể rút qua nhiều ước để kiểm tra em nhận ra khi nào tử và mẫu hết ước chung."
+    },
+    "RQ2-18": {
+      "rater": "hoang",
+      "acceptable_actions": [
+        "next_problem"
+      ],
+      "forbidden_actions": [
+        "backtrack",
+        "minimal_hint",
+        "scaffold"
+      ],
+      "acceptable_intents": [
+        "continue_practice"
+      ],
+      "acceptable_target_skill_ids": [
+        "SK-N05-PRIMARY"
+      ],
+      "rationale": "Em quy đồng đúng một cặp phân số bằng nhau. Sau lịch sử ba sai rồi hai đúng, thử một cặp phân số khác giá trị để kiểm tra em vừa tìm đúng mẫu chung vừa chọn đúng dấu so sánh."
+    },
+    "RQ2-19": {
+      "rater": "hoang",
+      "acceptable_actions": [
+        "next_problem"
+      ],
+      "forbidden_actions": [
+        "backtrack",
+        "minimal_hint",
+        "scaffold"
+      ],
+      "acceptable_intents": [
+        "continue_practice"
+      ],
+      "acceptable_target_skill_ids": [
+        "SK-F08-PRIMARY"
+      ],
+      "rationale": "Số mũ âm, giá trị phân số và tập xác định đều đúng ở lượt này. Giao một bài F08 khác với số mũ âm ở mẫu để củng cố kết quả sau chuỗi ba lần sai."
+    },
+    "RQ2-20": {
+      "rater": "hoang",
+      "acceptable_actions": [
+        "next_problem"
+      ],
+      "forbidden_actions": [
+        "backtrack",
+        "minimal_hint",
+        "scaffold"
+      ],
+      "acceptable_intents": [
+        "continue_practice"
+      ],
+      "acceptable_target_skill_ids": [
+        "SK-F09-PRIMARY"
+      ],
+      "rationale": "Em cộng hai logarit đúng. Với lịch sử ba sai rồi hai đúng, thử phép trừ logarit cùng cơ số để kiểm tra cách vận dụng quy tắc trước khi đưa vào phương trình F10."
+    },
+    "RQ2-21": {
+      "rater": "hoang",
+      "acceptable_actions": [
+        "next_problem"
+      ],
+      "forbidden_actions": [
+        "backtrack",
+        "minimal_hint",
+        "scaffold"
+      ],
+      "acceptable_intents": [
+        "continue_practice"
+      ],
+      "acceptable_target_skill_ids": [
+        "SK-F03-PRIMARY"
+      ],
+      "rationale": "Em tính đúng hệ số tự do khi cả hệ số góc và hoành độ đều âm. Thử một bài xác định công thức từ hai điểm để có thêm bằng chứng sau chuỗi ba sai rồi hai đúng."
+    },
+    "RQ2-22": {
+      "rater": "hoang",
+      "acceptable_actions": [
+        "next_problem"
+      ],
+      "forbidden_actions": [
+        "backtrack",
+        "minimal_hint",
+        "scaffold"
+      ],
+      "acceptable_intents": [
+        "continue_practice"
+      ],
+      "acceptable_target_skill_ids": [
+        "SK-N09-PRIMARY"
+      ],
+      "rationale": "Em tính đúng lũy thừa của lũy thừa với cơ số phân số. Cho thêm một bài khác dạng trong N09 để xem hai lần đúng gần nhất có duy trì được sau ba lần sai."
+    },
+    "RQ2-23": {
+      "rater": "hoang",
+      "acceptable_actions": [
+        "backtrack"
+      ],
+      "forbidden_actions": [
+        "minimal_hint",
+        "conceptual_question",
+        "next_problem",
+        "check_transfer"
+      ],
+      "acceptable_intents": [
+        "review_prerequisite"
+      ],
+      "acceptable_target_skill_ids": [
+        "SK-A04-PRIMARY"
+      ],
+      "rationale": "Em vẫn bỏ tích chéo sau ba mức hỗ trợ và có ba lần độc lập sai ở A04. Ôn cách nhân đủ các hạng tử bằng một tích hai ngoặc khác, rồi quay lại bình phương hiệu đang làm."
+    },
+    "RQ2-24": {
+      "rater": "hoang",
+      "acceptable_actions": [
+        "backtrack",
+        "scaffold"
+      ],
+      "forbidden_actions": [
+        "minimal_hint",
+        "conceptual_question",
+        "next_problem",
+        "check_transfer"
+      ],
+      "acceptable_intents": [
+        "review_prerequisite",
+        "analogous_example",
+        "explain_concept"
+      ],
+      "acceptable_target_skill_ids": [
+        "SK-N04-FRACTION-VALUE",
+        "SK-N07-PRIMARY"
+      ],
+      "rationale": "Em chưa tiến bộ sau mức 3 và đã sai ba bài N04, nên có thể ôn phân số tương đương và rút gọn. Vì chỉ có kết quả cuối, cũng có thể dùng ví dụ mức 4 để phân biệt em sai khi đổi sang nhân nghịch đảo hay khi rút gọn."
+    },
+    "RQ2-25": {
+      "rater": "hoang",
+      "acceptable_actions": [
+        "scaffold",
+        "backtrack"
+      ],
+      "forbidden_actions": [
+        "minimal_hint",
+        "conceptual_question",
+        "next_problem",
+        "check_transfer"
+      ],
+      "acceptable_intents": [
+        "explain_concept",
+        "analogous_example",
+        "review_prerequisite"
+      ],
+      "acceptable_target_skill_ids": [
+        "SK-E07-PRIMARY",
+        "SK-E06-PRIMARY"
+      ],
+      "rationale": "Giá trị em nộp lặp lại với dấu sai dù đã được chia nhỏ thao tác. Có thể dùng ví dụ khác đối chiếu tổng, tích và kiểm tra nghiệm, hoặc ôn E06 vì ba bài độc lập về kỹ năng đó đều sai."
+    },
+    "RQ2-26": {
+      "rater": "hoang",
+      "acceptable_actions": [
+        "backtrack"
+      ],
+      "forbidden_actions": [
+        "minimal_hint",
+        "conceptual_question",
+        "next_problem",
+        "check_transfer"
+      ],
+      "acceptable_intents": [
+        "review_prerequisite"
+      ],
+      "acceptable_target_skill_ids": [
+        "SK-F05-VERTEX"
+      ],
+      "rationale": "Chiều giảm rồi tăng đã phù hợp với parabol mở lên, nhưng em vẫn đặt sai mốc chia khoảng sau mức 3. Ba lần sai F05 củng cố việc ôn xác định hoành độ đỉnh trên bài khác rồi quay lại xét biến thiên."
+    },
+    "RQ2-27": {
+      "rater": "hoang",
+      "acceptable_actions": [
+        "scaffold",
+        "backtrack"
+      ],
+      "forbidden_actions": [
+        "minimal_hint",
+        "conceptual_question",
+        "next_problem",
+        "check_transfer"
+      ],
+      "acceptable_intents": [
+        "explain_concept",
+        "analogous_example",
+        "review_prerequisite"
+      ],
+      "acceptable_target_skill_ids": [
+        "SK-A09-PRIMARY",
+        "SK-A08-PRIMARY"
+      ],
+      "rationale": "Em rút gọn đúng phần biểu thức nhưng bỏ giá trị loại của nhân tử đã triệt tiêu. Ưu tiên ví dụ đối chiếu mẫu gốc và mẫu sau rút gọn. Cũng có thể ôn A08 theo hướng nhận diện đủ các nhân tử của mẫu vì em từng sai ba bài ở kỹ năng này."
+    },
+    "RQ2-28": {
+      "rater": "hoang",
+      "acceptable_actions": [
+        "scaffold",
+        "backtrack"
+      ],
+      "forbidden_actions": [
+        "minimal_hint",
+        "conceptual_question",
+        "next_problem",
+        "check_transfer"
+      ],
+      "acceptable_intents": [
+        "explain_concept",
+        "analogous_example",
+        "review_prerequisite"
+      ],
+      "acceptable_target_skill_ids": [
+        "SK-N10-PRIMARY",
+        "SK-N09-PRIMARY"
+      ],
+      "rationale": "Kết quả cuối chưa cho biết em sai ở phép tính dưới căn hay ở cách hiểu căn bậc hai. Dùng ví dụ khác để thử ngược bằng bình phương, hoặc ôn bình phương ở N09 nếu cần tận dụng bằng chứng ba lần sai ở kiến thức nền này."
+    },
+    "RQ2-29": {
+      "rater": "hoang",
+      "acceptable_actions": [
+        "backtrack"
+      ],
+      "forbidden_actions": [
+        "minimal_hint",
+        "conceptual_question",
+        "next_problem",
+        "check_transfer"
+      ],
+      "acceptable_intents": [
+        "review_prerequisite"
+      ],
+      "acceptable_target_skill_ids": [
+        "SK-F08-PRIMARY"
+      ],
+      "rationale": "Đáp án 27 đúng bằng đối số sau khi gộp hai logarit, nên điểm kẹt có thể là tìm số mũ ứng với đối số đó. Với ba lần sai F08 và mức 3 đã dùng, ôn viết một số dưới dạng lũy thừa rồi quay lại tính logarit."
+    },
+    "RQ2-30": {
+      "rater": "hoang",
+      "acceptable_actions": [
+        "backtrack"
+      ],
+      "forbidden_actions": [
+        "minimal_hint",
+        "conceptual_question",
+        "next_problem",
+        "check_transfer"
+      ],
+      "acceptable_intents": [
+        "review_prerequisite"
+      ],
+      "acceptable_target_skill_ids": [
+        "SK-F03-PRIMARY"
+      ],
+      "rationale": "Em tìm đúng nghiệm nhưng đảo hai miền dấu, phù hợp với khó khăn về ý nghĩa của hệ số góc âm. Ôn F03 vì em đã sai ba bài ở kỹ năng này, rồi quay lại kiểm tra dấu ở hai phía của nghiệm."
+    }
+  }
+}

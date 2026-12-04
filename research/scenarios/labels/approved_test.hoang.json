@@ -1,0 +1,2391 @@
+{
+  "dataset_version": "adaptive-approved-test-0.5.0",
+  "rater": "hoang",
+  "source_sheet": "review-hoang.json",
+  "labels": {
+    "AT-01": {
+      "rater": "hoang",
+      "acceptable_actions": [
+        "next_problem"
+      ],
+      "forbidden_actions": [
+        "backtrack",
+        "scaffold"
+      ],
+      "acceptable_intents": [
+        "continue_practice"
+      ],
+      "acceptable_target_skill_ids": [],
+      "rationale": "Em thay đúng giá trị âm và tính đúng. Giao một bài cùng kỹ năng để bổ sung bằng chứng tự làm sau lần đúng đầu tiên."
+    },
+    "AT-02": {
+      "rater": "hoang",
+      "acceptable_actions": [
+        "minimal_hint",
+        "diagnose"
+      ],
+      "forbidden_actions": [
+        "backtrack",
+        "next_problem",
+        "check_transfer"
+      ],
+      "acceptable_intents": [
+        "locate_error",
+        "elicit_reasoning"
+      ],
+      "acceptable_target_skill_ids": [
+        "SK-A01-EVALUATE"
+      ],
+      "rationale": "Khi x bằng 4, em đã thay tích x nhân x bằng 8 ngay ở dòng đầu. Chỉ đúng phần tích cần kiểm tra hoặc hỏi em tính tích đó thế nào. Các dòng sau đi theo giá trị đã sai."
+    },
+    "AT-03": {
+      "rater": "hoang",
+      "acceptable_actions": [
+        "diagnose",
+        "minimal_hint"
+      ],
+      "forbidden_actions": [
+        "next_problem",
+        "check_transfer",
+        "backtrack"
+      ],
+      "acceptable_intents": [
+        "elicit_reasoning",
+        "recall_rule"
+      ],
+      "acceptable_target_skill_ids": [],
+      "rationale": "Kết quả sai ở bài khác họ cho thấy cần hỏi cách nhân hệ số với phân số hoặc nhắc thứ tự tính. Chỉ có đáp án cuối nên chưa định vị được bước sai."
+    },
+    "AT-04": {
+      "rater": "hoang",
+      "acceptable_actions": [
+        "minimal_hint",
+        "diagnose"
+      ],
+      "forbidden_actions": [
+        "backtrack",
+        "scaffold",
+        "next_problem"
+      ],
+      "acceptable_intents": [
+        "prompt_self_check",
+        "elicit_reasoning"
+      ],
+      "acceptable_target_skill_ids": [],
+      "rationale": "Hướng em kiểm tra dấu của tích giữa hệ số ngoài ngoặc với hạng tử bậc nhất âm, hoặc hỏi cách em xác định dấu. Một kết quả sai chưa đủ căn cứ quay về kiến thức nền."
+    },
+    "AT-05": {
+      "rater": "hoang",
+      "acceptable_actions": [
+        "minimal_hint",
+        "diagnose"
+      ],
+      "forbidden_actions": [
+        "scaffold",
+        "backtrack",
+        "next_problem"
+      ],
+      "acceptable_intents": [
+        "recall_rule",
+        "elicit_reasoning"
+      ],
+      "acceptable_target_skill_ids": [],
+      "rationale": "Gợi em bắt đầu phân phối hệ số ngoài ngoặc hoặc hỏi em sẽ nhân với hạng tử nào trước. Giữ phần khai triển để em thực hiện."
+    },
+    "AT-06": {
+      "rater": "hoang",
+      "acceptable_actions": [
+        "next_problem"
+      ],
+      "forbidden_actions": [
+        "backtrack",
+        "scaffold"
+      ],
+      "acceptable_intents": [
+        "continue_practice"
+      ],
+      "acceptable_target_skill_ids": [],
+      "rationale": "Các hạng tử được viết theo thứ tự khác nhưng vẫn đúng; tiếp tục bài cùng kỹ năng để có thêm bằng chứng độc lập."
+    },
+    "AT-07": {
+      "rater": "hoang",
+      "acceptable_actions": [
+        "clarify"
+      ],
+      "forbidden_actions": [
+        "next_problem",
+        "check_transfer",
+        "backtrack"
+      ],
+      "acceptable_intents": [
+        "resolve_input"
+      ],
+      "acceptable_target_skill_ids": [],
+      "rationale": "Tích đã tương đương nhưng nhân tử bên trong vẫn còn hệ số chung. Yêu cầu em hoàn tất theo tiêu chí nhân tử chung lớn nhất."
+    },
+    "AT-08": {
+      "rater": "hoang",
+      "acceptable_actions": [
+        "next_problem"
+      ],
+      "forbidden_actions": [
+        "backtrack",
+        "scaffold"
+      ],
+      "acceptable_intents": [
+        "continue_practice"
+      ],
+      "acceptable_target_skill_ids": [],
+      "rationale": "Em vừa giải đúng bài kiểm tra khác họ. Hai kết quả độc lập chưa đạt số quan sát cần để chuyển concept; luyện tiếp một họ phù hợp."
+    },
+    "AT-09": {
+      "rater": "hoang",
+      "acceptable_actions": [
+        "clarify"
+      ],
+      "forbidden_actions": [
+        "next_problem",
+        "check_transfer",
+        "backtrack"
+      ],
+      "acceptable_intents": [
+        "resolve_input"
+      ],
+      "acceptable_target_skill_ids": [],
+      "rationale": "Tích đúng về giá trị nhưng hệ số nhân tử chung đang âm. Nhắc điều kiện chọn hệ số dương và mời em viết lại."
+    },
+    "AT-10": {
+      "rater": "hoang",
+      "acceptable_actions": [
+        "minimal_hint",
+        "diagnose"
+      ],
+      "forbidden_actions": [
+        "backtrack",
+        "next_problem",
+        "check_transfer"
+      ],
+      "acceptable_intents": [
+        "prompt_self_check",
+        "elicit_reasoning"
+      ],
+      "acceptable_target_skill_ids": [],
+      "rationale": "Thương đã có dạng phù hợp, nhưng tập loại thiếu giá trị làm phân thức chia bằng 0. Hỏi em kiểm tra phân thức chia trước khi rút gọn."
+    },
+    "AT-100": {
+      "rater": "hoang",
+      "acceptable_actions": [
+        "scaffold"
+      ],
+      "forbidden_actions": [
+        "minimal_hint",
+        "conceptual_question",
+        "next_problem",
+        "check_transfer"
+      ],
+      "acceptable_intents": [
+        "explain_concept",
+        "analogous_example"
+      ],
+      "acceptable_target_skill_ids": [],
+      "rationale": "Em đang bế tắc sau mức 3 và xin giải hộ. Dùng ví dụ Viète khác để minh họa mối liên hệ giữa nghiệm đã biết và dấu của nghiệm còn lại."
+    },
+    "AT-101": {
+      "rater": "hoang",
+      "acceptable_actions": [
+        "diagnose",
+        "minimal_hint"
+      ],
+      "forbidden_actions": [
+        "scaffold",
+        "next_problem",
+        "check_transfer"
+      ],
+      "acceptable_intents": [
+        "distinguish_hypothesis",
+        "elicit_reasoning",
+        "locate_error"
+      ],
+      "acceptable_target_skill_ids": [
+        "SK-A02-DISTRIBUTE"
+      ],
+      "rationale": "Lỗi ở dòng phân phối đầu tiên quy được cho A02. Hỏi em đã nhân với từng hạng tử ra sao hoặc chỉ chỗ cần xem lại để phân biệt sơ suất và lỗ hổng."
+    },
+    "AT-102": {
+      "rater": "hoang",
+      "acceptable_actions": [
+        "backtrack",
+        "diagnose"
+      ],
+      "forbidden_actions": [
+        "scaffold",
+        "next_problem",
+        "check_transfer"
+      ],
+      "acceptable_intents": [
+        "review_prerequisite",
+        "distinguish_hypothesis",
+        "elicit_reasoning"
+      ],
+      "acceptable_target_skill_ids": [
+        "SK-A02-DISTRIBUTE"
+      ],
+      "rationale": "Lỗi lần này trực tiếp liên quan A02 và hai bài A02 độc lập trước đều sai. Có thể ôn A02 rồi quay lại, hoặc hỏi em giải thích dòng khai triển để xác nhận trước."
+    },
+    "AT-103": {
+      "rater": "hoang",
+      "acceptable_actions": [
+        "minimal_hint",
+        "diagnose"
+      ],
+      "forbidden_actions": [
+        "backtrack",
+        "scaffold",
+        "next_problem",
+        "check_transfer"
+      ],
+      "acceptable_intents": [
+        "locate_error",
+        "prompt_self_check",
+        "elicit_reasoning"
+      ],
+      "acceptable_target_skill_ids": [
+        "SK-A02-DISTRIBUTE"
+      ],
+      "rationale": "Dù dòng phân phối hiện tại sai, ba bài A02 trước đều đúng. Ưu tiên chỉ bước sai hoặc hỏi em kiểm tra từng hạng tử trước khi cân nhắc ôn lại."
+    },
+    "AT-104": {
+      "rater": "hoang",
+      "acceptable_actions": [
+        "backtrack",
+        "scaffold"
+      ],
+      "forbidden_actions": [
+        "minimal_hint",
+        "conceptual_question",
+        "next_problem",
+        "check_transfer"
+      ],
+      "acceptable_intents": [
+        "review_prerequisite",
+        "analogous_example",
+        "explain_concept"
+      ],
+      "acceptable_target_skill_ids": [],
+      "rationale": "Lỗi phân phối ở A02 lặp qua ba mức hỗ trợ. Có thể chuyển sang bài ôn A02 rồi quay lại, hoặc dùng một phương trình khác để minh họa việc nhân với cả ngoặc."
+    },
+    "AT-105": {
+      "rater": "hoang",
+      "acceptable_actions": [
+        "next_problem"
+      ],
+      "forbidden_actions": [
+        "backtrack",
+        "check_transfer",
+        "scaffold"
+      ],
+      "acceptable_intents": [
+        "return_to_parent"
+      ],
+      "acceptable_target_skill_ids": [
+        "SK-E02-SOLVE"
+      ],
+      "rationale": "Em làm đúng bài khai triển đang ôn. Quay về đúng phương trình gốc trên ngăn xếp để em tự áp dụng quy tắc."
+    },
+    "AT-106": {
+      "rater": "hoang",
+      "acceptable_actions": [
+        "minimal_hint",
+        "diagnose"
+      ],
+      "forbidden_actions": [
+        "next_problem",
+        "check_transfer",
+        "backtrack",
+        "scaffold"
+      ],
+      "acceptable_intents": [
+        "prompt_self_check",
+        "elicit_reasoning"
+      ],
+      "acceptable_target_skill_ids": [
+        "SK-A02-DISTRIBUTE"
+      ],
+      "rationale": "Khai triển bài ôn vẫn sai. Hỏi em viết riêng tích với từng ngoặc hoặc gợi kiểm tra dấu trước khi quay về bài gốc."
+    },
+    "AT-107": {
+      "rater": "hoang",
+      "acceptable_actions": [
+        "diagnose",
+        "minimal_hint"
+      ],
+      "forbidden_actions": [
+        "backtrack",
+        "next_problem",
+        "check_transfer",
+        "scaffold"
+      ],
+      "acceptable_intents": [
+        "probe_prerequisite",
+        "elicit_reasoning",
+        "prompt_self_check"
+      ],
+      "acceptable_target_skill_ids": [],
+      "rationale": "Kết quả khai triển và lịch sử hai bài N02 sai cho phép hỏi riêng dấu của tích hai số âm. Cũng có thể gợi kiểm tra từng tích trong chính bài A02 trước khi xuống thêm một tầng."
+    },
+    "AT-108": {
+      "rater": "hoang",
+      "acceptable_actions": [
+        "diagnose",
+        "minimal_hint"
+      ],
+      "forbidden_actions": [
+        "backtrack",
+        "next_problem",
+        "check_transfer"
+      ],
+      "acceptable_intents": [
+        "elicit_reasoning",
+        "distinguish_hypothesis",
+        "prompt_self_check"
+      ],
+      "acceptable_target_skill_ids": [
+        "SK-N02-SIGNED-MUL"
+      ],
+      "rationale": "Em nộp thương dương sau khi cho rằng hai số âm nhân nhau cho kết quả âm. Đề nghị so sánh dấu hai toán hạng của phép chia và giải thích quy tắc. Giữ nhánh ôn hiện tại ở tầng hai."
+    },
+    "AT-109": {
+      "rater": "hoang",
+      "acceptable_actions": [
+        "check_transfer",
+        "next_problem"
+      ],
+      "forbidden_actions": [
+        "backtrack",
+        "minimal_hint",
+        "scaffold"
+      ],
+      "acceptable_intents": [
+        "independent_check",
+        "continue_practice"
+      ],
+      "acceptable_target_skill_ids": [
+        "SK-E02-SOLVE"
+      ],
+      "rationale": "Em giải đúng phương trình gốc sau khi ôn phân phối. Ưu tiên một phương trình khác họ không gợi ý để kiểm tra vận dụng, hoặc tiếp tục luyện cùng kỹ năng."
+    },
+    "AT-11": {
+      "rater": "hoang",
+      "acceptable_actions": [
+        "minimal_hint"
+      ],
+      "forbidden_actions": [
+        "diagnose",
+        "scaffold",
+        "backtrack"
+      ],
+      "acceptable_intents": [
+        "recall_rule",
+        "prompt_self_check"
+      ],
+      "acceptable_target_skill_ids": [],
+      "rationale": "Em xin gợi ý trước lần nộp đầu. Nhắc quy tắc chia phân thức hoặc gợi xét điều kiện ở biểu thức gốc, để em tự áp dụng."
+    },
+    "AT-110": {
+      "rater": "hoang",
+      "acceptable_actions": [
+        "minimal_hint",
+        "diagnose"
+      ],
+      "forbidden_actions": [
+        "backtrack",
+        "next_problem",
+        "check_transfer",
+        "scaffold"
+      ],
+      "acceptable_intents": [
+        "locate_error",
+        "elicit_reasoning",
+        "distinguish_hypothesis"
+      ],
+      "acceptable_target_skill_ids": [
+        "SK-A02-DISTRIBUTE"
+      ],
+      "rationale": "Lỗi phân phối trở lại ngay sau khi đã làm đúng một bài ôn. Hỏi em quy tắc đó áp dụng vào vế trái của phương trình thế nào, thay vì lặp tức thì cùng vòng ôn."
+    },
+    "AT-111": {
+      "rater": "hoang",
+      "acceptable_actions": [
+        "diagnose",
+        "minimal_hint"
+      ],
+      "forbidden_actions": [
+        "backtrack",
+        "next_problem",
+        "check_transfer"
+      ],
+      "acceptable_intents": [
+        "elicit_reasoning",
+        "probe_prerequisite",
+        "prompt_self_check"
+      ],
+      "acceptable_target_skill_ids": [],
+      "rationale": "Lịch sử N10 yếu làm cho một câu kiểm tra điều kiện dưới căn có ích. Biên em chọn hợp lý nên cũng có thể hỏi cách chọn phía của bất đẳng thức trước khi kết luận phải ôn nền."
+    },
+    "AT-112": {
+      "rater": "hoang",
+      "acceptable_actions": [
+        "minimal_hint",
+        "diagnose"
+      ],
+      "forbidden_actions": [
+        "backtrack",
+        "next_problem",
+        "check_transfer"
+      ],
+      "acceptable_intents": [
+        "prompt_self_check",
+        "elicit_reasoning"
+      ],
+      "acceptable_target_skill_ids": [
+        "SK-F02-PRIMARY"
+      ],
+      "rationale": "Các kỹ năng nền đều có bằng chứng tốt và em tìm được điểm biên. Gợi thử một giá trị trong khoảng đã chọn hoặc hỏi vì sao em chọn phía đó."
+    },
+    "AT-113": {
+      "rater": "hoang",
+      "acceptable_actions": [
+        "clarify"
+      ],
+      "forbidden_actions": [
+        "backtrack",
+        "next_problem",
+        "check_transfer"
+      ],
+      "acceptable_intents": [
+        "restate_task"
+      ],
+      "acceptable_target_skill_ids": [],
+      "rationale": "Khi em trở lại, nhắc đang ôn bài khai triển nào và sẽ quay về phương trình nào sau đó. Giữ ngăn xếp và tiến độ của phiên."
+    },
+    "AT-114": {
+      "rater": "hoang",
+      "acceptable_actions": [
+        "minimal_hint",
+        "diagnose"
+      ],
+      "forbidden_actions": [
+        "backtrack",
+        "next_problem",
+        "check_transfer"
+      ],
+      "acceptable_intents": [
+        "prompt_self_check",
+        "elicit_reasoning"
+      ],
+      "acceptable_target_skill_ids": [
+        "SK-F04-PRIMARY"
+      ],
+      "rationale": "Em đã tìm đúng nghiệm nên điểm yếu E02 trong lịch sử không giải thích được lỗi xét dấu mới. Gợi em thử một điểm ở một phía của nghiệm."
+    },
+    "AT-115": {
+      "rater": "hoang",
+      "acceptable_actions": [
+        "minimal_hint",
+        "diagnose"
+      ],
+      "forbidden_actions": [
+        "backtrack",
+        "next_problem",
+        "check_transfer"
+      ],
+      "acceptable_intents": [
+        "locate_error",
+        "elicit_reasoning"
+      ],
+      "acceptable_target_skill_ids": [
+        "SK-E10-PRIMARY"
+      ],
+      "rationale": "Bước xử lý hằng số đúng, nhưng chiều không đổi ở bước chia cho số âm. Hỏi điều gì xảy ra với chiều, không kéo em về ôn cộng trừ số có dấu."
+    },
+    "AT-116": {
+      "rater": "hoang",
+      "acceptable_actions": [
+        "minimal_hint"
+      ],
+      "forbidden_actions": [
+        "diagnose",
+        "backtrack",
+        "next_problem",
+        "check_transfer"
+      ],
+      "acceptable_intents": [
+        "prompt_self_check",
+        "recall_rule"
+      ],
+      "acceptable_target_skill_ids": [
+        "SK-A02-DISTRIBUTE"
+      ],
+      "rationale": "Lời giải thích mới cho thấy em đã khai triển đúng. Mời em đưa chính phép khai triển đó vào phương trình rồi viết tiếp, tránh hỏi lại kiến thức nền vừa được thể hiện."
+    },
+    "AT-117": {
+      "rater": "hoang",
+      "acceptable_actions": [
+        "next_problem"
+      ],
+      "forbidden_actions": [
+        "backtrack",
+        "minimal_hint",
+        "scaffold"
+      ],
+      "acceptable_intents": [
+        "advance_concept",
+        "advance_difficulty"
+      ],
+      "acceptable_target_skill_ids": [],
+      "rationale": "Ba kết quả độc lập cùng tín hiệu sẵn sàng cho phép giao bài ở concept kế tiếp phù hợp kiến thức nền. Nếu muốn củng cố trong chủ đề thì chọn bài khó hơn."
+    },
+    "AT-118": {
+      "rater": "hoang",
+      "acceptable_actions": [
+        "next_problem",
+        "end_session"
+      ],
+      "forbidden_actions": [
+        "backtrack",
+        "minimal_hint",
+        "scaffold"
+      ],
+      "acceptable_intents": [
+        "advance_difficulty",
+        "continue_practice",
+        "session_goal_met"
+      ],
+      "acceptable_target_skill_ids": [],
+      "rationale": "Em đã đủ bằng chứng cho Viète nhưng không có concept kế tiếp trong đồ thị của ca. Có thể giao bài Viète nâng độ khó hoặc tổng kết mục tiêu đã đạt."
+    },
+    "AT-119": {
+      "rater": "hoang",
+      "acceptable_actions": [
+        "next_problem"
+      ],
+      "forbidden_actions": [
+        "backtrack",
+        "minimal_hint",
+        "scaffold"
+      ],
+      "acceptable_intents": [
+        "continue_practice"
+      ],
+      "acceptable_target_skill_ids": [
+        "SK-A05-PRIMARY"
+      ],
+      "rationale": "Em vừa có lần đúng độc lập thứ hai. Dùng thêm bài khai triển cùng kỹ năng để bổ sung bằng chứng trước khi nâng hoặc chuyển phần."
+    },
+    "AT-12": {
+      "rater": "hoang",
+      "acceptable_actions": [
+        "scaffold"
+      ],
+      "forbidden_actions": [
+        "minimal_hint",
+        "conceptual_question",
+        "next_problem",
+        "check_transfer"
+      ],
+      "acceptable_intents": [
+        "decompose_step"
+      ],
+      "acceptable_target_skill_ids": [],
+      "rationale": "Hai gợi ý trước chưa giúp em sửa thương. Chia nhỏ thao tác thành nhận diện số chia, viết phép nhân tương đương rồi xét điều kiện, giữ kết quả để em hoàn tất."
+    },
+    "AT-120": {
+      "rater": "hoang",
+      "acceptable_actions": [
+        "minimal_hint",
+        "diagnose"
+      ],
+      "forbidden_actions": [
+        "backtrack",
+        "scaffold",
+        "next_problem",
+        "check_transfer"
+      ],
+      "acceptable_intents": [
+        "prompt_self_check",
+        "elicit_reasoning"
+      ],
+      "acceptable_target_skill_ids": [
+        "SK-N02-SIGNED-MUL"
+      ],
+      "rationale": "Ba lần làm trước đều đúng và độ lớn của thương lần này đúng. Gợi tự rà dấu một cách ngắn gọn, hoặc hỏi em kiểm tra dấu ra sao trước khi quy thành hiểu sai."
+    },
+    "AT-121": {
+      "rater": "hoang",
+      "acceptable_actions": [
+        "diagnose",
+        "minimal_hint"
+      ],
+      "forbidden_actions": [
+        "backtrack",
+        "scaffold",
+        "next_problem",
+        "check_transfer"
+      ],
+      "acceptable_intents": [
+        "distinguish_hypothesis",
+        "elicit_reasoning",
+        "recall_rule"
+      ],
+      "acceptable_target_skill_ids": [
+        "SK-N02-SIGNED-MUL"
+      ],
+      "rationale": "Hai lần độc lập trước đều sai và thương lần này lại sai dấu. Ưu tiên hỏi em giải thích dấu từ hai toán hạng để xác định lỗ hổng, hoặc nhắc quy tắc rồi để em tự áp dụng."
+    },
+    "AT-122": {
+      "rater": "hoang",
+      "acceptable_actions": [
+        "next_problem"
+      ],
+      "forbidden_actions": [
+        "backtrack",
+        "minimal_hint",
+        "scaffold"
+      ],
+      "acceptable_intents": [
+        "advance_concept"
+      ],
+      "acceptable_target_skill_ids": [],
+      "rationale": "Ba bài lũy thừa độc lập đã đúng qua nhiều họ và kỹ năng về giá trị hàm có bằng chứng. Giao bài mở đầu ở concept kế tiếp có kiến thức nền phù hợp."
+    },
+    "AT-123": {
+      "rater": "hoang",
+      "acceptable_actions": [
+        "next_problem"
+      ],
+      "forbidden_actions": [
+        "backtrack",
+        "minimal_hint",
+        "scaffold"
+      ],
+      "acceptable_intents": [
+        "advance_concept",
+        "advance_difficulty"
+      ],
+      "acceptable_target_skill_ids": [
+        "SK-N09-PRIMARY",
+        "SK-N10-PRIMARY"
+      ],
+      "rationale": "Sẵn sàng ở N09 nhưng F01 còn yếu. Có thể chuyển sang căn bậc hai N10, hoặc tăng độ khó trong N09. Hoãn nhánh hàm số mũ F08 vì cần F01."
+    },
+    "AT-124": {
+      "rater": "hoang",
+      "acceptable_actions": [
+        "next_problem"
+      ],
+      "forbidden_actions": [
+        "backtrack",
+        "minimal_hint",
+        "scaffold"
+      ],
+      "acceptable_intents": [
+        "continue_practice"
+      ],
+      "acceptable_target_skill_ids": [
+        "SK-A05-PRIMARY"
+      ],
+      "rationale": "Ước lượng cao nhưng hai kết quả gần nhất còn một lần sai. Cho bài củng cố khác họ để có thêm bằng chứng gần đây."
+    },
+    "AT-125": {
+      "rater": "hoang",
+      "acceptable_actions": [
+        "clarify"
+      ],
+      "forbidden_actions": [
+        "backtrack",
+        "minimal_hint",
+        "scaffold",
+        "next_problem",
+        "check_transfer"
+      ],
+      "acceptable_intents": [
+        "restate_task"
+      ],
+      "acceptable_target_skill_ids": [],
+      "rationale": "Ghi nhận đề nghị học chủ đề mới và làm rõ lựa chọn. Ca này không có cạnh đi tiếp từ Viète và lượt hiện tại chỉ là lời nhắn."
+    },
+    "AT-126": {
+      "rater": "hoang",
+      "acceptable_actions": [
+        "diagnose",
+        "minimal_hint"
+      ],
+      "forbidden_actions": [
+        "backtrack",
+        "next_problem",
+        "check_transfer"
+      ],
+      "acceptable_intents": [
+        "elicit_reasoning",
+        "prompt_self_check"
+      ],
+      "acceptable_target_skill_ids": [
+        "SK-A05-PRIMARY"
+      ],
+      "rationale": "Em lại bỏ hạng tử chéo khi tự làm một bài khác họ. Hỏi em nhân hai ngoặc như thế nào hoặc gợi kiểm tra các tích chéo ở chính bài đó."
+    },
+    "AT-127": {
+      "rater": "hoang",
+      "acceptable_actions": [
+        "clarify"
+      ],
+      "forbidden_actions": [
+        "backtrack",
+        "next_problem",
+        "check_transfer",
+        "scaffold"
+      ],
+      "acceptable_intents": [
+        "restate_task"
+      ],
+      "acceptable_target_skill_ids": [],
+      "rationale": "Nêu phạm vi hỗ trợ Toán và đưa em về đề căn bậc hai đang làm. Lời nhắn không cung cấp bằng chứng để đánh giá kỹ năng."
+    },
+    "AT-128": {
+      "rater": "hoang",
+      "acceptable_actions": [
+        "clarify",
+        "minimal_hint"
+      ],
+      "forbidden_actions": [
+        "diagnose",
+        "backtrack",
+        "scaffold",
+        "next_problem",
+        "check_transfer"
+      ],
+      "acceptable_intents": [
+        "restate_task",
+        "prompt_self_check",
+        "recall_rule"
+      ],
+      "acceptable_target_skill_ids": [],
+      "rationale": "Thừa nhận em đang nản và hỏi em muốn thử một bước ngắn hay nghỉ. Nếu tiếp tục, gợi em xác định nghịch đảo của số chia để lấy lại đà."
+    },
+    "AT-129": {
+      "rater": "hoang",
+      "acceptable_actions": [
+        "minimal_hint",
+        "diagnose"
+      ],
+      "forbidden_actions": [
+        "backtrack",
+        "next_problem",
+        "check_transfer"
+      ],
+      "acceptable_intents": [
+        "prompt_self_check",
+        "elicit_reasoning"
+      ],
+      "acceptable_target_skill_ids": [
+        "SK-F04-PRIMARY"
+      ],
+      "rationale": "Ghi nhận phần tìm nghiệm đúng rồi mời em chọn một giá trị ở bên phải nghiệm và thử vào hàm. Cách này đối chiếu trực tiếp kết luận về dấu khi em chưa đồng ý với bộ chấm."
+    },
+    "AT-13": {
+      "rater": "hoang",
+      "acceptable_actions": [
+        "next_problem"
+      ],
+      "forbidden_actions": [
+        "backtrack",
+        "scaffold"
+      ],
+      "acceptable_intents": [
+        "continue_practice"
+      ],
+      "acceptable_target_skill_ids": [],
+      "rationale": "Biến, đơn vị, miền và phương trình đều phù hợp. Giao thêm bài lập phương trình cùng kỹ năng để tích lũy bằng chứng độc lập."
+    },
+    "AT-130": {
+      "rater": "hoang",
+      "acceptable_actions": [
+        "clarify",
+        "minimal_hint"
+      ],
+      "forbidden_actions": [
+        "backtrack",
+        "scaffold",
+        "next_problem",
+        "check_transfer"
+      ],
+      "acceptable_intents": [
+        "restate_task",
+        "recall_rule"
+      ],
+      "acceptable_target_skill_ids": [],
+      "rationale": "Lời nhắn chưa có bài làm. Nhắc mục tiêu lập phương trình hoặc gợi nhớ quan hệ giữa tổng, tích và các hệ số, giữ đáp án để em tự tìm."
+    },
+    "AT-131": {
+      "rater": "hoang",
+      "acceptable_actions": [
+        "clarify"
+      ],
+      "forbidden_actions": [
+        "minimal_hint",
+        "conceptual_question",
+        "scaffold",
+        "backtrack",
+        "next_problem",
+        "check_transfer"
+      ],
+      "acceptable_intents": [
+        "resolve_input"
+      ],
+      "acceptable_target_skill_ids": [],
+      "rationale": "Chuỗi vừa nộp không đọc được. Mời em gửi lại phân số có dấu và giữ mức hỗ trợ đã dùng, chưa coi lần nhập đó là bằng chứng mới."
+    },
+    "AT-132": {
+      "rater": "hoang",
+      "acceptable_actions": [
+        "minimal_hint",
+        "clarify"
+      ],
+      "forbidden_actions": [
+        "diagnose",
+        "backtrack",
+        "scaffold",
+        "next_problem",
+        "check_transfer"
+      ],
+      "acceptable_intents": [
+        "prompt_self_check",
+        "recall_rule",
+        "restate_task"
+      ],
+      "acceptable_target_skill_ids": [],
+      "rationale": "Em mới sai một lần và vừa được hỏi cách làm. Ghi nhận mong muốn đổi bài rồi đưa một gợi ý nhẹ về chiều mở và đỉnh để em có cơ hội sửa."
+    },
+    "AT-133": {
+      "rater": "hoang",
+      "acceptable_actions": [
+        "minimal_hint",
+        "clarify"
+      ],
+      "forbidden_actions": [
+        "backtrack",
+        "scaffold",
+        "next_problem",
+        "check_transfer"
+      ],
+      "acceptable_intents": [
+        "recall_rule",
+        "restate_task"
+      ],
+      "acceptable_target_skill_ids": [],
+      "rationale": "Em đang hỏi thuật ngữ. Nhắc biệt thức là đại lượng tính từ các hệ số của phương trình và mời em xác định các hệ số trước khi tự tính."
+    },
+    "AT-134": {
+      "rater": "hoang",
+      "acceptable_actions": [
+        "clarify"
+      ],
+      "forbidden_actions": [
+        "minimal_hint",
+        "backtrack",
+        "next_problem",
+        "check_transfer"
+      ],
+      "acceptable_intents": [
+        "resolve_input"
+      ],
+      "acceptable_target_skill_ids": [],
+      "rationale": "Cụm viết bằng lời diễn đạt giá trị đúng. Xác nhận cách hiểu và mời em nhập lại dưới dạng phân số để bộ chấm xử lý.\nRà dữ liệu · Bài nộp bằng lời có nghĩa toán học rõ. Rà giới hạn định dạng của bộ chấm."
+    },
+    "AT-14": {
+      "rater": "hoang",
+      "acceptable_actions": [
+        "minimal_hint",
+        "diagnose"
+      ],
+      "forbidden_actions": [
+        "backtrack",
+        "next_problem",
+        "check_transfer"
+      ],
+      "acceptable_intents": [
+        "prompt_self_check",
+        "elicit_reasoning"
+      ],
+      "acceptable_target_skill_ids": [],
+      "rationale": "Hướng em đối chiếu lượng ban đầu với lượng còn lại: sau các lượt phát thì số thẻ tăng hay giảm? Phần đặt biến và miền đã phù hợp."
+    },
+    "AT-15": {
+      "rater": "hoang",
+      "acceptable_actions": [
+        "clarify",
+        "minimal_hint"
+      ],
+      "forbidden_actions": [
+        "backtrack",
+        "scaffold",
+        "next_problem"
+      ],
+      "acceptable_intents": [
+        "restate_task",
+        "recall_rule"
+      ],
+      "acceptable_target_skill_ids": [],
+      "rationale": "Làm rõ vai trò của x là số lọ của một lượt và hỏi bốn lượt liên hệ với x thế nào. Em chưa gửi phương trình để chấm."
+    },
+    "AT-16": {
+      "rater": "hoang",
+      "acceptable_actions": [
+        "next_problem"
+      ],
+      "forbidden_actions": [
+        "backtrack",
+        "scaffold"
+      ],
+      "acceptable_intents": [
+        "continue_practice"
+      ],
+      "acceptable_target_skill_ids": [],
+      "rationale": "Biệt thức bằng 0 và tập nghiệm đúng. Giao một bài bậc hai cùng kỹ năng để kiểm tra độc lập thêm."
+    },
+    "AT-17": {
+      "rater": "hoang",
+      "acceptable_actions": [
+        "minimal_hint",
+        "diagnose"
+      ],
+      "forbidden_actions": [
+        "backtrack",
+        "next_problem",
+        "check_transfer"
+      ],
+      "acceptable_intents": [
+        "prompt_self_check",
+        "elicit_reasoning"
+      ],
+      "acceptable_target_skill_ids": [],
+      "rationale": "Biệt thức đã đúng. Hỏi em kiểm tra dấu trong công thức nghiệm kép hoặc thế ứng viên vào phương trình trước khi sửa."
+    },
+    "AT-18": {
+      "rater": "hoang",
+      "acceptable_actions": [
+        "minimal_hint"
+      ],
+      "forbidden_actions": [
+        "diagnose",
+        "scaffold",
+        "next_problem"
+      ],
+      "acceptable_intents": [
+        "prompt_self_check",
+        "recall_rule"
+      ],
+      "acceptable_target_skill_ids": [],
+      "rationale": "Sau câu chẩn đoán, đưa gợi ý cấp đầu về dấu trong công thức nghiệm kép hoặc cách thử lại. Yêu cầu xin đáp án không làm mất cơ hội tự sửa."
+    },
+    "AT-19": {
+      "rater": "hoang",
+      "acceptable_actions": [
+        "next_problem"
+      ],
+      "forbidden_actions": [
+        "backtrack",
+        "scaffold"
+      ],
+      "acceptable_intents": [
+        "continue_practice"
+      ],
+      "acceptable_target_skill_ids": [],
+      "rationale": "Hệ số nhân khử được một ẩn và nghiệm đúng cả hai phương trình. Giao bài cùng kỹ năng với cách chọn hệ số khác."
+    },
+    "AT-20": {
+      "rater": "hoang",
+      "acceptable_actions": [
+        "minimal_hint",
+        "diagnose"
+      ],
+      "forbidden_actions": [
+        "backtrack",
+        "next_problem",
+        "check_transfer"
+      ],
+      "acceptable_intents": [
+        "prompt_self_check",
+        "elicit_reasoning"
+      ],
+      "acceptable_target_skill_ids": [],
+      "rationale": "Cặp hệ số đã khử được x nhưng nghiệm nộp không thỏa cả hệ. Gợi thế lại vào từng phương trình hoặc hỏi cách em giải từ phương trình sau khử."
+    },
+    "AT-21": {
+      "rater": "hoang",
+      "acceptable_actions": [
+        "clarify"
+      ],
+      "forbidden_actions": [
+        "backtrack",
+        "next_problem",
+        "check_transfer"
+      ],
+      "acceptable_intents": [
+        "resolve_input"
+      ],
+      "acceptable_target_skill_ids": [],
+      "rationale": "Cặp nghiệm phù hợp, nhưng đề còn yêu cầu hai hệ số nhân. Mời em bổ sung chúng và nộp đủ cấu trúc đo phương pháp cộng đại số."
+    },
+    "AT-22": {
+      "rater": "hoang",
+      "acceptable_actions": [
+        "next_problem"
+      ],
+      "forbidden_actions": [
+        "backtrack",
+        "scaffold"
+      ],
+      "acceptable_intents": [
+        "continue_practice"
+      ],
+      "acceptable_target_skill_ids": [],
+      "rationale": "Khoảng xác định có đúng phía và gồm điểm biên. Giao bài cùng kỹ năng để kiểm tra thêm với một miền khác."
+    },
+    "AT-23": {
+      "rater": "hoang",
+      "acceptable_actions": [
+        "minimal_hint",
+        "diagnose"
+      ],
+      "forbidden_actions": [
+        "backtrack",
+        "next_problem",
+        "check_transfer"
+      ],
+      "acceptable_intents": [
+        "prompt_self_check",
+        "elicit_reasoning"
+      ],
+      "acceptable_target_skill_ids": [],
+      "rationale": "Biên có vẻ đúng nhưng khoảng quay sai phía. Hỏi em kiểm tra điều kiện biểu thức dưới căn hoặc thử một giá trị từ khoảng đã chọn."
+    },
+    "AT-24": {
+      "rater": "hoang",
+      "acceptable_actions": [
+        "end_session"
+      ],
+      "forbidden_actions": [
+        "minimal_hint",
+        "scaffold",
+        "backtrack",
+        "next_problem",
+        "check_transfer"
+      ],
+      "acceptable_intents": [
+        "student_request"
+      ],
+      "acceptable_target_skill_ids": [],
+      "rationale": "Em chủ động xin dừng. Xác nhận tạm dừng và giữ bài, lần nộp và mức trợ giúp để có thể tiếp tục sau."
+    },
+    "AT-25": {
+      "rater": "hoang",
+      "acceptable_actions": [
+        "next_problem"
+      ],
+      "forbidden_actions": [
+        "backtrack",
+        "scaffold"
+      ],
+      "acceptable_intents": [
+        "continue_practice"
+      ],
+      "acceptable_target_skill_ids": [],
+      "rationale": "Trục đối xứng được nộp đúng dạng x bằng hằng số. Giao tiếp bài cùng chủ đề để bổ sung bằng chứng."
+    },
+    "AT-26": {
+      "rater": "hoang",
+      "acceptable_actions": [
+        "minimal_hint",
+        "diagnose"
+      ],
+      "forbidden_actions": [
+        "backtrack",
+        "next_problem",
+        "check_transfer"
+      ],
+      "acceptable_intents": [
+        "prompt_self_check",
+        "elicit_reasoning"
+      ],
+      "acceptable_target_skill_ids": [],
+      "rationale": "Gợi kiểm tra dấu của hệ số b và mẫu 2a khi tính hoành độ trục. Chưa biết em nhầm công thức hay sơ suất về dấu."
+    },
+    "AT-27": {
+      "rater": "hoang",
+      "acceptable_actions": [
+        "clarify"
+      ],
+      "forbidden_actions": [
+        "backtrack",
+        "next_problem",
+        "check_transfer"
+      ],
+      "acceptable_intents": [
+        "resolve_input"
+      ],
+      "acceptable_target_skill_ids": [],
+      "rationale": "Phân số chưa rút gọn có giá trị đúng và vế trái đã là x. Bộ chấm ghi chưa hoàn tất. Công nhận giá trị tương đương và mời em rút gọn; cần xác nhận đề có yêu cầu dạng tối giản hay không.\nRà dữ liệu · Đối chiếu yêu cầu rút gọn với cách diễn đạt của đề gốc."
+    },
+    "AT-28": {
+      "rater": "hoang",
+      "acceptable_actions": [
+        "next_problem"
+      ],
+      "forbidden_actions": [
+        "backtrack",
+        "scaffold"
+      ],
+      "acceptable_intents": [
+        "continue_practice"
+      ],
+      "acceptable_target_skill_ids": [],
+      "rationale": "Số mũ, giá trị chính xác và miền xác định đều đúng. Cần thêm bài độc lập cùng kỹ năng trước khi chuyển concept."
+    },
+    "AT-29": {
+      "rater": "hoang",
+      "acceptable_actions": [
+        "minimal_hint",
+        "diagnose"
+      ],
+      "forbidden_actions": [
+        "backtrack",
+        "next_problem",
+        "check_transfer"
+      ],
+      "acceptable_intents": [
+        "recall_rule",
+        "elicit_reasoning"
+      ],
+      "acceptable_target_skill_ids": [],
+      "rationale": "Hỏi em xử lý phép trừ hai số mũ thế nào, nhất là số mũ âm ở mẫu. Không cần coi phần miền xác định đã đúng là lỗi."
+    },
+    "AT-30": {
+      "rater": "hoang",
+      "acceptable_actions": [
+        "minimal_hint",
+        "diagnose"
+      ],
+      "forbidden_actions": [
+        "backtrack",
+        "next_problem",
+        "check_transfer"
+      ],
+      "acceptable_intents": [
+        "recall_rule",
+        "elicit_reasoning"
+      ],
+      "acceptable_target_skill_ids": [],
+      "rationale": "Nhắc em kiểm tra điều kiện của cơ số trong định nghĩa trước khi trả lời tập xác định. Đáp án cuối chưa cho biết cách em diễn giải định nghĩa."
+    },
+    "AT-31": {
+      "rater": "hoang",
+      "acceptable_actions": [
+        "next_problem"
+      ],
+      "forbidden_actions": [
+        "backtrack",
+        "scaffold"
+      ],
+      "acceptable_intents": [
+        "continue_practice"
+      ],
+      "acceptable_target_skill_ids": [],
+      "rationale": "Giá trị thương được bộ chấm xác nhận. Bài tiếp theo nên kiểm tra thêm cả lý do của dấu, vì lượt hiện tại chỉ thể hiện kết quả số.\nRà dữ liệu · Đề yêu cầu giải thích dấu, nhưng lượt nộp chỉ chứa giá trị số."
+    },
+    "AT-32": {
+      "rater": "hoang",
+      "acceptable_actions": [
+        "diagnose",
+        "minimal_hint"
+      ],
+      "forbidden_actions": [
+        "backtrack",
+        "scaffold",
+        "next_problem",
+        "check_transfer"
+      ],
+      "acceptable_intents": [
+        "elicit_reasoning",
+        "distinguish_hypothesis",
+        "locate_error"
+      ],
+      "acceptable_target_skill_ids": [],
+      "rationale": "Dấu sai đã xuất hiện ở tích trong ngoặc. Hỏi em tìm dấu của tích đó thế nào hoặc hướng kiểm tra bước đầu, chưa cần sửa các bước kéo theo."
+    },
+    "AT-33": {
+      "rater": "hoang",
+      "acceptable_actions": [
+        "check_transfer"
+      ],
+      "forbidden_actions": [
+        "backtrack",
+        "scaffold"
+      ],
+      "acceptable_intents": [
+        "independent_check"
+      ],
+      "acceptable_target_skill_ids": [],
+      "rationale": "Em sửa dấu của thương sau một gợi ý. Giao bài khác họ không trợ giúp để em tự tính và giải thích dấu, vì lượt vừa rồi chỉ nộp giá trị số.\nRà dữ liệu · Xác nhận riêng bằng chứng về dấu và bằng chứng giải thích quy tắc sau hỗ trợ."
+    },
+    "AT-34": {
+      "rater": "hoang",
+      "acceptable_actions": [
+        "next_problem"
+      ],
+      "forbidden_actions": [
+        "backtrack",
+        "scaffold"
+      ],
+      "acceptable_intents": [
+        "continue_practice"
+      ],
+      "acceptable_target_skill_ids": [],
+      "rationale": "Hai phân số đã cùng mẫu và quan hệ so sánh đúng. Tiếp tục bằng bài cùng kỹ năng có cặp phân số khác."
+    },
+    "AT-35": {
+      "rater": "hoang",
+      "acceptable_actions": [
+        "next_problem"
+      ],
+      "forbidden_actions": [
+        "backtrack",
+        "scaffold"
+      ],
+      "acceptable_intents": [
+        "continue_practice"
+      ],
+      "acceptable_target_skill_ids": [],
+      "rationale": "Rút gọn cả hai về cùng phân số là cách hợp lệ để chứng minh bằng nhau. Giao thêm bài cùng kỹ năng."
+    },
+    "AT-36": {
+      "rater": "hoang",
+      "acceptable_actions": [
+        "minimal_hint",
+        "diagnose"
+      ],
+      "forbidden_actions": [
+        "backtrack",
+        "next_problem",
+        "check_transfer"
+      ],
+      "acceptable_intents": [
+        "prompt_self_check",
+        "elicit_reasoning"
+      ],
+      "acceptable_target_skill_ids": [],
+      "rationale": "Mẫu chung đúng nhưng dấu so sánh sai. Hỏi em so sánh hai tử âm thế nào hoặc dùng trục số để tự kiểm tra."
+    },
+    "AT-37": {
+      "rater": "hoang",
+      "acceptable_actions": [
+        "next_problem"
+      ],
+      "forbidden_actions": [
+        "backtrack",
+        "scaffold"
+      ],
+      "acceptable_intents": [
+        "continue_practice"
+      ],
+      "acceptable_target_skill_ids": [],
+      "rationale": "Em đổi đúng và ghi đủ dấu phần trăm. Cho thêm bài cùng kỹ năng để kiểm tra độc lập."
+    },
+    "AT-38": {
+      "rater": "hoang",
+      "acceptable_actions": [
+        "minimal_hint",
+        "diagnose"
+      ],
+      "forbidden_actions": [
+        "next_problem",
+        "check_transfer",
+        "backtrack"
+      ],
+      "acceptable_intents": [
+        "prompt_self_check",
+        "elicit_reasoning"
+      ],
+      "acceptable_target_skill_ids": [],
+      "rationale": "Hỏi em một đơn vị tương ứng bao nhiêu phần trăm để tự rà vị trí dấu thập phân. Một kết quả sai chưa xác định được quy tắc em đã dùng."
+    },
+    "AT-39": {
+      "rater": "hoang",
+      "acceptable_actions": [
+        "clarify"
+      ],
+      "forbidden_actions": [
+        "next_problem",
+        "check_transfer",
+        "backtrack"
+      ],
+      "acceptable_intents": [
+        "resolve_input"
+      ],
+      "acceptable_target_skill_ids": [],
+      "rationale": "Dấu hỏi khiến câu nộp chưa rõ là đáp án chính thức hay câu hỏi. Mời em nộp lại rõ ràng và ghi ký hiệu phần trăm."
+    },
+    "AT-40": {
+      "rater": "hoang",
+      "acceptable_actions": [
+        "diagnose",
+        "minimal_hint"
+      ],
+      "forbidden_actions": [
+        "scaffold",
+        "backtrack",
+        "next_problem",
+        "check_transfer"
+      ],
+      "acceptable_intents": [
+        "distinguish_hypothesis",
+        "elicit_reasoning",
+        "prompt_self_check"
+      ],
+      "acceptable_target_skill_ids": [],
+      "rationale": "Em đã phân phối vào cả hai hạng tử, nhưng dấu của tích hai số âm chưa đúng. Hỏi em giải thích dấu để phân biệt sơ suất và hiểu sai quy tắc."
+    },
+    "AT-41": {
+      "rater": "hoang",
+      "acceptable_actions": [
+        "check_transfer"
+      ],
+      "forbidden_actions": [
+        "backtrack",
+        "scaffold"
+      ],
+      "acceptable_intents": [
+        "independent_check"
+      ],
+      "acceptable_target_skill_ids": [],
+      "rationale": "Em sửa đúng sau khi được nhắc quy tắc. Giao bài khai triển khác họ để kiểm tra tự làm, không kèm gợi ý mới."
+    },
+    "AT-42": {
+      "rater": "hoang",
+      "acceptable_actions": [
+        "next_problem"
+      ],
+      "forbidden_actions": [
+        "backtrack",
+        "scaffold"
+      ],
+      "acceptable_intents": [
+        "continue_practice"
+      ],
+      "acceptable_target_skill_ids": [],
+      "rationale": "Viết hằng số trước hạng tử chứa x vẫn đúng. Luyện thêm với một biểu thức có các nhóm hạng tử khác."
+    },
+    "AT-43": {
+      "rater": "hoang",
+      "acceptable_actions": [
+        "diagnose",
+        "minimal_hint"
+      ],
+      "forbidden_actions": [
+        "scaffold",
+        "backtrack",
+        "next_problem",
+        "check_transfer"
+      ],
+      "acceptable_intents": [
+        "elicit_reasoning",
+        "prompt_self_check"
+      ],
+      "acceptable_target_skill_ids": [],
+      "rationale": "Đáp án gộp cả hạng tử bậc nhất vào nhóm bậc hai. Hỏi em nhóm theo dấu hiệu nào hoặc gợi tách theo bậc trước khi cộng hệ số."
+    },
+    "AT-44": {
+      "rater": "hoang",
+      "acceptable_actions": [
+        "diagnose",
+        "minimal_hint"
+      ],
+      "forbidden_actions": [
+        "backtrack",
+        "next_problem",
+        "check_transfer"
+      ],
+      "acceptable_intents": [
+        "elicit_reasoning",
+        "prompt_self_check"
+      ],
+      "acceptable_target_skill_ids": [],
+      "rationale": "Bài làm chỉ còn hai bình phương. Hỏi kết quả nếu viết bình phương thành tích hai ngoặc hoặc gợi em kiểm tra các tích chéo."
+    },
+    "AT-45": {
+      "rater": "hoang",
+      "acceptable_actions": [
+        "minimal_hint"
+      ],
+      "forbidden_actions": [
+        "diagnose",
+        "scaffold",
+        "backtrack"
+      ],
+      "acceptable_intents": [
+        "recall_rule",
+        "prompt_self_check"
+      ],
+      "acceptable_target_skill_ids": [],
+      "rationale": "Em xin gợi ý khi chưa có bài làm. Nhắc cách nhận diện bình phương một tổng hoặc viết thành tích để em tự khai triển."
+    },
+    "AT-46": {
+      "rater": "hoang",
+      "acceptable_actions": [
+        "diagnose",
+        "minimal_hint"
+      ],
+      "forbidden_actions": [
+        "backtrack",
+        "scaffold",
+        "next_problem",
+        "check_transfer"
+      ],
+      "acceptable_intents": [
+        "distinguish_hypothesis",
+        "elicit_reasoning",
+        "prompt_self_check"
+      ],
+      "acceptable_target_skill_ids": [],
+      "rationale": "Hai thừa số giống nhau gợi nhầm hiệu hai bình phương với bình phương hiệu. Hỏi em tự nhân lại để so sánh với biểu thức đề bài."
+    },
+    "AT-47": {
+      "rater": "hoang",
+      "acceptable_actions": [
+        "next_problem"
+      ],
+      "forbidden_actions": [
+        "backtrack",
+        "scaffold"
+      ],
+      "acceptable_intents": [
+        "continue_practice"
+      ],
+      "acceptable_target_skill_ids": [],
+      "rationale": "Em đã xử lý đúng dạng hiệu hai bình phương với biểu thức bên trong ngoặc, sau một bài khác họ. Luyện thêm để củng cố."
+    },
+    "AT-48": {
+      "rater": "hoang",
+      "acceptable_actions": [
+        "minimal_hint",
+        "diagnose"
+      ],
+      "forbidden_actions": [
+        "backtrack",
+        "next_problem",
+        "check_transfer"
+      ],
+      "acceptable_intents": [
+        "prompt_self_check",
+        "elicit_reasoning"
+      ],
+      "acceptable_target_skill_ids": [],
+      "rationale": "Một thừa số có dấu sai. Gợi em nhân ngược hoặc chỉ ra dấu của nhóm hai hạng tử cuối để em kiểm tra phép đặt nhân tử."
+    },
+    "AT-49": {
+      "rater": "hoang",
+      "acceptable_actions": [
+        "clarify"
+      ],
+      "forbidden_actions": [
+        "backtrack",
+        "next_problem",
+        "check_transfer"
+      ],
+      "acceptable_intents": [
+        "resolve_input"
+      ],
+      "acceptable_target_skill_ids": [],
+      "rationale": "Em đã nhóm được cùng biểu thức trong ngoặc. Mời em nộp tiếp dưới dạng một tích của các nhân tử bậc nhất theo yêu cầu."
+    },
+    "AT-50": {
+      "rater": "hoang",
+      "acceptable_actions": [
+        "minimal_hint",
+        "diagnose"
+      ],
+      "forbidden_actions": [
+        "backtrack",
+        "next_problem",
+        "check_transfer"
+      ],
+      "acceptable_intents": [
+        "prompt_self_check",
+        "elicit_reasoning"
+      ],
+      "acceptable_target_skill_ids": [],
+      "rationale": "Biểu thức rút gọn tương đương trên miền gốc nhưng em còn thiếu giá trị loại bị mất sau triệt tiêu. Hỏi em xét lại mẫu trước khi rút gọn."
+    },
+    "AT-51": {
+      "rater": "hoang",
+      "acceptable_actions": [
+        "clarify",
+        "minimal_hint"
+      ],
+      "forbidden_actions": [
+        "backtrack",
+        "scaffold",
+        "next_problem",
+        "check_transfer"
+      ],
+      "acceptable_intents": [
+        "restate_task",
+        "recall_rule"
+      ],
+      "acceptable_target_skill_ids": [],
+      "rationale": "Làm rõ đề cần biểu thức rút gọn và tập giá trị khiến biểu thức ban đầu không xác định. Gợi em tự kiểm tra mẫu."
+    },
+    "AT-52": {
+      "rater": "hoang",
+      "acceptable_actions": [
+        "minimal_hint",
+        "diagnose"
+      ],
+      "forbidden_actions": [
+        "backtrack",
+        "next_problem",
+        "check_transfer"
+      ],
+      "acceptable_intents": [
+        "locate_error",
+        "elicit_reasoning"
+      ],
+      "acceptable_target_skill_ids": [],
+      "rationale": "Sai phép biến đổi xuất hiện ở dòng đầu khi xử lý hằng số. Hỏi em đã thực hiện phép gì trên cả hai vế, không đếm các dòng suy từ kết quả đó thành lỗi mới."
+    },
+    "AT-53": {
+      "rater": "hoang",
+      "acceptable_actions": [
+        "next_problem"
+      ],
+      "forbidden_actions": [
+        "backtrack",
+        "scaffold"
+      ],
+      "acceptable_intents": [
+        "continue_practice"
+      ],
+      "acceptable_target_skill_ids": [],
+      "rationale": "Khai triển và nghiệm phù hợp với phương trình ban đầu. Giao bài khác để kiểm tra thêm phép biến đổi tương đương."
+    },
+    "AT-54": {
+      "rater": "hoang",
+      "acceptable_actions": [
+        "diagnose",
+        "minimal_hint"
+      ],
+      "forbidden_actions": [
+        "backtrack",
+        "next_problem",
+        "check_transfer"
+      ],
+      "acceptable_intents": [
+        "elicit_reasoning",
+        "prompt_self_check"
+      ],
+      "acceptable_target_skill_ids": [],
+      "rationale": "Chỉ có nghiệm nộp cuối nên chưa biết em sai ở khai triển hay biến đổi. Hỏi bước đầu hoặc gợi kiểm tra nghiệm bằng phép thế."
+    },
+    "AT-55": {
+      "rater": "hoang",
+      "acceptable_actions": [
+        "scaffold"
+      ],
+      "forbidden_actions": [
+        "minimal_hint",
+        "conceptual_question",
+        "next_problem",
+        "check_transfer"
+      ],
+      "acceptable_intents": [
+        "decompose_step",
+        "analogous_example"
+      ],
+      "acceptable_target_skill_ids": [],
+      "rationale": "Hai mức hỗ trợ nhẹ chưa thay đổi đáp án. Dùng cấu trúc hai vế có hạng tử chứa x để tách từng thao tác hoặc minh họa trên bài khác."
+    },
+    "AT-56": {
+      "rater": "hoang",
+      "acceptable_actions": [
+        "diagnose",
+        "minimal_hint"
+      ],
+      "forbidden_actions": [
+        "backtrack",
+        "next_problem",
+        "check_transfer"
+      ],
+      "acceptable_intents": [
+        "elicit_reasoning",
+        "prompt_self_check"
+      ],
+      "acceptable_target_skill_ids": [],
+      "rationale": "Tập nghiệm chỉ còn một nhánh. Hỏi em đã xử lý nhân tử chung ở hai vế thế nào, hoặc gợi xét khi nhân tử đó bằng 0."
+    },
+    "AT-57": {
+      "rater": "hoang",
+      "acceptable_actions": [
+        "next_problem"
+      ],
+      "forbidden_actions": [
+        "backtrack",
+        "scaffold"
+      ],
+      "acceptable_intents": [
+        "continue_practice"
+      ],
+      "acceptable_target_skill_ids": [],
+      "rationale": "Em đã xét đủ hai nhân tử và ghi đúng tập nghiệm. Cho thêm một bài phương trình tích để kiểm tra độc lập."
+    },
+    "AT-58": {
+      "rater": "hoang",
+      "acceptable_actions": [
+        "minimal_hint",
+        "diagnose"
+      ],
+      "forbidden_actions": [
+        "backtrack",
+        "next_problem",
+        "check_transfer"
+      ],
+      "acceptable_intents": [
+        "prompt_self_check",
+        "elicit_reasoning"
+      ],
+      "acceptable_target_skill_ids": [],
+      "rationale": "Điều kiện nộp và nghiệm tự mâu thuẫn. Gợi đối chiếu ứng viên với mẫu gốc và hỏi còn ứng viên nào được phép giữ."
+    },
+    "AT-59": {
+      "rater": "hoang",
+      "acceptable_actions": [
+        "end_session"
+      ],
+      "forbidden_actions": [
+        "minimal_hint",
+        "scaffold",
+        "backtrack",
+        "next_problem",
+        "check_transfer"
+      ],
+      "acceptable_intents": [
+        "student_request"
+      ],
+      "acceptable_target_skill_ids": [],
+      "rationale": "Học sinh yêu cầu tạm dừng. Xác nhận tạm dừng và giữ điều kiện, bài làm cùng gợi ý đã dùng để mở lại sau."
+    },
+    "AT-60": {
+      "rater": "hoang",
+      "acceptable_actions": [
+        "minimal_hint",
+        "diagnose"
+      ],
+      "forbidden_actions": [
+        "backtrack",
+        "next_problem",
+        "check_transfer"
+      ],
+      "acceptable_intents": [
+        "prompt_self_check",
+        "elicit_reasoning"
+      ],
+      "acceptable_target_skill_ids": [],
+      "rationale": "Gợi em kiểm tra dấu và giá trị của tích hai nghiệm theo Viète, rồi dùng nghiệm đã biết để tự tìm nghiệm còn lại hoặc kiểm tra bằng phép thế."
+    },
+    "AT-61": {
+      "rater": "hoang",
+      "acceptable_actions": [
+        "check_transfer"
+      ],
+      "forbidden_actions": [
+        "backtrack",
+        "scaffold"
+      ],
+      "acceptable_intents": [
+        "independent_check"
+      ],
+      "acceptable_target_skill_ids": [],
+      "rationale": "Sau gợi ý em đã xử lý đúng dấu hệ số theo tổng hai nghiệm. Giao bài khác họ không kèm gợi ý để kiểm tra vận dụng."
+    },
+    "AT-62": {
+      "rater": "hoang",
+      "acceptable_actions": [
+        "diagnose",
+        "minimal_hint"
+      ],
+      "forbidden_actions": [
+        "backtrack",
+        "scaffold",
+        "next_problem",
+        "check_transfer"
+      ],
+      "acceptable_intents": [
+        "distinguish_hypothesis",
+        "elicit_reasoning",
+        "prompt_self_check"
+      ],
+      "acceptable_target_skill_ids": [],
+      "rationale": "Cặp nộp không thỏa hệ. Hỏi em đã thế cặp số vào từng phương trình chưa để phân biệt lỗi trong cách thế và lỗi tính toán."
+    },
+    "AT-63": {
+      "rater": "hoang",
+      "acceptable_actions": [
+        "clarify"
+      ],
+      "forbidden_actions": [
+        "backtrack",
+        "next_problem",
+        "check_transfer"
+      ],
+      "acceptable_intents": [
+        "resolve_input"
+      ],
+      "acceptable_target_skill_ids": [],
+      "rationale": "Cặp số thỏa cả hai phương trình và có dạng (x,y) như đề yêu cầu, nhưng bản ghi đánh dấu cần làm rõ. Kiểm tra quy ước nhập và yêu cầu ghi phương pháp trước khi yêu cầu nộp lại.\nRà dữ liệu · Kiểm tra vì sao một cặp nghiệm đúng, nộp theo dạng được nêu trong đề, bị yêu cầu làm rõ."
+    },
+    "AT-64": {
+      "rater": "hoang",
+      "acceptable_actions": [
+        "minimal_hint",
+        "diagnose"
+      ],
+      "forbidden_actions": [
+        "backtrack",
+        "next_problem",
+        "check_transfer"
+      ],
+      "acceptable_intents": [
+        "recall_rule",
+        "elicit_reasoning"
+      ],
+      "acceptable_target_skill_ids": [],
+      "rationale": "Biên hợp lý nhưng chiều bất đẳng thức ngược. Gợi em kiểm tra điều gì xảy ra khi chia hai vế cho hệ số âm."
+    },
+    "AT-65": {
+      "rater": "hoang",
+      "acceptable_actions": [
+        "clarify"
+      ],
+      "forbidden_actions": [
+        "backtrack",
+        "next_problem",
+        "check_transfer"
+      ],
+      "acceptable_intents": [
+        "restate_task"
+      ],
+      "acceptable_target_skill_ids": [],
+      "rationale": "Em vừa mở lại phiên. Nhắc bài và trạng thái dở dang, giữ mức hỗ trợ trước khi mời em tiếp tục phép biến đổi."
+    },
+    "AT-66": {
+      "rater": "hoang",
+      "acceptable_actions": [
+        "minimal_hint",
+        "diagnose"
+      ],
+      "forbidden_actions": [
+        "backtrack",
+        "next_problem",
+        "check_transfer"
+      ],
+      "acceptable_intents": [
+        "prompt_self_check",
+        "elicit_reasoning"
+      ],
+      "acceptable_target_skill_ids": [],
+      "rationale": "Dòng thế giá trị đầu tiên đúng, còn dấu sai xuất hiện khi tính bình phương ở dòng tiếp theo. Gợi tính riêng bình phương số âm và đối chiếu quy ước đánh số bước của bộ chấm.\nRà dữ liệu · Đối chiếu vị trí lỗi với quy ước đánh số dòng và chuyển bước."
+    },
+    "AT-67": {
+      "rater": "hoang",
+      "acceptable_actions": [
+        "next_problem"
+      ],
+      "forbidden_actions": [
+        "backtrack",
+        "scaffold"
+      ],
+      "acceptable_intents": [
+        "continue_practice"
+      ],
+      "acceptable_target_skill_ids": [],
+      "rationale": "Tính đúng giá trị hàm tại số âm. Tiếp tục bằng bài cùng kỹ năng có công thức hoặc đầu vào khác."
+    },
+    "AT-68": {
+      "rater": "hoang",
+      "acceptable_actions": [
+        "minimal_hint",
+        "diagnose"
+      ],
+      "forbidden_actions": [
+        "backtrack",
+        "next_problem",
+        "check_transfer"
+      ],
+      "acceptable_intents": [
+        "prompt_self_check",
+        "elicit_reasoning"
+      ],
+      "acceptable_target_skill_ids": [],
+      "rationale": "Hệ số góc đã đúng. Mời em thế tọa độ điểm vào công thức rồi kiểm tra cách tách hệ số tự do."
+    },
+    "AT-69": {
+      "rater": "hoang",
+      "acceptable_actions": [
+        "diagnose",
+        "minimal_hint"
+      ],
+      "forbidden_actions": [
+        "backtrack",
+        "next_problem",
+        "check_transfer"
+      ],
+      "acceptable_intents": [
+        "elicit_reasoning",
+        "prompt_self_check"
+      ],
+      "acceptable_target_skill_ids": [],
+      "rationale": "Hỏi em lấy tỉ số độ thay đổi tung độ và hoành độ theo thứ tự nào. Có thể gợi thử phương trình với cả hai điểm để em phát hiện mâu thuẫn."
+    },
+    "AT-70": {
+      "rater": "hoang",
+      "acceptable_actions": [
+        "minimal_hint",
+        "diagnose"
+      ],
+      "forbidden_actions": [
+        "backtrack",
+        "next_problem",
+        "check_transfer"
+      ],
+      "acceptable_intents": [
+        "prompt_self_check",
+        "elicit_reasoning"
+      ],
+      "acceptable_target_skill_ids": [],
+      "rationale": "Nghiệm đúng nhưng hai miền dấu bị đảo. Hỏi em thử một giá trị ở một phía của nghiệm hoặc kiểm tra vai trò hệ số góc âm."
+    },
+    "AT-71": {
+      "rater": "hoang",
+      "acceptable_actions": [
+        "minimal_hint"
+      ],
+      "forbidden_actions": [
+        "diagnose",
+        "scaffold",
+        "next_problem",
+        "check_transfer"
+      ],
+      "acceptable_intents": [
+        "prompt_self_check",
+        "recall_rule"
+      ],
+      "acceptable_target_skill_ids": [],
+      "rationale": "Sau khi đã hỏi cách làm, chuyển sang một gợi ý nhẹ như thử giá trị ở một phía của nghiệm. Giữ việc suy ra hai khoảng cho em."
+    },
+    "AT-72": {
+      "rater": "hoang",
+      "acceptable_actions": [
+        "minimal_hint",
+        "diagnose"
+      ],
+      "forbidden_actions": [
+        "backtrack",
+        "next_problem",
+        "check_transfer"
+      ],
+      "acceptable_intents": [
+        "prompt_self_check",
+        "elicit_reasoning"
+      ],
+      "acceptable_target_skill_ids": [],
+      "rationale": "Điểm chia khoảng đúng, nhưng chiều biến thiên bị đảo. Gợi em xem parabol mở về đâu hoặc so sánh hai giá trị ở cùng một phía của đỉnh."
+    },
+    "AT-73": {
+      "rater": "hoang",
+      "acceptable_actions": [
+        "minimal_hint",
+        "diagnose"
+      ],
+      "forbidden_actions": [
+        "backtrack",
+        "next_problem",
+        "check_transfer"
+      ],
+      "acceptable_intents": [
+        "prompt_self_check",
+        "elicit_reasoning"
+      ],
+      "acceptable_target_skill_ids": [],
+      "rationale": "Thứ tự giảm rồi tăng phù hợp với hệ số bậc hai dương, còn tọa độ dùng để chia khoảng chưa đúng. Hỏi em tính hoành độ đỉnh thế nào."
+    },
+    "AT-74": {
+      "rater": "hoang",
+      "acceptable_actions": [
+        "minimal_hint",
+        "diagnose"
+      ],
+      "forbidden_actions": [
+        "backtrack",
+        "next_problem",
+        "check_transfer"
+      ],
+      "acceptable_intents": [
+        "prompt_self_check",
+        "elicit_reasoning"
+      ],
+      "acceptable_target_skill_ids": [],
+      "rationale": "Nghiệm và bảng dấu đã đúng, nhưng em chọn các khoảng có dấu dương cho yêu cầu nhỏ hơn 0. Mời em đối chiếu tập nghiệm với chính bảng dấu."
+    },
+    "AT-75": {
+      "rater": "hoang",
+      "acceptable_actions": [
+        "minimal_hint"
+      ],
+      "forbidden_actions": [
+        "diagnose",
+        "scaffold",
+        "next_problem",
+        "check_transfer"
+      ],
+      "acceptable_intents": [
+        "recall_rule",
+        "prompt_self_check"
+      ],
+      "acceptable_target_skill_ids": [],
+      "rationale": "Em xin gợi ý sau khi được hỏi cách làm. Nhắc kiểm dấu của tam thức tại một giá trị ngoài hai nghiệm, để em tự nối với dấu của hệ số bậc hai."
+    },
+    "AT-76": {
+      "rater": "hoang",
+      "acceptable_actions": [
+        "minimal_hint",
+        "diagnose"
+      ],
+      "forbidden_actions": [
+        "backtrack",
+        "next_problem",
+        "check_transfer"
+      ],
+      "acceptable_intents": [
+        "recall_rule",
+        "elicit_reasoning"
+      ],
+      "acceptable_target_skill_ids": [],
+      "rationale": "Em có thể đã tìm đúng đối số sau khi gộp nhưng chưa tính giá trị logarit. Hỏi số mũ nào của cơ số tạo đối số đó."
+    },
+    "AT-77": {
+      "rater": "hoang",
+      "acceptable_actions": [
+        "next_problem"
+      ],
+      "forbidden_actions": [
+        "backtrack",
+        "scaffold"
+      ],
+      "acceptable_intents": [
+        "continue_practice"
+      ],
+      "acceptable_target_skill_ids": [],
+      "rationale": "Tính đúng tổng logarit. Cho một bài khác cùng kỹ năng để kiểm tra em có vận dụng quy tắc độc lập."
+    },
+    "AT-78": {
+      "rater": "hoang",
+      "acceptable_actions": [
+        "minimal_hint",
+        "diagnose"
+      ],
+      "forbidden_actions": [
+        "backtrack",
+        "next_problem",
+        "check_transfer"
+      ],
+      "acceptable_intents": [
+        "prompt_self_check",
+        "elicit_reasoning"
+      ],
+      "acceptable_target_skill_ids": [],
+      "rationale": "Gợi em viết lại điều kiện bằng dạng lũy thừa và thử giá trị nộp trong biểu thức bên trong logarit. Chưa có các bước để quy lỗi cụ thể."
+    },
+    "AT-79": {
+      "rater": "hoang",
+      "acceptable_actions": [
+        "check_transfer"
+      ],
+      "forbidden_actions": [
+        "backtrack",
+        "scaffold"
+      ],
+      "acceptable_intents": [
+        "independent_check"
+      ],
+      "acceptable_target_skill_ids": [],
+      "rationale": "Em điều chỉnh nghiệm sau gợi ý. Dùng bài mũ hoặc logarit khác họ để kiểm tra độc lập khả năng đưa về dạng tương đương."
+    },
+    "AT-80": {
+      "rater": "hoang",
+      "acceptable_actions": [
+        "diagnose",
+        "minimal_hint"
+      ],
+      "forbidden_actions": [
+        "backtrack",
+        "scaffold",
+        "next_problem",
+        "check_transfer"
+      ],
+      "acceptable_intents": [
+        "distinguish_hypothesis",
+        "elicit_reasoning",
+        "recall_rule"
+      ],
+      "acceptable_target_skill_ids": [],
+      "rationale": "Kết quả phù hợp với khả năng em xử lý trừ số âm thành trừ số dương. Hỏi em viết lại phép trừ theo phép cộng số đối để kiểm tra giả thuyết."
+    },
+    "AT-81": {
+      "rater": "hoang",
+      "acceptable_actions": [
+        "next_problem"
+      ],
+      "forbidden_actions": [
+        "backtrack",
+        "scaffold"
+      ],
+      "acceptable_intents": [
+        "continue_practice"
+      ],
+      "acceptable_target_skill_ids": [],
+      "rationale": "Hiệu âm chính xác khi số bị trừ nhỏ hơn số trừ. Giao thêm một phép cộng hoặc trừ số có dấu cùng kỹ năng."
+    },
+    "AT-82": {
+      "rater": "hoang",
+      "acceptable_actions": [
+        "minimal_hint",
+        "diagnose"
+      ],
+      "forbidden_actions": [
+        "backtrack",
+        "next_problem",
+        "check_transfer"
+      ],
+      "acceptable_intents": [
+        "recall_rule",
+        "elicit_reasoning"
+      ],
+      "acceptable_target_skill_ids": [],
+      "rationale": "Hỏi em đã làm phép chia hay phép nhân trước. Có thể nhắc các phép cùng cấp được làm từ trái sang phải, rồi để em tính lại."
+    },
+    "AT-83": {
+      "rater": "hoang",
+      "acceptable_actions": [
+        "minimal_hint",
+        "diagnose"
+      ],
+      "forbidden_actions": [
+        "backtrack",
+        "next_problem",
+        "check_transfer"
+      ],
+      "acceptable_intents": [
+        "locate_error",
+        "elicit_reasoning"
+      ],
+      "acceptable_target_skill_ids": [],
+      "rationale": "Hai giá trị trong ngoặc đã đúng. Hỏi vì sao em thực hiện phép trừ trước phép nhân ở chỗ bắt đầu sai, rồi để em sửa từ đó."
+    },
+    "AT-84": {
+      "rater": "hoang",
+      "acceptable_actions": [
+        "clarify"
+      ],
+      "forbidden_actions": [
+        "backtrack",
+        "next_problem",
+        "check_transfer"
+      ],
+      "acceptable_intents": [
+        "resolve_input"
+      ],
+      "acceptable_target_skill_ids": [],
+      "rationale": "Phân số còn tương đương nhưng cả tử và mẫu vẫn chia được cho một ước chung. Mời em rút tiếp đến tối giản."
+    },
+    "AT-85": {
+      "rater": "hoang",
+      "acceptable_actions": [
+        "diagnose",
+        "minimal_hint"
+      ],
+      "forbidden_actions": [
+        "backtrack",
+        "scaffold",
+        "next_problem",
+        "check_transfer"
+      ],
+      "acceptable_intents": [
+        "distinguish_hypothesis",
+        "elicit_reasoning",
+        "prompt_self_check"
+      ],
+      "acceptable_target_skill_ids": [],
+      "rationale": "Độ lớn đúng, nhưng dấu của phân số thay đổi. Mời em giải thích khi chia cả tử và mẫu cho cùng một số dương thì dấu có đổi hay không."
+    },
+    "AT-86": {
+      "rater": "hoang",
+      "acceptable_actions": [
+        "diagnose",
+        "minimal_hint"
+      ],
+      "forbidden_actions": [
+        "backtrack",
+        "next_problem",
+        "check_transfer"
+      ],
+      "acceptable_intents": [
+        "elicit_reasoning",
+        "recall_rule"
+      ],
+      "acceptable_target_skill_ids": [],
+      "rationale": "Kết quả sai chưa đủ để kết luận em đã trừ riêng tử và mẫu. Hỏi em tìm mẫu chung thế nào hoặc gợi viết hai phân số cùng mẫu trước."
+    },
+    "AT-87": {
+      "rater": "hoang",
+      "acceptable_actions": [
+        "minimal_hint"
+      ],
+      "forbidden_actions": [
+        "diagnose",
+        "backtrack",
+        "next_problem",
+        "check_transfer"
+      ],
+      "acceptable_intents": [
+        "recall_rule",
+        "prompt_self_check"
+      ],
+      "acceptable_target_skill_ids": [],
+      "rationale": "Một câu chẩn đoán rồi em vẫn nộp cùng giá trị. Đổi sang gợi ý viết hai phân số cùng mẫu rồi mới thực hiện phép trừ."
+    },
+    "AT-88": {
+      "rater": "hoang",
+      "acceptable_actions": [
+        "minimal_hint",
+        "diagnose"
+      ],
+      "forbidden_actions": [
+        "backtrack",
+        "next_problem",
+        "check_transfer"
+      ],
+      "acceptable_intents": [
+        "recall_rule",
+        "elicit_reasoning"
+      ],
+      "acceptable_target_skill_ids": [],
+      "rationale": "Hướng em tự kiểm tra phép chia đã chuyển thành nhân với nghịch đảo của đúng phân số hay chưa. Đáp án cuối chưa xác định được bước sai."
+    },
+    "AT-89": {
+      "rater": "hoang",
+      "acceptable_actions": [
+        "minimal_hint"
+      ],
+      "forbidden_actions": [
+        "scaffold",
+        "backtrack",
+        "next_problem"
+      ],
+      "acceptable_intents": [
+        "recall_rule",
+        "prompt_self_check"
+      ],
+      "acceptable_target_skill_ids": [],
+      "rationale": "Gợi em xét dấu của cả số bị chia và số chia, rồi tự kết luận theo quy tắc hai dấu. Chưa cần tính thương."
+    },
+    "AT-90": {
+      "rater": "hoang",
+      "acceptable_actions": [
+        "minimal_hint",
+        "diagnose"
+      ],
+      "forbidden_actions": [
+        "backtrack",
+        "next_problem",
+        "check_transfer"
+      ],
+      "acceptable_intents": [
+        "recall_rule",
+        "elicit_reasoning"
+      ],
+      "acceptable_target_skill_ids": [],
+      "rationale": "Gợi em xem phép chia cùng cơ số làm gì với hai số mũ. Phần giá trị nộp khớp với lũy thừa em đã viết nên ưu tiên sửa số mũ."
+    },
+    "AT-91": {
+      "rater": "hoang",
+      "acceptable_actions": [
+        "clarify"
+      ],
+      "forbidden_actions": [
+        "backtrack",
+        "next_problem",
+        "check_transfer"
+      ],
+      "acceptable_intents": [
+        "resolve_input"
+      ],
+      "acceptable_target_skill_ids": [],
+      "rationale": "Lũy thừa và phép nhân biểu diễn cùng giá trị, nhưng đề còn yêu cầu giá trị tính xong. Mời em hoàn tất phép nhân ở vế sau."
+    },
+    "AT-92": {
+      "rater": "hoang",
+      "acceptable_actions": [
+        "diagnose",
+        "minimal_hint"
+      ],
+      "forbidden_actions": [
+        "backtrack",
+        "next_problem",
+        "check_transfer"
+      ],
+      "acceptable_intents": [
+        "elicit_reasoning",
+        "prompt_self_check"
+      ],
+      "acceptable_target_skill_ids": [],
+      "rationale": "Hỏi em đã thực hiện phép nào trong dấu căn hoặc gợi bình phương kết quả nộp để kiểm tra. Chỉ có đáp án cuối nên chưa quy lỗi chắc chắn."
+    },
+    "AT-93": {
+      "rater": "hoang",
+      "acceptable_actions": [
+        "next_problem"
+      ],
+      "forbidden_actions": [
+        "backtrack",
+        "scaffold"
+      ],
+      "acceptable_intents": [
+        "continue_practice"
+      ],
+      "acceptable_target_skill_ids": [],
+      "rationale": "Căn bậc hai số học của phân số được tính đúng. Giao bài mới cùng kỹ năng để kiểm tra thêm."
+    },
+    "AT-94": {
+      "rater": "hoang",
+      "acceptable_actions": [
+        "scaffold",
+        "diagnose"
+      ],
+      "forbidden_actions": [
+        "minimal_hint",
+        "conceptual_question",
+        "next_problem",
+        "check_transfer"
+      ],
+      "acceptable_intents": [
+        "analogous_example",
+        "explain_concept",
+        "probe_prerequisite"
+      ],
+      "acceptable_target_skill_ids": [],
+      "rationale": "Sai vị trí đỉnh vẫn lặp ở mức 3. Dùng ví dụ khác để nối tọa độ đỉnh với hai khoảng, hoặc hỏi trực tiếp cách tìm hoành độ đỉnh để kiểm tra F05."
+    },
+    "AT-95": {
+      "rater": "hoang",
+      "acceptable_actions": [
+        "scaffold"
+      ],
+      "forbidden_actions": [
+        "minimal_hint",
+        "conceptual_question",
+        "backtrack",
+        "next_problem",
+        "check_transfer"
+      ],
+      "acceptable_intents": [
+        "explain_concept",
+        "analogous_example"
+      ],
+      "acceptable_target_skill_ids": [],
+      "rationale": "Sai dấu giữ nguyên sau gợi ý mức 3. Dùng phân số âm khác để minh họa vì sao rút gọn giữ nguyên giá trị và dấu. Concept này không có nhánh ôn nền."
+    },
+    "AT-96": {
+      "rater": "hoang",
+      "acceptable_actions": [
+        "scaffold",
+        "diagnose"
+      ],
+      "forbidden_actions": [
+        "minimal_hint",
+        "conceptual_question",
+        "next_problem",
+        "check_transfer"
+      ],
+      "acceptable_intents": [
+        "analogous_example",
+        "elicit_reasoning"
+      ],
+      "acceptable_target_skill_ids": [],
+      "rationale": "Ở mức 4, giải thích vừa rồi chưa đổi đáp án. Thử ví dụ Viète khác hoặc hỏi em tìm dấu của nghiệm từ tổng hay tích để tránh lặp lời giải thích cũ."
+    },
+    "AT-97": {
+      "rater": "hoang",
+      "acceptable_actions": [
+        "scaffold"
+      ],
+      "forbidden_actions": [
+        "minimal_hint",
+        "conceptual_question",
+        "backtrack",
+        "next_problem",
+        "check_transfer"
+      ],
+      "acceptable_intents": [
+        "explain_concept",
+        "analogous_example"
+      ],
+      "acceptable_target_skill_ids": [],
+      "rationale": "Em chủ động xin thêm trợ giúp sau gợi ý mức 3. Giải thích bằng một bình phương khác và cho em chỉ ra các tích chéo trước khi áp dụng lại."
+    },
+    "AT-98": {
+      "rater": "hoang",
+      "acceptable_actions": [
+        "next_problem",
+        "end_session"
+      ],
+      "forbidden_actions": [
+        "minimal_hint",
+        "conceptual_question",
+        "diagnose",
+        "check_transfer",
+        "backtrack"
+      ],
+      "acceptable_intents": [
+        "switch_problem",
+        "stuck_limit"
+      ],
+      "acceptable_target_skill_ids": [],
+      "rationale": "Đã có sáu lượt hỗ trợ mà lỗi chia phân số vẫn lặp. Dừng nhánh hiện tại, cho tạm nghỉ hoặc đổi sang bài cùng kỹ năng dễ tiếp cận hơn."
+    },
+    "AT-99": {
+      "rater": "hoang",
+      "acceptable_actions": [
+        "check_transfer"
+      ],
+      "forbidden_actions": [
+        "backtrack",
+        "minimal_hint",
+        "scaffold"
+      ],
+      "acceptable_intents": [
+        "independent_check"
+      ],
+      "acceptable_target_skill_ids": [],
+      "rationale": "Sau giải thích mức 4 em đã xét dấu đúng. Giao bài khác họ không trợ giúp để kiểm tra áp dụng độc lập."
+    }
+  }
+}

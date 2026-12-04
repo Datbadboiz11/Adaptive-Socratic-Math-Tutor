@@ -1,0 +1,765 @@
+{
+  "dataset_version": "adaptive-approved-rq2-0.1.0",
+  "rater": "cuong",
+  "source_sheet": "review-rq2-R1.json",
+  "labels": {
+    "RQ2-01": {
+      "rater": "cuong",
+      "acceptable_actions": [
+        "next_problem",
+        "end_session"
+      ],
+      "forbidden_actions": [
+        "clarify",
+        "diagnose",
+        "minimal_hint",
+        "conceptual_question",
+        "scaffold",
+        "backtrack",
+        "check_transfer"
+      ],
+      "acceptable_intents": [
+        "advance_concept",
+        "advance_difficulty",
+        "session_goal_met"
+      ],
+      "acceptable_target_skill_ids": [
+        "SK-A05-PRIMARY",
+        "SK-A06-PRIMARY"
+      ],
+      "rationale": "Học sinh làm đúng độc lập 3 lần liên tiếp (ĐĐĐ) không cần hỗ trợ, đã thành thạo A04; hai concept kế tiếp A05 và A06 đều sẵn sàng để chuyển tiếp."
+    },
+    "RQ2-02": {
+      "rater": "cuong",
+      "acceptable_actions": [
+        "next_problem",
+        "end_session"
+      ],
+      "forbidden_actions": [
+        "clarify",
+        "diagnose",
+        "minimal_hint",
+        "conceptual_question",
+        "scaffold",
+        "backtrack",
+        "check_transfer"
+      ],
+      "acceptable_intents": [
+        "advance_concept",
+        "advance_difficulty",
+        "session_goal_met"
+      ],
+      "acceptable_target_skill_ids": [
+        "SK-A08-PRIMARY",
+        "SK-A06-PRIMARY"
+      ],
+      "rationale": "Học sinh đã đạt 3 lần đúng độc lập liên tiếp (ĐĐĐ) trên A06 mà không cần hỗ trợ; có thể tăng độ khó, chuyển hướng sang concept khác (lưu ý A08 cần thêm SK-A05-PRIMARY và SK-A07-PRIMARY) hoặc kết thúc phiên vì đã đạt mục tiêu."
+    },
+    "RQ2-03": {
+      "rater": "cuong",
+      "acceptable_actions": [
+        "next_problem",
+        "end_session"
+      ],
+      "forbidden_actions": [
+        "clarify",
+        "diagnose",
+        "minimal_hint",
+        "conceptual_question",
+        "scaffold",
+        "backtrack",
+        "check_transfer"
+      ],
+      "acceptable_intents": [
+        "advance_concept",
+        "advance_difficulty",
+        "session_goal_met"
+      ],
+      "acceptable_target_skill_ids": [
+        "SK-N05-PRIMARY",
+        "SK-N08-PRIMARY"
+      ],
+      "rationale": "Học sinh làm đúng độc lập 3 lần liên tiếp (ĐĐĐ) ở N04; hai concept kế tiếp N05 và N08 không bị vướng điều kiện tiên quyết nào khác."
+    },
+    "RQ2-04": {
+      "rater": "cuong",
+      "acceptable_actions": [
+        "next_problem",
+        "end_session"
+      ],
+      "forbidden_actions": [
+        "clarify",
+        "diagnose",
+        "minimal_hint",
+        "conceptual_question",
+        "scaffold",
+        "backtrack",
+        "check_transfer"
+      ],
+      "acceptable_intents": [
+        "advance_concept",
+        "advance_difficulty",
+        "session_goal_met"
+      ],
+      "acceptable_target_skill_ids": [
+        "SK-N06-PRIMARY"
+      ],
+      "rationale": "Học sinh đã thành thạo N05 với chuỗi ĐĐĐ độc lập không hỗ trợ; đủ điều kiện chuyển thẳng sang N06."
+    },
+    "RQ2-05": {
+      "rater": "cuong",
+      "acceptable_actions": [
+        "next_problem",
+        "end_session"
+      ],
+      "forbidden_actions": [
+        "clarify",
+        "diagnose",
+        "minimal_hint",
+        "conceptual_question",
+        "scaffold",
+        "backtrack",
+        "check_transfer"
+      ],
+      "acceptable_intents": [
+        "advance_concept",
+        "advance_difficulty",
+        "session_goal_met"
+      ],
+      "acceptable_target_skill_ids": [
+        "SK-F09-PRIMARY"
+      ],
+      "rationale": "Học sinh đạt 3 lần đúng độc lập liên tiếp (ĐĐĐ) ở F08; concept kế tiếp F09 sẵn sàng để mở rộng."
+    },
+    "RQ2-06": {
+      "rater": "cuong",
+      "acceptable_actions": [
+        "next_problem",
+        "end_session"
+      ],
+      "forbidden_actions": [
+        "clarify",
+        "diagnose",
+        "minimal_hint",
+        "conceptual_question",
+        "scaffold",
+        "backtrack",
+        "check_transfer"
+      ],
+      "acceptable_intents": [
+        "advance_concept",
+        "advance_difficulty",
+        "session_goal_met"
+      ],
+      "acceptable_target_skill_ids": [
+        "SK-F10-PRIMARY",
+        "SK-F09-PRIMARY"
+      ],
+      "rationale": "Học sinh làm đúng độc lập 3 lần liên tiếp (ĐĐĐ) ở F09; không cần hỗ trợ thêm, có thể tăng độ khó, chuyển tiếp hoặc hoàn thành mục tiêu phiên (lưu ý F10 cần thêm SK-E01-EQUIVALENCE)."
+    },
+    "RQ2-07": {
+      "rater": "cuong",
+      "acceptable_actions": [
+        "next_problem",
+        "end_session"
+      ],
+      "forbidden_actions": [
+        "clarify",
+        "diagnose",
+        "minimal_hint",
+        "conceptual_question",
+        "scaffold",
+        "backtrack",
+        "check_transfer"
+      ],
+      "acceptable_intents": [
+        "advance_concept",
+        "advance_difficulty",
+        "session_goal_met"
+      ],
+      "acceptable_target_skill_ids": [
+        "SK-F04-PRIMARY",
+        "SK-F03-PRIMARY"
+      ],
+      "rationale": "Học sinh đạt chuỗi ĐĐĐ độc lập không cần gợi ý ở F03, đã đủ dấu hiệu thành thạo concept hiện tại (lưu ý F04 cần thêm SK-E02-SOLVE)."
+    },
+    "RQ2-08": {
+      "rater": "cuong",
+      "acceptable_actions": [
+        "next_problem",
+        "end_session"
+      ],
+      "forbidden_actions": [
+        "clarify",
+        "diagnose",
+        "minimal_hint",
+        "conceptual_question",
+        "scaffold",
+        "backtrack",
+        "check_transfer"
+      ],
+      "acceptable_intents": [
+        "advance_concept",
+        "advance_difficulty",
+        "session_goal_met"
+      ],
+      "acceptable_target_skill_ids": [
+        "SK-N10-PRIMARY"
+      ],
+      "rationale": "Học sinh làm đúng độc lập 3 lần liên tiếp (ĐĐĐ) ở N09; concept kế tiếp N10 đã sẵn sàng để chuyển sang."
+    },
+    "RQ2-09": {
+      "rater": "cuong",
+      "acceptable_actions": [
+        "next_problem",
+        "end_session"
+      ],
+      "forbidden_actions": [
+        "clarify",
+        "diagnose",
+        "minimal_hint",
+        "conceptual_question",
+        "scaffold",
+        "backtrack",
+        "check_transfer"
+      ],
+      "acceptable_intents": [
+        "advance_concept",
+        "advance_difficulty",
+        "session_goal_met"
+      ],
+      "acceptable_target_skill_ids": [
+        "SK-A08-PRIMARY",
+        "SK-E06-PRIMARY",
+        "SK-A05-PRIMARY"
+      ],
+      "rationale": "Học sinh đã thành thạo A05 (ĐĐĐ). Không dùng backtrack vì SK-F01-VALUE không phải kiến thức nền trực tiếp của A05, nhưng cần tránh chuyển sang F05 vì kỹ năng điều kiện SK-F01-VALUE đang là SS."
+    },
+    "RQ2-10": {
+      "rater": "cuong",
+      "acceptable_actions": [
+        "next_problem",
+        "end_session"
+      ],
+      "forbidden_actions": [
+        "clarify",
+        "diagnose",
+        "minimal_hint",
+        "conceptual_question",
+        "scaffold",
+        "backtrack",
+        "check_transfer"
+      ],
+      "acceptable_intents": [
+        "advance_concept",
+        "advance_difficulty",
+        "session_goal_met"
+      ],
+      "acceptable_target_skill_ids": [
+        "SK-E09-PRIMARY",
+        "SK-A03-COLLECT"
+      ],
+      "rationale": "Học sinh đã thành thạo A03 (ĐĐĐ). Các nhánh kế tiếp A04, A07, E02 đều bị chặn bởi SK-A02-DISTRIBUTE: SS, nên ưu tiên tránh các nhánh này, nâng độ khó hoặc kết thúc mục tiêu A03."
+    },
+    "RQ2-11": {
+      "rater": "cuong",
+      "acceptable_actions": [
+        "next_problem",
+        "end_session"
+      ],
+      "forbidden_actions": [
+        "clarify",
+        "diagnose",
+        "minimal_hint",
+        "conceptual_question",
+        "scaffold",
+        "backtrack",
+        "check_transfer"
+      ],
+      "acceptable_intents": [
+        "advance_concept",
+        "advance_difficulty",
+        "session_goal_met"
+      ],
+      "acceptable_target_skill_ids": [
+        "SK-A10-PRIMARY",
+        "SK-F02-PRIMARY",
+        "SK-A09-PRIMARY"
+      ],
+      "rationale": "Học sinh đã làm đúng độc lập 3 lần liên tiếp (ĐĐĐ) ở A09; có thể chuyển tiếp (tránh E05 do yếu SK-E02-SOLVE: SS) hoặc tăng độ khó."
+    },
+    "RQ2-12": {
+      "rater": "cuong",
+      "acceptable_actions": [
+        "next_problem",
+        "end_session"
+      ],
+      "forbidden_actions": [
+        "clarify",
+        "diagnose",
+        "minimal_hint",
+        "conceptual_question",
+        "scaffold",
+        "backtrack",
+        "check_transfer"
+      ],
+      "acceptable_intents": [
+        "advance_concept",
+        "advance_difficulty",
+        "session_goal_met"
+      ],
+      "acceptable_target_skill_ids": [
+        "SK-F02-PRIMARY",
+        "SK-N10-PRIMARY"
+      ],
+      "rationale": "Học sinh đã thành thạo N10 (ĐĐĐ); tránh chuyển sang E06 vì kỹ năng điều kiện SK-A05-PRIMARY đang là SS."
+    },
+    "RQ2-13": {
+      "rater": "cuong",
+      "acceptable_actions": [
+        "next_problem",
+        "end_session"
+      ],
+      "forbidden_actions": [
+        "clarify",
+        "diagnose",
+        "minimal_hint",
+        "conceptual_question",
+        "scaffold",
+        "backtrack",
+        "check_transfer"
+      ],
+      "acceptable_intents": [
+        "advance_concept",
+        "advance_difficulty",
+        "session_goal_met"
+      ],
+      "acceptable_target_skill_ids": [
+        "SK-E04-PRIMARY",
+        "SK-E05-PRIMARY",
+        "SK-E09-PRIMARY",
+        "SK-F04-PRIMARY"
+      ],
+      "rationale": "Học sinh đạt ĐĐĐ độc lập ở E02; không cần hỗ trợ thêm, chỉ cần tránh các concept kế tiếp E03, E08 đang bị chặn bởi SK-A01-EVALUATE: SS."
+    },
+    "RQ2-14": {
+      "rater": "cuong",
+      "acceptable_actions": [
+        "next_problem",
+        "end_session"
+      ],
+      "forbidden_actions": [
+        "clarify",
+        "diagnose",
+        "minimal_hint",
+        "conceptual_question",
+        "scaffold",
+        "backtrack",
+        "check_transfer"
+      ],
+      "acceptable_intents": [
+        "advance_concept",
+        "advance_difficulty",
+        "session_goal_met"
+      ],
+      "acceptable_target_skill_ids": [
+        "SK-E02-SOLVE",
+        "SK-E06-PRIMARY",
+        "SK-E10-PRIMARY"
+      ],
+      "rationale": "Học sinh đã thành thạo E01 (ĐĐĐ); có thể chuyển sang concept khác không bị chặn bởi SK-F09-PRIMARY: SS (tránh F10) hoặc kết thúc mục tiêu phiên."
+    },
+    "RQ2-15": {
+      "rater": "cuong",
+      "acceptable_actions": [
+        "next_problem"
+      ],
+      "forbidden_actions": [
+        "clarify",
+        "diagnose",
+        "minimal_hint",
+        "conceptual_question",
+        "scaffold",
+        "backtrack",
+        "check_transfer",
+        "end_session"
+      ],
+      "acceptable_intents": [
+        "continue_practice",
+        "advance_difficulty"
+      ],
+      "acceptable_target_skill_ids": [
+        "SK-A04-PRIMARY"
+      ],
+      "rationale": "Học sinh mới đúng độc lập 2 lần sau chuỗi 3 lần sai (SSSĐĐ), cần thêm bài luyện tập cùng concept để khẳng định độ vững trước khi chuyển concept hay kết thúc phiên."
+    },
+    "RQ2-16": {
+      "rater": "cuong",
+      "acceptable_actions": [
+        "next_problem"
+      ],
+      "forbidden_actions": [
+        "clarify",
+        "diagnose",
+        "minimal_hint",
+        "conceptual_question",
+        "scaffold",
+        "backtrack",
+        "check_transfer",
+        "end_session"
+      ],
+      "acceptable_intents": [
+        "continue_practice",
+        "advance_difficulty"
+      ],
+      "acceptable_target_skill_ids": [
+        "SK-A06-PRIMARY"
+      ],
+      "rationale": "Chuỗi kết quả SSSĐĐ cho thấy học sinh đang tiến bộ nhưng chưa đủ ổn định để kết luận thành thạo; nên giao thêm bài luyện tập A06."
+    },
+    "RQ2-17": {
+      "rater": "cuong",
+      "acceptable_actions": [
+        "next_problem"
+      ],
+      "forbidden_actions": [
+        "clarify",
+        "diagnose",
+        "minimal_hint",
+        "conceptual_question",
+        "scaffold",
+        "backtrack",
+        "check_transfer",
+        "end_session"
+      ],
+      "acceptable_intents": [
+        "continue_practice",
+        "advance_difficulty"
+      ],
+      "acceptable_target_skill_ids": [
+        "SK-N04-FRACTION-VALUE"
+      ],
+      "rationale": "Học sinh vừa làm đúng độc lập lần thứ 2 sau 3 lần sai (SSSĐĐ), cần tiếp tục luyện tập N04 để củng cố trước khi sang N05/N08."
+    },
+    "RQ2-18": {
+      "rater": "cuong",
+      "acceptable_actions": [
+        "next_problem"
+      ],
+      "forbidden_actions": [
+        "clarify",
+        "diagnose",
+        "minimal_hint",
+        "conceptual_question",
+        "scaffold",
+        "backtrack",
+        "check_transfer",
+        "end_session"
+      ],
+      "acceptable_intents": [
+        "continue_practice",
+        "advance_difficulty"
+      ],
+      "acceptable_target_skill_ids": [
+        "SK-N05-PRIMARY"
+      ],
+      "rationale": "Lịch sử SSSĐĐ cho thấy học sinh mới phục hồi sau chuỗi sai, cần thêm lượt luyện tập độc lập ở N05."
+    },
+    "RQ2-19": {
+      "rater": "cuong",
+      "acceptable_actions": [
+        "next_problem"
+      ],
+      "forbidden_actions": [
+        "clarify",
+        "diagnose",
+        "minimal_hint",
+        "conceptual_question",
+        "scaffold",
+        "backtrack",
+        "check_transfer",
+        "end_session"
+      ],
+      "acceptable_intents": [
+        "continue_practice",
+        "advance_difficulty"
+      ],
+      "acceptable_target_skill_ids": [
+        "SK-F08-PRIMARY"
+      ],
+      "rationale": "Học sinh đạt SSSĐĐ, làm đúng độc lập bài này nhưng chưa đủ bằng chứng thành thạo ổn định; nên tiếp tục luyện tập F08."
+    },
+    "RQ2-20": {
+      "rater": "cuong",
+      "acceptable_actions": [
+        "next_problem"
+      ],
+      "forbidden_actions": [
+        "clarify",
+        "diagnose",
+        "minimal_hint",
+        "conceptual_question",
+        "scaffold",
+        "backtrack",
+        "check_transfer",
+        "end_session"
+      ],
+      "acceptable_intents": [
+        "continue_practice",
+        "advance_difficulty"
+      ],
+      "acceptable_target_skill_ids": [
+        "SK-F09-PRIMARY"
+      ],
+      "rationale": "Với lịch sử SSSĐĐ, học sinh cần thêm ít nhất một bài luyện tập nữa ở F09 để củng cố chắc chắn."
+    },
+    "RQ2-21": {
+      "rater": "cuong",
+      "acceptable_actions": [
+        "next_problem"
+      ],
+      "forbidden_actions": [
+        "clarify",
+        "diagnose",
+        "minimal_hint",
+        "conceptual_question",
+        "scaffold",
+        "backtrack",
+        "check_transfer",
+        "end_session"
+      ],
+      "acceptable_intents": [
+        "continue_practice",
+        "advance_difficulty"
+      ],
+      "acceptable_target_skill_ids": [
+        "SK-F03-PRIMARY"
+      ],
+      "rationale": "Học sinh mới đúng 2 lần liên tiếp sau 3 lần sai (SSSĐĐ), chưa nên kết thúc phiên hay chuyển concept mà cần tiếp tục luyện tập F03."
+    },
+    "RQ2-22": {
+      "rater": "cuong",
+      "acceptable_actions": [
+        "next_problem"
+      ],
+      "forbidden_actions": [
+        "clarify",
+        "diagnose",
+        "minimal_hint",
+        "conceptual_question",
+        "scaffold",
+        "backtrack",
+        "check_transfer",
+        "end_session"
+      ],
+      "acceptable_intents": [
+        "continue_practice",
+        "advance_difficulty"
+      ],
+      "acceptable_target_skill_ids": [
+        "SK-N09-PRIMARY"
+      ],
+      "rationale": "Chuỗi SSSĐĐ cần thêm bài củng cố độc lập ở N09 trước khi chuyển sang N10."
+    },
+    "RQ2-23": {
+      "rater": "cuong",
+      "acceptable_actions": [
+        "backtrack",
+        "scaffold",
+        "next_problem"
+      ],
+      "forbidden_actions": [
+        "clarify",
+        "diagnose",
+        "minimal_hint",
+        "conceptual_question",
+        "check_transfer"
+      ],
+      "acceptable_intents": [
+        "review_prerequisite",
+        "explain_concept",
+        "switch_problem"
+      ],
+      "acceptable_target_skill_ids": [
+        "SK-A04-PRIMARY",
+        "SK-A05-PRIMARY"
+      ],
+      "rationale": "Học sinh kẹt 4 lượt liên tiếp với cùng một lỗi dù đã hỗ trợ tới mức 3 (scaffold), đồng thời có bằng chứng rõ ràng yếu kiến thức nền trực tiếp A04 (SK-A04-PRIMARY: SSS), nên ưu tiên lùi về ôn A04."
+    },
+    "RQ2-24": {
+      "rater": "cuong",
+      "acceptable_actions": [
+        "backtrack",
+        "scaffold",
+        "next_problem"
+      ],
+      "forbidden_actions": [
+        "clarify",
+        "diagnose",
+        "minimal_hint",
+        "conceptual_question",
+        "check_transfer"
+      ],
+      "acceptable_intents": [
+        "review_prerequisite",
+        "explain_concept",
+        "switch_problem"
+      ],
+      "acceptable_target_skill_ids": [
+        "SK-N04-FRACTION-VALUE",
+        "SK-N07-PRIMARY"
+      ],
+      "rationale": "Học sinh không tiến bộ sau 4 lượt và đã tới mức hint 3; kiến thức nền trực tiếp N04 bị sai 3 lần (SSS), đáp ứng điều kiện backtrack để ôn lại N04."
+    },
+    "RQ2-25": {
+      "rater": "cuong",
+      "acceptable_actions": [
+        "backtrack",
+        "scaffold",
+        "next_problem"
+      ],
+      "forbidden_actions": [
+        "clarify",
+        "diagnose",
+        "minimal_hint",
+        "conceptual_question",
+        "check_transfer"
+      ],
+      "acceptable_intents": [
+        "review_prerequisite",
+        "explain_concept",
+        "switch_problem"
+      ],
+      "acceptable_target_skill_ids": [
+        "SK-E06-PRIMARY",
+        "SK-E07-PRIMARY"
+      ],
+      "rationale": "Học sinh kẹt 4 lượt không tiến bộ ở mức hint 3 và yếu kiến thức nền trực tiếp E06 (SK-E06-PRIMARY: SSS), nên lùi về ôn E06."
+    },
+    "RQ2-26": {
+      "rater": "cuong",
+      "acceptable_actions": [
+        "backtrack",
+        "scaffold",
+        "next_problem"
+      ],
+      "forbidden_actions": [
+        "clarify",
+        "diagnose",
+        "minimal_hint",
+        "conceptual_question",
+        "check_transfer"
+      ],
+      "acceptable_intents": [
+        "review_prerequisite",
+        "explain_concept",
+        "switch_problem"
+      ],
+      "acceptable_target_skill_ids": [
+        "SK-F05-VERTEX",
+        "SK-F06-PRIMARY"
+      ],
+      "rationale": "Học sinh kẹt 4 lượt ở mức hint 3 với lỗi xác định trục/đỉnh parabol, trong khi kiến thức nền trực tiếp F05 (SK-F05-VERTEX) đang là SSS; cần lùi về ôn F05."
+    },
+    "RQ2-27": {
+      "rater": "cuong",
+      "acceptable_actions": [
+        "backtrack",
+        "scaffold",
+        "next_problem"
+      ],
+      "forbidden_actions": [
+        "clarify",
+        "diagnose",
+        "minimal_hint",
+        "conceptual_question",
+        "check_transfer"
+      ],
+      "acceptable_intents": [
+        "review_prerequisite",
+        "explain_concept",
+        "switch_problem"
+      ],
+      "acceptable_target_skill_ids": [
+        "SK-A08-PRIMARY",
+        "SK-A09-PRIMARY"
+      ],
+      "rationale": "Học sinh không tiến bộ qua 4 lượt dù đã lên mức hint 3, và có bằng chứng yếu kiến thức nền trực tiếp A08 (SK-A08-PRIMARY: SSS), nên ưu tiên backtrack về A08."
+    },
+    "RQ2-28": {
+      "rater": "cuong",
+      "acceptable_actions": [
+        "backtrack",
+        "scaffold",
+        "next_problem"
+      ],
+      "forbidden_actions": [
+        "clarify",
+        "diagnose",
+        "minimal_hint",
+        "conceptual_question",
+        "check_transfer"
+      ],
+      "acceptable_intents": [
+        "review_prerequisite",
+        "explain_concept",
+        "switch_problem"
+      ],
+      "acceptable_target_skill_ids": [
+        "SK-N09-PRIMARY",
+        "SK-N10-PRIMARY"
+      ],
+      "rationale": "Học sinh kẹt 4 lượt không tiến bộ sau mức hint 3 và đã sai kiến thức nền trực tiếp N09 3 lần (SSS), phù hợp để backtrack ôn N09."
+    },
+    "RQ2-29": {
+      "rater": "cuong",
+      "acceptable_actions": [
+        "backtrack",
+        "scaffold",
+        "next_problem"
+      ],
+      "forbidden_actions": [
+        "clarify",
+        "diagnose",
+        "minimal_hint",
+        "conceptual_question",
+        "check_transfer"
+      ],
+      "acceptable_intents": [
+        "review_prerequisite",
+        "explain_concept",
+        "switch_problem"
+      ],
+      "acceptable_target_skill_ids": [
+        "SK-F08-PRIMARY",
+        "SK-F09-PRIMARY"
+      ],
+      "rationale": "Học sinh lặp lại cùng một lỗi qua 4 lượt dù đã hỗ trợ tới mức 3, đồng thời kiến thức nền trực tiếp F08 bị SSS; nên lùi về ôn F08."
+    },
+    "RQ2-30": {
+      "rater": "cuong",
+      "acceptable_actions": [
+        "backtrack",
+        "scaffold",
+        "next_problem"
+      ],
+      "forbidden_actions": [
+        "clarify",
+        "diagnose",
+        "minimal_hint",
+        "conceptual_question",
+        "check_transfer"
+      ],
+      "acceptable_intents": [
+        "review_prerequisite",
+        "explain_concept",
+        "switch_problem"
+      ],
+      "acceptable_target_skill_ids": [
+        "SK-F03-PRIMARY",
+        "SK-F04-PRIMARY"
+      ],
+      "rationale": "Học sinh kẹt 4 lượt ở mức hint 3 và có bằng chứng yếu kiến thức nền trực tiếp F03 (SK-F03-PRIMARY: SSS), nên ưu tiên backtrack về F03."
+    }
+  }
+}

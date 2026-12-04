@@ -136,7 +136,8 @@ class StrategyLabels(Contract):
     có intent nào được liệt kê thì nhận mọi intent của nó.
 
     ``independent_labels`` giữ nhãn ban đầu của từng người; các trường ở trên là nhãn cuối sau hòa
-    giải. ``adjudicated`` cần ít nhất hai người gán nhãn độc lập (plan §12, bắt buộc với test)."""
+    giải. ``adjudicated`` cần ít nhất hai người gán nhãn độc lập (plan §12). Test nhận thêm
+    ``human_approved`` khi tác giả là một người gán độc lập (``test_ready``)."""
 
     acceptable_actions: list[PedagogicalAction] = Field(min_length=1)
     forbidden_actions: list[PedagogicalAction] = Field(default_factory=list)
@@ -160,6 +161,14 @@ class StrategyLabels(Contract):
         if self.review_status == "adjudicated" and len(raters) < 2:
             raise ValueError("Adjudicated labels need at least two independent raters")
         return self
+
+    @property
+    def test_ready(self) -> bool:
+        """Dùng cho test: hòa giải từ hai người, hoặc một người gán độc lập được người khác duyệt."""
+        if self.review_status == "adjudicated":
+            return True
+        return (self.review_status == "human_approved"
+                and any(label.rater == self.author for label in self.independent_labels))
 
     def accepts(self, action: str, intent: str | None, target_skill_id: str | None) -> bool:
         """Quyết định có khớp nhãn ở mức chi tiết không: action, rồi intent và skill nếu nhãn có ràng buộc."""

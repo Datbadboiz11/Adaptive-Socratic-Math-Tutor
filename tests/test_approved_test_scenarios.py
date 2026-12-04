@@ -37,11 +37,10 @@ def test_the_committed_file_is_what_the_source_generates():
     assert approved_test.main(["--check"]) == 0
 
 
-def test_test_cases_wait_for_two_independent_raters(test):
+def test_test_cases_carry_only_rater_labels(test):
     # v0.5.0: 93 ca một-hai lượt (≥ 3 ca/concept Member 2, ≥ 2 ca/concept Member 1/3) và 41 ca nhiều lượt.
     assert len(test.scenarios) == 134
-    # Nhãn chỉ đến từ rater_labels sau khi hòa giải; người dựng không viết nhãn nháp nào.
-    assert all(s.split == "test" and (s.labels is None or s.labels.review_status == "adjudicated")
+    assert all(s.split == "test" and (s.labels is None or s.labels.test_ready)
                for s in test.scenarios)
     counts = Counter(concept(s) for s in test.scenarios)
     assert set(counts) == set(approved_dev.TEST_FAMILIES)
@@ -242,8 +241,9 @@ def test_a_case_without_earlier_sessions_keeps_its_old_json(test):
 
 
 def test_unlabeled_cases_cannot_be_built_or_scored(test):
+    blank = test.model_copy(update={"scenarios": [test.scenarios[0].model_copy(update={"labels": None})]})
     with pytest.raises(ValueError, match="without labels"):
-        build(test)
+        build(blank)
 
 
 def draft_labels():
@@ -273,6 +273,17 @@ def test_a_draft_label_is_not_enough_to_score_a_test_case(test):
     assert [s.scenario_id for s in sets["test"].scenarios] == [test.scenarios[0].scenario_id]
 
 
+def test_one_raters_label_approved_by_someone_else_is_enough_for_test(test):
+    from research.scenarios.contracts import RaterLabel
+
+    rater = RaterLabel(rater="cuong", acceptable_actions=["diagnose"], rationale="gán độc lập")
+    approved = draft_labels().model_copy(update={"review_status": "human_approved", "author": "cuong",
+                                                 "reviewer": "member3", "independent_labels": [rater]})
+    assert approved.test_ready and not approved.model_copy(update={"independent_labels": []}).test_ready
+    ok = test.model_copy(update={"scenarios": [test.scenarios[0].model_copy(update={"labels": approved})]})
+    assert len(build(ok)[0]["test"].scenarios) == 1
+
+
 def test_the_scorer_refuses_a_test_set_with_draft_labels(test, tmp_path):
     """File test dựng ngoài ``build`` mà còn nhãn nháp cũng không vào được bước chấm."""
     from research.agent.scenarios import load_scenarios
@@ -289,7 +300,7 @@ def test_the_scorer_refuses_a_test_set_with_draft_labels(test, tmp_path):
 
 
 def test_only_test_cases_may_wait_for_labels(test):
-    raw = test.scenarios[0].model_dump(mode="json")
+    raw = {**test.scenarios[0].model_dump(mode="json"), "labels": None}
     with pytest.raises(ValueError, match="Only test"):
         ScenarioDraft.model_validate({**raw, "split": "dev"})
     with pytest.raises(ValueError, match="Only test"):
