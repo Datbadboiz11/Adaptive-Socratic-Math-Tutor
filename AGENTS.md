@@ -48,3 +48,15 @@ If deleting a file or folder is necessary, stop and ask the user for permission 
 
 Do not repeatedly ask whether to proceed with normal code edits or commands.
 
+
+
+\## Comments
+
+
+
+\- Write as few comments and docstrings as possible: only where the code cannot explain itself.
+
+\- Every comment or docstring is one short line. No multi-line comments or docstrings.
+
+\- Longer explanations go in `docs/`, not in code.
+
