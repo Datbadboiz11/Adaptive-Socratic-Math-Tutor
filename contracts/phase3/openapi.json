@@ -1135,7 +1135,7 @@
           },
           "hint_level": {
             "default": 0,
-            "maximum": 3.0,
+            "maximum": 4.0,
             "minimum": 0.0,
             "title": "Hint Level",
             "type": "integer"
@@ -1776,6 +1776,8 @@
           },
           "hint_level": {
             "default": 0,
+            "maximum": 4.0,
+            "minimum": 0.0,
             "title": "Hint Level",
             "type": "integer"
           },

@@ -7,6 +7,8 @@ from pydantic import AwareDatetime, BaseModel, ConfigDict, Field, model_validato
 
 Identifier = Annotated[str, Field(pattern=r"^[A-Za-z0-9][A-Za-z0-9_.-]{0,79}$")]
 Probability = Annotated[float, Field(ge=0, le=1, allow_inf_nan=False)]
+MAX_HINT_LEVEL = 4
+HintLevel = Annotated[int, Field(ge=0, le=MAX_HINT_LEVEL)]
 
 
 class Contract(BaseModel):
@@ -138,7 +140,7 @@ class SessionPublic(Contract):
     current_opportunity_id: UUID
     problem: ProblemPublic
     draft: str = Field(default="", max_length=2000)
-    hint_level: int = Field(default=0, ge=0, le=3)
+    hint_level: HintLevel = 0
     created_at: AwareDatetime
 
 
@@ -201,7 +203,7 @@ class Opportunity(Contract):
     target_scope: Literal["task_solution"]
     relation: Literal["initial", "near_practice", "cross_family", "repeat"]
     related_problem_id: Identifier | None = None
-    assistance_level: int = Field(ge=0, le=3)
+    assistance_level: HintLevel
     has_standard_observation: bool = False
     eligibility_protocol_version: Literal["g2-v1"]
 
@@ -236,10 +238,10 @@ class Observation(Contract):
 
 
 class TutorResponse(Contract):
-    action: Literal["ask", "hint", "different_example", "confirm", "clarify", "offer_pause"]
+    action: Literal["ask", "hint", "explanation", "different_example", "confirm", "clarify", "offer_pause"]
     message: str = Field(min_length=1, max_length=2000)
     target_skill_id: Identifier | None
-    hint_level: int = Field(ge=0, le=3)
+    hint_level: HintLevel
     evidence_ids: list[UUID]
     content_ids: list[Identifier]
     next_actions: list[Literal["submit", "request_hint", "next_problem", "pause", "finish"]]

@@ -18,12 +18,12 @@ from uuid import UUID
 
 from pydantic import AwareDatetime, BaseModel, ConfigDict, Field, model_validator
 
+from app.contracts import HintLevel, MAX_HINT_LEVEL
 from app.llm.types import LLMUsage
 
 ContractVersion = Literal["agent-contract-0.1.0"]
 CONTRACT_VERSION: str = get_args(ContractVersion)[0]
 
-MAX_HINT_LEVEL = 4
 MAX_BACKTRACK_DEPTH = 2
 MAX_TOOL_CALLS = 3
 MAX_REGENERATIONS = 1
@@ -36,7 +36,6 @@ MAX_SUBMISSION_LINE_LENGTH = 160
 Identifier = Annotated[str, Field(pattern=r"^[A-Za-z0-9][A-Za-z0-9_.-]{0,79}$")]
 SubmissionLine = Annotated[str, Field(min_length=1, max_length=MAX_SUBMISSION_LINE_LENGTH)]
 Probability = Annotated[float, Field(ge=0, le=1, allow_inf_nan=False)]
-HintLevel = Annotated[int, Field(ge=0, le=MAX_HINT_LEVEL)]
 ShortText = Annotated[str, Field(min_length=1, max_length=300)]
 
 

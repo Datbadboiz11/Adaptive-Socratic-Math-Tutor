@@ -1,7 +1,7 @@
 from typing import Literal
 from uuid import UUID
 from pydantic import ConfigDict, Field, AwareDatetime, model_validator
-from app.contracts import Contract, Identifier, ProblemPublic, SessionPublic, Assessment, Eligibility, TurnRequest
+from app.contracts import Contract, HintLevel, Identifier, ProblemPublic, SessionPublic, Assessment, Eligibility, TurnRequest
 from app.curriculum import DraftTaskKind
 from app.member2_problem_contract import PublicProblemV3
 from app.runtime_demo_contract import PublicProblemV4, RuntimeDemoProblem
@@ -62,7 +62,7 @@ class TutorResponseView(Contract):
     message: str
     response_source: str
     action: str | None = None
-    hint_level: int = 0
+    hint_level: HintLevel = 0
     content_review_status: str | None = None
     counts_as_assistance: bool = False
     content_refs: list[ContentCitation] = Field(default_factory=list)

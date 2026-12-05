@@ -36,7 +36,7 @@ Thống nhất các điểm giao dưới đây với Member 1 và Member 3 trư�
 
 1. **ID cũ và mới:** web/BKT đang dùng `CON-LINEAR-01` / `SK-LIN-SOLVE`; registry đề xuất `E02` / `SK-E02-SOLVE`. Mapping hiện chỉ là `proposed`. Cùng Member 1 quyết định adapter/version và cách xử lý lịch sử trước khi đồng bộ; không gộp mastery chỉ vì tên gần giống.
 2. **Định dạng bài:** `ProblemPublic` còn bắt buộc `equation`, miền `real_numbers`; pilot có `numeric`, `evaluate`, `polynomial`, `linear_equation`, `quadratic_vertex`. Cần contract phân biệt loại task và khả năng chấm. Checker authoring cho năm loại không đồng nghĩa online validator đã hỗ trợ năm loại.
-3. **Mức hint:** PRD có 0–4; contracts, DB và UI hiện 0–3. Member 3 quyết định semantics, Member 1 xử lý contract/migration; bạn cập nhật content và UI sau khi thống nhất. Nếu tạm giữ 0–3 cho mốc tích hợp, ghi rõ phần FR-13 còn thiếu.
+3. **Mức hỗ trợ:** Agent, API phiên học, cơ sở dữ liệu và UI dùng thang 0–4. Khi Agent chọn mức 4, luồng web lấy cả đoạn giải thích và ví dụ khác đã duyệt từ snapshot của phiên. Mức ghi trong phiên phản ánh nội dung đã giao. Kho tri thức tiếp tục dùng ba đoạn gợi ý mức 1–3, cùng phần giải thích và ví dụ được quản lý riêng.
 4. **Response/report contracts:** schema `TutorResponse` khai báo `reviewed_fallback`, còn runtime dùng `draft_template`; report runtime cũng rộng hơn `SessionReport` nền tảng. Dùng OpenAPI runtime làm cơ sở đối chiếu frontend, chuẩn hóa có version cùng nhóm.
 5. **Trạng thái chủ đề:** `/topics` hiện lấy khả năng validator từ cờ tutor chung. Khi mở rộng phải có capability theo task/concept; chỉ đưa chủ đề vào luồng chấm khi nội dung, validator và policy đều sẵn sàng.
 
