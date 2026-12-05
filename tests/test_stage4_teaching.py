@@ -317,3 +317,58 @@ def test_agent_honors_hint_request_after_unparseable_answer(learner,database,mon
     assert hinted['message']==pack.hints[0].text
     assert hinted['tutor']['hint_level']>=1
     assert hinted['observation'] is None
+
+
+def test_level_four_delivers_two_reviewed_sources_and_survives_replay_and_resume(learner,database,monkeypatch):
+    monkeypatch.setenv('TUTOR_AGENT', 'rule')
+    client, headers, _ = learner
+    # N02 may be withdrawn by the module's withdrawal test.
+    pack = next(p for p in database[1].packs if p.concept_id == 'A01')
+    session = start(learner, 'A01')
+    for level in (1, 2, 3):
+        result, _ = send(learner, session, 'request_hint')
+        session = result['session']
+        assert session['hint_level'] == level
+
+    result, body = send(learner, session, 'request_hint')
+    tutor_reply = result['tutor']
+    assert tutor_reply['action'] == 'explanation'
+    assert tutor_reply['hint_level'] == result['session']['hint_level'] == 4
+    assert tutor_reply['counts_as_assistance'] and result['observation'] is None
+    assert [ref['kind'] for ref in tutor_reply['content_refs']] == ['explanation', 'example']
+    assert pack.explanation in tutor_reply['message'] and 'Ví dụ khác' in tutor_reply['message']
+    url = f"/api/v1/sessions/{session['session_id']}"
+    assert client.post(f'{url}/turns', headers=headers, json=body).json() == result
+    with connect() as connection:
+        deliveries = connection.execute('''SELECT d.kind, d.family_id FROM teaching_deliveries d
+            JOIN turns t USING(turn_id) WHERE t.session_id=%s AND t.request_id=%s ORDER BY d.kind''',
+            (session['session_id'], body['request_id'])).fetchall()
+    assert [d['kind'] for d in deliveries] == ['example', 'explanation']
+    assert deliveries[0]['family_id'] != session['problem']['family_id']
+
+    session = result['session']
+    for action in ('pause', 'resume'):
+        updated = client.post(f'{url}/{action}', headers=headers, json={
+            'request_id':str(uuid4()), 'expected_state_version':session['state_version']})
+        assert updated.status_code == 200, updated.text
+        session = updated.json()
+        assert session['hint_level'] == 4 and session['assistance_received']
+    capped, _ = send(learner, session, 'request_hint')
+    assert capped['tutor']['action'] == 'offer_pause'
+    assert capped['session']['hint_level'] == 4
+    assert not capped['tutor']['counts_as_assistance'] and not capped['tutor']['content_refs']
+    session = capped['session']
+    case_id = session['problem']['problem_id']
+    answer = next(p.reference_answer for p in pack.problems if p.case_id == case_id)
+    solved, _ = send(learner, session, steps=[answer])
+    assert solved['assessment']['assessment_status'] == 'verified_correct'
+    assert solved['observation'] is None
+
+    session = solved['session']
+    following = client.post(f'{url}/next', headers=headers, json={
+        'request_id':str(uuid4()), 'expected_state_version':session['state_version']})
+    assert following.status_code == 200, following.text
+    session = following.json()
+    assert session['relation'] == 'cross_family'
+    assert session['problem']['family_id'] != deliveries[0]['family_id']
+    assert session['hint_level'] == 0 and not session['assistance_received']

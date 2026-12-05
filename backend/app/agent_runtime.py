@@ -42,7 +42,7 @@ from uuid import UUID, uuid4
 from app.agent.approved_content import ApprovedTools, approved_services, load_approved_content
 from app.agent.decide import RulePolicyProposer
 from app.agent.decision import (
-    ACTION_SPECS, DecisionIntent as I, ExperimentConfiguration, PedagogicalAction as A, SkillState,
+    ACTION_SPECS, MAX_HINT_LEVEL, DecisionIntent as I, ExperimentConfiguration, PedagogicalAction as A, SkillState,
     StudentState, SupportState,
 )
 from app.agent.graph import TurnInput, TutorEngine, task_for
@@ -53,16 +53,15 @@ from app.agent.validator_analyzer import ValidatorAnalyzer
 from app.generation.llm_generator import LLMResponseGenerator
 from app.llm.client import LLMDisabled, LLMSettings, OpenAIResponsesClient
 
-VERSION = "web-agent-0.1.0"
+VERSION = "web-agent-0.2.0"
 MODES = ("llm", "rule", "off")
 TRIGGERS = frozenset({"submit", "request_hint"})
-# Action của Agent → action của API web (``TutorResponse``: 6 loại, giữ nguyên hợp đồng công khai).
+# Action của Agent → action của API web.
 WEB_ACTION = {
     A.CLARIFY: "clarify", A.DIAGNOSE: "ask", A.MINIMAL_HINT: "hint", A.CONCEPTUAL_QUESTION: "hint",
     A.SCAFFOLD: "hint", A.BACKTRACK: "hint", A.CHECK_TRANSFER: "confirm", A.NEXT_PROBLEM: "confirm",
     A.END_SESSION: "offer_pause",
 }
-WEB_MAX_HINT = 3
 NEXT_BUTTON = "“Thử bài tiếp”"
 # Lời mời sang bài Agent đã chọn, theo intent của next_problem ("transfer": check_transfer).
 MOVE_ON = {
@@ -165,6 +164,7 @@ def sync(engine: TutorEngine, ctx: dict, problem_id: str) -> None:
     s = StudentState.model_validate(snapshot.values["student"])
     update: dict = {"status": "active"}  # vòng đời phiên do web quản lý
     opportunity = UUID(ctx["opportunity_id"])
+    delivered_level = int(ctx.get("assistance_level") or 0)
     if s.current.opportunity_id != opportunity:
         if s.current.problem_id == problem_id:
             update["current"] = s.current.model_copy(update={"opportunity_id": opportunity})
@@ -176,7 +176,10 @@ def sync(engine: TutorEngine, ctx: dict, problem_id: str) -> None:
                 update["attempted_problem_ids"] = s.attempted_problem_ids + [s.current.problem_id]
             if ref.concept_id not in s.visited_concept_ids:
                 update["visited_concept_ids"] = s.visited_concept_ids + [ref.concept_id]
-        update["support"] = SupportState(hint_level=min(int(ctx.get("assistance_level") or 0), WEB_MAX_HINT))
+        update["support"] = SupportState(hint_level=delivered_level)
+    elif s.support.hint_level != delivered_level:
+        # The web commit records what was delivered. Agent checkpoints can be ahead of it.
+        update["support"] = s.support.model_copy(update={"hint_level": delivered_level})
     if mastery := ctx.get("mastery"):
         skills = {k.skill_id: k for k in s.skills}
         known = skills.get(mastery["skill_id"]) or SkillState(skill_id=mastery["skill_id"], p_mastery=mastery["mastery"],
@@ -198,13 +201,16 @@ def run(state: dict, fallback: dict) -> dict:
     verdict = state.get("eligibility_preview")
     validation = state["validation"]
     raw_id = validation.get("assessment", {}).get("assessment_id")
+    available = ctx.get("available_problem_ids", [])
+    if validation["assessment"]["assessment_status"] == "verified_correct":
+        available = ctx.get("transfer_problem_ids", available)
     # Agent đọc đúng kết quả web vừa chấm (không chấm lại), cùng assessment_id với lượt web lưu.
     analyzer = ValidatorAnalyzer(content().validator_task, validate=lambda task, lines: validation,
                                  new_id=(lambda: UUID(raw_id)) if raw_id else uuid4)
     services = approved_services(
         content(), analyzer=analyzer,
         observer=lambda s, a, ledger: observe_submission(s, ledger, verdict=verdict)[0],
-        tools=WebTools(ApprovedTools(content(), knowledge_graph()), set(ctx.get("available_problem_ids", []))),
+        tools=WebTools(ApprovedTools(content(), knowledge_graph()), set(available)),
         proposer=proposer, response_generator=generator)
     engine = TutorEngine(decision_config(ExperimentConfiguration.FULL, proposer), services, _checkpointer())
     sync(engine, ctx, problem["problem_id"])
@@ -219,13 +225,20 @@ def run(state: dict, fallback: dict) -> dict:
 
 def to_web_policy(final, reply, decision, fallback: dict, state: dict, llm_skipped, config) -> dict:
     action = WEB_ACTION[final.action]
-    if final.action == A.SCAFFOLD and final.intent == I.ANALOGOUS_EXAMPLE:
-        action = "different_example"
-    assistance = ACTION_SPECS[final.action].counts_as_assistance
     current_level = int(state["opportunity"]["assistance_level"])
-    level = min(final.hint_level, WEB_MAX_HINT) if assistance else current_level
-    recommended = final.problem_id if final.action in {A.NEXT_PROBLEM, A.CHECK_TRANSFER} else None
     message, source = reply.message, WEB_SOURCE.get(str(reply.response_source), "draft_template")
+    if final.action == A.SCAFFOLD:
+        if final.hint_level == MAX_HINT_LEVEL:
+            if current_level == MAX_HINT_LEVEL:
+                action, source = "offer_pause", "assessment_feedback"
+                message = "Em đã xem giải thích và ví dụ khác. Em có thể tự thử lại, chuyển bài hoặc tạm dừng."
+            else:
+                action = "explanation"
+        elif final.intent == I.ANALOGOUS_EXAMPLE:
+            action = "different_example"
+    assistance = ACTION_SPECS[final.action].counts_as_assistance
+    level = final.hint_level if assistance else current_level
+    recommended = final.problem_id if final.action in {A.NEXT_PROBLEM, A.CHECK_TRANSFER} else None
     if recommended:
         # Câu của Agent chép đề bài mới, nhưng web chỉ đổi bài khi học sinh bấm nút: nếu giữ, em có thể
         # gõ đáp án bài mới vào ô của bài cũ. Nói đúng việc em cần làm, không nêu đề hay đáp án.

@@ -35,6 +35,7 @@ class State(TypedDict, total=False):
     retrieval: dict
     teaching_context: list[dict]
     selected_chunk: dict
+    selected_chunks: list[dict]
     agent_context: dict
     pack_fallback: dict
 
@@ -178,6 +179,8 @@ def model_wording(s):
     grounded = teaching_runtime.grounded_candidate(s)
     if grounded:
         return grounded
+    if teaching_runtime.requires_worked_example(s['policy']):
+        return unavailable_explanation(s)
     if agent_decided(s):
         # The Agent already wrote and verified this message (answer-leak verifier with the private key).
         return {'message':s['policy']['message'],'response_source':s['policy']['agent']['response_source']}
@@ -221,13 +224,27 @@ def model_wording(s):
         return {**fallback,'fallback_reason':type(error).__name__}
 
 
+def unavailable_explanation(state):
+    retrieval = state.get('retrieval', {})
+    return {'message':'Chưa có phần giải thích và ví dụ khác phù hợp. Em có thể thử lại hoặc chuyển bài.',
+            'response_source':'assessment_feedback',
+            'fallback_reason':retrieval.get('fallback_reason') or 'no_eligible_content'}
+
+
 def guard(s):
     candidate=s['candidate']; policy=s['policy']
+    action = policy['action']
+    level = policy['hint_level']
+    worked_example = teaching_runtime.requires_worked_example(policy)
     final_answer = s['problem'].get('assessment_mode') == ASSESSMENT_MODE
     grounded = teaching_runtime.validate_grounded_candidate(s,candidate)
     agent = policy.get('agent') if agent_decided(s) else None
     if grounded:
         candidate={'message':candidate['message'],'response_source':'reviewed_kb'}
+    elif worked_example:
+        candidate = unavailable_explanation(s)
+        action = 'ask'
+        level = s['opportunity']['assistance_level']
     elif agent:
         candidate={'message':policy['message'],'response_source':agent['response_source']}
     elif final_answer:
@@ -235,7 +252,7 @@ def guard(s):
     elif set(candidate).difference({'message','response_source','fallback_reason','model','model_response_id','usage'}) or candidate.get('message') not in policy['candidates']:
         candidate={'message':policy['message'],'response_source':'draft_template','fallback_reason':'guard_rejected'}
     # Exact membership is deliberately conservative, not a keyword leakage detector.
-    refs=[teaching_runtime.delivery_receipt(s)] if grounded else []
+    refs = teaching_runtime.delivery_receipts(s) if grounded else []
     receipt={**s.get('retrieval',{}),'delivered_refs':[{
         'content_id':ref['content_id'],'content_version':ref['content_version']} for ref in refs]}
     pack_fallback = ((candidate.get('response_source') == 'reviewed_pack'
@@ -245,10 +262,11 @@ def guard(s):
                           ('snapshot_unavailable', 'no_eligible_content'))) and {
         'concept_id':s['teaching']['concept_id'], 'pack_version':s['teaching']['content_version']}) or None
     help_delivered = (grounded or candidate.get('response_source') == 'reviewed_pack'
-                      or (policy['action']=='hint' and candidate['message']==policy['message']) or bool(
-        agent and policy['hint_level']>s['opportunity']['assistance_level']))
-    level=max(policy['hint_level'],s['selected_chunk']['hint_level']) if grounded else policy['hint_level']
-    if not help_delivered and policy['action']=='hint': level=s['opportunity']['assistance_level']
+                      or (action=='hint' and candidate['message']==policy['message']) or bool(
+        agent and level>s['opportunity']['assistance_level']))
+    if grounded:
+        level = max(level, *(chunk['hint_level'] for chunk in teaching_runtime.selected_chunks(s)))
+    if not help_delivered and action=='hint': level=s['opportunity']['assistance_level']
     if agent:
         policy_version, prompt_version = agent['policy_version'], agent['prompt_version']
     else:
@@ -256,7 +274,7 @@ def guard(s):
                           MEMBER2_POLICY_VERSION if final_answer else POLICY_VERSION)
         prompt_version = None if final_answer else PROMPT_VERSION
     extra = {'decision_id':agent['decision_id'],'recommended_problem_id':agent['recommended_problem_id']} if agent else {}
-    response = {**candidate,**extra,'action':policy['action'],'hint_level':level,
+    response = {**candidate,**extra,'action':action,'hint_level':level,
         'counts_as_assistance':help_delivered,'content_refs':refs,
         'policy_version':teaching_runtime.VERSION if grounded else policy_version,
         'prompt_version':prompt_version,

@@ -7,7 +7,7 @@ Ngưỡng là giá trị khởi đầu để thử trên dev (plan §10), chưa 
 from __future__ import annotations
 
 from app.agent.decision import (
-    MAX_BACKTRACK_DEPTH, MAX_SUPPORT_TURNS_PER_NODE, DecisionIntent, DecisionProposal,
+    MAX_BACKTRACK_DEPTH, MAX_HINT_LEVEL, MAX_SUPPORT_TURNS_PER_NODE, DecisionIntent, DecisionProposal,
     EvidenceKind, EvidenceRef, Hypothesis, PedagogicalAction, Readiness, StudentState,
 )
 from app.agent.mastery import (
@@ -15,7 +15,7 @@ from app.agent.mastery import (
 )
 from app.agent.tools import GraphEdge, NextConcept, ProblemRef, RetrievedContent, TurnContext
 
-POLICY_VERSION = "rule-policy-0.6.0"
+POLICY_VERSION = "rule-policy-0.7.0"
 READINESS_VERSION = "stop-0.1.0"
 
 A, I = PedagogicalAction, DecisionIntent
@@ -80,6 +80,25 @@ def _pick_content(ctx: TurnContext, skill_id, types, max_level) -> RetrievedCont
     options = [c for c in ctx.retrieved
                if c.skill_id == skill_id and c.content_type in types and c.disclosure_level <= max_level]
     return max(options, key=lambda c: c.disclosure_level, default=None)
+
+
+def _requested_hint(s: StudentState, ctx: TurnContext, evidence: list[EvidenceRef]) -> DecisionProposal:
+    """Advance on explicit requests, even before there is a verified attempt to diagnose."""
+    level = min(s.support.hint_level + 1, MAX_HINT_LEVEL)
+    skill_id = s.current.target_skill_id
+    if level >= 3:
+        if level == MAX_HINT_LEVEL:
+            intent, types = I.EXPLAIN_CONCEPT, {"explanation", "example", "template"}
+        else:
+            intent, types = I.DECOMPOSE_STEP, {"hint", "example", "template"}
+        content = _pick_content(ctx, skill_id, types, level)
+        if content is not None:
+            return _proposal(A.SCAFFOLD, intent, "Học sinh xin thêm hỗ trợ.", skill=skill_id,
+                             level=level, evidence=evidence, content=content)
+    level = min(level, 2)
+    return _proposal(A.MINIMAL_HINT, I.RECALL_RULE, "Học sinh xin gợi ý trước khi có bài làm xác minh được.",
+                     skill=skill_id, level=level, evidence=evidence,
+                     content=_pick_content(ctx, skill_id, {"hint"}, level))
 
 
 def _question_content(ctx: TurnContext, skill_id, max_level) -> RetrievedContent | None:
@@ -226,19 +245,11 @@ def rule_policy(s: StudentState, ctx: TurnContext) -> DecisionProposal:
         return _proposal(A.CLARIFY, I.RESTATE_TASK, "Bắt đầu lại hoặc chưa có bài làm để chấm; nhắc lại đề.",
                          evidence=_message_ref(s))
     if a is None:
-        level = min(support.hint_level + 1, 2)
-        return _proposal(A.MINIMAL_HINT, I.RECALL_RULE, "Học sinh xin gợi ý trước khi nộp bài.",
-                         skill=s.current.target_skill_id, level=level, evidence=_message_ref(s),
-                         content=_pick_content(ctx, s.current.target_skill_id, {"hint"}, level))
-    if s.trigger == "request_hint" and a.assessment_status in {"unverified", "needs_clarification"}:
+        return _requested_hint(s, ctx, _message_ref(s))
+    if s.trigger == "request_hint" and unclear:
         # Yêu cầu gợi ý là một hành động riêng: không bắt học sinh nộp lại
         # cú pháp chưa chấm được trước khi nhận gợi ý nền đã duyệt.
-        level = min(max(support.hint_level + 1, 1), 2)
-        skill_id = s.current.target_skill_id
-        return _proposal(A.MINIMAL_HINT, I.RECALL_RULE,
-                         "Học sinh xin gợi ý sau lượt chưa xác minh; đưa gợi ý nền đã duyệt.",
-                         skill=skill_id, level=level, evidence=_assessment_ref(s),
-                         content=_pick_content(ctx, skill_id, {"hint"}, level))
+        return _requested_hint(s, ctx, _assessment_ref(s))
     if a.assessment_status in {"unverified", "needs_clarification"}:
         return _proposal(A.CLARIFY, I.RESOLVE_INPUT, "Bài làm chưa chấm được; cần học sinh viết rõ hơn.",
                          evidence=_assessment_ref(s))
@@ -299,10 +310,10 @@ def _after_incorrect(s: StudentState, ctx: TurnContext) -> DecisionProposal:
             return _proposal(A.DIAGNOSE, I.PROBE_PREREQUISITE,
                              "Mức hint cao vẫn kẹt, chưa có bằng chứng về skill nền; hỏi kiểm tra trước khi ôn.",
                              skill=prereq_skill, evidence=evidence, edge=edge)
-        new_level = min(level + 1, 4)
+        new_level = min(level + 1, MAX_HINT_LEVEL)
         content = _pick_content(ctx, skill_id, {"example", "explanation", "template"}, new_level)
         if content is not None:
-            intent = I.EXPLAIN_CONCEPT if new_level == 4 else I.ANALOGOUS_EXAMPLE
+            intent = I.EXPLAIN_CONCEPT if new_level == MAX_HINT_LEVEL else I.ANALOGOUS_EXAMPLE
             return _proposal(A.SCAFFOLD, intent, "Mức hint cao vẫn kẹt; minh họa bằng ví dụ khác.",
                              skill=skill_id, level=new_level, evidence=evidence, content=content)
         if last_tutor_action(s) != A.DIAGNOSE:

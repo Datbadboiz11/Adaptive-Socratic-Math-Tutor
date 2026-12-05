@@ -4,6 +4,7 @@ import os
 from datetime import datetime, timedelta, timezone
 from uuid import uuid4
 from psycopg.types.json import Jsonb
+from app.contracts import MAX_HINT_LEVEL
 from app.db import connect
 from app.manage import digest
 from app.member2_runtime import ASSESSMENT_MODE, approved_demo_problem, demo_topic_ids
@@ -61,12 +62,22 @@ def agent_context(c, row, op, body, student):
     from app.sessions import candidate_rows
     known=c.execute('SELECT mastery,evidence_count,parameter_version FROM knowledge_states WHERE student_id=%s AND skill_id=%s',
                     (student,op['target_skill_id'])).fetchone()
-    return {'session_id':str(row['session_id']),'student_id':student,'request_id':str(body.request_id),
+    choices = candidate_rows(c, row)
+    context = {'session_id':str(row['session_id']),'student_id':student,'request_id':str(body.request_id),
             'opportunity_id':str(op['opportunity_id']),'relation':op['relation'],
             'assistance_level':op['assistance_level'],
-            'available_problem_ids':[p['problem_id'] for p in candidate_rows(c,row)],
+            'available_problem_ids':[p['problem_id'] for p in choices],
             'mastery':{'skill_id':op['target_skill_id'],'mastery':known['mastery'],'evidence_count':known['evidence_count'],
                        'parameter_version':known['parameter_version']} if known else None}
+    if op['assistance_level'] == MAX_HINT_LEVEL and body.action == 'submit':
+        examples = c.execute('''SELECT d.family_id,d.source_group,d.lineage_ids FROM teaching_deliveries d
+            JOIN turns t USING(turn_id) WHERE t.session_id=%s AND d.kind='example' ''',
+            (row['session_id'],)).fetchall()
+        shown_families = {example['family_id'] for example in examples}
+        shown_sources = {source for example in examples for source in [example['source_group'], *example['lineage_ids']]}
+        context['transfer_problem_ids'] = [p['problem_id'] for p in choices
+            if p['family_id'] not in shown_families and p['source_group'] not in shown_sources]
+    return context
 
 
 def persist_evidence(c, row, op, turn_id, a, allowed):
@@ -190,10 +201,10 @@ def process(session_id, body, student):
                                              correct=True,assisted=True)
         # Delivery and the assistance flag commit atomically with the result. Retrieval alone is not delivery.
         if response.get('content_refs'):
-            chunk=prepared['selected_chunk']
-            c.execute('''INSERT INTO teaching_deliveries VALUES (%s,%s,%s,%s,%s,%s,%s,%s)''',
-                (turn_id,chunk['content_id'],chunk['content_version'],prepared['retrieval']['snapshot_id'],
-                 chunk['kind'],chunk['family_id'],chunk['source_group'],chunk['lineage_ids']))
+            for chunk in teaching_runtime.selected_chunks(prepared):
+                c.execute('''INSERT INTO teaching_deliveries VALUES (%s,%s,%s,%s,%s,%s,%s,%s)''',
+                    (turn_id,chunk['content_id'],chunk['content_version'],prepared['retrieval']['snapshot_id'],
+                     chunk['kind'],chunk['family_id'],chunk['source_group'],chunk['lineage_ids']))
         c.execute('''UPDATE opportunities SET draft=%s,assistance_level=%s,assistance_received=assistance_received OR %s,
             no_progress_count=%s,best_progress=%s,
             outcome=COALESCE(outcome,%s),relation=%s WHERE opportunity_id=%s''',

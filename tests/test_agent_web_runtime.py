@@ -24,7 +24,7 @@ from app.member2_runtime import demo_catalog  # noqa: E402
 
 CATALOG = {pid: item for (pid, _), item in demo_catalog().items()}
 P1, P2, P3 = (f"D-N02-M2-ORIG02-P-0{n}" for n in (1, 2, 3))
-WEB_ACTIONS = {"ask", "hint", "different_example", "confirm", "clarify", "offer_pause"}
+WEB_ACTIONS = {"ask", "hint", "explanation", "different_example", "confirm", "clarify", "offer_pause"}
 
 
 def test_web_agent_catalog_covers_all_approved_member_batches():
@@ -69,7 +69,7 @@ class WebSession:
                 "mastery": self.mastery}}
         out = self.graph.invoke(state, {"configurable": {"thread_id": f"{self.session_id}:{request}"}})
         response = out["response"]
-        assert response["action"] in WEB_ACTIONS and 0 <= response["hint_level"] <= 3
+        assert response["action"] in WEB_ACTIONS and 0 <= response["hint_level"] <= 4
         self.received = self.received or response["counts_as_assistance"]
         self.level, self.no_progress, self.best = response["hint_level"], out["policy"]["no_progress_count"], \
             out["policy"]["best_progress"]
@@ -125,6 +125,19 @@ def test_agent_state_carries_over_turns_and_hints_climb_one_level_at_a_time(agen
     state = web.agent_state()
     assert [t.actor for t in state.recent_turns].count("student") == 4
     assert state.support.hint_level >= levels[-1]
+
+
+def test_level_four_with_no_rag_does_not_record_undelivered_support(agent):
+    web = WebSession()
+    for level in (1, 2, 3):
+        assert web.turn("request_hint")["response"]["hint_level"] == level
+
+    result = web.turn("request_hint")
+    assert result["policy"]["agent"]["hint_level"] == 4
+    assert result["response"]["hint_level"] == 3
+    assert not result["response"]["counts_as_assistance"]
+    assert not result["response"]["content_refs"]
+    assert result["response"]["message"] != result["policy"]["message"]
 
 
 def test_first_independent_attempt_updates_mastery_like_the_web(agent):
