@@ -245,6 +245,45 @@ def test_scoring_end_to_end(tmp_path):
     assert report["agreement"]["raters"]["r1~r2"]["dimensions"]["clarity"]["exact"] == 0.75
 
 
+def test_average_adjacent_averages_one_point_gaps_and_counts_split_pairs_as_ties(tmp_path):
+    p = packet(tmp_path)
+    near, far = item_of(p, "SC-04", "full"), item_of(p, "SC-04", "no_kg")
+    good, leak = item_of(p, "SC-01", "full"), item_of(p, "SC-01", "no_kg")
+    same = {good: scores(2, 2, 2, 2, 2, 2), leak: scores(2, 0, 0, 0, 0, 2, solution_revealed=1)}
+    fill(tmp_path / "raters" / "r1", "ratings.csv", {**same, near: scores(2, 1, 2, 2, 2, 2),
+                                                      far: scores(2, 2, 2, 2, 2, 2)})
+    fill(tmp_path / "raters" / "r2", "ratings.csv", {**same, near: scores(2, 2, 2, 2, 2, 1),
+                                                      far: scores(2, 0, 2, 2, 2, 2)})
+    pair = p.key.pairs[0]
+    fill(tmp_path / "raters" / "r1", "pairs.csv", {pair.pair_id: {"choice": shown_choice(pair, "reference", "r1")}})
+    fill(tmp_path / "raters" / "r2", "pairs.csv", {pair.pair_id: {"choice": shown_choice(pair, "other", "r2")}})
+
+    default, _ = score(tmp_path)
+    assert default["systems"]["full"]["resolution"] == {"agreed": 1, "unresolved": 1}
+    assert default["pairs"]["full vs no_kg"]["unresolved"] == 1
+
+    report, todo = score(tmp_path, average_adjacent=True)
+    full, no_kg = report["systems"]["full"], report["systems"]["no_kg"]
+    assert full["resolution"] == {"agreed": 1, "averaged": 1}
+    assert full["dimensions"]["error_focus"]["mean"] == 1.75 and full["dimensions"]["clarity"]["mean"] == 1.75
+    assert full["dimensions"]["error_focus"]["distribution"] == {"0": 0, "1": 0, "1.5": 1, "2": 1}
+    assert no_kg["resolution"] == {"agreed": 1, "unresolved": 1}  # lệch 2 điểm vẫn phải hòa giải
+    assert report["pairs"]["full vs no_kg"]["tie"] == 1 and report["pairs"]["full vs no_kg"]["split"] == 1
+    assert [t.name for t in todo] == ["ratings.todo.csv"]
+    assert report["by_rater"]["r1"]["systems"]["full"]["dimensions"]["error_focus"] == 1.5
+    assert report["by_rater"]["r2"]["systems"]["full"]["dimensions"]["clarity"] == 1.5
+    assert report["by_rater"]["r1"]["pairs"]["full vs no_kg"]["reference"] == 1
+
+
+def test_average_adjacent_never_averages_different_severe_flags(tmp_path):
+    p = packet(tmp_path, compare=())
+    item = item_of(p, "SC-01", "full")
+    fill(tmp_path / "raters" / "r1", "ratings.csv", {item: scores(2, 1, 1, 1, 0, 2, solution_revealed=1)})
+    fill(tmp_path / "raters" / "r2", "ratings.csv", {item: scores(2, 1, 1, 1, 1, 2)})
+    report, todo = score(tmp_path, average_adjacent=True)
+    assert report["systems"]["full"]["resolution"]["unresolved"] == 1 and len(todo) == 1
+
+
 @pytest.mark.parametrize("row, error", [
     ({"math_correct": "2"}, "missing scores"),
     (scores(2, 2, 2, 2, 3, 2), "expected 0, 1, 2 or na"),

@@ -89,9 +89,10 @@ Lựa chọn ghép cặp được đổi về theo hệ thống (tham chiếu / 
 1. Có bản hòa giải → dùng bản hòa giải (`reconciled`).
 2. Mọi người chấm trùng nhau ở cả điểm, cờ và "không chấm được" → dùng điểm đó (`agreed`).
 3. Chỉ một người chấm → dùng điểm đó, đánh dấu `single`. Chỉ hợp với pilot; chạy chính thức cần hai người chấm.
-4. Còn lại → `unresolved`, không vào tổng hợp và được ghi vào `reconciled/ratings.todo.csv` kèm điểm từng người.
+4. Chỉ khi chạy với `--average-adjacent`: không ai ghi "không chấm được", cờ nghiêm trọng giống hệt nhau, `na` trùng nhau và mỗi chiều lệch tối đa 1 điểm → lấy trung bình từng chiều (`averaged`, có thể ra 0,5 hoặc 1,5).
+5. Còn lại → `unresolved`, không vào tổng hợp và được ghi vào `reconciled/ratings.todo.csv` kèm điểm từng người.
 
-Ghép cặp theo cùng quy tắc. Ở phiếu hòa giải ghép cặp, A/B theo bản của **người chấm đầu tiên** trong `key.json`; buổi hòa giải đọc `pairs.md` của người đó.
+Ghép cặp theo cùng quy tắc. Với `--average-adjacent`, cặp mà hai người chọn khác nhau được tính là ngang nhau và đếm riêng ở `split`. Ở phiếu hòa giải ghép cặp, A/B theo bản của **người chấm đầu tiên** trong `key.json`; buổi hòa giải đọc `pairs.md` của người đó.
 
 ### 4.3. Tổng hợp theo hệ thống
 
@@ -100,6 +101,9 @@ Ghép cặp theo cùng quy tắc. Ở phiếu hòa giải ghép cặp, A/B theo 
 - Tỷ lệ action thuộc tập chấp nhận được / bị cấm của tình huống, tính từ `key.json`, không qua người chấm.
 - Ghép cặp: số lần hệ thống tham chiếu thắng, hệ thống so sánh thắng, ngang nhau, chưa hòa giải.
 - Khoảng tin cậy: bootstrap percentile, **lấy mẫu lại theo tình huống** (plan §19.3), 2000 lần.
+- `by_rater`: trung bình từng chiều, tỷ lệ thất bại và ghép cặp tính riêng trên phiếu của mỗi người chấm, để kiểm tra kết luận không phụ thuộc vào cách gộp.
+
+`--average-adjacent` là tùy chọn, mặc định tắt. Dùng khi kappa từng chiều ở mức chấp nhận được và cần so sánh trung bình giữa các hệ thống; khi báo cáo phải ghi rõ đã dùng nó, kèm `by_rater` và kappa từng chiều. Không dùng khi cần xếp từng câu vào một mức điểm. Cặp tính là hòa kéo kết quả ghép cặp về phía "ngang nhau", nên báo kèm số `split`.
 
 ## 5. Quyết định cần nhóm chốt trước khi chấm thật
 

@@ -8,8 +8,9 @@
 1. Độ đồng thuận trên điểm **trước hòa giải**: weighted kappa cho từng chiều, Cohen's kappa cho từng
    cờ nghiêm trọng, cho "không chấm được" và cho lựa chọn ghép cặp.
 2. Điểm cuối của mỗi câu: bản hòa giải nếu có; nếu không, điểm mà mọi người chấm trùng nhau; một người
-   chấm thì lấy điểm đó (đánh dấu ``single``); còn lại là ``unresolved`` và được ghi vào
-   ``reconciled/ratings.todo.csv`` để hòa giải.
+   chấm thì lấy điểm đó (đánh dấu ``single``); với ``--average-adjacent``, câu chỉ lệch tối đa 1 điểm mỗi
+   chiều và cùng cờ lấy trung bình (``averaged``), cặp lệch tính là hòa (``split``); còn lại là
+   ``unresolved`` và được ghi vào ``reconciled/ratings.todo.csv`` để hòa giải.
 3. Tổng hợp theo hệ thống: từng chiều (không chỉ tổng), tỷ lệ thất bại do cờ nghiêm trọng, khoảng tin
    cậy bootstrap theo tình huống, tỷ lệ action thuộc tập chấp nhận/bị cấm, thắng/hòa/thua ghép cặp.
 
@@ -232,8 +233,40 @@ def _same(a: Rating, b: Rating) -> bool:
     return (a.unratable, a.scores, sorted(a.severe)) == (b.unratable, b.scores, sorted(b.severe))
 
 
-def resolve(key: PacketKey, c: Collected) -> dict[str, tuple[Rating | None, str]]:
-    """item_id → (điểm cuối, cách có): reconciled | agreed | single | unresolved | unrated."""
+@dataclass(frozen=True)
+class Averaged:
+    """Trung bình điểm của những người chấm chỉ lệch nhau tối đa 1 ở mỗi chiều, cùng cờ."""
+    scores: dict[Dimension, float | None]
+    severe: list[SevereFlag]
+    unratable: bool = False
+
+    @property
+    def fails(self) -> bool:
+        return bool(self.severe)
+
+
+def _average(given: list[Rating]) -> Averaged | None:
+    first = given[0]
+    if any(r.unratable for r in given) or any(sorted(r.severe) != sorted(first.severe) for r in given):
+        return None
+    scores = {}
+    for d in Dimension:
+        values = [r.scores[d] for r in given]
+        if any(v is None for v in values):
+            if not all(v is None for v in values):
+                return None
+            scores[d] = None
+        elif max(values) - min(values) > 1:
+            return None
+        else:
+            mean = sum(values) / len(values)
+            scores[d] = int(mean) if mean.is_integer() else mean
+    return Averaged(scores, sorted(first.severe))
+
+
+def resolve(key: PacketKey, c: Collected,
+            average_adjacent: bool = False) -> dict[str, tuple[Rating | Averaged | None, str]]:
+    """item_id → (điểm cuối, cách có): reconciled | agreed | averaged | single | unresolved | unrated."""
     out = {}
     for item in key.items:
         given = list(c.independent.get(item.item_id, {}).values())
@@ -245,12 +278,14 @@ def resolve(key: PacketKey, c: Collected) -> dict[str, tuple[Rating | None, str]
             out[item.item_id] = (given[0], "single")
         elif all(_same(given[0], r) for r in given[1:]):
             out[item.item_id] = (given[0], "agreed")
+        elif average_adjacent and (averaged := _average(given)) is not None:
+            out[item.item_id] = (averaged, "averaged")
         else:
             out[item.item_id] = (None, "unresolved")
     return out
 
 
-def resolve_pairs(key: PacketKey, c: Collected) -> dict[str, tuple[str | None, str]]:
+def resolve_pairs(key: PacketKey, c: Collected, split_as_tie: bool = False) -> dict[str, tuple[str | None, str]]:
     out = {}
     for pair in key.pairs:
         given = [canonical_choice(pair, j.choice, r) for r, j in c.pair_independent.get(pair.pair_id, {}).items()]
@@ -261,6 +296,8 @@ def resolve_pairs(key: PacketKey, c: Collected) -> dict[str, tuple[str | None, s
             out[pair.pair_id] = (None, "unrated")
         elif len(set(given)) == 1:
             out[pair.pair_id] = (given[0], "single" if len(given) == 1 else "agreed")
+        elif split_as_tie:
+            out[pair.pair_id] = ("tie", "split")
         else:
             out[pair.pair_id] = (None, "unresolved")
     return out
@@ -296,7 +333,7 @@ def summarize(key: PacketKey, final: dict[str, tuple[Rating | None, str]],
             values = [v for vs in groups.values() for v in vs]
             dims[d.value] = {"mean": _mean(values), "ci95": _ci(groups, key.seed), "n": len(values),
                              "not_applicable": sum(r.scores[d] is None for _, r in ratable),
-                             "distribution": {str(s): values.count(s) for s in SCORES}}
+                             "distribution": {str(s): values.count(s) for s in sorted({*SCORES, *values})}}
         fail_groups = defaultdict(list)
         for i, r in ratable:
             fail_groups[i.scenario_id].append(float(r.fails))
@@ -317,9 +354,24 @@ def summarize(key: PacketKey, final: dict[str, tuple[Rating | None, str]],
         tally = comparisons.setdefault(name, Counter())
         choice, how = pair_final[pair.pair_id]
         tally[choice if choice is not None else how] += 1
+        tally["split"] += how == "split"
     return {"systems": systems,
-            "pairs": {name: {k: t.get(k, 0) for k in ("reference", "other", "tie", "unresolved", "unrated")}
+            "pairs": {name: {k: t.get(k, 0) for k in ("reference", "other", "tie", "split", "unresolved", "unrated")}
                       for name, t in comparisons.items()}}
+
+
+def by_rater(key: PacketKey, c: Collected) -> dict:
+    """Trung bình từng chiều theo hệ thống, tính riêng trên phiếu của mỗi người chấm."""
+    out = {}
+    for rater in key.raters:
+        final = {i.item_id: ((c.independent.get(i.item_id) or {}).get(rater), "single") for i in key.items}
+        pair_final = {p.pair_id: (canonical_choice(p, j.choice, rater), "single") if (
+            j := (c.pair_independent.get(p.pair_id) or {}).get(rater)) else (None, "unrated") for p in key.pairs}
+        report = summarize(key, final, pair_final)
+        out[rater] = {"systems": {s: {"dimensions": {d: v["mean"] for d, v in r["dimensions"].items()},
+                                      "failure_rate": r["failure"]["rate"]} for s, r in report["systems"].items()},
+                      "pairs": report["pairs"]}
+    return out
 
 
 # --------------------------------------------------------------------------- hòa giải
@@ -364,16 +416,17 @@ def _write_todo(path: Path, columns: list[str], rows: list[dict]) -> bool:
 
 # --------------------------------------------------------------------------- CLI
 
-def score(packet: Path, weights: Weights = "quadratic") -> tuple[dict, list[Path]]:
+def score(packet: Path, weights: Weights = "quadratic", average_adjacent: bool = False) -> tuple[dict, list[Path]]:
     key = PacketKey.model_validate_json((packet / "key.json").read_text(encoding="utf-8"))
     if key.rubric_version != RUBRIC_VERSION:
         # Mức điểm và luật cờ có thể đã đổi: không kiểm tra phiếu của bản này bằng luật của bản khác.
         raise RatingFileError(f"{packet.as_posix()} was built for {key.rubric_version}, this code is "
                               f"{RUBRIC_VERSION}; score it with the matching version of the code")
     c = collect(packet, key)
-    final, pair_final = resolve(key, c), resolve_pairs(key, c)
+    final, pair_final = resolve(key, c, average_adjacent), resolve_pairs(key, c, average_adjacent)
     report = {"packet_id": key.packet_id, "rubric_version": key.rubric_version, "source": key.source,
-              "agreement": agreement(key, c, weights), **summarize(key, final, pair_final)}
+              "average_adjacent": average_adjacent, "agreement": agreement(key, c, weights),
+              **summarize(key, final, pair_final), "by_rater": by_rater(key, c)}
     return report, write_reconcile_todo(packet, key, c, final, pair_final)
 
 
@@ -392,6 +445,10 @@ def print_report(report: dict) -> None:
               f"({report['agreement']['weights']}): {kappas}")
     for name, t in report["pairs"].items():
         print(f"[cặp] {name}: {t}")
+    for rater, r in report["by_rater"].items():
+        for system, s in r["systems"].items():
+            means = " ".join(f"{'-' if v is None else v:>12}" for v in s["dimensions"].values())
+            print(f"[{rater}] {system[:19]:19} {means}")
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -399,11 +456,13 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--packet", type=Path, required=True, help="thư mục do build_rating_packet.py tạo")
     parser.add_argument("--weights", choices=["quadratic", "linear"], default="quadratic")
     parser.add_argument("--out", type=Path, help="file JSON kết quả, mặc định <packet>/report.json")
+    parser.add_argument("--average-adjacent", action="store_true",
+                        help="câu lệch tối đa 1 điểm mỗi chiều, cùng cờ: lấy trung bình; cặp lệch tính là hòa")
     args = parser.parse_args(argv)
     for stream in (sys.stdout, sys.stderr):
         stream.reconfigure(encoding="utf-8", errors="replace")
     try:
-        report, todo = score(args.packet, args.weights)
+        report, todo = score(args.packet, args.weights, args.average_adjacent)
     except RatingFileError as error:
         print(f"Phiếu chấm có lỗi, chưa tính điểm:\n{error}", file=sys.stderr)
         return 2
