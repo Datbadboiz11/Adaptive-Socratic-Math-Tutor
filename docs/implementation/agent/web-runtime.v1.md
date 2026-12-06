@@ -16,6 +16,7 @@ Từ bản này Agent dùng KG trên web: ôn kiến thức nền (`backtrack`),
 | `session_problem_ids` | các bài đã giao trong phiên | `ApprovedTools(exclude=..., spread=True)` bỏ các bài này trước khi cắt danh sách bài |
 | `masteries` | mọi dòng `knowledge_states` của học sinh | `sync` đặt mastery của mọi skill, kể cả skill nền và skill của concept kế tiếp |
 | `parameters` | `progress.parameters_for` của skill đích, theo bộ chấm (`g2-v1` hoặc mặc định) | Agent cập nhật BKT bằng đúng bộ tham số web dùng trong `persist_evidence` |
+| `example_problem_ids` | chỉ khi nộp bài ở mức hỗ trợ 4: bài của các chủ đề demo cùng họ hoặc cùng nguồn với bài mẫu đã cho xem trong phiên | nếu bài làm đúng, Agent loại các bài này, để bài kế tiếp kiểm tra chuyển giao thật (thay `transfer_problem_ids` của PR #26) |
 
 Danh sách bài (tối đa 20) gồm mọi bài của concept hiện tại, rồi lần lượt từng bài một của mỗi concept nền (tầng 1) và concept kế tiếp, trừ các bài đã giao. Trước đây danh sách cắt theo thứ tự concept, nên N02 chỉ còn bài của N02, N01, A02, E01 và Agent không thấy N09, concept duy nhất không cần kỹ năng nền khác; học sinh làm đúng hết bài N02 thì bị kết thúc buổi thay vì chuyển concept. Cạnh KG là cạnh đã duyệt (`KGTool()`).
 
@@ -51,7 +52,7 @@ Return stack nằm trong checkpoint của Agent (thread `str(session_id)`). Trư
 ## 5. Luật thêm khi bật KG
 
 - **G32** (`gate-0.8.0`): chỉ chuyển concept khi mọi skill nền khác của concept kế tiếp có `standing = good`. Rule-policy và thực đơn nước đi lọc cùng điều kiện (`mastery.next_concept_open`).
-- **Rule-policy theo G30** (`rule-policy-0.7.0`): không đề xuất `backtrack` khi vừa quay lại phiên, hoặc khi lỗi là lỗi thao tác trên skill đích mà bằng chứng về skill nền chỉ là ước lượng thấp. Trước đó trên web, đề xuất này bị gate chặn và lượt rơi về `system_fallback` ("Hệ thống đang trục trặc").
+- **Rule-policy theo G30** (`rule-policy-0.8.0`): không đề xuất `backtrack` khi vừa quay lại phiên, hoặc khi lỗi là lỗi thao tác trên skill đích mà bằng chứng về skill nền chỉ là ước lượng thấp. Trước đó trên web, đề xuất này bị gate chặn và lượt rơi về `system_fallback` ("Hệ thống đang trục trặc").
 
 ## 6. Lỗi đã sửa cùng đợt
 

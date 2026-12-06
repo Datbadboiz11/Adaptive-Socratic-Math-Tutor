@@ -252,7 +252,21 @@ export default function Workspace({ initialReady }: { initialReady: boolean }) {
               <aside className="tutor-column" aria-label="Gia sư đồng hành">
                 <section className="panel tutor-card"><div className="tutor-heading"><span className="tutor-avatar"><Icon name="lightbulb" size={23} /></span><div><h2>Gia sư Mở</h2><span>Gợi mở để em tự khám phá</span></div></div>
                   {session.tutoring_enabled && session.turns.length > 0 ? <div className="tutor-panel" ref={feedbackRef} tabIndex={-1} aria-live="polite" aria-label="Phản hồi mới nhất từ gia sư"><TeachingFeedback response={session.turns[session.turns.length - 1].response} /></div> : <div className="tutor-welcome"><p>{session.tutoring_enabled ? "Em sẽ bắt đầu từ đâu?" : "Phiên này chỉ lưu trữ bài làm."}</p><span>{session.tutoring_enabled ? "Viết bước đầu tiên em nghĩ tới. Nếu cần, hãy xin một gợi ý nhỏ để tìm hướng đi." : "Phản hồi gia sư không khả dụng cho phiên lưu trữ cũ."}</span></div>}
-                  {session.tutoring_enabled && <div className="tutor-tools"><button disabled={locked || session.status !== "active"} onClick={() => saveThen("request_hint")}><Icon name="lightbulb" size={18} />Xin gợi ý<span className="hint-count">{session.hint_level}/3</span></button>{approvedExercise && <><button disabled={locked || session.status !== "active"} onClick={() => saveThen("request_explanation")}><Icon name="book" size={18} />Giải thích khái niệm</button><button disabled={locked || session.status !== "active"} onClick={() => saveThen("request_example")}><Icon name="layers" size={18} />Xem ví dụ khác</button></>}</div>}
+                  {session.tutoring_enabled && <div className="tutor-tools">
+                    <button disabled={locked || session.status !== "active"} onClick={() => saveThen("request_hint")}
+                      aria-description={`Mức hỗ trợ hiện tại ${session.hint_level} trên 4`}>
+                      <Icon name="lightbulb" size={18} />Xin gợi ý
+                      <span className="hint-count" aria-hidden="true">Mức {session.hint_level}/4</span>
+                    </button>
+                    {approvedExercise && <>
+                      <button disabled={locked || session.status !== "active"} onClick={() => saveThen("request_explanation")}>
+                        <Icon name="book" size={18} />Giải thích khái niệm
+                      </button>
+                      <button disabled={locked || session.status !== "active"} onClick={() => saveThen("request_example")}>
+                        <Icon name="layers" size={18} />Xem ví dụ khác
+                      </button>
+                    </>}
+                  </div>}
                 </section>
                 <div className="study-note"><Icon name="info" size={18} /><p>Gợi ý giúp em tìm hướng đi. Bài tự làm và bài có hỗ trợ được ghi nhận riêng.</p></div>
               </aside>

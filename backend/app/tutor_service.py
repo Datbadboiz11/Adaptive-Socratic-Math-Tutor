@@ -4,6 +4,7 @@ import os
 from datetime import datetime, timedelta, timezone
 from uuid import uuid4
 from psycopg.types.json import Jsonb
+from app.contracts import MAX_HINT_LEVEL
 from app.db import connect
 from app.manage import digest
 from app.member2_runtime import ASSESSMENT_MODE, approved_demo_problem, demo_topic_ids
@@ -68,11 +69,22 @@ def agent_context(c, row, op, body, student):
         except ValueError:
             continue
         parameters[validator]={k:found[k] for k in ('parameter_version','prior','learn','guess','slip','forget') if k in found}
-    return {'session_id':str(row['session_id']),'student_id':student,'request_id':str(body.request_id),
+    context = {'session_id':str(row['session_id']),'student_id':student,'request_id':str(body.request_id),
             'opportunity_id':str(op['opportunity_id']),'relation':op['relation'],
             'assistance_level':op['assistance_level'],
             'session_problem_ids':[u['problem_id'] for u in used],
             'masteries':[dict(k) for k in known],'parameters':parameters}
+    if op['assistance_level'] == MAX_HINT_LEVEL and body.action == 'submit':
+        examples = c.execute('''SELECT d.family_id,d.source_group,d.lineage_ids FROM teaching_deliveries d
+            JOIN turns t USING(turn_id) WHERE t.session_id=%s AND d.kind='example' ''',
+            (row['session_id'],)).fetchall()
+        shown_families = {example['family_id'] for example in examples}
+        shown_sources = {source for example in examples for source in [example['source_group'], *example['lineage_ids']]}
+        problems = c.execute('''SELECT DISTINCT ON (problem_id) problem_id,family_id,source_group FROM problems
+            WHERE topic_id=ANY(%s) ORDER BY problem_id,content_version DESC''', ([row['topic_id'], *demo_topic_ids()],)).fetchall()
+        context['example_problem_ids'] = [p['problem_id'] for p in problems
+            if p['family_id'] in shown_families or p['source_group'] in shown_sources]
+    return context
 
 
 def persist_evidence(c, row, op, turn_id, a, allowed):
@@ -196,10 +208,10 @@ def process(session_id, body, student):
                                              correct=True,assisted=True)
         # Delivery and the assistance flag commit atomically with the result. Retrieval alone is not delivery.
         if response.get('content_refs'):
-            chunk=prepared['selected_chunk']
-            c.execute('''INSERT INTO teaching_deliveries VALUES (%s,%s,%s,%s,%s,%s,%s,%s)''',
-                (turn_id,chunk['content_id'],chunk['content_version'],prepared['retrieval']['snapshot_id'],
-                 chunk['kind'],chunk['family_id'],chunk['source_group'],chunk['lineage_ids']))
+            for chunk in teaching_runtime.selected_chunks(prepared):
+                c.execute('''INSERT INTO teaching_deliveries VALUES (%s,%s,%s,%s,%s,%s,%s,%s)''',
+                    (turn_id,chunk['content_id'],chunk['content_version'],prepared['retrieval']['snapshot_id'],
+                     chunk['kind'],chunk['family_id'],chunk['source_group'],chunk['lineage_ids']))
         c.execute('''UPDATE opportunities SET draft=%s,assistance_level=%s,assistance_received=assistance_received OR %s,
             no_progress_count=%s,best_progress=%s,
             outcome=COALESCE(outcome,%s),relation=%s WHERE opportunity_id=%s''',

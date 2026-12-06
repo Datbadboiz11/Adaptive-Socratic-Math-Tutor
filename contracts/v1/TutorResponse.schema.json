@@ -5,6 +5,7 @@
       "enum": [
         "ask",
         "hint",
+        "explanation",
         "different_example",
         "confirm",
         "clarify",
@@ -32,7 +33,7 @@
       "title": "Target Skill Id"
     },
     "hint_level": {
-      "maximum": 3,
+      "maximum": 4,
       "minimum": 0,
       "title": "Hint Level",
       "type": "integer"

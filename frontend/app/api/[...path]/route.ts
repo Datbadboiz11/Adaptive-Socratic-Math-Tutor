@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 
-const allowed = /^(demo\/(profiles|login)|me|topics|sessions(\/[0-9a-fA-F-]{36}(\/(draft|turns|pause|resume|next|finish|report))?)?)$/;
+const allowed = /^(demo\/(profiles|login)|me|topics|progress|sessions(\/[0-9a-fA-F-]{36}(\/(draft|turns|pause|resume|next|finish|report))?)?)$/;
 async function proxy(request: NextRequest, context: { params: Promise<{ path: string[] }> }) {
   const { path } = await context.params;
   const target = path.join("/");

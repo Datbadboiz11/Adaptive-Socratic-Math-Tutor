@@ -393,7 +393,7 @@ Hai lần chọn khác nhau ở 6/30 ca với Full (chủ yếu G4: `backtrack` 
 No-BKT. Ảnh hưởng của BKT có ý nghĩa ở cả hai lần và cả hai bộ nhãn; ảnh hưởng của KG có ý nghĩa với nhãn chốt
 nhưng không với nhãn của Cường (Cường chấp nhận `advance_difficulty`, lựa chọn của No-KG ở G1).
 
-Sửa sau RQ2 (5/12/2026, `gate-0.8.0`, `rule-policy-0.7.0`, `moves-0.3.0`): G32 chỉ cho chuyển concept khi mọi skill nền
+Sửa sau RQ2 (5/12/2026, `gate-0.8.0`, `rule-policy-0.8.0`, `moves-0.3.0`): G32 chỉ cho chuyển concept khi mọi skill nền
 khác của concept kế tiếp đã có ước lượng tốt (quan sát 2 ở trên), và Rule-policy không còn đề xuất `backtrack` mà G30 chặn
 (quan sát 3). Số liệu trong mục này là của bản trước khi sửa, chưa chạy lại. Với Rule-policy mới, G2 và RQ2-02, 06, 07 cho
 cùng quyết định `advance_difficulty` ở Full, No-KG và No-BKT (nhãn chốt muốn `continue_practice`), nên các ca này không còn
