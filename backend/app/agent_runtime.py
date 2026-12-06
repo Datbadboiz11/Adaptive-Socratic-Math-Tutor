@@ -22,15 +22,14 @@ Chế độ (``TUTOR_AGENT``, quyết định của lead 28/11/2026):
 
 Agent lỗi ở bất kỳ bước nào thì web dùng policy cũ (``tutor.choose_policy``) và ghi ``agent.error``.
 
-Giới hạn của bản đầu, ghi rõ để không hiểu nhầm là đã có:
+KG trên web: Agent thấy cạnh prerequisite, concept kế tiếp và bài của các concept đó chưa làm trong phiên.
+Return stack nằm trong checkpoint của Agent. Đổi bài (``next_problem``, ``check_transfer``, ``backtrack``) không
+tự diễn ra: web ghi bài Agent chọn (``recommended_problem_id``, ``move``) và giao bài đó khi học sinh bấm "Bài
+tiếp"; quay về bài gốc thì mở lại đúng opportunity cũ (``return_opportunity_id``). Học sinh làm tiếp bài gốc thay
+vì sang bài ôn thì ``sync`` bỏ nhánh ôn. Chi tiết: docs/implementation/agent/web-runtime.v1.md.
 
-- Phiên web gắn một chủ đề (concept) và chưa có return stack, nên context của Agent chỉ còn bài cùng
-  concept chưa làm trong phiên; cạnh prerequisite và concept kế tiếp của KG bị bỏ khỏi context. Agent
-  chưa backtrack hay chuyển concept trên web.
-- ``next_problem``/``check_transfer`` không tự đổi bài: web trả lời xác nhận và ghi bài Agent chọn
-  (``recommended_problem_id``); khi học sinh bấm "Bài tiếp", web giao bài đó nếu còn khả dụng.
-- Chỉ áp cho lượt nộp bài và xin gợi ý trên bài đã duyệt trong danh mục; giải thích/ví dụ theo yêu
-  cầu và bài mẫu cũ vẫn đi đường cũ.
+Chỉ áp cho lượt nộp bài và xin gợi ý trên bài đã duyệt trong danh mục; giải thích/ví dụ theo yêu cầu và bài
+mẫu cũ vẫn đi đường cũ.
 """
 from __future__ import annotations
 
@@ -48,12 +47,12 @@ from app.agent.decision import (
 from app.agent.graph import TurnInput, TutorEngine, task_for
 from app.agent.kg_tool import KGTool
 from app.agent.llm_proposer import LLMProposer, decision_config
-from app.agent.observation import observe_submission
+from app.agent.observation import bootstrap_parameters, observe_submission
 from app.agent.validator_analyzer import ValidatorAnalyzer
 from app.generation.llm_generator import LLMResponseGenerator
 from app.llm.client import LLMDisabled, LLMSettings, OpenAIResponsesClient
 
-VERSION = "web-agent-0.1.0"
+VERSION = "web-agent-0.2.0"
 MODES = ("llm", "rule", "off")
 TRIGGERS = frozenset({"submit", "request_hint"})
 # Action của Agent → action của API web (``TutorResponse``: 6 loại, giữ nguyên hợp đồng công khai).
@@ -69,8 +68,16 @@ MOVE_ON = {
     "transfer": f"Em làm đúng rồi! Bấm {NEXT_BUTTON} để tự làm một bài khác dạng, lần này không có gợi ý nhé.",
     I.SWITCH_PROBLEM: f"Bài này đang khó, mình thử một bài khác rồi quay lại sau nhé. Bấm {NEXT_BUTTON} để sang bài mới.",
     I.ADVANCE_DIFFICULTY: f"Em làm tốt lắm! Bấm {NEXT_BUTTON} để thử một bài khó hơn.",
+    I.ADVANCE_CONCEPT: f"Em đã nắm chắc phần này! Bấm {NEXT_BUTTON} để sang chủ đề tiếp theo.",
+    I.REVIEW_PREREQUISITE: f"Mình ôn lại một phần kiến thức nền trước nhé. Bấm {NEXT_BUTTON} để làm bài ôn, "
+                           "xong rồi mình quay lại bài này.",
+    I.RETURN_TO_PARENT: f"Em làm đúng bài ôn rồi! Bấm {NEXT_BUTTON} để quay lại bài lúc nãy.",
     None: f"Em làm đúng rồi! Bấm {NEXT_BUTTON} để luyện thêm một bài nữa.",
 }
+# Nước đi giữa các concept, cho web hiển thị.
+MOVES = {I.REVIEW_PREREQUISITE: "review_prerequisite", I.RETURN_TO_PARENT: "return_to_parent",
+         I.ADVANCE_CONCEPT: "advance_concept"}
+NEW_PROBLEM_ACTIONS = frozenset({A.NEXT_PROBLEM, A.CHECK_TRANSFER, A.BACKTRACK})
 # Nguồn câu của Agent → ``response_source`` mà API web chấp nhận.
 WEB_SOURCE = {"llm": "openai", "template": "draft_template", "template_fallback": "draft_template",
               "system": "assessment_feedback"}
@@ -114,21 +121,6 @@ def _checkpointer():
     return PostgresCheckpoints()
 
 
-class WebTools:
-    """Tools thật của Agent (KG, RAG đã duyệt, problem bank), thu về phạm vi phiên web: bài cùng concept,
-    còn khả dụng trong phiên; không cạnh prerequisite và concept kế tiếp (web chưa có return stack và
-    phiên gắn một chủ đề)."""
-
-    def __init__(self, inner: ApprovedTools, available: set[str]):
-        self.inner, self.available = inner, available
-
-    def __call__(self, state: StudentState, config):
-        ctx = self.inner(state, config)
-        problems = [p for p in ctx.problems if p.concept_id == state.current.concept_id
-                    and (p.problem_id in self.available or p.problem_id == state.current.problem_id)]
-        return ctx.model_copy(update={"problems": problems, "edges": [], "next_concepts": []})
-
-
 def _models(state: dict):
     """Proposer, generator và lý do khi không dùng LLM."""
     if mode() == "rule":
@@ -148,7 +140,7 @@ def _relation(web_relation: str | None) -> str:
 
 def sync(engine: TutorEngine, ctx: dict, problem_id: str) -> None:
     """Đưa state của Agent về đúng phiên web trước lượt: mở state nếu chưa có, bỏ lượt dở của request
-    khác, đặt bài hiện tại theo opportunity của web và mastery của skill đích theo DB."""
+    khác, đặt bài hiện tại theo opportunity của web và mastery của mọi skill theo DB."""
     sid = UUID(ctx["session_id"])
     cfg = engine._cfg(sid)
     snapshot = engine.graph.get_state(cfg)
@@ -164,9 +156,17 @@ def sync(engine: TutorEngine, ctx: dict, problem_id: str) -> None:
     s = StudentState.model_validate(snapshot.values["student"])
     update: dict = {"status": "active"}  # vòng đời phiên do web quản lý
     opportunity = UUID(ctx["opportunity_id"])
+    frames = [i for i, f in enumerate(s.return_stack) if f.opportunity_id == opportunity]
     if s.current.opportunity_id != opportunity:
         if s.current.problem_id == problem_id:
             update["current"] = s.current.model_copy(update={"opportunity_id": opportunity})
+        elif frames:
+            # Học sinh ở lại bài gốc thay vì sang bài ôn: bỏ nhánh ôn từ khung của bài đó.
+            frame = s.return_stack[frames[0]]
+            update.update(current=task_for(content().problem_ref(frame.problem_id), opportunity, "repeat",
+                                           frame.skill_id),
+                          return_stack=s.return_stack[:frames[0]], latest_assessment=None, latest_submission=[],
+                          observation=None, probes=[])
         else:
             ref = content().problem_ref(problem_id)
             update.update(current=task_for(ref, opportunity, _relation(ctx.get("relation"))),
@@ -176,14 +176,15 @@ def sync(engine: TutorEngine, ctx: dict, problem_id: str) -> None:
             if ref.concept_id not in s.visited_concept_ids:
                 update["visited_concept_ids"] = s.visited_concept_ids + [ref.concept_id]
         update["support"] = SupportState(hint_level=min(int(ctx.get("assistance_level") or 0), WEB_MAX_HINT))
-    if mastery := ctx.get("mastery"):
+    if masteries := ctx.get("masteries"):
         skills = {k.skill_id: k for k in s.skills}
-        known = skills.get(mastery["skill_id"]) or SkillState(skill_id=mastery["skill_id"], p_mastery=mastery["mastery"],
-                                                               independent_observations=0,
-                                                               parameter_version=mastery.get("parameter_version"))
-        skills[known.skill_id] = known.model_copy(update={
-            "p_mastery": mastery["mastery"], "independent_observations": mastery["evidence_count"],
-            "parameter_version": mastery.get("parameter_version") or known.parameter_version})
+        for mastery in masteries:
+            known = skills.get(mastery["skill_id"]) or SkillState(
+                skill_id=mastery["skill_id"], p_mastery=mastery["mastery"], independent_observations=0,
+                parameter_version=mastery.get("parameter_version"))
+            skills[known.skill_id] = known.model_copy(update={
+                "p_mastery": mastery["mastery"], "independent_observations": mastery["evidence_count"],
+                "parameter_version": mastery.get("parameter_version") or known.parameter_version})
         update["skills"] = list(skills.values())
     s = s.model_copy(update=update)
     engine.graph.update_state(cfg, {"student": s.model_dump(mode="json")}, as_node="commit")
@@ -197,13 +198,17 @@ def run(state: dict, fallback: dict) -> dict:
     verdict = state.get("eligibility_preview")
     validation = state["validation"]
     raw_id = validation.get("assessment", {}).get("assessment_id")
+    # Cùng bộ tham số BKT web dùng khi lưu bằng chứng (``tutor_service.persist_evidence``).
+    known = (ctx.get("parameters") or {}).get(
+        "g2-v1" if validation.get("assessment", {}).get("validator_version") == "g2-v1" else "default")
+    parameters = (lambda skill_id: known) if known else bootstrap_parameters
     # Agent đọc đúng kết quả web vừa chấm (không chấm lại), cùng assessment_id với lượt web lưu.
     analyzer = ValidatorAnalyzer(content().validator_task, validate=lambda task, lines: validation,
                                  new_id=(lambda: UUID(raw_id)) if raw_id else uuid4)
     services = approved_services(
         content(), analyzer=analyzer,
-        observer=lambda s, a, ledger: observe_submission(s, ledger, verdict=verdict)[0],
-        tools=WebTools(ApprovedTools(content(), knowledge_graph()), set(ctx.get("available_problem_ids", []))),
+        observer=lambda s, a, ledger: observe_submission(s, ledger, parameters, verdict=verdict)[0],
+        tools=ApprovedTools(content(), knowledge_graph(), frozenset(ctx.get("session_problem_ids", [])), spread=True),
         proposer=proposer, response_generator=generator)
     engine = TutorEngine(decision_config(ExperimentConfiguration.FULL, proposer), services, _checkpointer())
     sync(engine, ctx, problem["problem_id"])
@@ -213,17 +218,20 @@ def run(state: dict, fallback: dict) -> dict:
     reply = engine.turn(sid, turn)
     decision = engine.decisions(sid)[-1]
     final = decision.final
-    return to_web_policy(final, reply, decision, fallback, state, llm_skipped, engine.config)
+    after = StudentState.model_validate(engine.graph.get_state(engine._cfg(sid)).values["student"])
+    reopen = str(after.current.opportunity_id) if final.intent == I.RETURN_TO_PARENT else None
+    return to_web_policy(final, reply, decision, fallback, state, llm_skipped, engine.config, reopen)
 
 
-def to_web_policy(final, reply, decision, fallback: dict, state: dict, llm_skipped, config) -> dict:
+def to_web_policy(final, reply, decision, fallback: dict, state: dict, llm_skipped, config,
+                  reopen: str | None = None) -> dict:
     action = WEB_ACTION[final.action]
     if final.action == A.SCAFFOLD and final.intent == I.ANALOGOUS_EXAMPLE:
         action = "different_example"
     assistance = ACTION_SPECS[final.action].counts_as_assistance
     current_level = int(state["opportunity"]["assistance_level"])
     level = min(final.hint_level, WEB_MAX_HINT) if assistance else current_level
-    recommended = final.problem_id if final.action in {A.NEXT_PROBLEM, A.CHECK_TRANSFER} else None
+    recommended = final.problem_id if final.action in NEW_PROBLEM_ACTIONS else None
     message, source = reply.message, WEB_SOURCE.get(str(reply.response_source), "draft_template")
     if recommended:
         # Câu của Agent chép đề bài mới, nhưng web chỉ đổi bài khi học sinh bấm nút: nếu giữ, em có thể
@@ -235,7 +243,9 @@ def to_web_policy(final, reply, decision, fallback: dict, state: dict, llm_skipp
             "agent": {"version": VERSION, "mode": mode(), "decision_id": str(decision.decision_id),
                       "action": final.action.value, "intent": final.intent.value, "hint_level": final.hint_level,
                       "target_skill_id": final.target_skill_id, "problem_id": final.problem_id,
-                      "recommended_problem_id": recommended, "decision_source": decision.final_source.value,
+                      "recommended_problem_id": recommended, "move": MOVES.get(final.intent) if recommended else None,
+                      "return_opportunity_id": reopen if recommended else None,
+                      "decision_source": decision.final_source.value,
                       "fallback_reason": decision.fallback_reason, "llm_skipped": llm_skipped,
                       "response_source": source, "agent_message": reply.message,
                       "policy_version": config.policy_version, "prompt_version": config.prompt_version,

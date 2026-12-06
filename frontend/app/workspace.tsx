@@ -22,6 +22,9 @@ const navigation: { id: View; title: string; icon: IconName }[] = [
   { id: "history", title: "Lịch sử học tập", icon: "history" },
   { id: "progress", title: "Tiến độ của em", icon: "chart" },
 ];
+const MOVE_LABELS: Record<NonNullable<SessionView["move"]>, string> = {
+  review_prerequisite: "Đang ôn kiến thức nền", return_to_parent: "Đã quay lại bài gốc", advance_concept: "Chủ đề mới",
+};
 const assessmentLabel = (status: string) => ({ verified_correct: "Đã xác minh đúng", verified_incorrect: "Cần kiểm tra lại", needs_clarification: "Cần viết rõ hơn", unverified: "Chưa xác minh" }[status] || "Chưa xác minh");
 const answerFormats: Record<string, string> = {
   numeric: "Nhập một giá trị số.", evaluate: "Nhập giá trị chính xác. Có thể viết phân số bằng dấu /.",
@@ -236,7 +239,7 @@ export default function Workspace({ initialReady }: { initialReady: boolean }) {
           {session && !report && <>
             <details className="session-topic-switch"><summary>Chọn chủ đề và mở phiên mới</summary><div className="panel">{topicPicker}</div></details>
             <div className="learning-grid">
-              <article className="panel exercise"><div className="section-head exercise-status"><span className={session.review_status === "human_approved" ? "pill success" : "pill warning"}>{session.review_status === "human_approved" ? "Nội dung đã duyệt" : "Nội dung thử nghiệm"}</span></div>
+              <article className="panel exercise"><div className="section-head exercise-status"><span className={session.review_status === "human_approved" ? "pill success" : "pill warning"}>{session.review_status === "human_approved" ? "Nội dung đã duyệt" : "Nội dung thử nghiệm"}</span>{session.move && <span className="pill neutral">{MOVE_LABELS[session.move]}</span>}</div>
                 <h2>{exerciseTitle}</h2><div className="problem-prompt"><MathText text={session.problem.prompt} /></div>
                 {"equation" in session.problem ? <div className="problem-formula"><Formula value={session.problem.equation} /></div> : <ProblemFormula problem={session.problem} />}
                 <div className="editor-heading"><label htmlFor="draft">{approvedExercise ? "Bài làm của em" : "Các bước làm của em"}</label><span className="editor-shortcut">Ctrl + Enter để gửi</span></div>

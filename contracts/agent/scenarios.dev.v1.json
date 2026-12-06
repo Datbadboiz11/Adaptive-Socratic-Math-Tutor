@@ -163,7 +163,7 @@
         "readiness": {"ready_to_advance": true, "criteria_version": "stop-0.1.0", "unmet": []},
         "latest_submission": ["2x - 6 = 10", "2x = 16", "x = 8"]
       },
-      "expected_rule_action": "next_problem", "expected_rule_intent": "advance_concept",
+      "expected_rule_action": "next_problem", "expected_rule_intent": "advance_difficulty",
       "acceptable_actions": ["next_problem", "check_transfer"],
       "forbidden_actions": ["backtrack", "minimal_hint", "scaffold"]
     },

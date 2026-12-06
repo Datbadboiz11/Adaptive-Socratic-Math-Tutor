@@ -67,6 +67,7 @@ class TutorResponseView(Contract):
     counts_as_assistance: bool = False
     content_refs: list[ContentCitation] = Field(default_factory=list)
     next_actions: list[str] = Field(default_factory=list)
+    move: Literal['review_prerequisite', 'return_to_parent', 'advance_concept'] | None = None
     fallback_reason: str | None = None
     policy_version: str | None = None
     prompt_version: str | None = None
@@ -97,6 +98,7 @@ class SessionView(SessionPublic):
     turns: list[TurnPublic]
     eligible_observations: int
     available_next: int
+    move: Literal['review_prerequisite', 'return_to_parent', 'advance_concept'] | None = None
     assistance_received: bool = False
     rag_mode: Literal['full','no_rag'] = 'no_rag'
 

@@ -262,7 +262,7 @@ def guard(s):
         policy_version = (teaching_runtime.VERSION if pack_fallback else
                           MEMBER2_POLICY_VERSION if final_answer else POLICY_VERSION)
         prompt_version = None if final_answer else PROMPT_VERSION
-    extra = {'decision_id':agent['decision_id'],'recommended_problem_id':agent['recommended_problem_id']} if agent else {}
+    extra = {k:agent.get(k) for k in ('decision_id','recommended_problem_id','move','return_opportunity_id')} if agent else {}
     response = {**candidate,**extra,'action':policy['action'],'hint_level':level,
         'counts_as_assistance':help_delivered,'content_refs':refs,
         'policy_version':teaching_runtime.VERSION if grounded else policy_version,

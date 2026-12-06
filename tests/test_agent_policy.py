@@ -293,8 +293,13 @@ READY = {"latest_assessment": {"assessment_status": "verified_correct", "first_e
          "hypotheses": [], "readiness": {"ready_to_advance": True, "criteria_version": "stop-0.1.0", "unmet": []}}
 
 
+GOOD_A01 = {"skill_id": "SK-A01-EVALUATE", "p_mastery": 0.9, "independent_observations": 4,
+            "recent_independent": [True, True, True, True], "parameter_version": "bkt-default-0.1.0"}
+READY_A01 = {**READY, "skills": [GOOD_A01]}
+
+
 def test_next_concept_cites_its_edge_and_avoids_weak_other_prerequisite():
-    state, ctx = patched(READY)
+    state, ctx = patched(READY_A01)
     p = rule_policy(state, ctx)
     assert (p.intent, p.problem_id, p.edge_ids) == ("advance_concept", "E03-P001", ["PRE-E02-E03"])
     assert policy_gate(state, p, ctx).status == "accepted"
@@ -308,8 +313,20 @@ def test_next_concept_cites_its_edge_and_avoids_weak_other_prerequisite():
     assert rule_policy(state, ctx).intent == "advance_difficulty"
 
 
+def test_g32_next_concept_waits_for_evidence_on_its_other_prerequisites():
+    state, ctx = patched(READY)  # chưa có bằng chứng nào về A01, kỹ năng nền khác của E03
+    assert rule_policy(state, ctx).intent == "advance_difficulty"
+    p = DecisionProposal.model_validate({
+        "action": "next_problem", "intent": "advance_concept", "target_skill_id": "SK-E03-PRIMARY",
+        "problem_id": "E03-P001", "edge_ids": ["PRE-E02-E03"], "reason": "Thử.",
+        "evidence": [{"kind": "assessment", "id": str(state.latest_assessment.assessment_id)}]})
+    assert "G32_next_concept_prerequisites_unproven" in gate_violations(state, p, ctx)
+    ready, ctx = patched(READY_A01)
+    assert "G32_next_concept_prerequisites_unproven" not in gate_violations(ready, p, ctx)
+
+
 def test_g19_advance_concept_must_follow_a_kg_edge():
-    state, ctx = patched(READY)
+    state, ctx = patched(READY_A01)
     advance = dict(action="next_problem", intent="advance_concept", hint_level=0)
     e03 = dict(target_skill_id="SK-E03-PRIMARY", problem_id="E03-P001")
     a02 = dict(target_skill_id="SK-A02-DISTRIBUTE", problem_id="A02-P001")

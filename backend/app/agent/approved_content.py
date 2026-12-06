@@ -132,12 +132,21 @@ class ApprovedContent:
         forms = checkable_answer_forms(problem.validator_task["task"], problem.reference_answer)
         return AnswerKey(problem_id, forms) if forms else None
 
-    def candidates(self, concept_ids: list[str]) -> list[ProblemRef]:
-        """Bài ứng viên theo thứ tự concept được ưu tiên (bài đang học, prerequisite, concept kế tiếp)."""
+    def candidates(self, concept_ids: list[str], exclude: frozenset[str] = frozenset(), *,
+                   spread: bool = False) -> list[ProblemRef]:
+        """Bài ứng viên theo thứ tự concept (đang học, prerequisite, concept kế tiếp), cắt ở ``MAX_PROBLEMS``.
+        ``spread``: mọi bài của concept đang học, rồi lần lượt từng bài một của mỗi concept còn lại."""
         order = {concept: index for index, concept in enumerate(dict.fromkeys(concept_ids))}
-        refs = [p.ref for p in self.problems.values() if p.ref.concept_id in order]
+        refs = [p.ref for p in self.problems.values() if p.ref.concept_id in order and p.ref.problem_id not in exclude]
         refs.sort(key=lambda r: (order[r.concept_id], r.difficulty, r.problem_id))
-        return refs[:MAX_PROBLEMS]
+        if not spread:
+            return refs[:MAX_PROBLEMS]
+        seen: dict[str, int] = {}
+        ranked = []
+        for r in refs:
+            seen[r.concept_id] = seen.get(r.concept_id, -1) + 1
+            ranked.append((0 if order[r.concept_id] == 0 else 1 + seen[r.concept_id], order[r.concept_id], r))
+        return [r for *_, r in sorted(ranked, key=lambda x: x[:2])][:MAX_PROBLEMS]
 
     # ----------------------------------------------------------------- RAG
     def retrieve(self, skills: set[str], current_problem_id: str, primary: str | None = None, *,
@@ -202,6 +211,8 @@ class ApprovedTools:
 
     content: ApprovedContent = field(default_factory=load_approved_content)
     kg: KGTool = field(default_factory=lambda: KGTool(include_drafts=True))
+    exclude: frozenset[str] = frozenset()  # bài đã giao (web), trừ bài đang làm
+    spread: bool = False  # web: concept nào cũng có bài; bộ đánh giá đã dựng giữ thứ tự cũ
 
     def __call__(self, state: StudentState, config: DecisionConfig) -> TurnContext:
         kg = config.configuration != ExperimentConfiguration.NO_KG
@@ -220,7 +231,8 @@ class ApprovedTools:
         calls += 1
         prerequisites = [e.source_concept_id for e in edges if e.depth == 1]
         next_concepts = [n.concept_id for n in found.next_concepts] if found else []
-        problems = self.content.candidates([state.current.concept_id, *prerequisites, *next_concepts])
+        problems = self.content.candidates([state.current.concept_id, *prerequisites, *next_concepts],
+                                           self.exclude - {state.current.problem_id}, spread=self.spread)
         return TurnContext(current_problem_prompt=self.content.problem_prompt(state.current.problem_id),
                            retrieved=retrieved, edges=edges, problems=problems, tool_calls_used=calls,
                            next_concepts=found.next_concepts if found else [],

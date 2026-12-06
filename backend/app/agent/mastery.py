@@ -75,6 +75,11 @@ def standing(s: StudentState, skill_id: str) -> Literal["low", "good", "unknown"
     return "good" if value >= threshold(s, "good") else "unknown"
 
 
+def next_concept_open(s: StudentState, other_prerequisite_skill_ids: list[str]) -> bool:
+    """Concept kế tiếp chỉ mở khi mọi skill nền khác của nó đã có ước lượng tốt."""
+    return all(standing(s, skill_id) == "good" for skill_id in other_prerequisite_skill_ids)
+
+
 def prerequisite_evidence(s: StudentState, skill_id: str) -> PrerequisiteEvidence | None:
     """Bằng chứng cho thấy học sinh có thể đang thiếu skill nền này (PRD FR08-AC3).
 

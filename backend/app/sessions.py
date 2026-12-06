@@ -149,6 +149,37 @@ def candidate_rows(connection, row):
     return [p for p in choices if problem_validator_task(p)] if row['tutoring_enabled'] else choices
 
 
+def agent_choice(connection, row):
+    """Where the Agent's last turn on the current problem sends the student: ("reopen", opportunity) back to
+    the parent problem, ("new", problem) for an unused problem of an approved topic, or None."""
+    last = connection.execute('''SELECT response->>'recommended_problem_id' AS problem_id,
+        response->>'return_opportunity_id' AS reopen FROM turns WHERE session_id=%s AND opportunity_id=%s
+        ORDER BY created_at DESC,turn_id DESC LIMIT 1''', (row['session_id'], row['current_opportunity_id'])).fetchone()
+    if not last or not last['problem_id']:
+        return None
+    if last['reopen']:
+        parent = connection.execute('''SELECT * FROM opportunities WHERE opportunity_id=%s AND session_id=%s
+            AND problem_id=%s AND opportunity_id<>%s''', (last['reopen'], row['session_id'], last['problem_id'],
+                                                   row['current_opportunity_id'])).fetchone()
+        return ('reopen', parent) if parent else None
+    problem = connection.execute('''SELECT DISTINCT ON (p.problem_id) p.* FROM problems p
+        WHERE p.problem_id=%s AND p.topic_id=ANY(%s) AND NOT EXISTS
+        (SELECT 1 FROM opportunities o WHERE o.session_id=%s AND o.problem_id=p.problem_id)
+        ORDER BY p.problem_id,p.content_version DESC''',
+        (last['problem_id'], [row['topic_id'], *demo_topic_ids()], row['session_id'])).fetchone()
+    if problem is None or (row['tutoring_enabled'] and not problem_validator_task(problem)):
+        return None
+    return ('new', problem)
+
+
+def current_move(connection, row, problem_id):
+    """How the student reached the current problem from another concept, if the Agent sent them there."""
+    last = connection.execute('''SELECT response->>'move' AS move FROM turns WHERE session_id=%s
+        AND opportunity_id<>%s AND response->>'recommended_problem_id'=%s ORDER BY created_at DESC,turn_id DESC LIMIT 1''',
+        (row['session_id'], row['current_opportunity_id'], problem_id)).fetchone()
+    return last['move'] if last else None
+
+
 def view(connection, row):
     current = connection.execute('''SELECT o.*,p.public_payload,p.review_status FROM opportunities o
         JOIN problems p USING(problem_id,content_version) WHERE opportunity_id=%s''', (row['current_opportunity_id'],)).fetchone()
@@ -159,12 +190,19 @@ def view(connection, row):
         problem=current['public_payload'], draft=current['draft'], hint_level=current['assistance_level'],
         created_at=row['created_at'], review_status=current['review_status'], relation=current['relation'],
         turns=turn_rows(connection, row['session_id']), eligible_observations=count,
-        available_next=len(candidate_rows(connection, row)),
+        available_next=available_next(connection, row), move=current_move(connection, row, current['problem_id']),
         assistance_received=current['assistance_received'],rag_mode=row['rag_mode'],
         tutoring_enabled=row['tutoring_enabled'],
         mastery=connection.execute('SELECT skill_id,mastery,evidence_count,parameter_version FROM knowledge_states WHERE student_id=%s', (row['student_id'],)).fetchall()
             if row['tutoring_enabled'] else [],
     ).model_dump(mode='json')
+
+
+def available_next(connection, row):
+    choices = candidate_rows(connection, row)
+    choice = agent_choice(connection, row)
+    extra = choice is not None and (choice[0] == 'reopen' or all(p['problem_id'] != choice[1]['problem_id'] for p in choices))
+    return len(choices) + int(extra)
 
 
 @lru_cache(maxsize=1)
@@ -400,28 +438,21 @@ def resume(session_id: UUID, body: Mutation, student=Depends(principal)):
     return change_status(session_id, body, student, 'active')
 
 
-def recommended_choice(connection, row, choices):
-    """The problem the Agent chose on the latest turn of the current problem (``agent_runtime``), if it is
-    still available in this session. Otherwise the default order applies."""
-    last = connection.execute('''SELECT response->>'recommended_problem_id' AS problem_id FROM turns
-        WHERE session_id=%s AND opportunity_id=%s ORDER BY created_at DESC,turn_id DESC LIMIT 1''',
-        (row['session_id'], row['current_opportunity_id'])).fetchone()
-    wanted = last['problem_id'] if last else None
-    return next((p for p in choices if wanted and p['problem_id'] == wanted), None)
-
-
 @router.post('/sessions/{session_id}/next', response_model=SessionView)
 def next_problem(session_id: UUID, body: Mutation, student=Depends(principal)):
     def operation(connection):
         row = locked(connection, session_id, student, body)
         if row['status'] != 'active':
             raise ApiError(409, 'session_paused', 'Tiếp tục phiên trước khi đổi bài.')
+        choice = agent_choice(connection, row)
+        if choice and choice[0] == 'reopen':
+            return view(connection, advance(connection, row, opportunity_id=choice[1]['opportunity_id']))
         choices = candidate_rows(connection, row)
-        if not choices:
+        problem = choice[1] if choice else (choices[0] if choices else None)
+        if problem is None:
             raise ApiError(409, 'content_exhausted', 'Đã hết bài khả dụng trong phiên. Hãy kết thúc và xem báo cáo.')
         current = connection.execute('''SELECT o.*,p.family_id FROM opportunities o JOIN problems p USING(problem_id,content_version)
             WHERE opportunity_id=%s''', (row['current_opportunity_id'],)).fetchone()
-        problem = recommended_choice(connection, row, choices) or choices[0]
         seen = connection.execute('SELECT 1 FROM opportunities WHERE student_id=%s AND problem_id=%s LIMIT 1', (student, problem['problem_id'])).fetchone()
         assisted = connection.execute('''SELECT 1 FROM opportunities o JOIN problems p USING(problem_id,content_version)
             WHERE o.session_id=%s AND (o.assistance_received OR o.assistance_level>0) AND (p.family_id=%s OR p.source_group=%s) LIMIT 1''',
@@ -432,7 +463,8 @@ def next_problem(session_id: UUID, body: Mutation, student=Depends(principal)):
             (session_id,problem['family_id'],problem['source_group'],problem['source_group'])).fetchone()
         if example_near and not seen: relation='near_practice'
         opportunity_id = uuid4()
-        add_opportunity(connection, row, problem, opportunity_id, current['ordinal']+1, relation, current['problem_id'])
+        ordinal = connection.execute('SELECT max(ordinal) AS n FROM opportunities WHERE session_id=%s', (session_id,)).fetchone()['n']
+        add_opportunity(connection, row, problem, opportunity_id, ordinal+1, relation, current['problem_id'])
         return view(connection, advance(connection, row, opportunity_id=opportunity_id))
     return mutation(student, f'{session_id}/next', body, operation)
 

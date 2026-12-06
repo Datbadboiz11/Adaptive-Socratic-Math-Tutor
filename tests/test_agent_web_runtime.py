@@ -20,9 +20,10 @@ from app.generation.llm_generator import LLMResponseGenerator  # noqa: E402
 from app.generation.templates import TemplateGenerator  # noqa: E402
 from app.agent.llm_proposer import LLMProposer, proposal_to_output  # noqa: E402
 from app.llm.fakes import FakeLLMClient  # noqa: E402
-from app.member2_runtime import demo_catalog  # noqa: E402
+from app.member2_runtime import runtime_catalog  # noqa: E402
+from app.agent.approved_content import reference_answers  # noqa: E402
 
-CATALOG = {pid: item for (pid, _), item in demo_catalog().items()}
+CATALOG = {pid: item for (pid, _), item in runtime_catalog().items()}
 P1, P2, P3 = (f"D-N02-M2-ORIG02-P-0{n}" for n in (1, 2, 3))
 WEB_ACTIONS = {"ask", "hint", "different_example", "confirm", "clarify", "offer_pause"}
 
@@ -40,14 +41,18 @@ def test_web_agent_catalog_covers_all_approved_member_batches():
 class WebSession:
     """Một phiên web giả lập đúng phần state mà ``tutor_service.process`` dựng cho graph."""
 
-    def __init__(self, problem=P1, mastery=None):
+    def __init__(self, problem=P1, mastery=None, others=()):
         self.session_id, self.student = str(uuid4()), "WEB-AGENT-" + uuid4().hex[:8]
-        self.mastery = mastery
+        self.masteries = {m["skill_id"]: m for m in [*others, *([mastery] if mastery else [])]}
         self.graph = tutor.build_graph(InMemorySaver())
         self.go(problem)
 
-    def go(self, problem, relation="initial"):
-        self.problem, self.opportunity, self.relation = problem, str(uuid4()), relation
+    @property
+    def mastery(self):
+        return self.masteries.get(CATALOG[self.problem].public["primary_skill_id"])
+
+    def go(self, problem, relation="initial", opportunity=None):
+        self.problem, self.opportunity, self.relation = problem, opportunity or str(uuid4()), relation
         self.level, self.received, self.first, self.no_progress, self.best = 0, False, True, 0, 0
         self.used = getattr(self, "used", set()) | {problem}
 
@@ -65,8 +70,7 @@ class WebSession:
             "agent_context": {
                 "session_id": self.session_id, "student_id": self.student, "request_id": request,
                 "opportunity_id": self.opportunity, "relation": self.relation, "assistance_level": self.level,
-                "available_problem_ids": sorted({pid for pid in CATALOG if pid.startswith("D-N02-")} - self.used),
-                "mastery": self.mastery}}
+                "session_problem_ids": sorted(self.used), "masteries": list(self.masteries.values())}}
         out = self.graph.invoke(state, {"configurable": {"thread_id": f"{self.session_id}:{request}"}})
         response = out["response"]
         assert response["action"] in WEB_ACTIONS and 0 <= response["hint_level"] <= 3
@@ -76,16 +80,22 @@ class WebSession:
         assessment = out["validation"]["assessment"]
         if out["eligibility_preview"]["eligible"] and self.mastery:  # như persist_evidence ghi DB
             after = knowledge.update(self.mastery["mastery"], assessment["assessment_status"] == "verified_correct")
-            self.mastery = {**self.mastery, "mastery": after["mastery_after"],
-                            "evidence_count": self.mastery["evidence_count"] + 1}
+            self.masteries[self.mastery["skill_id"]] = {**self.mastery, "mastery": after["mastery_after"],
+                                                       "evidence_count": self.mastery["evidence_count"] + 1}
         if assessment["assessment_status"] in {"verified_correct", "verified_incorrect"}:
             self.first = False
         return out
 
-    def agent_state(self) -> StudentState:
+    def agent_values(self) -> dict:
         saver = agent_runtime.checkpointer_factory()
-        return StudentState.model_validate(saver.get_tuple(
-            {"configurable": {"thread_id": self.session_id, "checkpoint_ns": ""}}).checkpoint["channel_values"]["student"])
+        return saver.get_tuple({"configurable": {"thread_id": self.session_id, "checkpoint_ns": ""}}).checkpoint["channel_values"]
+
+    def agent_state(self) -> StudentState:
+        return StudentState.model_validate(self.agent_values()["student"])
+
+    def last_decision_opportunity(self) -> str:
+        decision = self.agent_values()["decision_log"][-1]
+        return str(decision["opportunity_id"] if isinstance(decision, dict) else decision.opportunity_id)
 
 
 @pytest.fixture
@@ -146,7 +156,7 @@ def test_a_new_web_problem_resets_the_agent_task_and_a_recommendation_stays_in_t
     recommended = out["response"].get("recommended_problem_id")
     if out["policy"]["agent"]["action"] in {"next_problem", "check_transfer"}:
         assert out["response"]["action"] == "confirm"
-        assert recommended in CATALOG and recommended not in web.used and recommended.startswith("D-N02-")
+        assert recommended in CATALOG and recommended not in web.used
     else:
         assert recommended is None
     web.go(recommended or P2, relation="cross_family")
@@ -156,9 +166,9 @@ def test_a_new_web_problem_resets_the_agent_task_and_a_recommendation_stays_in_t
     assert P1 in state.attempted_problem_ids and state.status == "active"
 
 
-def test_the_agent_offers_only_problems_still_available_in_the_web_session(agent, monkeypatch):
+def test_the_agent_sees_the_kg_and_only_problems_not_yet_given_in_the_session(agent, monkeypatch):
     seen = {}
-    original = agent_runtime.WebTools.__call__
+    original = agent_runtime.ApprovedTools.__call__
 
     def spy(self, state, config):
         ctx = original(self, state, config)
@@ -166,13 +176,15 @@ def test_the_agent_offers_only_problems_still_available_in_the_web_session(agent
         seen["edges"], seen["next"] = ctx.edges, ctx.next_concepts
         return ctx
 
-    monkeypatch.setattr(agent_runtime.WebTools, "__call__", spy)
+    monkeypatch.setattr(agent_runtime.ApprovedTools, "__call__", spy)
     web = WebSession()
     web.used |= {P2}
     web.turn("submit", ["52"])
     assert P1 in seen["problems"] and P2 not in seen["problems"]
-    assert all(pid.startswith("D-N02-") for pid in seen["problems"])
-    assert seen["edges"] == [] and seen["next"] == []
+    concepts = {pid.split("-")[1] for pid in seen["problems"]}
+    # Mỗi concept nền và concept kế tiếp đều có bài, kể cả N09 xếp cuối danh sách KG.
+    assert {"N02", "N01"} | {n.concept_id for n in seen["next"]} <= concepts
+    assert any(e.source_concept_id == "N01" for e in seen["edges"])
 
 
 class EchoAgent(LLMProposer):
@@ -257,3 +269,77 @@ def test_moving_on_asks_for_the_next_button_instead_of_quoting_the_new_problem(a
     prompt = CATALOG[recommended].public["prompt"]
     assert "Thử bài tiếp" in out["response"]["message"] and prompt not in out["response"]["message"]
     assert out["policy"]["agent"]["agent_message"]  # câu gốc của Agent vẫn được ghi để phân tích
+
+
+# ---------------------------------------------------------------- KG trên web: ôn nền, quay lại, chuyển concept
+
+LOW_N01 = {"skill_id": "SK-N01-SIGNED-ADD", "mastery": 0.15, "evidence_count": 3, "parameter_version": knowledge.VERSION}
+
+
+def stuck_until_backtrack(web):
+    out = web.turn("submit", ["7"])
+    for _ in range(6):
+        if out["policy"]["agent"]["action"] == "backtrack":
+            return out
+        out = web.turn("request_hint")
+    pytest.fail("the agent never reviewed the prerequisite")
+
+
+def test_backtrack_reviews_the_prerequisite_and_returns_to_the_parent_problem(agent):
+    web = WebSession(others=[LOW_N01])
+    out = stuck_until_backtrack(web)
+    review = out["response"]["recommended_problem_id"]
+    assert review.startswith("D-N01-") and out["response"]["move"] == "review_prerequisite"
+    assert "Thử bài tiếp" in out["response"]["message"] and CATALOG[review].public["prompt"] not in out["response"]["message"]
+    parent = web.opportunity
+    web.go(review, relation="cross_family")
+    back = web.turn("submit", reference_answers(review))
+    assert back["policy"]["agent"]["intent"] == "return_to_parent"
+    assert (back["response"]["move"], back["response"]["recommended_problem_id"]) == ("return_to_parent", P1)
+    assert back["response"]["return_opportunity_id"] == parent
+    state = web.agent_state()
+    assert state.return_stack == [] and str(state.current.opportunity_id) == parent
+    web.go(P1, relation="repeat", opportunity=parent)
+    again = web.turn("submit", ["52"])
+    assert again["validation"]["assessment"]["assessment_status"] == "verified_correct"
+    assert web.last_decision_opportunity() == parent
+
+
+def test_staying_on_the_parent_problem_drops_the_pending_review(agent):
+    web = WebSession(others=[LOW_N01])
+    stuck_until_backtrack(web)
+    assert len(web.agent_state().return_stack) == 1
+    out = web.turn("submit", ["52"])  # không bấm "Thử bài tiếp", làm tiếp bài gốc
+    assert web.last_decision_opportunity() == web.opportunity
+    assert out["policy"]["agent"]["intent"] != "return_to_parent" and web.agent_state().return_stack == []
+
+
+def solve_two_problems(web):
+    """Hai lần đúng độc lập liên tiếp (điều kiện sẵn sàng): bài hiện tại, rồi bài Agent giao."""
+    first = web.turn("submit", reference_answers(web.problem))
+    web.go(first["response"]["recommended_problem_id"], relation="cross_family")
+    return web.turn("submit", reference_answers(web.problem))
+
+
+def test_a_ready_student_moves_to_the_next_concept_on_the_kg(agent):
+    skill = CATALOG[P1].public["primary_skill_id"]
+    good = {"mastery": 0.95, "evidence_count": 5, "parameter_version": knowledge.VERSION}
+    web = WebSession(mastery={"skill_id": skill, **good}, others=[{**LOW_N01, **good}])
+    out = solve_two_problems(web)
+    assert out["policy"]["agent"]["intent"] == "advance_concept"
+    following = out["response"]["recommended_problem_id"]
+    assert not following.startswith("D-N02-") and out["response"]["move"] == "advance_concept"
+    assert "chủ đề tiếp theo" in out["response"]["message"]
+
+
+def test_the_next_concept_waits_while_its_other_prerequisites_are_unproven(agent):
+    skill = CATALOG[P1].public["primary_skill_id"]
+    web = WebSession(mastery={"skill_id": skill, "mastery": 0.95, "evidence_count": 5,
+                              "parameter_version": knowledge.VERSION})
+    out = solve_two_problems(web)
+    assert out["policy"]["agent"]["intent"] in {"advance_concept", "advance_difficulty"}
+    if out["policy"]["agent"]["intent"] == "advance_concept":
+        # Chỉ concept kế tiếp không cần kỹ năng nền nào khác mới được mở (G32).
+        following = out["response"]["recommended_problem_id"].split("-")[1]
+        assert next(n for n in agent_runtime.knowledge_graph()("N02").next_concepts
+                    if n.concept_id == following).other_prerequisite_skill_ids == []

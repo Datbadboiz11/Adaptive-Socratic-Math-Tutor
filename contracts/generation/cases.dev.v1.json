@@ -88,7 +88,7 @@
     },
     {
       "id": "GN-12", "scenario": "SC-12",
-      "oracle": {"message": "Em đã sẵn sàng cho phần tiếp theo. Bài mới: Tổng của một số và 5 bằng 12. Lập phương trình và tìm số đó.", "content_ids_used": []}
+      "oracle": {"message": "Em làm tốt lắm, mình thử một bài khó hơn nhé: Giải phương trình 5x - 7 = 2x + 8.", "content_ids_used": []}
     },
     {
       "id": "GN-13", "scenario": "SC-13",
