@@ -11,11 +11,11 @@ from app.agent.decision import (
     EvidenceKind, EvidenceRef, Hypothesis, PedagogicalAction, Readiness, StudentState,
 )
 from app.agent.mastery import (
-    MIN_OBSERVATIONS_FOR_ESTIMATE, estimate, prerequisite_evidence, probed, standing, threshold,
+    MIN_OBSERVATIONS_FOR_ESTIMATE, estimate, next_concept_open, prerequisite_evidence, probed, standing, threshold,
 )
 from app.agent.tools import GraphEdge, NextConcept, ProblemRef, RetrievedContent, TurnContext
 
-POLICY_VERSION = "rule-policy-0.7.0"
+POLICY_VERSION = "rule-policy-0.8.0"
 READINESS_VERSION = "stop-0.1.0"
 
 A, I = PedagogicalAction, DecisionIntent
@@ -144,14 +144,14 @@ def _prerequisite_edges(s: StudentState, ctx: TurnContext) -> list[GraphEdge]:
 
 def _backtrack(s: StudentState, ctx: TurnContext, reason) -> DecisionProposal | None:
     """Ôn một prerequisite trực tiếp mà học sinh có bằng chứng đang thiếu (FR08-AC3). Graph chỉ
-    đưa ứng viên: prerequisite chưa có bằng chứng thì không được chọn ở đây."""
-    if len(s.return_stack) >= MAX_BACKTRACK_DEPTH:
+    đưa ứng viên: prerequisite chưa có bằng chứng thì không được chọn ở đây. Cùng điều kiện G30 với gate."""
+    if len(s.return_stack) >= MAX_BACKTRACK_DEPTH or s.trigger == "resume":
         return None
-    candidates = []
+    slip, candidates = _slip_on_target(s), []
     for edge in _prerequisite_edges(s, ctx):
         for skill in edge.source_skill_ids:
             kind = prerequisite_evidence(s, skill)
-            if kind is not None:
+            if kind is not None and (not slip or kind in DIRECT_PREREQUISITE_EVIDENCE):
                 candidates.append((EVIDENCE_ORDER[kind], edge.edge_id, skill, edge, kind))
     for _, _, skill, edge, kind in sorted(candidates, key=lambda c: c[:3]):
         problem = _pick_problem(ctx, s, skill, concept_id=edge.source_concept_id)
@@ -202,14 +202,10 @@ def _unchecked_prerequisite(s: StudentState, ctx: TurnContext) -> tuple[GraphEdg
 
 
 def _next_concept(s: StudentState, ctx: TurnContext) -> tuple[NextConcept, ProblemRef] | None:
-    """Concept kế tiếp trên KG. Bỏ concept còn prerequisite khác đang yếu; ưu tiên concept mà
-    các prerequisite khác đã có bằng chứng tốt."""
-    ranked = []
-    for candidate in ctx.next_concepts:
-        standings = [standing(s, skill_id) for skill_id in candidate.other_prerequisite_skill_ids]
-        if "low" not in standings:
-            ranked.append((standings.count("unknown"), candidate.concept_id, candidate))
-    for _, _, candidate in sorted(ranked, key=lambda r: r[:2]):
+    """Concept kế tiếp trên KG mà mọi prerequisite khác đã có bằng chứng tốt (G32)."""
+    for candidate in sorted(ctx.next_concepts, key=lambda c: c.concept_id):
+        if not next_concept_open(s, candidate.other_prerequisite_skill_ids):
+            continue
         problem = next((p for p in sorted(ctx.problems, key=lambda p: (p.difficulty, p.problem_id))
                         if p.concept_id == candidate.concept_id
                         and p.problem_id not in s.attempted_problem_ids), None)

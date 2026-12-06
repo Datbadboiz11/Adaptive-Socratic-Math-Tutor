@@ -476,7 +476,7 @@ def _response(text="{}", output=(), incomplete=None):
 
 
 def complete(sdk):
-    client = OpenAIResponsesClient(LLMSettings(api_key="k"), sdk=sdk)
+    client = OpenAIResponsesClient(LLMSettings(api_key="k", model="gpt-4o-mini"), sdk=sdk)
     return client.complete_json(instructions="i", input="x", schema_name="n", schema={"type": "object"})
 
 
@@ -502,14 +502,23 @@ def test_reasoning_model_request_has_no_temperature_and_a_higher_token_cap():
     assert "temperature" not in sdk.kwargs and sdk.kwargs["reasoning"] == {"effort": "low"}
     assert sdk.kwargs["model"] == "gpt-5-mini" and sdk.kwargs["max_output_tokens"] == settings.max_output_tokens
     # Model thường giữ nguyên yêu cầu cũ.
-    assert LLMSettings(api_key="k").for_model("gpt-4o-mini") == LLMSettings(api_key="k")
+    small = LLMSettings(api_key="k", model="gpt-4o-mini")
+    assert small.for_model("gpt-4o-mini") == small
     assert cost_usd("gpt-5-mini-2025-08-07", 1_000_000, 0, 0) == 0.25
 
 
 def test_settings_from_env_pick_the_cap_for_the_model():
     env = {"LLM_ENABLED": "true", "OPENAI_API_KEY": "k"}
-    assert LLMSettings.from_env(env).max_output_tokens == 400
-    assert LLMSettings.from_env({**env, "OPENAI_MODEL": "gpt-5-mini"}).max_output_tokens >= 4000
+    small = LLMSettings.from_env(env)
+    assert (small.model, small.max_output_tokens, small.timeout_seconds) == ("gpt-4o-mini", 400, 8.0)
+    reasoning = LLMSettings.from_env(env, agent=True)
+    assert reasoning.model == "gpt-5-mini" and reasoning.max_output_tokens >= 4000 and reasoning.timeout_seconds == 30.0
+
+
+def test_agent_and_wording_models_are_set_separately():
+    env = {"LLM_ENABLED": "true", "OPENAI_API_KEY": "k", "OPENAI_MODEL": "gpt-5-mini", "AGENT_MODEL": "gpt-4o-mini"}
+    assert LLMSettings.from_env(env).model == "gpt-5-mini"
+    assert LLMSettings.from_env(env, agent=True).model == "gpt-4o-mini"
 
 
 def test_openai_client_refusal_incomplete_and_errors():

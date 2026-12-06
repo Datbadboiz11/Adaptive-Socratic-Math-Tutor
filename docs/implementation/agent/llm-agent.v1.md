@@ -1,6 +1,6 @@
 # Agent LLM, bản v1
 
-**Trạng thái:** code và test xong; với model thật mới có 1 lần gọi kiểm tra key (§6.1) và một lần chạy đủ 16 tình huống dev × 6 cấu hình ([ablation-runner §5.1](../evaluation/ablation-runner.v1.md)), chưa lặp. Model: `gpt-4o-mini` (OpenAI). Mọi test dùng LLM giả, không gọi mạng.
+**Trạng thái:** code và test xong; với model thật mới có 1 lần gọi kiểm tra key (§6.1) và một lần chạy đủ 16 tình huống dev × 6 cấu hình ([ablation-runner §5.1](../evaluation/ablation-runner.v1.md)), chưa lặp. Model mặc định của Agent: `gpt-5-mini` (`AGENT_MODEL`, timeout mặc định 30 s); câu trả lời viết bằng `gpt-4o-mini` (`OPENAI_MODEL`), lý do ở [ablation-runner §5.12](../evaluation/ablation-runner.v1.md). Mọi test dùng LLM giả, không gọi mạng.
 **Liên quan:** [pedagogical-decision.v1.md](pedagogical-decision.v1.md) (hợp đồng, luật gate), [langgraph-skeleton.v1.md](langgraph-skeleton.v1.md) (luồng một lượt), plan §13 (fallback), §18 (RQ5, latency/cost).
 
 ## 1. Vai trò

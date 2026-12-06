@@ -9,13 +9,13 @@ from app.agent.decision import (
     MAX_BACKTRACK_DEPTH, MAX_HINT_LEVEL, MAX_SUPPORT_TURNS_PER_NODE, ACTION_SPECS, DecisionIntent, DecisionProposal,
     EvidenceKind, GateResult, PedagogicalAction, StudentState, structural_violations,
 )
-from app.agent.mastery import prerequisite_evidence
+from app.agent.mastery import next_concept_open, prerequisite_evidence
 from app.agent.rule_policy import (  # noqa: F401 - last_tutor_action dùng lại ở moves
     CARELESS_FAMILIES, DIRECT_PREREQUISITE_EVIDENCE, ESCALATE_AFTER_NO_PROGRESS, last_tutor_action,
 )
 from app.agent.tools import ProblemRef, TurnContext
 
-GATE_VERSION = "gate-0.7.0"
+GATE_VERSION = "gate-0.8.0"
 
 A, I = PedagogicalAction, DecisionIntent
 ACTIVE_HYPOTHESIS = frozenset({"suspected", "supported"})
@@ -167,6 +167,8 @@ def gate_violations(s: StudentState, p: DecisionProposal, ctx: TurnContext) -> l
                 v.append(f"G05_edge_not_returned:{p.edge_ids[0]}")
             elif chosen is None or chosen.concept_id != following.concept_id:
                 v.append("G05_edge_does_not_link_target")
+            elif not next_concept_open(s, following.other_prerequisite_skill_ids):
+                v.append("G32_next_concept_prerequisites_unproven")
     else:
         edges = [e for e in map(ctx.edge, p.edge_ids) if e is not None]
         v += [f"G05_edge_not_returned:{edge_id}" for edge_id in p.edge_ids if ctx.edge(edge_id) is None]

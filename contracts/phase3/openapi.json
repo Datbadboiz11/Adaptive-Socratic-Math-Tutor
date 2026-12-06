@@ -1154,6 +1154,22 @@
             "title": "Mode",
             "type": "string"
           },
+          "move": {
+            "anyOf": [
+              {
+                "enum": [
+                  "review_prerequisite",
+                  "return_to_parent",
+                  "advance_concept"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Move"
+          },
           "problem": {
             "anyOf": [
               {
@@ -1806,6 +1822,22 @@
               }
             ],
             "title": "Model Response Id"
+          },
+          "move": {
+            "anyOf": [
+              {
+                "enum": [
+                  "review_prerequisite",
+                  "return_to_parent",
+                  "advance_concept"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Move"
           },
           "next_actions": {
             "items": {

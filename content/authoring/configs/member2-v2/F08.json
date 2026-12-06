@@ -24,7 +24,7 @@
       "description": "Lũy thừa của lũy thừa và kiểm tra cơ số"
     }
   ],
-  "model": "gpt-4o-mini",
+  "model": "gpt-5-mini",
   "max_output_tokens": 8000,
   "timeout_seconds": 60
 }

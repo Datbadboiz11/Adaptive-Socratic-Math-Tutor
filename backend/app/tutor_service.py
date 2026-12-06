@@ -18,7 +18,7 @@ def context(c, row):
     if row['topic_id'] in demo_topic_ids():
         from app.sessions import ApiError
         item = approved_demo_problem(op)
-        if item is None or item.topic_id != row['topic_id'] or op['target_skill_id'] != item.public['primary_skill_id']:
+        if item is None or op['target_skill_id'] != item.public['primary_skill_id']:
             raise ApiError(409, 'content_not_ready', 'Bài này hiện không có bộ chấm khả dụng.')
         op['private_payload'] = item.private
         if row['rag_mode'] == 'full':
@@ -57,26 +57,33 @@ def context(c, row):
 
 
 def agent_context(c, row, op, body, student):
-    """What the Member 3 Agent needs beyond the problem (``agent_runtime``): identities, the problems still
-    available in this session, and the stored mastery of the target skill. Public data only."""
-    from app.sessions import candidate_rows
-    known=c.execute('SELECT mastery,evidence_count,parameter_version FROM knowledge_states WHERE student_id=%s AND skill_id=%s',
-                    (student,op['target_skill_id'])).fetchone()
-    choices = candidate_rows(c, row)
+    """What the Member 3 Agent needs beyond the problem (``agent_runtime``): identities, the problems already
+    given in this session, the stored mastery of every skill and the BKT parameters ``persist_evidence`` uses."""
+    used=c.execute('SELECT DISTINCT problem_id FROM opportunities WHERE session_id=%s',(row['session_id'],)).fetchall()
+    known=c.execute('SELECT skill_id,mastery,evidence_count,parameter_version FROM knowledge_states WHERE student_id=%s',
+                    (student,)).fetchall()
+    parameters={}
+    for validator,version in (('g2-v1',knowledge.VIETNAMESE_INIT_VERSION),('default',None)):
+        try:
+            found=progress.parameters_for(c,op['target_skill_id'],version)
+        except ValueError:
+            continue
+        parameters[validator]={k:found[k] for k in ('parameter_version','prior','learn','guess','slip','forget') if k in found}
     context = {'session_id':str(row['session_id']),'student_id':student,'request_id':str(body.request_id),
             'opportunity_id':str(op['opportunity_id']),'relation':op['relation'],
             'assistance_level':op['assistance_level'],
-            'available_problem_ids':[p['problem_id'] for p in choices],
-            'mastery':{'skill_id':op['target_skill_id'],'mastery':known['mastery'],'evidence_count':known['evidence_count'],
-                       'parameter_version':known['parameter_version']} if known else None}
+            'session_problem_ids':[u['problem_id'] for u in used],
+            'masteries':[dict(k) for k in known],'parameters':parameters}
     if op['assistance_level'] == MAX_HINT_LEVEL and body.action == 'submit':
         examples = c.execute('''SELECT d.family_id,d.source_group,d.lineage_ids FROM teaching_deliveries d
             JOIN turns t USING(turn_id) WHERE t.session_id=%s AND d.kind='example' ''',
             (row['session_id'],)).fetchall()
         shown_families = {example['family_id'] for example in examples}
         shown_sources = {source for example in examples for source in [example['source_group'], *example['lineage_ids']]}
-        context['transfer_problem_ids'] = [p['problem_id'] for p in choices
-            if p['family_id'] not in shown_families and p['source_group'] not in shown_sources]
+        problems = c.execute('''SELECT DISTINCT ON (problem_id) problem_id,family_id,source_group FROM problems
+            WHERE topic_id=ANY(%s) ORDER BY problem_id,content_version DESC''', ([row['topic_id'], *demo_topic_ids()],)).fetchall()
+        context['example_problem_ids'] = [p['problem_id'] for p in problems
+            if p['family_id'] in shown_families or p['source_group'] in shown_sources]
     return context
 
 

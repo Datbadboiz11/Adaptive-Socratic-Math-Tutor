@@ -12,11 +12,11 @@ from app.agent.decision import (
 from app.agent.gate import (
     ACTIVE_HYPOTHESIS, RAISE_ACTIONS, asks_for_help, last_tutor_action, policy_gate,
 )
-from app.agent.mastery import prerequisite_evidence, probed, standing
+from app.agent.mastery import next_concept_open, prerequisite_evidence, probed, standing
 from app.agent.rule_policy import _pick_content, _pick_problem, rule_policy
 from app.agent.tools import ProblemRef, TurnContext
 
-MOVES_VERSION = "moves-0.2.0"
+MOVES_VERSION = "moves-0.3.0"
 # Skill nền chưa có bằng chứng chỉ được hỏi kiểm tra từ mức hint này (plan §10).
 PROBE_UNCHECKED_FROM_HINT_LEVEL = 3
 CANDIDATE_REASON = "Nước đi hợp lệ do hệ thống dựng."
@@ -209,6 +209,8 @@ def candidate_proposals(s: StudentState, ctx: TurnContext) -> list[DecisionPropo
     if difficulty is not None:
         problem_move(A.NEXT_PROBLEM, I.ADVANCE_DIFFICULTY, _pick_problem(ctx, s, target, harder_than=difficulty))
     for following in ctx.next_concepts:
+        if not next_concept_open(s, following.other_prerequisite_skill_ids):
+            continue
         problem = next((p for p in sorted(ctx.problems, key=lambda p: (p.difficulty, p.problem_id))
                         if p.concept_id == following.concept_id and p.problem_id not in s.attempted_problem_ids), None)
         problem_move(A.NEXT_PROBLEM, I.ADVANCE_CONCEPT, problem, edge_ids=[following.edge_id])

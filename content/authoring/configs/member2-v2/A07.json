@@ -24,7 +24,7 @@
       "description": "Nhân tử chung hệ số và biến"
     }
   ],
-  "model": "gpt-4o-mini",
+  "model": "gpt-5-mini",
   "max_output_tokens": 8000,
   "timeout_seconds": 60
 }

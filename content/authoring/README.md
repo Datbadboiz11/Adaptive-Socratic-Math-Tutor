@@ -22,7 +22,7 @@ python scripts/authoring/draft_content.py check --run-id m2-f05-replay-01
 
 ```powershell
 $env:AUTHORING_LLM_ENABLED = "true"
-python scripts/authoring/draft_content.py draft --source member2-v2 --config content/authoring/configs/member2-v2/N02.json --provider openai --model gpt-4o-mini --run-id m2-n02-openai-01
+python scripts/authoring/draft_content.py draft --source member2-v2 --config content/authoring/configs/member2-v2/N02.json --provider openai --model gpt-5-mini --run-id m2-n02-openai-01
 python scripts/authoring/draft_content.py check --run-id m2-n02-openai-01
 ```
 
