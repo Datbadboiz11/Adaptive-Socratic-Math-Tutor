@@ -109,6 +109,22 @@ def topic_validator_tasks(topic_id, problems, enabled):
     return sorted(kinds) if None not in kinds else []
 
 
+STRANDS = ('numbers', 'algebra', 'equations', 'functions')
+
+
+@lru_cache(maxsize=1)
+def topic_places():
+    """Grade and curriculum order of each topic; lowest listed grade wins."""
+    path = Path(__file__).resolve().parents[2] / 'content' / 'curriculum' / 'registry.v2.json'
+    registry = json.loads(path.read_text(encoding='utf-8'))
+    places = {f"TOPIC-{c['concept_id']}": (min(c['alignment']['grade_levels']), STRANDS.index(c['strand']), c['concept_id'])
+              for c in registry['concepts']}
+    for legacy in registry.get('legacy_mappings', []):
+        if legacy['legacy_concept_id'] == 'CON-LINEAR-01':
+            places['TOPIC-LINEAR-01'] = places[f"TOPIC-{legacy['concept_id']}"]
+    return places
+
+
 @router.get('/topics', response_model=list[TopicView])
 def topics(student=Depends(principal)):
     with connect() as connection:
@@ -135,8 +151,10 @@ def topics(student=Depends(principal)):
         results.append(TopicView(topic_id=topic_id, title=title, problem_count=0 if pending_review else len(problems),
             tutoring_ready=approved_demo and bool(kinds),
             internal_demo_available=not pending_review and bool(kinds if approved_demo else problems),
-            validator_available=bool(kinds), validator_task_kinds=kinds, reason=reason))
-    return results
+            validator_available=bool(kinds), validator_task_kinds=kinds, reason=reason,
+            grade=topic_places().get(topic_id, (None,))[0]))
+    places = topic_places()
+    return sorted(results, key=lambda t: (places.get(t.topic_id, (99, 9, '')), t.topic_id))
 
 
 def session_row(connection, session_id, student, lock=False):

@@ -16,6 +16,7 @@ export function useTutorSession(initialReady: boolean) {
   const [report, setReport] = useState<Report | null>(null);
   const [progressSummary, setProgressSummary] = useState<ProgressSummary | null>(null);
   const [busy, setBusy] = useState(false);
+  const [thinking, setThinking] = useState(false);
   const [error, setError] = useState("");
   const [notice, setNotice] = useState("");
   const [conflict, setConflict] = useState(false);
@@ -76,6 +77,7 @@ export function useTutorSession(initialReady: boolean) {
     finally { busyRef.current = false; setBusy(false); }
   };
   const execute = async (request: Pending): Promise<Session | null> => {
+    if (request.apply === "turn") setThinking(true);
     try {
       const data = await api<Session & Report & { session: Session; message: string }>(request.path, request.method, request.body);
       setPending(null); setConflict(false);
@@ -91,6 +93,7 @@ export function useTutorSession(initialReady: boolean) {
       refreshProgress().catch(() => {});
       return next;
     } catch (e) { if ((e as ApiFailure).retryable) setPending(request); else setPending(null); throw e; }
+    finally { setThinking(false); }
   };
   const mutation = (s: Session, action: string, extra: Record<string, unknown> = {}, apply: Pending["apply"] = "session") => execute({
     path: `sessions/${s.session_id}/${action}`, method: action === "draft" ? "PUT" : "POST",
@@ -147,7 +150,7 @@ export function useTutorSession(initialReady: boolean) {
     }, apply: "session" });
   });
   return { topics, selectedTopic, setSelectedTopic, selectedTopicData, profile, history, progressSummary,
-    session, draft, setDraft, report, busy, error, notice, conflict, pending, ready, dirty, locked,
+    session, draft, setDraft, report, busy, thinking, error, notice, conflict, pending, ready, dirty, locked,
     feedbackRef, retry, reconnect, reconcile, startSession,
     openSession: (id: string) => act(() => openSession(id)),
     submitTurn: () => act(submitTurn),

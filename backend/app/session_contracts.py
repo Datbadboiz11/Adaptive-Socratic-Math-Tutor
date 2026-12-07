@@ -27,6 +27,7 @@ class TopicView(Contract):
     validator_available: bool
     validator_task_kinds: list[DraftTaskKind]
     reason: str
+    grade: int | None = None
 
 
 class Mutation(Contract):

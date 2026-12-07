@@ -2017,6 +2017,17 @@
       "TopicView": {
         "additionalProperties": false,
         "properties": {
+          "grade": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Grade"
+          },
           "internal_demo_available": {
             "title": "Internal Demo Available",
             "type": "boolean"
