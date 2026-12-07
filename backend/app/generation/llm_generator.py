@@ -18,7 +18,7 @@ from app.generation.contracts import (
 from app.generation.verifier import MAX_MESSAGE_CHARS
 from app.llm.client import LLMCallFailed, LLMClient, LLMTimeout, usage_from_call, usage_from_failure
 
-PROMPT_VERSION = "response-prompt-0.3.0"
+PROMPT_VERSION = "response-prompt-0.4.0"
 SCHEMA_NAME = "tutor_response"
 
 I = DecisionIntent
@@ -35,13 +35,15 @@ OUTPUT_SCHEMA: dict = {
 
 # Viết gì cho từng intent. Khớp với ý của template cùng intent (``templates.TEMPLATES``).
 INTENT_GUIDE: dict[DecisionIntent, str] = {
-    I.RESOLVE_INPUT: "The submission could not be read. Ask the student to rewrite their work with one "
-                     "step per line. Do not comment on whether it is right.",
+    I.RESOLVE_INPUT: "The submission could not be graded. Ask the student to rewrite their work as "
+                     "calculations, one step per line, ending with the result in the form the problem asks. "
+                     "Do not comment on whether it is right.",
     I.RESTATE_TASK: "Help the student re-read the problem: quote the statement and ask what it asks them "
                     "to find. Do not suggest a method.",
-    I.ELICIT_REASONING: "Ask the student to explain how they obtained the step in "
-                        "assessment.first_error_step (or their last step). Stay neutral: do not say "
-                        "whether it is right and do not suggest a fix.",
+    I.ELICIT_REASONING: "Ask how the student obtained the step in assessment.first_error_step (or their "
+                        "last step), and ask them to show it by writing the smaller steps they did in the "
+                        "answer box, one per line. Stay neutral: do not say whether it is right and do not "
+                        "suggest a fix.",
     I.DISTINGUISH_HYPOTHESIS: "Ask one question that helps tell whether the error at that step comes "
                               "from the suspected error family (assessment.error_family): point to the "
                               "part of the expression to look at, not to the fix.",
@@ -106,6 +108,12 @@ FEEDBACK: dict[Check, str] = {
                               "such as 'Em có nhớ ... không?'.",
     Check.TOO_LONG: f"It was longer than {MAX_MESSAGE_CHARS} characters.",
     Check.REPEATED_MESSAGE: "It repeated a previous tutor message word for word. Say it differently.",
+    Check.UNKNOWN_STEP: "It referred to a step number the student did not write. Only point to steps that "
+                        "exist in student_work.",
+    Check.REPEATED_HINT: "It said almost the same as a previous tutor message. Give one new, more specific "
+                         "idea allowed by hint_level instead of repeating.",
+    Check.DISCOURAGES_ANSWER: "It told the student not to write their answer or result. The student must "
+                              "submit the result in the form the problem asks.",
 }
 
 INSTRUCTIONS = f"""You write the next message of a Socratic math tutor to a Vietnamese secondary-school \
@@ -159,6 +167,12 @@ message under {MAX_MESSAGE_CHARS} characters.
 "verified_correct". You may quote their step, but not judge it.
 8. Write mathematics only with numbers, letters, + - * / ^ and parentheses: no roots, no symbols such \
 as π, ≤ or ², and no calculations written in words (such as "căn 64" or "8 mũ 2").
+
+9. When previous_tutor_messages has hints, add at least one new, more specific idea allowed by \
+hint_level; do not restate the previous hint in other words.
+10. The student can only reply by typing steps into the answer box, one per line; there is no chat and \
+explanations in words cannot be graded. Ask only questions the student can answer by writing a step or a \
+calculation. Never tell the student not to write their answer or result.
 
 STYLE: Vietnamese, warm and brief. The tutor calls itself "mình" and the student "em". Point to the \
 student's own step (for example "bước 2") rather than retelling it. No markdown.

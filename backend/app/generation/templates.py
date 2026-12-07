@@ -10,18 +10,20 @@ from __future__ import annotations
 from app.agent.decision import DecisionIntent, DecisionProposal
 from app.generation.contracts import ResponseInput
 
-TEMPLATE_VERSION = "templates-0.4.0"
+TEMPLATE_VERSION = "templates-0.5.0"
 
 I = DecisionIntent
 
 TEMPLATES = {
     # Không nói "chưa đọc được": bài chỉ chấm đáp án cuối có thể đọc được nhưng chưa đúng dạng đề yêu cầu.
-    I.RESOLVE_INPUT: "Mình chưa chấm được bài làm này. Em đọc lại đề xem cần nộp gì rồi viết lại cho rõ nhé; "
-                     "nếu ghi cách làm thì mỗi bước một dòng.",
+    I.RESOLVE_INPUT: "Mình chưa chấm được bài làm này. Em đọc lại đề xem cần nộp gì rồi viết lại bằng phép tính, "
+                     "mỗi bước một dòng nhé; câu giải thích bằng lời mình chưa đọc được.",
     I.RESTATE_TASK: "Mình cùng đọc lại đề nhé: {prompt} Đề bài đang yêu cầu em tìm gì?",
-    I.ELICIT_REASONING: "Em giải thích giúp mình vì sao em viết được bước{step} như vậy không?",
-    I.DISTINGUISH_HYPOTHESIS: "Ở bước{step}, em đã biến đổi phần nào của biểu thức? "
-                              "Em kiểm tra xem phép biến đổi đó đã áp dụng cho đủ các phần chưa nhé.",
+    # Học sinh chỉ trả lời được bằng ô bài làm, nên câu hỏi nhờ em viết lại các bước chứ không giải thích bằng lời.
+    I.ELICIT_REASONING: "Em làm thế nào để ra bước{step}? Em viết lại từng bước nhỏ em đã làm vào ô bài làm, "
+                        "mỗi bước một dòng nhé.",
+    I.DISTINGUISH_HYPOTHESIS: "Ở bước{step}, phép biến đổi của em đã áp dụng cho đủ các phần của biểu thức chưa? "
+                              "Em kiểm tra rồi viết lại bước đó vào ô bài làm nhé.",
     I.PROBE_PREREQUISITE: "Trước khi làm tiếp, em thử trả lời câu này nhé: {content}",
     I.PROMPT_SELF_CHECK: "Em thử thay kết quả vào đề bài để tự kiểm tra lại nhé.",
     I.LOCATE_ERROR: "Bài làm có chỗ cần xem lại ở bước{step}. {content}",
@@ -46,7 +48,7 @@ TEMPLATES = {
 }
 GENERIC_CONTENT = {
     I.RECALL_RULE: "Em nhớ lại quy tắc của dạng bài này rồi áp dụng vào bước đang làm nhé.",
-    I.TARGET_MISCONCEPTION: "Em thử giải thích lại quy tắc em đã dùng ở bước này bằng lời của mình nhé.",
+    I.TARGET_MISCONCEPTION: "Em xem lại quy tắc em đã dùng ở bước này rồi viết lại bước đó vào ô bài làm nhé.",
     I.PROBE_PREREQUISITE: "em nhắc lại quy tắc nền của dạng bài này giúp mình nhé.",
 }
 

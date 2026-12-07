@@ -116,30 +116,42 @@ def _approved_pack_content(state):
     problem = state.get('problem', {})
     receipt = state.get('retrieval', {})
     if (teaching.get('mode') != 'full'
-            or receipt.get('fallback_reason') not in ('snapshot_unavailable', 'no_eligible_content')
-            or state.get('action') == 'submit'):
+            or receipt.get('fallback_reason') not in ('snapshot_unavailable', 'no_eligible_content')):
         return None
     approved = problem.get('_approved_teaching')
     if (not approved or approved.get('review_status') != 'human_approved'
             or approved.get('concept_id') != teaching.get('concept_id')
             or approved.get('pack_version') != teaching.get('content_version')):
         return None
+    reason = receipt['fallback_reason']
+    explanation = approved.get('explanation') if isinstance(approved.get('explanation'), str) else ''
+    if teaching_runtime.requires_worked_example(state['policy']):
+        if not explanation.strip():
+            return None
+        example = _pack_example(approved, teaching)
+        message = (explanation + (f"\n\nVí dụ khác\n{example}" if example else '')
+                   + "\n\nEm thử tự áp dụng cách này vào bài đang làm nhé.")
+        return {'message': message, 'response_source': 'reviewed_pack', 'fallback_reason': reason}
+    if state.get('action') == 'submit':
+        return None
     if state.get('action') == 'request_explanation' and state['policy']['action'] == 'explanation':
-        message = approved.get('explanation')
-        return {'message': message, 'response_source': 'reviewed_pack',
-                'fallback_reason': receipt['fallback_reason']} if isinstance(message, str) and message.strip() else None
+        return {'message': explanation, 'response_source': 'reviewed_pack',
+                'fallback_reason': reason} if explanation.strip() else None
     if state.get('action') == 'request_example' and state['policy']['action'] == 'different_example':
-        excluded = {teaching.get('family_id'), teaching.get('source_group')}
-        examples = [item for item in approved.get('examples', [])
-                    if item.get('family_id') not in excluded
-                    and item.get('source_group') not in excluded
-                    and not set(item.get('lineage_ids', [])).intersection(excluded)
-                    and isinstance(item.get('text'), str) and item['text'].strip()]
-        if examples:
-            example = sorted(examples, key=lambda item: item['content_id'])[0]
-            return {'message': example['text'], 'response_source': 'reviewed_pack',
-                    'fallback_reason': receipt['fallback_reason']}
+        example = _pack_example(approved, teaching)
+        if example:
+            return {'message': example, 'response_source': 'reviewed_pack', 'fallback_reason': reason}
     return None
+
+
+def _pack_example(approved, teaching):
+    excluded = {teaching.get('family_id'), teaching.get('source_group')}
+    examples = [item for item in approved.get('examples', [])
+                if item.get('family_id') not in excluded
+                and item.get('source_group') not in excluded
+                and not set(item.get('lineage_ids', [])).intersection(excluded)
+                and isinstance(item.get('text'), str) and item['text'].strip()]
+    return sorted(examples, key=lambda item: item['content_id'])[0]['text'] if examples else None
 
 
 def member2_fallback(state):
@@ -180,7 +192,7 @@ def model_wording(s):
     if grounded:
         return grounded
     if teaching_runtime.requires_worked_example(s['policy']):
-        return unavailable_explanation(s)
+        return _approved_pack_content(s) or unavailable_explanation(s)
     if agent_decided(s):
         # The Agent already wrote and verified this message (answer-leak verifier with the private key).
         return {'message':s['policy']['message'],'response_source':s['policy']['agent']['response_source']}
@@ -248,6 +260,8 @@ def guard(s):
     agent = policy.get('agent') if agent_decided(s) else None
     if grounded:
         candidate={'message':candidate['message'],'response_source':'reviewed_kb'}
+    elif worked_example and (pack := _approved_pack_content(s)):
+        candidate = pack
     elif worked_example:
         candidate = unavailable_explanation(s)
         action = 'ask'

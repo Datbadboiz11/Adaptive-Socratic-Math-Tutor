@@ -45,6 +45,8 @@ class Check(StrEnum):
     HINT_LEVEL_EXCEEDED = "hint_level_exceeded"  # chỉ cách làm quá mức hint đã duyệt
     MISSING_QUESTION = "missing_question"      # action là câu hỏi (diagnose, conceptual_question) mà không hỏi
     UNKNOWN_STEP = "unknown_step"              # nhắc "bước N của em" mà bài làm không có bước N
+    REPEATED_HINT = "repeated_hint"            # gợi ý gần như lặp lại một câu gia sư vừa gửi
+    DISCOURAGES_ANSWER = "discourages_answer"  # bảo học sinh đừng ghi đáp án/kết quả
     UNKNOWN_CONTENT = "unknown_content"        # trích content ID mà quyết định không có
     MISSING_CONTENT = "missing_content"        # action cần nội dung đã duyệt nhưng câu không dùng
     TOO_MANY_QUESTIONS = "too_many_questions"

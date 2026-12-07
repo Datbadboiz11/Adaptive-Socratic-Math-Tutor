@@ -183,6 +183,23 @@ def test_a_step_the_student_did_not_write_is_rejected():
     assert found("GN-15", "Em xem lại bước 3 của em: phép trừ đã chuyển vế đúng chưa?") == {"unknown_step"}
     assert found("GN-15", "Ở bước thứ ba em vừa viết, dấu đã đổi chưa?") == {"unknown_step"}
     assert found("GN-15", "Em thử làm lại từng bước một, bước đầu em định làm gì?") == set()
+    assert found("GN-15", "Em đã tính như thế nào để ra được bước 7?") == {"unknown_step"}  # gọi đáp án là "bước"
+
+
+def test_a_hint_that_restates_the_previous_one_is_rejected():
+    before = ("Em cần xem lại bước 2. Nhớ rằng mình phải chuyển hạng tử sang vế kia và giữ đúng dấu. "
+              "Hãy kiểm tra lại bước 2 mà em đã viết nhé!")
+    again = ("Em cần xem lại bước 2. Nhớ rằng mình phải đổi dấu khi chuyển vế. "
+             "Hãy kiểm tra lại bước 2 mà em đã viết nhé!")
+    assert "repeated_hint" in found("GN-04", again, previous=[before])
+    assert "repeated_hint" not in found("GN-04", again)
+    assert "repeated_hint" not in found("GN-01", again, previous=[before])  # chỉ xét câu gợi ý
+
+
+@pytest.mark.parametrize("message", ["Nhớ là không ghi đáp án trực tiếp mà chỉ ghi cách làm thôi nhé.",
+                                     "Em không cần nộp kết quả, chỉ cần xem lại bước 2 nhé."])
+def test_telling_the_student_not_to_write_the_answer_is_rejected(message):
+    assert "discourages_answer" in found("GN-04", message)
 
 
 def test_quoting_a_wrong_step_is_allowed_but_calling_it_correct_is_not():
