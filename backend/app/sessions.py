@@ -41,19 +41,31 @@ def require_demo():
         raise ApiError(403, 'demo_disabled', 'Chức năng thử nội bộ đang tắt. Chưa có xác thực sản phẩm.')
 
 
+def bearer_hash(authorization: str | None) -> str:
+    if not authorization or not authorization.startswith('Bearer ') or len(authorization) > 207:
+        raise ApiError(401, 'unauthorized', 'Hãy đăng nhập để tiếp tục.')
+    return hashlib.sha256(authorization[7:].encode()).hexdigest()
+
+
 def principal(authorization: str | None = Header(default=None)):
-    require_demo()
-    if not authorization or not authorization.startswith('Bearer '):
-        raise ApiError(401, 'unauthorized', 'Hãy chọn hồ sơ demo để bắt đầu.')
-    token = authorization[7:]
-    if len(token) > 200:
-        raise ApiError(401, 'unauthorized', 'Phiên demo không hợp lệ.')
+    """Student id of a logged-in student account, or of a demo profile while DEMO_MODE is on."""
+    token_hash = bearer_hash(authorization)
     with connect() as connection:
-        row = connection.execute('SELECT student_id FROM demo_tokens WHERE token_hash=%s AND expires_at>now()',
-                                 (hashlib.sha256(token.encode()).hexdigest(),)).fetchone()
-    if not row:
-        raise ApiError(401, 'unauthorized', 'Phiên demo hết hạn. Hãy chọn lại hồ sơ.')
-    return row['student_id']
+        account = connection.execute('''SELECT a.role,a.student_id,a.must_change_password FROM auth_tokens t
+            JOIN accounts a USING(account_id) WHERE t.token_hash=%s AND t.expires_at>now() AND NOT a.disabled''',
+            (token_hash,)).fetchone()
+        demo = None if account else connection.execute(
+            'SELECT student_id FROM demo_tokens WHERE token_hash=%s AND expires_at>now()', (token_hash,)).fetchone()
+    if account:
+        if account['role'] != 'student':
+            raise ApiError(403, 'forbidden', 'Chức năng này dành cho học sinh.')
+        if account['must_change_password']:
+            raise ApiError(403, 'password_change_required', 'Hãy đổi mật khẩu trước khi bắt đầu học.')
+        return account['student_id']
+    if demo:
+        require_demo()
+        return demo['student_id']
+    raise ApiError(401, 'unauthorized', 'Phiên đăng nhập đã hết hạn. Hãy đăng nhập lại.')
 
 
 @router.get('/demo/profiles')

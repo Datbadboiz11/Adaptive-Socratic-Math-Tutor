@@ -29,6 +29,7 @@ services:
       PGUSER: ${POSTGRES_USER:-mo_dev}
       PGPASSWORD: ${POSTGRES_PASSWORD}
       KB_MODEL_DIR: /models/kb
+      DEMO_MODE: ${DEMO_MODE:-false}
     command: ["python", "-m", "app.manage", "bootstrap"]
     volumes:
       - type: bind

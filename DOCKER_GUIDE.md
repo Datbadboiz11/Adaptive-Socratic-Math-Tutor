@@ -60,7 +60,7 @@ if (-not (Test-Path .env)) { Copy-Item .env.example .env }
 |---|---|---|
 | `POSTGRES_DB`, `POSTGRES_USER`, `POSTGRES_PASSWORD`, `POSTGRES_PORT` | `mo_tutor_dev`, `mo_dev`, `mo_local_dev_only`, `5433` | Nếu cổng `5433` bị trùng trên máy bạn, đổi sang cổng khác trong `.env` |
 | `BACKEND_PORT`, `FRONTEND_PORT` | `8000`, `3000` | Cổng truy cập API và Web trên `localhost` |
-| `DEMO_MODE`, `TUTOR_ENABLED` | `true`, `true` | Bật chế độ chọn hồ sơ demo và pipeline gia sư |
+| `DEMO_MODE`, `TUTOR_ENABLED` | `true`, `true` | Bật tài khoản demo (mục 4.1) và pipeline gia sư |
 | `LLM_ENABLED` | `false` | Để `false` khi test/dev không tốn tiền API; bật `true` và điền `OPENAI_API_KEY` (hoặc `GEMINI_API_KEY` + `LLM_PROVIDER=gemini`) nếu test LLM thật |
 | `TUTOR_RAG_MODE`, `INSTALL_RAG`, `KB_MODEL_HOST_DIR` | `full`, `false`, `./artifacts/kb-model` | Đổi `INSTALL_RAG=true` nếu muốn cài FastEmbed/ONNX thật vào Docker backend |
 | `NEO4J_URI`, `NEO4J_USER`, `NEO4J_PASSWORD` | `bolt://127.0.0.1:7687`, `neo4j`, `local-dev-only` | Dùng khi bật thêm service `neo4j` |
@@ -87,6 +87,18 @@ docker compose up --build -d --wait --wait-timeout 180
   - Giao diện Web: <http://localhost:3000>
   - Kiểm tra Backend ready (kèm trạng thái kết nối DB): <http://localhost:8000/health/ready>
   - Tài liệu API (Swagger): <http://localhost:8000/docs>
+- Đăng nhập tại <http://localhost:3000/login>. Khi `DEMO_MODE=true`, hệ thống tạo sẵn tài khoản demo:
+
+  | Vai trò | Tên đăng nhập | Mật khẩu |
+  |---|---|---|
+  | Giáo viên | `giaovien` | `giaovien123` |
+  | Học sinh | `minhanh`, `giahuy` | `hocsinh123` |
+
+  Giáo viên tạo thêm tài khoản học sinh trên trang `/teacher`. Học sinh mới phải đổi mật khẩu tạm ở lần đăng nhập đầu.
+- Tạo tài khoản giáo viên thật (không có trang tự đăng ký); lệnh hỏi mật khẩu hai lần:
+  ```powershell
+  docker compose run --rm -it init python -m app.manage create-teacher --username co.lan --name "Nguyễn Thị Lan"
+  ```
 
 ### 4.2. Chạy với Semantic RAG & Embedding model thật (Member 2 / kiểm thử full RAG)
 Nếu muốn chạy embedding ONNX đa ngôn ngữ thật trong container (thay vì `deterministic_bootstrap`):

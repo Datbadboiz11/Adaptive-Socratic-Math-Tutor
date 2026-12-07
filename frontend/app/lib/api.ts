@@ -10,6 +10,8 @@ export async function api<T>(path: string, method = "GET", body?: Record<string,
     response = await fetch(`/api/${path}`, { method, headers: { "Content-Type": "application/json" },
       body: body ? JSON.stringify(body) : undefined, cache: "no-store", signal: controller.signal });
     const data = await response.json();
+    if (response.status === 401 && path !== "auth/login") window.location.assign("/login");
+    if (data.code === "password_change_required") window.location.assign("/account");
     if (!response.ok) throw new ApiFailure(data.message || "Không thực hiện được yêu cầu.", data.code || "unknown", Boolean(data.retryable));
     return data;
   } catch (error) {
