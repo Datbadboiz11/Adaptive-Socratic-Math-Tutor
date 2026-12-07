@@ -54,6 +54,7 @@ Câu của LLM phải qua **mọi** kiểm tra. Template chỉ cần **không l�
 | `unverified_affirmation` | Câu kể nói bài làm hay một bước là đúng ("là phép khai triển đúng", "đúng rồi", "chính xác") khi bài chưa được xác minh đúng. **Trích lại** bước của học sinh thì được; **xác nhận** nó thì không. Dạng hỏi ("có đúng không") và phủ định ("chưa đúng") không bị tính | FR12-AC2, FR05-AC5 |
 | `hint_level_exceeded` | Chỉ cách làm quá mức hint. Mức 0–1: chỉ được hỏi, hoặc nhắc thao tác có trong nội dung đã duyệt/đề bài; câu kể bảo học sinh làm thao tác mới ("em cộng 6 vào hai vế") bị chặn. Mọi mức: không kể quá **một** thao tác mới, vì một chuỗi thao tác ("nhân…, rồi cộng…, và chia…") là dàn bài lời giải | plan §9, FR-13 |
 | `missing_question` | Action là câu hỏi (`diagnose`, `conceptual_question`) mà câu không hỏi gì | `ACTION_SPECS`, FR-12 |
+| `unknown_step` | Nhắc "bước N" trong bài làm của học sinh ("bước 2 của em", "bước thứ hai em vừa viết") khi bài làm có ít hơn N bước. Thêm ở 0.6.0 sau khi chạy thật trên web thấy LLM nói "bước 2 của em" với bài làm một dòng | FR-13 |
 | `unknown_content` | `content_ids_used` có ID ngoài quyết định | FR09-AC2 |
 | `missing_content` | Scaffold không dùng nội dung đã duyệt | FR12-AC3 |
 | `too_many_questions` | Quá 1 dấu "?" | FR-12, rubric "Rõ ràng" |

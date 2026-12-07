@@ -11,6 +11,7 @@
         "unverified_affirmation",
         "hint_level_exceeded",
         "missing_question",
+        "unknown_step",
         "unknown_content",
         "missing_content",
         "too_many_questions",

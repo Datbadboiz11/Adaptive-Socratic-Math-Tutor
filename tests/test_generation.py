@@ -178,6 +178,13 @@ def test_content_and_shape_checks():
     assert found("GN-01", "Em xem lại bước 1 nhé.") == {"missing_question"}  # diagnose phải hỏi
 
 
+def test_a_step_the_student_did_not_write_is_rejected():
+    assert found("GN-15", "Em xem lại bước 2 của em: phép trừ đã chuyển vế đúng chưa?") == set()
+    assert found("GN-15", "Em xem lại bước 3 của em: phép trừ đã chuyển vế đúng chưa?") == {"unknown_step"}
+    assert found("GN-15", "Ở bước thứ ba em vừa viết, dấu đã đổi chưa?") == {"unknown_step"}
+    assert found("GN-15", "Em thử làm lại từng bước một, bước đầu em định làm gì?") == set()
+
+
 def test_quoting_a_wrong_step_is_allowed_but_calling_it_correct_is_not():
     # Ca hồi quy từ review: phương trình có trong bài làm nên từng được nhận, kèm lời khẳng định nó đúng.
     assert found("GN-01", "Bước 2x − 3 = 10 của em là phép khai triển đúng. Bước 2 em làm thế nào?") \
