@@ -533,6 +533,70 @@ def _matches_goal(problem, task, expected, goal_expression, goal_equation, text)
     return None, False, None
 
 
+# Answer kinds whose final answer has no "=": a line "A = B" there means "A equals the answer".
+_VALUE_KINDS = frozenset({
+    'numeric', 'evaluate', 'polynomial', 'factored_polynomial', 'special_factoring', 'square_root',
+    'log_value', 'number_conversion', 'function_domain', 'rational_simplify', 'rational_operation',
+})
+_PAIR_WITH_SEMICOLON = re.compile(r'\(\s*([^(),;]+?)\s*;\s*([^(),;]+?)\s*\)')
+_TWO_SOLUTIONS = re.compile(r'^\s*x\s*(?:1|₁)?\s*=\s*([^=;,]+?)\s*(?:hoặc|hay|,|;)\s*x\s*(?:2|₂)?\s*=\s*([^=;,]+?)\s*$',
+                            re.IGNORECASE)
+
+
+def _rewrites(line: str) -> list[str]:
+    """Other spellings of the same line, tried only when the line itself cannot be read."""
+    compact = re.sub(r'\s*([=+\-*/<>;,(){}|!^∖\\])\s*', r'\1', line.strip())
+    out = [compact,
+           _PAIR_WITH_SEMICOLON.sub(r'(\1,\2)', compact),
+           re.sub(r',(?=[A-Za-z]\w*=)', ';', compact)]
+    if (two := _TWO_SOLUTIONS.match(line)):
+        out.append('{' + two.group(1).strip() + ';' + two.group(2).strip() + '}')
+    return [text for text in dict.fromkeys(out) if text != line]
+
+
+def _chain(problem, task, expected, goal_expression, goal_equation, line):
+    """Read "A = B = C" chains: equal numeric right sides collapse to "A = C"; in value tasks every side is the answer."""
+    if any(mark in line for mark in '<>!;≠≤≥'):
+        return None
+    sides = [side.strip() for side in line.split('=')]
+    if len(sides) < 2 or not all(sides):
+        return None
+    read = lambda text: _matches_goal(problem, task, expected, goal_expression, goal_equation, text)
+    if len(sides) >= 3 and len({re.sub(r'\s+', '', side) for side in sides[1:]}) > 1:
+        try:
+            values = [_bounded_scalar(_answer_text(task.kind, side)) for side in sides[1:]]
+        except Exception:
+            values = None
+        if values and all(value == values[0] for value in values):
+            collapsed = f'{sides[0]}={sides[-1]}'
+            matched, _, state = read(collapsed)
+            if matched:
+                return True, True, state, collapsed
+    if task.kind not in _VALUE_KINDS:
+        return None
+    matched, _, state = read(sides[-1])
+    if not matched or any(read(side)[0] is False for side in sides[:-1]):
+        return None
+    return True, True, state, sides[-1]
+
+
+def _read_line(problem, task, expected, goal_expression, goal_equation, line):
+    """``_matches_goal`` plus other spellings and "=" chains; also returns the text that was graded."""
+    matched, recognized, state = _matches_goal(problem, task, expected, goal_expression, goal_equation, line)
+    if matched:
+        return matched, recognized, state, line
+    for variant in _rewrites(line):
+        again = _matches_goal(problem, task, expected, goal_expression, goal_equation, variant)
+        if again[0] or (matched is None and again[0] is not None):
+            (matched, recognized, state), line = again, variant
+            break
+    if not matched:
+        chained = _chain(problem, task, expected, goal_expression, goal_equation, line)
+        if chained is not None:
+            return chained
+    return matched, recognized, state, line
+
+
 def _repeats_prompt(problem, task, line: str) -> bool:
     compact = lambda value: re.sub(r'\s+', '', str(value)).replace('−', '-')
     prompt = problem.get('prompt')
@@ -567,8 +631,10 @@ def validate_reviewed_task(problem: dict, steps: list[str]) -> dict:
     from app.authoring_math import expected as expected_value, response_value
 
     normalization = [{'raw': raw, 'normalized': raw.strip()} for raw in steps]
+    # Lines skipped as unreadable (1-based); extraction uses them to decide whether to run.
+    unread = []
     result = {'assessment': assessment('unverified', 'cannot_verify'),
-              'normalization': normalization, 'progress': 0}
+              'normalization': normalization, 'progress': 0, 'unread_lines': unread}
 
     def finish(status, reason, **fields):
         checked = assessment(status, reason)
@@ -602,8 +668,9 @@ def validate_reviewed_task(problem: dict, steps: list[str]) -> dict:
         previous_text = equation_text if isinstance(equation_text, str) else task.expression
         previous_state = goal_equation or goal_expression
         verified_steps = 0
+        graded = []
         for index, line in enumerate(lines, 1):
-            matched, recognized, current_state = _matches_goal(
+            matched, recognized, current_state, line = _read_line(
                 problem, task, expected, goal_expression, goal_equation, line,
             )
             if matched is None:
@@ -611,6 +678,7 @@ def validate_reviewed_task(problem: dict, steps: list[str]) -> dict:
                 # mathematical answer. Ignore an unreadable line when a later
                 # line can still be checked; an unreadable final line remains
                 # a clarification request.
+                unread.append(index + line_offset)
                 if index < len(lines):
                     continue
                 return finish('needs_clarification', 'ambiguous_input')
@@ -634,21 +702,21 @@ def validate_reviewed_task(problem: dict, steps: list[str]) -> dict:
                 reason = 'wrong_final_answer' if len(lines) == 1 else 'invalid_transformation'
                 return finish('verified_incorrect', reason, **fields)
             verified_steps += 1
+            graded.append(line)
             result['progress'] = verified_steps
             previous_text, previous_state = line, current_state or previous_state
 
-        last = lines[-1]
-        final_text = _answer_text(task.kind, last)
-        try:
-            final_value = response_value(task, final_text)
-        except Exception:
-            final_value = None
-        if (final_value == expected
-                and _is_final_reviewed_form(task, last, problem.get('prompt', ''))):
-            return finish('verified_correct', 'valid_solution',
-                          primary_skill_id=problem.get('primary_skill_id'),
-                          verification_method='symbolic_and_rule',
-                          evidence=['task:all_steps_equivalent', 'task:final_form'])
+        for last in [graded[-1], *_rewrites(graded[-1])]:
+            try:
+                final_value = response_value(task, _answer_text(task.kind, last))
+            except Exception:
+                final_value = None
+            if (final_value == expected
+                    and _is_final_reviewed_form(task, last, problem.get('prompt', ''))):
+                return finish('verified_correct', 'valid_solution',
+                              primary_skill_id=problem.get('primary_skill_id'),
+                              verification_method='symbolic_and_rule',
+                              evidence=['task:all_steps_equivalent', 'task:final_form'])
         return finish('unverified', 'valid_partial', verification_method='symbolic_and_rule',
                       evidence=['task:all_steps_equivalent_but_final_form_incomplete'])
     except (ValueError, SyntaxError, ZeroDivisionError, OverflowError, TypeError):

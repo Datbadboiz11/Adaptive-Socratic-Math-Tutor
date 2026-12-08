@@ -9,6 +9,8 @@ Agent quyết định lượt nộp bài và xin gợi ý trên bài đã duyệ
 
 Từ bản này Agent dùng KG trên web: ôn kiến thức nền (`backtrack`), quay lại bài gốc (`return_to_parent`) và chuyển concept (`advance_concept`). Trước đó phiên web gắn một chủ đề và context của Agent bị bỏ cạnh KG.
 
+Từ 7/12/2026, trước khi Agent đọc kết quả chấm, bài có dòng lẫn chữ và phép tính được tách bằng LLM extraction rồi chấm lại (`TUTOR_EXTRACTION`, xem [llm-extraction §12](../extraction/llm-extraction.v1.md#12-bản-dùng-chung-cho-mọi-dạng-bài-trên-web-7122026)). Agent nhận kết quả đã chấm lại, với số bước sai theo dòng học sinh viết.
+
 ## 2. Context Agent nhận mỗi lượt
 
 | Trường (`agent_context`) | Nguồn | Dùng để |

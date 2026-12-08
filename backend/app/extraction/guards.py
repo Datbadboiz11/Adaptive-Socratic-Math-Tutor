@@ -216,13 +216,13 @@ def occurs_whole(line: list[Token], wanted: list[tuple]) -> bool:
     return not _cut_before(line, position) and not _cut_after(line, position + len(wanted) - 1)
 
 
-def _wanted_sequences(spans: list[str]) -> list[list[tuple]]:
+def _wanted_sequences(spans: list[str], split_separators: bool = True) -> list[list[tuple]]:
     """Dãy token cần tìm cho từng đoạn. Đoạn chứa mũi tên được tách thành nhiều phương trình."""
     out = []
     for span in spans:
         groups, current = [], []
         for token in tokenize(span):
-            if token.kind == Kind.SEP:
+            if token.kind == Kind.SEP and split_separators:
                 groups.append(current)
                 current = []
             else:
@@ -234,11 +234,11 @@ def _wanted_sequences(spans: list[str]) -> list[list[tuple]]:
     return out
 
 
-def locate_spans(lines: list[list[Token]], spans: list[str]) -> list[Located]:
+def locate_spans(lines: list[list[Token]], spans: list[str], split_separators: bool = True) -> list[Located]:
     """Định vị từng đoạn theo đúng thứ tự xuất hiện. Raise ``GuardIssue`` nếu LLM không trung thành."""
     found: list[Located] = []
     line_no, start = 0, 0
-    for wanted in _wanted_sequences(spans):
+    for wanted in _wanted_sequences(spans, split_separators):
         position = None
         while line_no < len(lines):
             position = _find(lines[line_no], wanted, start)

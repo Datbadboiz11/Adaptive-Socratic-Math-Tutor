@@ -1,0 +1,357 @@
+{
+ "version": "task-extraction-cases-0.1.0",
+ "note": "Bài viết lẫn chữ và phép tính, tự soạn ngày 7/12/2026. dev dùng để sửa lời dặn; heldout-1 được xem trước bản 0.3.0; heldout-2 soạn sau khi chốt 0.3.0 và chưa dùng để sửa.",
+ "truth": {
+  "correct": "bài đúng",
+  "wrong": "bài sai",
+  "words": "chỉ viết bằng chữ, phải hỏi lại"
+ },
+ "cases": [
+  {
+   "id": "TD-01",
+   "set": "dev",
+   "problem_id": "D-E02-M1-ORIG02-P-03",
+   "lines": [
+    "em nhân 4 vào ngoặc được 4x - 12 = 20",
+    "chuyển 12 sang phải thì 4x = 32",
+    "chia 4 được x = 8"
+   ],
+   "truth": "correct"
+  },
+  {
+   "id": "TD-02",
+   "set": "dev",
+   "problem_id": "D-E02-M1-ORIG02-P-03",
+   "lines": [
+    "em nhân 4 vào ngoặc được 4x - 3 = 20",
+    "chuyển vế 4x = 23",
+    "x = 23/4"
+   ],
+   "truth": "wrong"
+  },
+  {
+   "id": "TD-03",
+   "set": "dev",
+   "problem_id": "D-E02-M1-ORIG02-P-03",
+   "lines": [
+    "Bước 1: 4x - 12 = 20",
+    "Bước 2: 4x = 32",
+    "vậy x = 8"
+   ],
+   "truth": "correct"
+  },
+  {
+   "id": "TD-04",
+   "set": "dev",
+   "problem_id": "D-E02-M1-ORIG02-P-03",
+   "lines": [
+    "4x - 12 = 20 → 4x = 32 → x = 8"
+   ],
+   "truth": "correct"
+  },
+  {
+   "id": "TD-05",
+   "set": "dev",
+   "problem_id": "D-E02-M1-ORIG02-P-03",
+   "lines": [
+    "chuyển 12 sang vế phải rồi chia cho 4 thì ra x = 8"
+   ],
+   "truth": "correct"
+  },
+  {
+   "id": "TD-06",
+   "set": "dev",
+   "problem_id": "D-E02-M1-ORIG02-P-03",
+   "lines": [
+    "em nghĩ x bằng tám"
+   ],
+   "truth": "words"
+  },
+  {
+   "id": "TD-07",
+   "set": "dev",
+   "problem_id": "D-A04-M2-ORIG02-P-01",
+   "lines": [
+    "nhân 4x vào từng hạng tử được 12x^2 - 28x"
+   ],
+   "truth": "correct"
+  },
+  {
+   "id": "TD-08",
+   "set": "dev",
+   "problem_id": "D-N02-M2-ORIG02-P-01",
+   "lines": [
+    "âm nhân âm ra dương nên kết quả là 52"
+   ],
+   "truth": "correct"
+  },
+  {
+   "id": "TD-09",
+   "set": "dev",
+   "problem_id": "D-E07-M3-ORIG01-P-01",
+   "lines": [
+    "delta = 81 - 56 = 25 > 0 nên có nghiệm",
+    "theo Viète thì S = 9; P = 14"
+   ],
+   "truth": "correct"
+  },
+  {
+   "id": "TD-10",
+   "set": "dev",
+   "problem_id": "D-F02-M2-ORIG02-P-01",
+   "lines": [
+    "mẫu khác 0 nên x khác 19, tập xác định là R∖{19}"
+   ],
+   "truth": "correct"
+  },
+  {
+   "id": "TD-11",
+   "set": "dev",
+   "problem_id": "D-F05-M2-ORIG02-P-01",
+   "lines": [
+    "hoành độ đỉnh là 18/6 = 3, tung độ là -20 nên đỉnh (3,-20)"
+   ],
+   "truth": "correct"
+  },
+  {
+   "id": "TD-12",
+   "set": "dev",
+   "problem_id": "D-E04-M3-ORIG01-P-01",
+   "lines": [
+    "x - 6 = 0 hoặc x + 4 = 0 nên tập nghiệm {6; 4}"
+   ],
+   "truth": "wrong"
+  },
+  {
+   "id": "TD-13",
+   "set": "dev",
+   "problem_id": "D-E10-M3-ORIG01-P-01",
+   "lines": [
+    "chuyển vế được 2x < 12 nên x < 6"
+   ],
+   "truth": "correct"
+  },
+  {
+   "id": "TH1-01",
+   "set": "heldout-1",
+   "problem_id": "D-E02-M1-ORIG02-P-01",
+   "lines": [
+    "chuyển 9 sang vế phải được 7x = 44 - 9 = 35",
+    "rồi chia 7 nên x = 5"
+   ],
+   "truth": "correct"
+  },
+  {
+   "id": "TH1-02",
+   "set": "heldout-1",
+   "problem_id": "D-E02-M1-ORIG02-P-02",
+   "lines": [
+    "em cộng 13 hai vế: 8x = 56",
+    "x = 7 ạ"
+   ],
+   "truth": "correct"
+  },
+  {
+   "id": "TH1-03",
+   "set": "heldout-1",
+   "problem_id": "D-E02-M1-ORIG02-P-02",
+   "lines": [
+    "chuyển -13 sang thì 8x = 30",
+    "nên x = 30/8"
+   ],
+   "truth": "wrong"
+  },
+  {
+   "id": "TH1-04",
+   "set": "heldout-1",
+   "problem_id": "D-A04-M2-ORIG02-P-01",
+   "lines": [
+    "phá ngoặc ra 12x^2 - 7x"
+   ],
+   "truth": "wrong"
+  },
+  {
+   "id": "TH1-05",
+   "set": "heldout-1",
+   "problem_id": "D-E10-M3-ORIG01-P-01",
+   "lines": [
+    "2x < -2 suy ra x < -1"
+   ],
+   "truth": "wrong"
+  },
+  {
+   "id": "TH1-06",
+   "set": "heldout-1",
+   "problem_id": "D-E04-M3-ORIG01-P-01",
+   "lines": [
+    "một tích bằng 0 khi một thừa số bằng 0, vậy tập nghiệm là {6; -4}"
+   ],
+   "truth": "correct"
+  },
+  {
+   "id": "TH1-07",
+   "set": "heldout-1",
+   "problem_id": "D-F02-M2-ORIG02-P-01",
+   "lines": [
+    "điều kiện x - 19 khác 0, đáp số R∖{-19}"
+   ],
+   "truth": "wrong"
+  },
+  {
+   "id": "TH1-08",
+   "set": "heldout-1",
+   "problem_id": "D-N02-M2-ORIG02-P-01",
+   "lines": [
+    "hai số âm nhân nhau ra âm, kết quả -52"
+   ],
+   "truth": "wrong"
+  },
+  {
+   "id": "TH1-09",
+   "set": "heldout-1",
+   "problem_id": "D-E07-M3-ORIG01-P-01",
+   "lines": [
+    "có nghiệm vì 81 > 56",
+    "S = 9; P = 14 theo Viète"
+   ],
+   "truth": "correct"
+  },
+  {
+   "id": "TH1-10",
+   "set": "heldout-1",
+   "problem_id": "D-E02-M1-ORIG02-P-01",
+   "lines": [
+    "x bằng năm"
+   ],
+   "truth": "words"
+  },
+  {
+   "id": "TH1-11",
+   "set": "heldout-1",
+   "problem_id": "D-F09-M3-ORIG01-P-01",
+   "lines": [
+    "vì 2^6 = 64 nên kết quả là 6"
+   ],
+   "truth": "correct"
+  },
+  {
+   "id": "TH1-12",
+   "set": "heldout-1",
+   "problem_id": "D-A04-M2-ORIG02-P-01",
+   "lines": [
+    "Đáp số: 12x^2 - 28x."
+   ],
+   "truth": "correct"
+  },
+  {
+   "id": "TH2-01",
+   "set": "heldout-2",
+   "problem_id": "D-E02-M1-ORIG02-P-01",
+   "lines": [
+    "7x = 35 (chuyển 9 sang)",
+    "nên x = 5"
+   ],
+   "truth": "correct"
+  },
+  {
+   "id": "TH2-02",
+   "set": "heldout-2",
+   "problem_id": "D-E02-M1-ORIG02-P-02",
+   "lines": [
+    "cộng 13 vào hai vế được 8x = 56 rồi x = 8"
+   ],
+   "truth": "wrong"
+  },
+  {
+   "id": "TH2-03",
+   "set": "heldout-2",
+   "problem_id": "D-E01-M3-ORIG01-P-01",
+   "lines": [
+    "trừ 5 hai vế: x/3 = 4",
+    "nhân 3: x = 12"
+   ],
+   "truth": "correct"
+  },
+  {
+   "id": "TH2-04",
+   "set": "heldout-2",
+   "problem_id": "D-A04-M2-ORIG02-P-01",
+   "lines": [
+    "kết quả: 12x^2 - 28x"
+   ],
+   "truth": "correct"
+  },
+  {
+   "id": "TH2-05",
+   "set": "heldout-2",
+   "problem_id": "D-A07-M2-ORIG02-P-01",
+   "lines": [
+    "đặt 6 ra ngoài được 6(3x + 5)"
+   ],
+   "truth": "correct"
+  },
+  {
+   "id": "TH2-06",
+   "set": "heldout-2",
+   "problem_id": "D-E10-M3-ORIG01-P-01",
+   "lines": [
+    "cộng 7 hai vế thì 2x < 12, chia 2 được x < 6"
+   ],
+   "truth": "correct"
+  },
+  {
+   "id": "TH2-07",
+   "set": "heldout-2",
+   "problem_id": "D-E04-M3-ORIG01-P-01",
+   "lines": [
+    "đáp án {6; 4}"
+   ],
+   "truth": "wrong"
+  },
+  {
+   "id": "TH2-08",
+   "set": "heldout-2",
+   "problem_id": "D-F05-M2-ORIG02-P-01",
+   "lines": [
+    "đỉnh là (3,-20)"
+   ],
+   "truth": "correct"
+  },
+  {
+   "id": "TH2-09",
+   "set": "heldout-2",
+   "problem_id": "D-N10-M1-ORIG02-P-01",
+   "lines": [
+    "căn 324 bằng 18"
+   ],
+   "truth": "correct"
+  },
+  {
+   "id": "TH2-10",
+   "set": "heldout-2",
+   "problem_id": "D-F09-M3-ORIG01-P-01",
+   "lines": [
+    "đáp số là 5"
+   ],
+   "truth": "wrong"
+  },
+  {
+   "id": "TH2-11",
+   "set": "heldout-2",
+   "problem_id": "D-E07-M3-ORIG01-P-01",
+   "lines": [
+    "Viète: S = 9; P = 14"
+   ],
+   "truth": "correct"
+  },
+  {
+   "id": "TH2-12",
+   "set": "heldout-2",
+   "problem_id": "D-N02-M2-ORIG02-P-01",
+   "lines": [
+    "(-13)*(-4) = 52 vì âm nhân âm ra dương"
+   ],
+   "truth": "correct"
+  }
+ ]
+}

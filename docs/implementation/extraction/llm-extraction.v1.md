@@ -1,6 +1,6 @@
 # LLM extraction cho Analyzer, bản v1
 
-**Trạng thái:** bản nháp của Member 3, code và test xong. **Member 1 đã review và chốt 5 điểm hợp đồng tại §9 (30/11/2026).** **Chưa chạy với model thật**; mọi test dùng LLM giả.
+**Trạng thái:** **từ 7/12/2026 web dùng bản dùng chung cho mọi dạng bài (§12)**, đã chạy với model thật trên 37 bài. Bản `g2-v1` (§1–§11) chỉ cho phương trình bậc nhất, vẫn giữ cho bộ đánh giá 32 ca và graph của Agent. Member 1 đã review và chốt 5 điểm hợp đồng tại §9 (30/11/2026).
 **Liên quan:** plan §8.2, PRD FR-04, FR-05; grammar nhập bài [`g2-v1`](../mvp/phase1/INPUT_GRAMMAR.md); [Agent LLM](../agent/llm-agent.v1.md) (dùng chung client và cách đo chi phí).
 
 ## 1. Vai trò
@@ -156,8 +156,8 @@ Kết quả hiện có: chỉ luật 19/19 khớp; LLM giả 32/32 khớp, `sile
 
 | Giới hạn | Ảnh hưởng | Khi nào xử lý |
 |---|---|---|
-| Chưa chạy với model thật | Chưa biết model có hay sửa bài làm không (`fidelity_blocks`), có ca nào lọt không (`silent_changes`), tỷ lệ hỏi lại thừa, latency | Khi được phép dùng API |
-| Chỉ phủ grammar `g2-v1` (E02) | 39 concept còn lại chưa có extraction | Khi Member 1 mở rộng grammar |
+| Bản `g2-v1` chưa chạy với model thật | Chưa biết model có hay sửa bài làm không (`fidelity_blocks`), có ca nào lọt không (`silent_changes`), tỷ lệ hỏi lại thừa, latency | Bản dùng chung đã chạy thật (§12.4); chạy `evaluate_extraction.py --llm openai` nếu cần số của bản `g2-v1` |
+| Bản `g2-v1` chỉ phủ grammar của E02 | 39 concept còn lại không dùng được bản này | Đã có bản dùng chung cho cả 40 concept (§12) |
 | Chưa xác minh câu trả lời cho câu hỏi kiểm tra prerequisite | `probe_checker` vẫn là stub trả "unverified" | Cần câu hỏi có đáp án (Member 2) và so sánh tương đương toán (Member 1) |
 | Toán viết bằng lời **không** đứng sát phương trình ("x = 8 rồi nhân thêm 2") chưa bị luật chặn | Phần "nhân thêm 2" có thể bị bỏ; chỉ lời dặn LLM (`math_in_words`) ngăn. Luật không phân biệt được với lời văn thường ("em nhân 2 vào ngoặc rồi được...") | Đo bằng `silent_changes` trên bộ ca có đáp án và đọc lại `llm_output` của ca thật; thêm ca vào bộ dev khi gặp |
 | Danh sách tên hàm (`MATH_WORDS`) là danh sách đóng | Tên hàm lạ viết cách dấu ngoặc ("x = 8 arccot 2") có thể bị coi là lời văn | Bổ sung khi gặp; tên hàm dính liền `(` thì đã luôn bị chặn |
@@ -171,3 +171,95 @@ Kết quả hiện có: chỉ luật 19/19 khớp; LLM giả 32/32 khớp, `sile
 .\.venv\Scripts\python.exe research/extraction/evaluate_extraction.py --llm fake
 .\.venv\Scripts\python.exe scripts/exports/export_agent_contracts.py --check
 ```
+
+## 12. Bản dùng chung cho mọi dạng bài trên web (7/12/2026)
+
+### 12.1. Vì sao có bản này
+
+Bản `g2-v1` viết khi web chỉ có bài phương trình bậc nhất, nên chốt chặn kiểm đoạn tách ra theo cú pháp của dạng đó. Sau khi web mở rộng lên 40 concept với bộ chấm nhiều dạng bài của Member 1 (`backend/app/step_validator.py`), extraction chưa được cập nhật và chưa nối vào lượt gia sư trên web. Trước bản này, dòng lẫn chữ và phép tính bị bộ chấm bỏ qua; nếu là dòng cuối thì web bảo học sinh viết lại.
+
+Bỏ qua dòng giữa còn làm **chẩn đoán sai chỗ**. Với đề `4(x − 3) = 20` và bài:
+
+```text
+em nhân 4 vào ngoặc được 4x - 3 = 20
+chuyển vế 4x = 23
+x = 23/4
+```
+
+không có extraction, bộ chấm bỏ hai dòng đầu, chỉ thấy đáp án cuối sai: báo sai ở bước 3, lỗi chung `M_E02_G2`. Có extraction: sai ở bước 1, lỗi quên nhân phân phối `M_EQ_DIST_01`.
+
+### 12.2. Thiết kế
+
+Không viết luật riêng cho từng dạng. Phần đọc và hiểu phép tính của từng dạng là việc bộ chấm đã làm, extraction chỉ dùng lại.
+
+```text
+bài nộp ──→ bộ chấm ──(đọc được mọi dòng, hoặc dòng bị bỏ chỉ có lời)──────────────→ giữ kết quả, không gọi LLM
+              └──(bỏ qua một dòng có số hay ký hiệu toán)──→ LLM chọn đoạn ──→ chốt chặn ──→ bộ chấm chấm lại
+                                                                     └──(không đạt)──→ giữ kết quả cũ
+```
+
+| File | Việc |
+|---|---|
+| `backend/app/step_validator.py` | Thêm `unread_lines`: các dòng bộ chấm bỏ qua vì không đọc được. Không đổi cách chấm |
+| `backend/app/extraction/task_extractor.py` | `TaskExtractor`: lời dặn chung cho mọi dạng, gọi model một lần, chốt chặn nguyên văn |
+| `backend/app/extraction/guards.py` | `locate_spans(..., split_separators=False)`: giữ `;` trong đoạn vì đáp án nhiều dạng có `;` (`S=9; P=14`, `{6; -4}`) |
+| `backend/app/extraction_runtime.py` | `revalidate`: quyết định có gọi không, chấm lại, đổi số bước về dòng học sinh viết |
+| `backend/app/tutor.py` | Node `validate` gọi `revalidate` với bài đã duyệt |
+| `tests/test_task_extraction.py` | 26 test, LLM giả |
+| `contracts/extraction/task-cases.live.v1.json`, `research/extraction/run_task_extraction.py` | 37 bài có nhãn và script chạy thật |
+
+Phiên bản: `task-extractor-0.1.0`, `task-extraction-prompt-0.3.0`. Model là `OPENAI_MODEL` (`gpt-4o-mini`). Bật tắt bằng `TUTOR_EXTRACTION` (`llm` mặc định, `off`); cần `LLM_ENABLED=true`, có key và phiên còn lượt gọi.
+
+### 12.3. Chốt chặn
+
+Kết quả tách chỉ được dùng khi qua đủ các bước sau; không qua thì giữ nguyên kết quả chấm cũ (học sinh được mời viết lại như trước) và ghi lý do vào `validation.extraction`:
+
+1. **Nguyên văn** (`not_verbatim`, `partial_span`, `unextracted_math`): dùng lại chốt chặn của §5. Đoạn phải có nguyên văn trong bài, không cắt dở biểu thức, và không còn ký hiệu phép toán nằm ngoài mọi đoạn. Số đứng sau từ chỉ phép toán ("nhân 4x vào") bị coi là phần dở của biểu thức nên không thể thành một bước.
+2. **Bộ chấm đọc được đoạn cuối** (`validator_unreadable`). Đoạn giữa không đọc được thì bị bỏ qua, như dòng gõ thường.
+3. **Bước giữa sai mà đáp án cuối đúng** (`final_answer_correct`): không tin. Bộ chấm hiện coi phép tính phụ như `18/6 = 3` (bài tìm đỉnh) hay `7x = 44 - 9 = 35` là bước sai; extraction không được làm lỗi đó lộ ra nhiều hơn.
+
+Chỉ gửi đề bài và bài làm cho model. Số bước sai được đổi về dòng học sinh viết (`first_error_step`, `evidence`), nên giao diện và Agent vẫn chỉ đúng dòng. Bài làm lưu trong `turns.steps` vẫn là bản gốc.
+
+### 12.4. Chạy thật (7/12/2026)
+
+37 bài viết lẫn chữ, tự soạn, gán nhãn đúng/sai/chỉ có chữ. Bộ `dev` (13) dùng để sửa lời dặn qua ba bản; `heldout-1` (12) được xem khi sửa bản 0.3.0; `heldout-2` (12) soạn sau khi chốt 0.3.0, chưa dùng để sửa. Lần chạy cuối bằng `run_task_extraction.py`:
+
+| Bộ | Chấm đúng (không / có extraction) | Hỏi lại | Chấm sai |
+|---|---|---|---|
+| dev (13) | 2 / **11** | 11 / 2 | 0 / 0 |
+| heldout-1 (12) | 1 / **10** | 11 / 2 | 0 / 0 |
+| heldout-2 (12) | 0 / **8** | 12 / 3 | 0 / **1** |
+
+36 lần gọi, latency trung vị 2,8 s, lớn nhất 7,3 s; tổng 0,0055 USD. Cộng các lần chạy khi sửa lời dặn, tổng chi phí khoảng 0,016 USD. Kết quả thô ở `data/extraction/` (không commit).
+
+- "Chấm đúng" tính cả bài sai được báo sai và bài chỉ có chữ được hỏi lại. Bài sai duy nhất có nhiều dòng (`TD-02`) được chỉ đúng dòng 1 và đúng lỗi phân phối.
+- **Ca chấm sai (`TH2-12`) là lỗi có sẵn của bộ chấm:** dòng `(-13)*(-4) = 52` gõ thuần phép tính cũng bị chấm sai ở dạng bài tính giá trị; `√324 = 18` và `4x(3x-7) = 12x^2 - 28x` cũng vậy. Bộ chấm chỉ nhận đáp án đứng riêng (`52`). Extraction chỉ làm ca này hiện ra sớm hơn: trước đây học sinh bị bảo viết lại, rồi gõ đúng dòng đó vẫn bị chấm sai. Đã sửa ở bộ chấm, xem 12.6.
+- Những bài còn bị hỏi lại: model bỏ sót phép toán trong lời ("chuyển -13 sang"), viết lại đoạn ("căn 324" thành ký hiệu), hoặc bị quy tắc `final_answer_correct` chặn.
+- Model `temperature = 0` nhưng vẫn dao động giữa các lần: cùng bộ dev, một lần chạy trước được 12/13.
+
+### 12.5. Giới hạn
+
+| Giới hạn | Ảnh hưởng |
+|---|---|
+| Bộ 37 bài nhỏ, tự soạn, một người gán nhãn | Chỉ cho thấy cách hoạt động, chưa phải đánh giá chính thức |
+| Lượt có dòng lẫn chữ chậm thêm khoảng 1–7 s | Lượt gõ thuần phép tính không đổi |
+| Mọi lỗi (model, chốt chặn, bộ chấm) đều quay về cách cũ | Học sinh có thể vẫn bị bảo viết lại; không có chuyện bài bị chấm theo đoạn chưa kiểm |
+| Kết quả 12.4 đo trước khi sửa bộ chấm (12.6) | Ca `TH2-12` nay được chấm đúng khi gõ thuần phép tính; chưa chạy lại bộ 37 bài bằng model thật |
+
+### 12.6. Sửa bộ chấm: cách viết đúng bị chấm sai (7/12/2026)
+
+Thử bộ chấm trên cả 240 bài đã duyệt, mỗi bài nộp đáp án mẫu viết theo vài cách, một đáp án sai và nguyên đề. Không bài sai nào được chấm đúng, nhưng có cách viết đúng bị chấm sai hoặc bị bảo viết lại:
+
+| Cách viết | Trước khi sửa | Ví dụ |
+|---|---|---|
+| `phép tính = kết quả` ở dạng có đáp án là số hay biểu thức | Chấm **sai**, 96/240 bài (tính số, tính giá trị, khai triển, phân tích nhân tử, căn) | `(-13)*(-4) = 52`, `4x(3x-7) = 12x^2 - 28x` |
+| Chuỗi `A = B = C` | Chấm **sai** | `7x = 44 - 9 = 35`, `x = 35/7 = 5`, `x = 18/6 = 3` |
+| Có dấu cách quanh phép toán | Bảo viết lại | `45 / 126 < 49 / 126`, `x != 2 ; S = {9}` |
+| Khác định dạng đề yêu cầu | Bảo viết lại | `(3; -20)`, `S=9, P=14`, `x = 6 hoặc x = -4`, `D = R∖{19}`, `log2(64) = 6` |
+
+Cách sửa trong `step_validator.py` (`_read_line`), chỉ chạy khi dòng không được chấm đúng như cũ:
+
+1. **Viết lại cùng một dòng** (`_rewrites`): bỏ dấu cách quanh phép toán; `(a; b)` thành `(a,b)`; `S=9, P=14` thành `S=9;P=14`; `x = a hoặc x = b` thành `{a;b}`. Bản viết lại chỉ được dùng khi nó được chấm đúng, hoặc khi dòng gốc không đọc được.
+2. **Chuỗi dấu bằng** (`_chain`): `A = B = C` mà các vế phải bằng nhau về số thì thu về `A = C`. Ở dạng có đáp án là số hay biểu thức, `A = B` đúng khi vế cuối là đáp án và không vế nào bị chấm sai. Chuỗi lặp lại cùng một vế (`x^2-9x+20=0=0`) không được thu gọn.
+
+Dòng cuối vẫn phải qua kiểm dạng đáp án cuối như trước, nên `(-13)*(-4) = (-13)*(-4)` hay `52 = (-13)*(-4)` không được chấm đúng. Test: `tests/test_validator_written_forms.py` (đúng được nhận, sai vẫn bị bắt, cả 240 đáp án mẫu viết có dấu cách và viết dạng chuỗi).

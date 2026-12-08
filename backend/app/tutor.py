@@ -10,7 +10,7 @@ from app.math_validator import validate_bounded, assessment
 from app.member2_runtime import ASSESSMENT_MODE
 from app.knowledge import eligibility
 from app.checkpoints import PostgresCheckpoints
-from app import agent_runtime, teaching_runtime
+from app import agent_runtime, extraction_runtime, teaching_runtime
 
 PIPELINE_VERSION='socratic-1.1.0'
 POLICY_VERSION='g2-policy-1.0.0'
@@ -48,7 +48,10 @@ def outcome_eligibility(problem, assessment_result, opportunity, observed, near)
 def validate_turn(state):
     problem = state['problem']
     if state['action'] == 'submit':
-        return {'validation': validate_bounded(problem, state['steps'])}
+        validation = validate_bounded(problem, state['steps'])
+        if problem.get('assessment_mode') == ASSESSMENT_MODE:
+            validation = extraction_runtime.revalidate(state, validation)
+        return {'validation': validation}
     checked = assessment('unverified', 'cannot_verify')
     if problem.get('assessment_mode') == ASSESSMENT_MODE:
         checked['validator_version'] = 'g2-v1'
