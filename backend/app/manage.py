@@ -164,10 +164,42 @@ def seed_problem(connection, topic_id, source_group, public, private):
     return True
 
 
+def create_teacher(username, display_name, password):
+    from app.accounts import create_account
+    with connect() as connection:
+        return str(create_account(connection, username=username.strip().lower(), display_name=display_name,
+                                  role='teacher', password=password, must_change_password=False))
+
+
+def read_password():
+    import getpass
+    import sys
+    if not sys.stdin.isatty():
+        return sys.stdin.readline().rstrip('\n')
+    first, second = getpass.getpass('Mật khẩu: '), getpass.getpass('Nhập lại mật khẩu: ')
+    if first != second:
+        raise SystemExit('Hai lần nhập mật khẩu không khớp.')
+    return first
+
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser()
-    parser.add_argument('command', choices=['migrate', 'seed', 'bootstrap'])
+    parser.add_argument('command', choices=['migrate', 'seed', 'bootstrap', 'create-teacher'])
+    parser.add_argument('--username')
+    parser.add_argument('--name')
     args = parser.parse_args()
+    if args.command == 'create-teacher':
+        if not args.username or not args.name:
+            raise SystemExit('Cần --username và --name.')
+        password = read_password()
+        if len(password) < 8:
+            raise SystemExit('Mật khẩu cần ít nhất 8 ký tự.')
+        from app.sessions import ApiError
+        try:
+            print(json.dumps({'teacher_account_id': create_teacher(args.username, args.name, password)}))
+        except ApiError as error:
+            raise SystemExit(error.message)
+        raise SystemExit(0)
     result = {}
     if args.command in ('migrate', 'bootstrap'):
         with connect() as connection:
@@ -178,6 +210,10 @@ if __name__ == '__main__':
             from app.member2_runtime import seed_member2, seed_team_expansion
             result['member2_seed'] = seed_member2(connection)
             result['team_expansion_seed'] = seed_team_expansion(connection)
+            from app.db import demo_enabled
+            if demo_enabled():
+                from app.accounts import seed_demo_accounts
+                result['demo_accounts'] = seed_demo_accounts(connection)
     if args.command == 'bootstrap':
         from app.kb_bootstrap import sync_runtime_snapshot
         result['kb_sync'] = sync_runtime_snapshot()

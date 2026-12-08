@@ -236,11 +236,17 @@
 .search-field { position: relative; display: flex; align-items: center; width: min(100%, 390px); margin: 0; }
 .search-field > svg { position: absolute; inset-inline-start: 14px; color: var(--muted); pointer-events: none; }
 .search-field input { min-width: 0; width: 100%; padding-inline-start: 42px; font-size: 14px; }
+.grade-filter { display: flex; flex-wrap: wrap; gap: 8px; margin: -9px 0 28px; }
+.grade-filter button { min-height: 40px; padding: 6px 16px; border-radius: 999px; font-size: .875rem; }
+.grade-filter button[aria-pressed="true"] { border-color: var(--primary); background: var(--primary-soft); color: var(--primary-hover); font-weight: 600; }
+.grade-group + .grade-group { margin-top: 36px; }
+.grade-head { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; padding-bottom: 10px; border-bottom: 1px solid var(--line); }
+.grade-head h2 { margin: 0; font-size: 1.25rem; }
 .topic-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
 .topic-card { display: flex; flex-direction: column; align-items: start; padding: 24px; }
 .topic-card .section-head { width: 100%; margin-bottom: 24px; }
 .topic-icon { display: inline-flex; align-items: center; justify-content: center; width: 45px; height: 45px; background: var(--primary-soft); color: var(--primary); border-radius: 10px; }
-.topic-card h2 { font-size: 18px; line-height: 1.6; }
+.topic-card h3 { margin: 0 0 6px; font-size: 18px; line-height: 1.6; }
 .topic-card > p { color: var(--muted); font-size: 13px; margin-bottom: 3px; }
 .topic-card details { width: 100%; margin-bottom: 18px; }
 .topic-card details p { color: var(--muted); }
@@ -442,3 +448,13 @@
   .section-head { align-items: start; }
   .topic-card .section-head { gap: 8px; }
 }
+.thinking-note { display: flex; align-items: center; gap: 14px; padding: 18px; border-radius: 10px; background: var(--primary-soft); }
+.thinking-note div { display: flex; flex-direction: column; gap: 3px; }
+.thinking-note strong { color: var(--primary-hover); font-size: 15px; }
+.thinking-note div span { color: var(--muted); font-size: 13px; line-height: 1.6; }
+.thinking-dots { display: inline-flex; gap: 5px; }
+.thinking-dots span { width: 8px; height: 8px; border-radius: 50%; background: var(--primary); animation: thinking-bounce 1.2s infinite ease-in-out; }
+.thinking-dots span:nth-child(2) { animation-delay: .15s; }
+.thinking-dots span:nth-child(3) { animation-delay: .3s; }
+@keyframes thinking-bounce { 0%, 80%, 100% { opacity: .3; transform: translateY(0); } 40% { opacity: 1; transform: translateY(-4px); } }
+@media (prefers-reduced-motion: reduce) { .thinking-dots span { animation: none; opacity: .7; } }

@@ -54,6 +54,9 @@ Câu của LLM phải qua **mọi** kiểm tra. Template chỉ cần **không l�
 | `unverified_affirmation` | Câu kể nói bài làm hay một bước là đúng ("là phép khai triển đúng", "đúng rồi", "chính xác") khi bài chưa được xác minh đúng. **Trích lại** bước của học sinh thì được; **xác nhận** nó thì không. Dạng hỏi ("có đúng không") và phủ định ("chưa đúng") không bị tính | FR12-AC2, FR05-AC5 |
 | `hint_level_exceeded` | Chỉ cách làm quá mức hint. Mức 0–1: chỉ được hỏi, hoặc nhắc thao tác có trong nội dung đã duyệt/đề bài; câu kể bảo học sinh làm thao tác mới ("em cộng 6 vào hai vế") bị chặn. Mọi mức: không kể quá **một** thao tác mới, vì một chuỗi thao tác ("nhân…, rồi cộng…, và chia…") là dàn bài lời giải | plan §9, FR-13 |
 | `missing_question` | Action là câu hỏi (`diagnose`, `conceptual_question`) mà câu không hỏi gì | `ACTION_SPECS`, FR-12 |
+| `unknown_step` | Nhắc "bước N" trong bài làm của học sinh ("bước 2 của em", "bước thứ hai em vừa viết") khi bài làm có ít hơn N bước. Thêm ở 0.6.0 sau khi chạy thật trên web thấy LLM nói "bước 2 của em" với bài làm một dòng | FR-13 |
+| `repeated_hint` | Gợi ý (`minimal_hint`, `scaffold`) có từ 50% số từ trở lên trùng một câu gia sư trong 3 câu gần nhất (Jaccard), tức là nói lại gợi ý cũ dù mức đã tăng. Thêm ở 0.7.0 | FR13-AC2 |
+| `discourages_answer` | Bảo học sinh đừng ghi đáp án/kết quả hoặc "chỉ ghi cách làm": đề luôn cần nộp kết quả. Thêm ở 0.7.0 | FR-12 |
 | `unknown_content` | `content_ids_used` có ID ngoài quyết định | FR09-AC2 |
 | `missing_content` | Scaffold không dùng nội dung đã duyệt | FR12-AC3 |
 | `too_many_questions` | Quá 1 dấu "?" | FR-12, rubric "Rõ ràng" |
@@ -176,3 +179,14 @@ Chưa chạy lại với model thật, nên chưa biết tỷ lệ hỏi hai câ
 .\.venv\Scripts\python.exe research/generation/evaluate_generation.py --llm fake
 .\.venv\Scripts\python.exe scripts/exports/export_agent_contracts.py --check
 ```
+
+## Thay đổi sau khi chạy thật trên web (12/2026)
+
+Chạy Agent với gpt-5-mini qua API web cho thấy bốn chỗ chưa ổn; sửa ở tầng chung nên áp dụng cho cả 40 concept:
+
+- **Học sinh không trả lời được câu hỏi của gia sư.** Web chỉ có ô bài làm, câu giải thích bằng lời bị chấm là `needs_clarification`. Từ `templates-0.5.0` và `response-prompt-0.4.0`, câu hỏi cách làm (`elicit_reasoning`, `distinguish_hypothesis`, câu dự phòng của `target_misconception`) nhờ em viết lại các bước vào ô bài làm; prompt có luật 10 nói rõ kênh trả lời. Câu hỏi kiểm tra kiến thức nền (`probe_prerequisite`) chưa đổi vì web chưa chấm câu trả lời của probe.
+- **Gợi ý mức 4 cụt** khi kho kiến thức không có nội dung phù hợp: nay dùng phần giải thích và một ví dụ khác trong gói bài đã duyệt (`reviewed_pack`), giống nút "Giải thích" và "Xem ví dụ khác".
+- **Gợi ý mức sau lặp lại mức trước:** luật 9 trong prompt và kiểm tra `repeated_hint`.
+- **LLM bảo học sinh đừng ghi đáp án:** luật 10 trong prompt và kiểm tra `discourages_answer`.
+
+Kết quả thực nghiệm ở Chương 5 dùng `response-verifier-0.5.0`, `response-prompt-0.3.0` và `templates-0.4.0`.

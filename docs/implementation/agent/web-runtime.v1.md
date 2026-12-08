@@ -9,6 +9,8 @@ Agent quyết định lượt nộp bài và xin gợi ý trên bài đã duyệ
 
 Từ bản này Agent dùng KG trên web: ôn kiến thức nền (`backtrack`), quay lại bài gốc (`return_to_parent`) và chuyển concept (`advance_concept`). Trước đó phiên web gắn một chủ đề và context của Agent bị bỏ cạnh KG.
 
+Từ 7/12/2026, trước khi Agent đọc kết quả chấm, bài có dòng lẫn chữ và phép tính được tách bằng LLM extraction rồi chấm lại (`TUTOR_EXTRACTION`, xem [llm-extraction §12](../extraction/llm-extraction.v1.md#12-bản-dùng-chung-cho-mọi-dạng-bài-trên-web-7122026)). Agent nhận kết quả đã chấm lại, với số bước sai theo dòng học sinh viết.
+
 ## 2. Context Agent nhận mỗi lượt
 
 | Trường (`agent_context`) | Nguồn | Dùng để |
@@ -64,3 +66,15 @@ Agent cập nhật BKT bằng bộ tham số mặc định, trong khi web dùng 
 - Readiness cần hai lần đúng độc lập gần nhất của skill ghi trong state của Agent. Mastery đồng bộ từ DB không mang lịch sử này, nên học sinh mới vào phiên phải làm đúng hai bài trước khi được chuyển concept, dù mastery cũ đã cao.
 - Lỗi thao tác (ví dụ sai dấu) với skill nền chỉ có ước lượng thấp thì không ôn nền (G30). Muốn ôn nền phải có bằng chứng trực tiếp: lỗi quy cho skill nền hoặc câu hỏi kiểm tra chưa đạt.
 - Báo cáo phiên gom theo skill; chưa vẽ đường đi giữa các concept.
+
+## 8. Chạy thật với gpt-5-mini (12/2026)
+
+Năm đợt, 94 lượt có Agent qua API web (đăng nhập, tạo phiên, nộp bài, xin gợi ý), trên 12 concept từ lớp 6 đến lớp 11. Mọi lượt do Agent quyết định, không lượt nào rơi về Rule-policy, không lần nào lộ đáp án. Latency mỗi lượt: trung vị 7–10 s, lớn nhất 18,7 s (lượt đầu phiên).
+
+**Ôn kiến thức nền qua KG.** Học sinh có skill nền ước lượng thấp (0,15, 3 observation) làm sai bài của concept sau:
+
+- Chỉ bấm "Xin gợi ý": Agent tăng gợi ý tới mức 4, không ôn nền (N02, F05, F09). Rule-policy trong cùng tình huống ôn nền ở mức 3. Lời dặn có hai dòng cùng áp dụng ("vẫn sai ở mức ≥ 3 thì ôn nền" và "xin giúp thì tăng một mức") và model chọn dòng sau.
+- Đã lên mức 3 mà vẫn nộp sai: Agent ôn nền (N02 → N01, F05 → F01), học sinh làm đúng bài ôn, Agent quay lại đúng bài gốc và học sinh làm đúng.
+
+Chưa sửa lời dặn: lần sửa trước (`agent-prompt-0.8.0`) làm kết quả trên bộ có nhãn kém đi, nên muốn đổi thứ tự ưu tiên phải chạy lại bộ đó. Kịch bản demo luồng KG: nền yếu → nộp sai → xin gợi ý tới mức 3 → nộp sai tiếp.
+

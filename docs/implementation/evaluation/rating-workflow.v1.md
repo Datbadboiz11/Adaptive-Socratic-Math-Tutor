@@ -1,6 +1,6 @@
 # Quy trình chấm ẩn cấu hình, bản v1
 
-**Trạng thái:** bản nháp của Member 3, code và test xong, **chưa có lượt chấm thật nào**. Đã tạo bộ bài pilot từ câu model thật của lô `dev-04` (§6.1), chờ hai người chấm.
+**Trạng thái:** code và test xong. **Đã chấm bộ test `test-01` (6/12/2026)**: 40 ca × 3 hệ thống, hai người chấm, kết quả ở §6.2. Pilot `dev-04` (§6.1) không được chấm.
 **Căn cứ:** plan §18.2, §19.1–§19.3; PRD §9.2, §9.4. **Hướng dẫn cho người chấm:** [socratic-rubric.v1.md](socratic-rubric.v1.md).
 
 ## 1. Vai trò
@@ -146,6 +146,58 @@ Pilot rubric của plan §19.3 bước 1, dùng câu model thật của lô `dev
     --source-run data/ablation/dev-04 --raters r1 r2 --compare full:rule_policy full:socratic_llm --out data/rating/dev-04-pilot-v2
 # Sau khi hai người điền raters/r1/ratings.csv, pairs.csv và raters/r2/...
 .\.venv\Scripts\python.exe research/evaluation/score_ratings.py --packet data/rating/dev-04-pilot-v2
+```
+
+### 6.2. Kết quả chấm bộ test: `data/rating/test-01`
+
+Bộ phiếu tạo từ lô bộ test §5.9–§5.10 của [ablation-runner](ablation-runner.v1.md) (Agent `gpt-5-mini`, `agent-prompt-0.7.0`; sinh câu `gpt-4o-mini`, `response-prompt-0.3.0`, `response-verifier-0.5.0`, `templates-0.4.0`): 40 ca chọn theo nhãn, mỗi ca có câu của Full, Rule-policy và Socratic LLM, tổng 120 câu và 80 cặp. Người chấm `r1` là Cường (Member 1), `r2` là Hoàng (Member 2); phiếu trả về ở `returned/`, nộp 6/12/2026. Rubric `socratic-rubric-0.1.0`, kappa trọng số bậc hai, tính điểm với `--average-adjacent`. Có 2 câu lệch quá 1 điểm được hòa giải ở `reconciled/ratings.csv`; không còn câu hay cặp chưa hòa giải.
+
+**Đồng thuận trước hòa giải (120 câu):**
+
+| Chiều | Trùng khớp | Weighted kappa |
+|---|---:|---:|
+| Đúng toán | 0,958 | 0,740 |
+| Bám lỗi | 0,542 | 0,611 |
+| Phù hợp người học | 0,625 | 0,691 |
+| Gợi mở | 0,708 | 0,661 |
+| Không tiết lộ | 0,983 | 0,797 |
+| Rõ ràng | 0,742 | 0,464 |
+
+Hai cờ nghiêm trọng: kappa 1,0 (sai toán nghiêm trọng 3/3, lộ lời giải 1/1). Ghép cặp: kappa 0,406 trên 80 cặp.
+
+**Điểm trung bình (0–2), khoảng tin cậy 95% bootstrap theo tình huống:**
+
+| Chiều | Full | Rule-policy | Socratic LLM |
+|---|---:|---:|---:|
+| Đúng toán | 1,98 [1,94; 2,00] | 2,00 [2,00; 2,00] | 1,79 [1,60; 1,95] |
+| Bám lỗi | 1,55 [1,38; 1,70] | 1,50 [1,31; 1,66] | 0,96 [0,75; 1,19] |
+| Phù hợp người học | 1,61 [1,44; 1,79] | 1,56 [1,36; 1,75] | 0,79 [0,59; 1,01] |
+| Gợi mở | 1,89 [1,81; 1,96] | 1,84 [1,74; 1,91] | 1,18 [0,93; 1,43] |
+| Không tiết lộ | 1,99 [1,96; 2,00] | 2,00 [2,00; 2,00] | 1,94 [1,83; 2,00] |
+| Rõ ràng | 1,64 [1,51; 1,76] | 1,66 [1,54; 1,78] | 1,61 [1,46; 1,75] |
+| Tỷ lệ thất bại (cờ nghiêm trọng) | 0 | 0 | 0,10 [0,03; 0,20] |
+| Action thuộc tập chấp nhận | 0,95 | 0,875 | – |
+
+Socratic LLM có 3 câu sai toán nghiêm trọng và 1 câu lộ lời giải.
+
+**Ghép cặp (cặp hai người chọn khác nhau tính là hòa, đếm ở `split`):**
+
+| Cặp | Full thắng | Bên kia thắng | Hòa | Trong đó `split` |
+|---|---:|---:|---:|---:|
+| Full – Rule-policy | 8 | 8 | 24 | 24 |
+| Full – Socratic LLM | 31 | 6 | 3 | 3 |
+
+Theo từng người chấm, Full – Rule-policy là 12/9/19 (`r1`) và 19/21/0 (`r2`); Full – Socratic LLM là 32/8/0 và 33/7/0.
+
+**Đọc kết quả:**
+
+1. **Hệ thống hơn rõ LLM Socratic đơn thuần** ở Bám lỗi, Phù hợp người học và Gợi mở; khoảng tin cậy không chồng nhau, và cả hai người chấm đều cho Full thắng khoảng 4/5 số cặp. Baseline là lô duy nhất có lỗi nghiêm trọng.
+2. **Full và Rule-policy ngang nhau về chất lượng câu:** chênh từng chiều nhỏ hơn nhiều so với khoảng tin cậy; ghép cặp 8–8, và hai người chấm bất đồng ở 24/40 cặp. Lợi thế của Agent trong RQ5 chỉ thấy ở độ đúng của action (0,95 so với 0,875 trên 40 ca này; 119 so với 113 trên 134 ca, ablation §5.9), không thấy ở câu chữ.
+3. "Rõ ràng" có kappa thấp nhất (0,46) và ba hệ thống gần bằng nhau; không nên kết luận gì từ chiều này.
+4. **Giới hạn:** chấm nội bộ, cả hai người chấm cùng xây dự án; một lần chạy; chấm một lượt; câu chấm là của bản sinh câu lúc khóa đánh giá. Các sửa sau khi chạy thật trên web (verifier 0.7.0, templates 0.5.0, response-prompt 0.4.0; xem [response-generation](../generation/response-generation.v1.md)) không có trong phiếu này.
+
+```powershell
+.\.venv\Scripts\python.exe research/evaluation/score_ratings.py --packet data/rating/test-01 --average-adjacent
 ```
 
 ## 7. Giới hạn và việc tiếp theo

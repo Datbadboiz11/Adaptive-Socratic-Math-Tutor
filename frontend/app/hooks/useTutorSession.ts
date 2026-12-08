@@ -7,7 +7,6 @@ type History = { session_id: string; status: string; created_at: string };
 type Pending = { path: string; method: string; body: Record<string, unknown>; apply: "session" | "turn" | "report" };
 
 export function useTutorSession(initialReady: boolean) {
-  const [profiles, setProfiles] = useState<Profile[]>([]);
   const [topics, setTopics] = useState<Topic[]>([]);
   const [selectedTopic, setSelectedTopic] = useState("");
   const [profile, setProfile] = useState<Profile | null>(null);
@@ -17,6 +16,7 @@ export function useTutorSession(initialReady: boolean) {
   const [report, setReport] = useState<Report | null>(null);
   const [progressSummary, setProgressSummary] = useState<ProgressSummary | null>(null);
   const [busy, setBusy] = useState(false);
+  const [thinking, setThinking] = useState(false);
   const [error, setError] = useState("");
   const [notice, setNotice] = useState("");
   const [conflict, setConflict] = useState(false);
@@ -51,7 +51,6 @@ export function useTutorSession(initialReady: boolean) {
     if (epoch === identityEpoch.current) setProgressSummary(summary);
   }, []);
   useEffect(() => {
-    api<Profile[]>("demo/profiles").then(setProfiles).catch(e => setError(e.message));
     const epoch = identityEpoch.current;
     api<Profile>("me").then(p => {
       if (epoch !== identityEpoch.current) return;
@@ -78,6 +77,7 @@ export function useTutorSession(initialReady: boolean) {
     finally { busyRef.current = false; setBusy(false); }
   };
   const execute = async (request: Pending): Promise<Session | null> => {
+    if (request.apply === "turn") setThinking(true);
     try {
       const data = await api<Session & Report & { session: Session; message: string }>(request.path, request.method, request.body);
       setPending(null); setConflict(false);
@@ -93,6 +93,7 @@ export function useTutorSession(initialReady: boolean) {
       refreshProgress().catch(() => {});
       return next;
     } catch (e) { if ((e as ApiFailure).retryable) setPending(request); else setPending(null); throw e; }
+    finally { setThinking(false); }
   };
   const mutation = (s: Session, action: string, extra: Record<string, unknown> = {}, apply: Pending["apply"] = "session") => execute({
     path: `sessions/${s.session_id}/${action}`, method: action === "draft" ? "PUT" : "POST",
@@ -126,8 +127,8 @@ export function useTutorSession(initialReady: boolean) {
 
   const retry = () => act(async () => { if (pending) await execute(pending); });
   const reconnect = () => act(async () => {
-    setProfiles(await api<Profile[]>("demo/profiles"));
-    if (profile) await Promise.all([refreshHistory(), refreshTopics()]);
+    if (!profile) setProfile(await api<Profile>("me"));
+    await Promise.all([refreshHistory(), refreshTopics(), refreshProgress()]);
     setReady(true);
   });
   const reconcile = (editing: boolean) => act(async () => {
@@ -141,17 +142,6 @@ export function useTutorSession(initialReady: boolean) {
     if (fresh.status === "completed") setReport(await api<Report>(`sessions/${fresh.session_id}/report`));
     setNotice(same ? editing ? "Đã đối soát với máy chủ. Bạn có thể sửa bài rồi gửi như yêu cầu mới." : "Đã tải trạng thái mới, giữ bản nháp đang viết. Bạn có thể lưu lại." : "Đã tải trạng thái mới.");
   });
-  const selectProfile = (id: string) => {
-    if (!id || id === profile?.student_id) return;
-    return act(async () => {
-      await saveCurrentDraft();
-      identityEpoch.current += 1;
-      const data = await api<{ profile: Profile }>("demo/login", "POST", { demo_profile_id: id });
-      setReady(true);
-      setProfile(data.profile); setHistory([]); setSession(null); setDraft(""); setReport(null); setProgressSummary(null);
-      await Promise.all([refreshHistory(), refreshTopics(), refreshProgress()]);
-    });
-  };
   const startSession = () => act(async () => {
     if (!profile) return;
     await saveCurrentDraft();
@@ -159,9 +149,9 @@ export function useTutorSession(initialReady: boolean) {
       request_id: crypto.randomUUID(), demo_profile_id: profile.student_id, topic_id: selectedTopic,
     }, apply: "session" });
   });
-  return { profiles, topics, selectedTopic, setSelectedTopic, selectedTopicData, profile, history, progressSummary,
-    session, draft, setDraft, report, busy, error, notice, conflict, pending, ready, dirty, locked,
-    feedbackRef, retry, reconnect, reconcile, selectProfile, startSession,
+  return { topics, selectedTopic, setSelectedTopic, selectedTopicData, profile, history, progressSummary,
+    session, draft, setDraft, report, busy, thinking, error, notice, conflict, pending, ready, dirty, locked,
+    feedbackRef, retry, reconnect, reconcile, startSession,
     openSession: (id: string) => act(() => openSession(id)),
     submitTurn: () => act(submitTurn),
     saveThen: (action: Parameters<typeof saveThen>[0]) => act(() => saveThen(action)),

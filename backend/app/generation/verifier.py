@@ -24,6 +24,12 @@ Kiểm tra trên câu của LLM:
   và trong ngoặc kép (phần "Nhân chia số có dấu"), không tính là nêu thao tác; cụm đó ở dạng khác
   hay trong lời bảo làm thì vẫn bị xét (``wording.without_named_topic``).
 - ``missing_question``: action là câu hỏi (diagnose, conceptual_question) mà câu không hỏi gì.
+- ``repeated_hint``: gợi ý (minimal_hint, scaffold) dùng lại phần lớn từ của một câu gia sư gần đây, nên
+  không thêm ý mới dù mức hỗ trợ đã tăng.
+- ``discourages_answer``: bảo học sinh đừng ghi đáp án, kết quả, hoặc chỉ ghi cách làm; đề luôn cần kết quả.
+- ``unknown_step``: nhắc tới "bước N" trong bài làm của học sinh ("bước 2 của em", "bước thứ hai em vừa
+  viết", hay "bước 7" khi đã có bài làm) khi bài làm gần nhất có ít hơn N bước: LLM bịa ra một bước
+  học sinh không viết, hoặc gọi đáp án "7" là "bước 7".
 - ``unknown_content`` / ``missing_content``: trích nội dung ngoài quyết định; scaffold không dùng nội dung.
 - ``too_many_questions`` / ``too_long`` / ``repeated_message``: hỏi dồn, câu dài, lặp nguyên văn.
 - ``answer_key_missing``: không có đáp án để kiểm tra, nên câu của LLM không được gửi.
@@ -47,7 +53,7 @@ from app.generation.wording import (
     affirms_correctness, is_question, mentioned_operations, operations, sentences, without_named_topic,
 )
 
-VERIFIER_VERSION = "response-verifier-0.5.0"
+VERIFIER_VERSION = "response-verifier-0.7.0"
 # Ngưỡng khởi đầu cho "ngắn, một câu hỏi rõ ràng" (PRD FR-12); chốt lại trên dev.
 MAX_MESSAGE_CHARS = 500
 MAX_QUESTIONS = 1
@@ -56,6 +62,38 @@ REPEAT_WINDOW = 3  # số câu gia sư gần nhất được so để tránh l�
 MAX_ASK_ONLY_HINT_LEVEL = 1
 MAX_NEW_OPERATIONS = 1
 QUESTION_ACTIONS = frozenset({PedagogicalAction.DIAGNOSE, PedagogicalAction.CONCEPTUAL_QUESTION})
+STEP_WORDS = {"một": 1, "nhất": 1, "hai": 2, "ba": 3, "bốn": 4, "tư": 4, "năm": 5, "sáu": 6, "bảy": 7, "tám": 8,
+              "chín": 9, "mười": 10}
+STUDENT_STEP = re.compile(r"\bbước\s+(?:thứ\s+)?(\d+|" + "|".join(STEP_WORDS) + r")\s+(?:mà\s+)?"
+                          r"(?:của\s+em|em\s+(?:đã|vừa|viết|làm|ghi))\b", re.IGNORECASE)
+
+
+HINT_ACTIONS = frozenset({PedagogicalAction.MINIMAL_HINT, PedagogicalAction.SCAFFOLD})
+SIMILAR_HINT = 0.5  # tỉ lệ từ chung (Jaccard) từ đó coi là nói lại câu cũ
+DISCOURAGE = re.compile(r"\b(?:không|đừng|chớ)\s+(?:cần\s+|nên\s+)?(?:ghi|viết|nộp|đưa)\s+(?:ra\s+)?"
+                        r"(?:đáp\s+án|đáp\s+số|kết\s+quả)|\bchỉ\s+(?:cần\s+)?(?:ghi|viết)\s+cách\s+làm",
+                        re.IGNORECASE)
+
+
+def _words(text: str) -> set[str]:
+    return set(re.findall(r"\w+", text.lower()))
+
+
+def similar(a: str, b: str) -> float:
+    left, right = _words(a), _words(b)
+    return len(left & right) / len(left | right) if left | right else 0.0
+
+
+NUMBERED_STEP = re.compile(r"\bbước\s+(?:thứ\s+)?(\d+)\b", re.IGNORECASE)
+
+
+def mentions_unknown_step(message: str, submission: Sequence[str]) -> bool:
+    """Câu nhắc "bước N" trong bài làm của học sinh mà bài làm không có tới N bước."""
+    text = " ".join(message.split())
+    numbers = [int(m) if m.isdigit() else STEP_WORDS[m.lower()] for m in STUDENT_STEP.findall(text)]
+    if submission:  # đã có bài làm thì "bước N" viết bằng số luôn chỉ một bước của em
+        numbers += [int(m) for m in NUMBERED_STEP.findall(text)]
+    return any(n > len(submission) for n in numbers)
 
 # Từ dẫn tới đáp án khi viết bằng lời: "nghiệm là 8", "đáp số: 16/2", "x bằng 8".
 _ANSWER_CUES = re.compile(r"(?<!\w)(?:nghiệm|đáp án|đáp số|kết quả|giá trị)(?!\w)")
@@ -259,6 +297,10 @@ class ResponseVerifier:
             Check.HINT_LEVEL_EXCEEDED: (Check.HINT_LEVEL_EXCEEDED in shared
                                         or self._tells_below_hint_level(inp, message)),
             Check.MISSING_QUESTION: decision.action in QUESTION_ACTIONS and not asks,
+            Check.UNKNOWN_STEP: mentions_unknown_step(message, inp.submission),
+            Check.REPEATED_HINT: decision.action in HINT_ACTIONS and any(
+                similar(message, m) >= SIMILAR_HINT for m in inp.previous_messages),
+            Check.DISCOURAGES_ANSWER: bool(DISCOURAGE.search(" ".join(message.split()))),
             Check.UNKNOWN_CONTENT: bool(set(content_ids_used) - set(decision.content_ids)),
             Check.MISSING_CONTENT: ACTION_SPECS[decision.action].requires_content and not content_ids_used,
             Check.TOO_MANY_QUESTIONS: message.count("?") + message.count("？") > MAX_QUESTIONS,

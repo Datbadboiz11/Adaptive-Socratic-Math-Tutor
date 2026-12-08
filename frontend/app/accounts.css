@@ -1,0 +1,53 @@
+.auth-page { display: grid; place-items: center; min-height: 100dvh; padding: var(--space-6); }
+.auth-card { width: min(100%, 440px); }
+.auth-card h1 { margin: 22px 0 6px; font-size: 1.5rem; }
+.auth-description { color: var(--muted); font-size: .9375rem; }
+.auth-form { display: flex; flex-direction: column; gap: 6px; }
+.auth-form label { margin-top: 10px; font-size: .875rem; font-weight: 500; }
+.auth-form > button.primary { margin-top: 18px; }
+.auth-form textarea { resize: vertical; }
+.field-help { color: var(--muted); font-size: .8125rem; line-height: 1.6; }
+.form-error { margin: 10px 0 0; color: var(--danger); font-size: .875rem; }
+.auth-footnote { margin: 18px 0 0; color: var(--muted); font-size: .8125rem; }
+.auth-back { margin-top: 14px; text-align: center; font-size: .875rem; }
+
+.account-menu { display: flex; align-items: center; gap: 9px; min-width: 0; }
+.account-menu-text { display: flex; flex-direction: column; min-width: 0; line-height: 1.4; }
+.account-menu-text strong { overflow: hidden; font-size: .8125rem; text-overflow: ellipsis; white-space: nowrap; }
+.account-menu-text span { color: var(--muted); font-size: .75rem; }
+.link-button { min-height: 0; padding: 0; border: 0; background: transparent; color: var(--primary); font-size: inherit; text-decoration: underline; text-underline-offset: 3px; }
+.link-button:hover:not(:disabled) { background: transparent; color: var(--primary-hover); }
+.drawer-content .account-menu { margin-top: 18px; }
+
+.role-label { margin-right: auto; padding-left: 16px; border-left: 1px solid var(--line); color: var(--muted); font-size: .875rem; }
+.teacher-section { margin-bottom: 23px; }
+.teacher-columns { margin-bottom: 23px; }
+.back-link { margin-bottom: 8px; }
+.stat-grid.five { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+
+.table-scroll { overflow-x: auto; margin-top: 16px; }
+.data-table { width: 100%; border-collapse: collapse; font-size: .875rem; }
+.data-table th { padding: 10px 12px; border-bottom: 1px solid var(--line); color: var(--muted); font-size: .75rem; font-weight: 600; text-align: left; white-space: nowrap; }
+.data-table td { padding: 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+.data-table tbody tr:hover { background: var(--canvas); }
+.data-table a { color: var(--ink); text-decoration: none; }
+.data-table a:hover { color: var(--primary); text-decoration: underline; }
+.row-actions { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; white-space: nowrap; }
+.credentials-table code { font-size: .875rem; }
+
+.misconception-list { margin: 16px 0 0; padding: 0; list-style: none; }
+.misconception-list li { display: flex; align-items: start; justify-content: space-between; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--line); font-size: .875rem; }
+
+.modal { width: min(100% - 32px, 640px); max-height: calc(100dvh - 48px); padding: clamp(20px, 3vw, 30px); border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); color: var(--ink); }
+.modal::backdrop { background: rgba(24, 59, 43, .35); }
+.modal-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 8px; }
+.modal-head h2 { margin: 0; font-size: 1.25rem; }
+.modal-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: center; gap: 12px; margin-top: 18px; }
+.tabs { display: flex; gap: 4px; padding: 4px; border-radius: var(--radius-sm); background: var(--subtle); }
+.tabs button { flex: 1; min-height: 40px; border-color: transparent; background: transparent; }
+.tabs button[aria-selected="true"] { background: var(--surface); border-color: var(--line); color: var(--primary-hover); font-weight: 600; }
+
+@media (max-width: 900px) {
+  .stat-grid.five { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 16px; }
+  .role-label { display: none; }
+}

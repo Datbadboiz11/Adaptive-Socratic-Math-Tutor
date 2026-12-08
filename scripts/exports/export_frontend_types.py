@@ -7,6 +7,7 @@ import sys
 ROOT=Path(__file__).resolve().parents[2]
 sys.path.insert(0,str(ROOT / 'backend'))
 from app.session_contracts import SessionView,TopicView,TurnResult,Report,TeachingTurnRequest,ProgressSummary
+from app.account_contracts import AccountView,ClassOverview,CreatedStudents,StudentCredentials,StudentSession,TeacherStudent
 
 
 def ts(schema):
@@ -34,7 +35,8 @@ def ts(schema):
 
 def render():
     schemas={}
-    for model in (SessionView,TopicView,TurnResult,Report,TeachingTurnRequest,ProgressSummary):
+    for model in (SessionView,TopicView,TurnResult,Report,TeachingTurnRequest,ProgressSummary,
+                  AccountView,ClassOverview,CreatedStudents,StudentCredentials,StudentSession,TeacherStudent):
         schema=model.model_json_schema()
         schemas.update(schema.pop('$defs',{}))
         schemas[model.__name__]=schema

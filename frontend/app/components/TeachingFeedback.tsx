@@ -1,3 +1,5 @@
+"use client";
+import { useEffect, useState } from "react";
 import type { TutorResponseView } from "../lib/api-types";
 import { MathText } from "./MathText";
 
@@ -8,11 +10,11 @@ export const sourceLabel = (source: string) => ({
   openai: "OpenAI · cách diễn đạt đã được kiểm tra", draft_template: "Mẫu gợi mở thử nghiệm · chưa duyệt chuyên môn",
 }[source] || "Thông báo lưu trữ");
 
-export function TeachingFeedback({ response }: { response: TutorResponseView }) {
+export function TeachingFeedback({ response, incorrect = false }: { response: TutorResponseView; incorrect?: boolean }) {
   return <>
     {response.action === "different_example" && <h3>Ví dụ hỗ trợ · khác bài đang làm</h3>}
     {response.action === "explanation" && <h3>Giải thích khái niệm</h3>}
-    <p><MathText text={response.message} /></p>
+    <p>{incorrect && <><strong>Em làm chưa đúng.</strong> </>}<MathText text={response.message} /></p>
     <small>{sourceLabel(response.response_source)}</small>
     {response.content_refs.length > 0 && <ul className="content-sources" aria-label="Nguồn nội dung đã dùng">
       {response.content_refs.map(ref => <li key={`${ref.content_id}:${ref.content_version}`}>
@@ -21,4 +23,13 @@ export function TeachingFeedback({ response }: { response: TutorResponseView }) 
     </ul>}
     {response.counts_as_assistance && <p className="support-note">Nội dung này được ghi nhận là hỗ trợ cho bài hiện tại.</p>}
   </>;
+}
+
+export function ThinkingNote() {
+  const [slow, setSlow] = useState(false);
+  useEffect(() => { const timer = setTimeout(() => setSlow(true), 8000); return () => clearTimeout(timer); }, []);
+  return <div className="thinking-note" role="status">
+    <span className="thinking-dots" aria-hidden="true"><span /><span /><span /></span>
+    <div><strong>Gia sư đang suy nghĩ…</strong><span>{slow ? "Gia sư đang cân nhắc kỹ cách gợi ý cho em, chờ thêm chút nhé." : "Gia sư đang đọc bài làm của em."}</span></div>
+  </div>;
 }

@@ -29,6 +29,7 @@ services:
       PGUSER: ${POSTGRES_USER:-mo_dev}
       PGPASSWORD: ${POSTGRES_PASSWORD}
       KB_MODEL_DIR: /models/kb
+      DEMO_MODE: ${DEMO_MODE:-false}
     command: ["python", "-m", "app.manage", "bootstrap"]
     volumes:
       - type: bind
@@ -52,6 +53,7 @@ services:
       LLM_PROVIDER: ${LLM_PROVIDER:-openai}
       LLM_MAX_CALLS_PER_SESSION: ${LLM_MAX_CALLS_PER_SESSION:-8}
       TUTOR_AGENT: ${TUTOR_AGENT:-llm}
+      TUTOR_EXTRACTION: ${TUTOR_EXTRACTION:-llm}
       TUTOR_RAG_MODE: ${TUTOR_RAG_MODE:-full}
       OPENAI_API_KEY: ${OPENAI_API_KEY:-}
       OPENAI_MODEL: ${OPENAI_MODEL:-gpt-4o-mini}

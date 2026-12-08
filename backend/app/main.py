@@ -8,9 +8,11 @@ from fastapi import FastAPI, Request
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
 from app.sessions import router, ApiError, tutor_enabled
+from app.accounts import router as accounts_router
 
-app = FastAPI(title="Mở — Socratic tutor API", version="0.4.0")
+app = FastAPI(title="Mở — Socratic tutor API", version="0.5.0")
 app.include_router(router)
+app.include_router(accounts_router)
 logging.getLogger('mo.sessions').setLevel(logging.INFO)
 
 

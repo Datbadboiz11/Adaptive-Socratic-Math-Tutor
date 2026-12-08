@@ -3,7 +3,7 @@ import { useEffect, useRef, useState } from "react";
 import type { SessionView, SkillMastery } from "./lib/api-types";
 import { useTutorSession } from "./hooks/useTutorSession";
 import { LearningReport } from "./components/LearningReport";
-import { TeachingFeedback } from "./components/TeachingFeedback";
+import { ThinkingNote, TeachingFeedback } from "./components/TeachingFeedback";
 import { Formula, MathText } from "./components/MathText";
 import { ProblemFormula } from "./components/ProblemFormula";
 import { Icon, type IconName } from "./components/Icon";
@@ -11,6 +11,9 @@ import { MasteryOverview } from "./components/MasteryOverview";
 import { SessionHistory } from "./components/SessionHistory";
 import { MathIllustration } from "./components/MathIllustration";
 import { BrandLogo } from "./components/BrandLogo";
+import { AccountMenu } from "./components/AccountForms";
+import { gradeLabel, groupByGrade, TopicCatalogue } from "./components/TopicCatalogue";
+import type { AccountView } from "./lib/api-types";
 
 type Problem = SessionView["problem"];
 type View = "overview" | "learn" | "topics" | "history" | "progress";
@@ -25,6 +28,7 @@ const navigation: { id: View; title: string; icon: IconName }[] = [
 const MOVE_LABELS: Record<NonNullable<SessionView["move"]>, string> = {
   review_prerequisite: "Đang ôn kiến thức nền", return_to_parent: "Đã quay lại bài gốc", advance_concept: "Chủ đề mới",
 };
+const isIncorrect = (turn: SessionView["turns"][number]) => turn.action === "submit" && turn.assessment?.assessment_status === "verified_incorrect";
 const assessmentLabel = (status: string) => ({ verified_correct: "Đã xác minh đúng", verified_incorrect: "Cần kiểm tra lại", needs_clarification: "Cần viết rõ hơn", unverified: "Chưa xác minh" }[status] || "Chưa xác minh");
 const answerFormats: Record<string, string> = {
   numeric: "Nhập một giá trị số.", evaluate: "Nhập giá trị chính xác. Có thể viết phân số bằng dấu /.",
@@ -69,13 +73,12 @@ function sessionMastery(session: SessionView | null): SkillMastery[] {
       status: item.mastery !== null && typeof item.evidence_count === "number" && item.evidence_count >= 3 ? "estimated" as const : "insufficient_data" as const }];
   });
 }
-export default function Workspace({ initialReady }: { initialReady: boolean }) {
-  const { profiles, topics, selectedTopic, setSelectedTopic, selectedTopicData, profile, history,
-    session, draft, setDraft, report, progressSummary, busy, error, notice, conflict, pending, ready, dirty, locked,
-    feedbackRef, retry, reconnect, reconcile, selectProfile, startSession, openSession, submitTurn, saveThen, saveDraft, resume,
+export default function Workspace({ initialReady, account }: { initialReady: boolean; account: AccountView }) {
+  const { topics, selectedTopic, setSelectedTopic, selectedTopicData, profile, history,
+    session, draft, setDraft, report, progressSummary, busy, thinking, error, notice, conflict, pending, ready, dirty, locked,
+    feedbackRef, retry, reconnect, reconcile, startSession, openSession, submitTurn, saveThen, saveDraft, resume,
   } = useTutorSession(initialReady);
   const [view, setView] = useState<View>("overview");
-  const [search, setSearch] = useState("");
   const [drawerOpen, setDrawerOpen] = useState(false);
   const mainRef = useRef<HTMLElement>(null);
   const drawerRef = useRef<HTMLDialogElement>(null);
@@ -115,7 +118,6 @@ export default function Workspace({ initialReady }: { initialReady: boolean }) {
   const masterySkills = progressSummary?.skills.length ? progressSummary.skills : report?.skills;
   const completed = history.filter(item => item.status === "completed").length;
   const active = history.filter(item => item.status !== "completed").length;
-  const topicResults = topics.filter(topic => topic.title.toLocaleLowerCase("vi").includes(search.toLocaleLowerCase("vi")));
   const dateLabel = new Date().toLocaleDateString("vi-VN", { timeZone: "Asia/Bangkok", day: "numeric", month: "long" });
 
   const brand = <a href="#overview" className="brand" aria-label="Mở, tổng quan" onClick={e => { e.preventDefault(); navigate("overview"); }}><BrandLogo /></a>;
@@ -126,25 +128,14 @@ export default function Workspace({ initialReady }: { initialReady: boolean }) {
       {item.id === "learn" && session?.status === "active" && <span className="active-dot" aria-hidden="true" />}
     </a>)}
   </nav>;
-  const profileControl = (id: string) => <div className="profile-block">
-    <span className="avatar" aria-hidden="true">{profile?.display_name.slice(0, 1).toLocaleUpperCase("vi") || "M"}</span>
-    <div>
-      <label htmlFor={id}>Hồ sơ học tập <span className="demo-label">Demo</span></label>
-      <select id={id} value={profile?.student_id || ""} disabled={locked} onChange={e => selectProfile(e.target.value)}>
-        <option value="">Chọn hồ sơ</option>
-        {profiles.map(p => <option key={p.student_id} value={p.student_id}>{p.display_name}</option>)}
-      </select>
-    </div>
-  </div>;
+  const profileControl = <AccountMenu account={account} />;
   const topicPicker = <div className="topic-picker">
-    <div className="study-fields"><div className="study-field profile-field"><label htmlFor="study-profile">Hồ sơ học tập <span className="demo-label">Demo</span></label><select id="study-profile" value={profile?.student_id || ""} disabled={locked || !profiles.length} onChange={e => selectProfile(e.target.value)}><option value="">{profiles.length ? "Chọn hồ sơ của em" : "Kết nối để tải hồ sơ"}</option>{profiles.map(p => <option key={p.student_id} value={p.student_id}>{p.display_name}</option>)}</select></div>
-    <div className="study-field subject-field"><label htmlFor="topic">Chủ đề muốn khám phá</label><select id="topic" value={selectedTopic} disabled={!profile || locked || !topics.length} onChange={e => setSelectedTopic(e.target.value)}>
-      {!topics.length && <option value="">{profile ? "Chưa có chủ đề" : "Chọn hồ sơ trước khi bắt đầu"}</option>}
-      {topics.map(topic => <option key={topic.topic_id} value={topic.topic_id} disabled={!topic.internal_demo_available}>{topic.title}{!topic.internal_demo_available ? " · Chưa hỗ trợ" : ""}</option>)}
+    <div className="study-fields"><div className="study-field subject-field"><label htmlFor="topic">Chủ đề muốn khám phá</label><select id="topic" value={selectedTopic} disabled={!profile || locked || !topics.length} onChange={e => setSelectedTopic(e.target.value)}>
+      {!topics.length && <option value="">{profile ? "Chưa có chủ đề" : "Đang tải hồ sơ…"}</option>}
+      {groupByGrade(topics).map(([grade, group]) => <optgroup key={grade ?? "other"} label={gradeLabel(grade)}>{group.map(topic => <option key={topic.topic_id} value={topic.topic_id} disabled={!topic.internal_demo_available}>{topic.title}{!topic.internal_demo_available ? " · Chưa hỗ trợ" : ""}</option>)}</optgroup>)}
     </select></div><button className="primary start-study" disabled={!profile || !selectedTopicData?.internal_demo_available || locked} onClick={startLearning}><Icon name="play" size={16} />Bắt đầu học</button></div>
     {selectedTopicData && <p className="topic-detail">{selectedTopicData.problem_count} bài tập <span aria-hidden="true">/</span> {selectedTopicData.tutoring_ready ? "Nội dung đã duyệt" : selectedTopicData.validator_available ? "Bộ chấm thử nghiệm" : "Chưa có bộ chấm"}</p>}
     {selectedTopicData?.reason && <details className="topic-scope"><summary>Phạm vi chủ đề</summary><p>{selectedTopicData.reason}</p></details>}
-    {!profile && <p className="input-help"><Icon name="info" size={14} /> Chọn hồ sơ demo để lưu bài làm và tiếp tục ở lần học sau.</p>}
   </div>;
   const historyPanel = (limit?: number, onStart?: () => void) => <SessionHistory history={history} limit={limit} currentId={session?.session_id} locked={locked} onOpen={openLearning} onStart={onStart} />;
   const canResume = session && session.status !== "completed";
@@ -161,7 +152,7 @@ export default function Workspace({ initialReady }: { initialReady: boolean }) {
   </section>;
 
   const startPanel = <section className="panel start-panel" aria-labelledby="start-title">
-    <div className="start-panel-heading"><div><h2 id="start-title">Bắt đầu phiên học</h2><p>Chọn hồ sơ và chủ đề.</p></div><Icon name="book" size={23} /></div>
+    <div className="start-panel-heading"><div><h2 id="start-title">Bắt đầu phiên học</h2><p>Chọn chủ đề em muốn học.</p></div><Icon name="book" size={23} /></div>
     {topicPicker}
   </section>;
 
@@ -172,26 +163,26 @@ export default function Workspace({ initialReady }: { initialReady: boolean }) {
       {navigationMenu("desktop-nav")}
       <div className="topbar-meta">
         <span className={ready ? "connection online" : "connection offline"} role="status"><span aria-hidden="true" />{ready ? "Đã kết nối" : "Chưa kết nối"}</span>
-        <div className="desktop-profile">{profileControl("profile")}</div>
+        <div className="desktop-profile">{profileControl}</div>
         <button className="icon-button mobile-menu" aria-label="Mở điều hướng" aria-haspopup="dialog" aria-controls="mobile-navigation" aria-expanded={drawerOpen} onClick={() => { drawerRef.current?.showModal(); setDrawerOpen(true); }}><Icon name="menu" /></button>
       </div>
     </div></header>
-    <dialog id="mobile-navigation" className="mobile-drawer" ref={drawerRef} aria-label="Điều hướng và hồ sơ học tập" onClose={() => setDrawerOpen(false)} onClick={e => { if (e.target === e.currentTarget) drawerRef.current?.close(); }}>
+    <dialog id="mobile-navigation" className="mobile-drawer" ref={drawerRef} aria-label="Điều hướng và tài khoản" onClose={() => setDrawerOpen(false)} onClick={e => { if (e.target === e.currentTarget) drawerRef.current?.close(); }}>
       <div className="drawer-content">
         <div className="drawer-heading">{brand}<button className="icon-button" aria-label="Đóng điều hướng" autoFocus onClick={() => drawerRef.current?.close()}><Icon name="close" /></button></div>
         {navigationMenu("drawer-nav")}
-        {profileControl("profile-mobile")}
+        {profileControl}
       </div>
     </dialog>
       <main className="workspace" id="main-content" ref={mainRef} tabIndex={-1}>
         <div className="system-messages">
           {error && <div className="alert" role="alert"><Icon name="info" /><div><strong>Chưa thể hoàn tất thao tác</strong><p>{error}</p><div className="actions">{!pending && !conflict && <button onClick={reconnect} disabled={busy}>Kết nối lại</button>}{pending && <button onClick={retry} disabled={busy}>Thử lại yêu cầu</button>}{pending && session && <button onClick={() => reconcile(true)} disabled={busy}>Kiểm tra trạng thái để sửa</button>}{conflict && session && <button onClick={() => reconcile(false)} disabled={busy}>Tải trạng thái mới</button>}</div></div></div>}
-          {busy && <div className="busy-note" role="status"><span className="loading-dot" />Đang xử lý yêu cầu…</div>}
+          {busy && !thinking && <div className="busy-note" role="status"><span className="loading-dot" />Đang xử lý yêu cầu…</div>}
           {notice && <div className="notice" role="status"><Icon name="check" size={18} />{notice}</div>}
         </div>
 
         {view === "overview" && <>
-          <div className="page-heading"><div><h1>{profile ? `Chào ${profile.display_name}.` : "Chào em, cùng mở bài nhé."}</h1><p>Một khoảng tập trung, thêm một điều em hiểu.</p></div><time className="heading-date"><Icon name="calendar" size={17} />{dateLabel}</time></div>
+          <div className="page-heading"><div><h1>{`Chào ${profile?.display_name || account.display_name}.`}</h1><p>Một khoảng tập trung, thêm một điều em hiểu.</p></div><time className="heading-date"><Icon name="calendar" size={17} />{dateLabel}</time></div>
           {introduction("h2")}
           {startPanel}
           <div className="dashboard-section-heading"><h2>Hành trình học tập</h2><button className="text-button" onClick={() => navigate("progress")}>Xem tiến độ<Icon name="chart" size={16} /></button></div>
@@ -205,11 +196,8 @@ export default function Workspace({ initialReady }: { initialReady: boolean }) {
         </>}
 
         {view === "topics" && <>
-          <div className="page-heading"><div><h1>Khám phá chủ đề</h1><p>Chọn một chủ đề để bắt đầu từ những điều em muốn hiểu rõ hơn.</p></div></div>
-          <div className="catalogue-toolbar"><label className="search-field"><Icon name="search" /><span className="sr-only">Tìm chủ đề</span><input type="search" value={search} onChange={e => setSearch(e.target.value)} placeholder="Tìm tên chủ đề…" /></label><span className="muted" role="status">{topicResults.length} chủ đề</span></div>
-          {!topics.length && <section className="panel empty-state"><Icon name="book" size={32} /><h2>{profile ? "Chưa tải được chủ đề" : "Chọn hồ sơ để khám phá"}</h2><p>{profile ? "Kiểm tra kết nối và thử lại sau." : "Chọn hồ sơ demo trong thanh điều hướng để xem các chủ đề hiện có."}</p></section>}
-          {!!topics.length && !topicResults.length && <section className="panel empty-state"><Icon name="search" size={32} /><h2>Chưa tìm thấy chủ đề</h2><p>Thử một từ khóa ngắn hơn hoặc xem lại toàn bộ chủ đề.</p><button onClick={() => setSearch("")}>Xóa tìm kiếm</button></section>}
-          <div className="topic-grid">{topicResults.map(topic => <article className="panel topic-card" key={topic.topic_id}><div className="section-head"><span className="topic-icon"><Icon name="book" size={23} /></span><span className={topic.internal_demo_available ? "pill success" : "pill neutral"}>{topic.internal_demo_available ? "Có thể luyện tập" : "Chưa hỗ trợ"}</span></div><h2>{topic.title}</h2><p>{topic.problem_count} bài tập trong chủ đề</p><details><summary>{topic.tutoring_ready ? "Nội dung đã duyệt" : "Phạm vi thử nghiệm"}</summary><p>{topic.reason}</p></details><button disabled={locked || !topic.internal_demo_available} onClick={() => { setSelectedTopic(topic.topic_id); navigate("learn"); }}>Chọn chủ đề</button></article>)}</div>
+          <div className="page-heading"><div><h1>Khám phá chủ đề</h1><p>Chủ đề xếp theo lớp, từ dễ đến khó. Em có thể bắt đầu từ lớp mình đang học hoặc ôn lại lớp dưới.</p></div></div>
+          <TopicCatalogue topics={topics} skills={progressSummary?.skills || []} locked={locked} onChoose={topicId => { setSelectedTopic(topicId); navigate("learn"); }} />
         </>}
 
         {view === "history" && <>
@@ -251,7 +239,7 @@ export default function Workspace({ initialReady }: { initialReady: boolean }) {
               </article>
               <aside className="tutor-column" aria-label="Gia sư đồng hành">
                 <section className="panel tutor-card"><div className="tutor-heading"><span className="tutor-avatar"><Icon name="lightbulb" size={23} /></span><div><h2>Gia sư Mở</h2><span>Gợi mở để em tự khám phá</span></div></div>
-                  {session.tutoring_enabled && session.turns.length > 0 ? <div className="tutor-panel" ref={feedbackRef} tabIndex={-1} aria-live="polite" aria-label="Phản hồi mới nhất từ gia sư"><TeachingFeedback response={session.turns[session.turns.length - 1].response} /></div> : <div className="tutor-welcome"><p>{session.tutoring_enabled ? "Em sẽ bắt đầu từ đâu?" : "Phiên này chỉ lưu trữ bài làm."}</p><span>{session.tutoring_enabled ? "Viết bước đầu tiên em nghĩ tới. Nếu cần, hãy xin một gợi ý nhỏ để tìm hướng đi." : "Phản hồi gia sư không khả dụng cho phiên lưu trữ cũ."}</span></div>}
+                  {session.tutoring_enabled && thinking ? <ThinkingNote /> : session.tutoring_enabled && session.turns.length > 0 ? <div className="tutor-panel" ref={feedbackRef} tabIndex={-1} aria-live="polite" aria-label="Phản hồi mới nhất từ gia sư"><TeachingFeedback response={session.turns[session.turns.length - 1].response} incorrect={isIncorrect(session.turns[session.turns.length - 1])} /></div> : <div className="tutor-welcome"><p>{session.tutoring_enabled ? "Em sẽ bắt đầu từ đâu?" : "Phiên này chỉ lưu trữ bài làm."}</p><span>{session.tutoring_enabled ? "Viết bước đầu tiên em nghĩ tới. Nếu cần, hãy xin một gợi ý nhỏ để tìm hướng đi." : "Phản hồi gia sư không khả dụng cho phiên lưu trữ cũ."}</span></div>}
                   {session.tutoring_enabled && <div className="tutor-tools">
                     <button disabled={locked || session.status !== "active"} onClick={() => saveThen("request_hint")}
                       aria-description={`Mức hỗ trợ hiện tại ${session.hint_level} trên 4`}>
@@ -275,7 +263,7 @@ export default function Workspace({ initialReady }: { initialReady: boolean }) {
               {!session.turns.length && <div className="empty-state compact"><Icon name="message" size={26} /><p>Bài làm và phản hồi sẽ được lưu tại đây.<br />Lưu nháp không tạo lượt chấm hay bằng chứng học tập.</p></div>}
               {session.turns.map((turn, index) => <div className="turn" key={turn.turn_id}>
                 {turn.action === "submit" && <div className="student-message"><div className="message-heading"><span><Icon name="book" size={16} />Bài làm của em</span><span className={turn.assessment.assessment_status === "verified_correct" ? "pill success" : "pill neutral"}>{assessmentLabel(turn.assessment.assessment_status)}{turn.assessment.first_error_step ? ` · Bước ${turn.assessment.first_error_step}` : ""}</span></div><div className="math-steps">{turn.steps.map((step, i) => <div key={i}><span className="step-index" aria-label={`Bước ${i + 1}`}>{i + 1}</span><Formula value={step} /></div>)}</div></div>}
-                <div className="tutor-message"><div className="message-heading"><span><Icon name="lightbulb" size={17} />Gia sư Mở</span><span className="muted">Lượt {index + 1}</span></div><TeachingFeedback response={turn.response} /></div>
+                <div className="tutor-message"><div className="message-heading"><span><Icon name="lightbulb" size={17} />Gia sư Mở</span><span className="muted">Lượt {index + 1}</span></div><TeachingFeedback response={turn.response} incorrect={isIncorrect(turn)} /></div>
               </div>)}
               <div className="session-actions"><button disabled={locked || session.status !== "active" || session.available_next === 0} onClick={() => saveThen("next")}>Thử bài tiếp ({session.available_next})</button><button disabled={locked} onClick={() => saveThen("finish")}><Icon name="chart" size={17} />Kết thúc & xem báo cáo</button></div>
             </section>

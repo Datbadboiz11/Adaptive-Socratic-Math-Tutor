@@ -170,6 +170,24 @@ def test_full_mode_serves_reviewed_content_fallback_for_all_40_topics(action):
         }
 
 
+def test_level_four_without_kb_content_falls_back_to_the_approved_pack_for_all_40_topics():
+    by_topic = {}
+    for item in all_demo_catalog().values():
+        by_topic.setdefault(item.topic_id, item)
+    for topic_id, item in by_topic.items():
+        state = _state(item, "request_hint")
+        state["policy"] = {"action": "explanation", "message": "agent message", "hint_level": 4,
+                           "agent": {"hint_level": 4, "response_source": "draft_template"}}
+        candidate = tutor.model_wording(state)
+        assert candidate["response_source"] == "reviewed_pack", topic_id
+        assert candidate["message"].startswith(item.approved_teaching["explanation"]), topic_id
+        assert "Chưa có phần giải thích" not in candidate["message"]
+        prepared = tutor.guard({**state, "candidate": candidate})
+        assert prepared["response"]["message"] == candidate["message"], topic_id
+        assert prepared["response"]["counts_as_assistance"]
+        assert prepared["pack_fallback"]["concept_id"] == item.approved_teaching["concept_id"]
+
+
 def test_full_mode_correct_n01_submission_keeps_confirmation_and_is_not_assistance():
     item = next(item for item in all_demo_catalog().values()
                 if item.public["concept_id"] == "N01"

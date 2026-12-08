@@ -41,19 +41,31 @@ def require_demo():
         raise ApiError(403, 'demo_disabled', 'Chức năng thử nội bộ đang tắt. Chưa có xác thực sản phẩm.')
 
 
+def bearer_hash(authorization: str | None) -> str:
+    if not authorization or not authorization.startswith('Bearer ') or len(authorization) > 207:
+        raise ApiError(401, 'unauthorized', 'Hãy đăng nhập để tiếp tục.')
+    return hashlib.sha256(authorization[7:].encode()).hexdigest()
+
+
 def principal(authorization: str | None = Header(default=None)):
-    require_demo()
-    if not authorization or not authorization.startswith('Bearer '):
-        raise ApiError(401, 'unauthorized', 'Hãy chọn hồ sơ demo để bắt đầu.')
-    token = authorization[7:]
-    if len(token) > 200:
-        raise ApiError(401, 'unauthorized', 'Phiên demo không hợp lệ.')
+    """Student id of a logged-in student account, or of a demo profile while DEMO_MODE is on."""
+    token_hash = bearer_hash(authorization)
     with connect() as connection:
-        row = connection.execute('SELECT student_id FROM demo_tokens WHERE token_hash=%s AND expires_at>now()',
-                                 (hashlib.sha256(token.encode()).hexdigest(),)).fetchone()
-    if not row:
-        raise ApiError(401, 'unauthorized', 'Phiên demo hết hạn. Hãy chọn lại hồ sơ.')
-    return row['student_id']
+        account = connection.execute('''SELECT a.role,a.student_id,a.must_change_password FROM auth_tokens t
+            JOIN accounts a USING(account_id) WHERE t.token_hash=%s AND t.expires_at>now() AND NOT a.disabled''',
+            (token_hash,)).fetchone()
+        demo = None if account else connection.execute(
+            'SELECT student_id FROM demo_tokens WHERE token_hash=%s AND expires_at>now()', (token_hash,)).fetchone()
+    if account:
+        if account['role'] != 'student':
+            raise ApiError(403, 'forbidden', 'Chức năng này dành cho học sinh.')
+        if account['must_change_password']:
+            raise ApiError(403, 'password_change_required', 'Hãy đổi mật khẩu trước khi bắt đầu học.')
+        return account['student_id']
+    if demo:
+        require_demo()
+        return demo['student_id']
+    raise ApiError(401, 'unauthorized', 'Phiên đăng nhập đã hết hạn. Hãy đăng nhập lại.')
 
 
 @router.get('/demo/profiles')
@@ -97,6 +109,22 @@ def topic_validator_tasks(topic_id, problems, enabled):
     return sorted(kinds) if None not in kinds else []
 
 
+STRANDS = ('numbers', 'algebra', 'equations', 'functions')
+
+
+@lru_cache(maxsize=1)
+def topic_places():
+    """Grade and curriculum order of each topic; lowest listed grade wins."""
+    path = Path(__file__).resolve().parents[2] / 'content' / 'curriculum' / 'registry.v2.json'
+    registry = json.loads(path.read_text(encoding='utf-8'))
+    places = {f"TOPIC-{c['concept_id']}": (min(c['alignment']['grade_levels']), STRANDS.index(c['strand']), c['concept_id'])
+              for c in registry['concepts']}
+    for legacy in registry.get('legacy_mappings', []):
+        if legacy['legacy_concept_id'] == 'CON-LINEAR-01':
+            places['TOPIC-LINEAR-01'] = places[f"TOPIC-{legacy['concept_id']}"]
+    return places
+
+
 @router.get('/topics', response_model=list[TopicView])
 def topics(student=Depends(principal)):
     with connect() as connection:
@@ -123,8 +151,10 @@ def topics(student=Depends(principal)):
         results.append(TopicView(topic_id=topic_id, title=title, problem_count=0 if pending_review else len(problems),
             tutoring_ready=approved_demo and bool(kinds),
             internal_demo_available=not pending_review and bool(kinds if approved_demo else problems),
-            validator_available=bool(kinds), validator_task_kinds=kinds, reason=reason))
-    return results
+            validator_available=bool(kinds), validator_task_kinds=kinds, reason=reason,
+            grade=topic_places().get(topic_id, (None,))[0]))
+    places = topic_places()
+    return sorted(results, key=lambda t: (places.get(t.topic_id, (99, 9, '')), t.topic_id))
 
 
 def session_row(connection, session_id, student, lock=False):
