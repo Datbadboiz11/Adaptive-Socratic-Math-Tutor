@@ -427,6 +427,11 @@ chuyển bài 10/37, hỏi lại 7/18 và scaffold/backtrack 7/10. Mỗi ca có 
 tổng 120 câu và 80 cặp (`full:rule_policy`, `full:socratic_llm`). Mọi câu đã đối chiếu với `outputs.jsonl` của lô
 gốc. Danh sách ca ở `data/rating/test-01-selection.json`.
 
+Cường và Hoàng chấm xong ngày 6/12/2026 ([kết quả](rating-workflow.v1.md#62-kết-quả-chấm-bộ-test-dataratingtest-01)).
+Full hơn rõ Socratic LLM (ghép cặp 31 thắng, 6 thua, 3 hòa; Bám lỗi 1,55 so với 0,96, Phù hợp người học 1,61 so
+với 0,79). Full và Rule-policy ngang nhau về câu chữ (8 thắng, 8 thua, 24 hòa; chênh từng chiều không quá 0,05).
+Không lỗi nghiêm trọng ở Full và Rule-policy; Socratic LLM 4/40 câu.
+
 ## 6. Giới hạn
 
 | Giới hạn | Ảnh hưởng | Hướng xử lý |
