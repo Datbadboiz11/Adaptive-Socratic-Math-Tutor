@@ -1,7 +1,8 @@
 "use client";
 import { useEffect, useState } from "react";
-import type { TutorResponseView } from "../lib/api-types";
-import { MathText } from "./MathText";
+import type { TurnPublic } from "../lib/api-types";
+import { clock, pad } from "../lib/format";
+import { Formula, MathText } from "./MathText";
 
 export const sourceLabel = (source: string) => ({
   reviewed_kb: "Nội dung từ kho kiến thức đã duyệt", reviewed_hint: "Gợi ý từ nội dung đã duyệt",
@@ -10,26 +11,53 @@ export const sourceLabel = (source: string) => ({
   openai: "OpenAI · cách diễn đạt đã được kiểm tra", draft_template: "Mẫu gợi mở thử nghiệm · chưa duyệt chuyên môn",
 }[source] || "Thông báo lưu trữ");
 
-export function TeachingFeedback({ response, incorrect = false }: { response: TutorResponseView; incorrect?: boolean }) {
-  return <>
-    {response.action === "different_example" && <h3>Ví dụ hỗ trợ · khác bài đang làm</h3>}
-    {response.action === "explanation" && <h3>Giải thích khái niệm</h3>}
-    <p>{incorrect && <><strong>Em làm chưa đúng.</strong> </>}<MathText text={response.message} /></p>
-    <small>{sourceLabel(response.response_source)}</small>
-    {response.content_refs.length > 0 && <ul className="content-sources" aria-label="Nguồn nội dung đã dùng">
-      {response.content_refs.map(ref => <li key={`${ref.content_id}:${ref.content_version}`}>
-        <details><summary>{ref.title}</summary><span>Phiên bản {ref.content_version}</span></details>
-      </li>)}
-    </ul>}
-    {response.counts_as_assistance && <p className="support-note">Nội dung này được ghi nhận là hỗ trợ cho bài hiện tại.</p>}
-  </>;
+const ASSESSMENT: Record<string, string> = {
+  verified_correct: "✓ Đúng", verified_incorrect: "Chưa đúng", needs_clarification: "Cần viết rõ hơn", unverified: "Chưa xác minh",
+};
+
+function Source({ turn }: { turn: TurnPublic }) {
+  return <p className="turn-source">{sourceLabel(turn.response.response_source)}</p>;
+}
+
+function Steps({ turn }: { turn: TurnPublic }) {
+  const wrong = turn.assessment.assessment_status === "verified_incorrect" ? turn.assessment.first_error_step : null;
+  return <ol className="steps">{turn.steps.map((step, i) => <li key={i} className={wrong === i + 1 ? "wrong" : undefined}>
+    <span className="step-n" aria-label={`Bước ${i + 1}`}>{pad(i + 1)}</span>
+    <span className="step-math"><Formula value={step} /></span>
+    {wrong === i + 1 && <span className="step-flag">← Xem lại bước này</span>}
+  </li>)}</ol>;
+}
+
+export function TutorTurn({ turn }: { turn: TurnPublic }) {
+  const refs = turn.response.content_refs;
+  if (turn.action === "submit") {
+    const status = turn.assessment.assessment_status;
+    return <>
+      <article className="turn-submit">
+        <p className="turn-meta"><span>{clock(turn.created_at)} / Em gửi bài</span><span className={`turn-status ${status}`}>{ASSESSMENT[status] || ASSESSMENT.unverified}</span></p>
+        <Steps turn={turn} />
+      </article>
+      <article className="turn-tutor">
+        <p className="turn-meta"><span className="who"><span className="sq" aria-hidden="true" />Gia sư Mở</span></p>
+        <p className="turn-text"><MathText text={turn.response.message} /></p>
+        <Source turn={turn} />
+      </article>
+    </>;
+  }
+  const label = turn.action === "request_hint" ? `Gợi ý ${pad(turn.response.hint_level)} / 04`
+    : turn.action === "request_explanation" ? "Giải thích khái niệm" : "Ví dụ khác · khác bài đang làm";
+  return <article className="turn-help">
+    <p className="turn-meta"><span className="help-label">{label}</span><span>{turn.action === "request_hint" ? "Em đã xin gợi ý" : "Em đã hỏi"}</span></p>
+    <p className="turn-text"><MathText text={turn.response.message} /></p>
+    {refs.length > 0 && <p className="help-source">Từ bài học: {refs.map((ref, i) => <span key={`${ref.content_id}:${ref.content_version}`} title={`Phiên bản ${ref.content_version}`}>{i > 0 && ", "}<b>{ref.title}</b></span>)}</p>}
+    <Source turn={turn} />
+    {turn.response.counts_as_assistance && turn.action !== "request_hint" && <p className="turn-source">Được ghi nhận là hỗ trợ cho bài hiện tại.</p>}
+  </article>;
 }
 
 export function ThinkingNote() {
   const [slow, setSlow] = useState(false);
   useEffect(() => { const timer = setTimeout(() => setSlow(true), 8000); return () => clearTimeout(timer); }, []);
-  return <div className="thinking-note" role="status">
-    <span className="thinking-dots" aria-hidden="true"><span /><span /><span /></span>
-    <div><strong>Gia sư đang suy nghĩ…</strong><span>{slow ? "Gia sư đang cân nhắc kỹ cách gợi ý cho em, chờ thêm chút nhé." : "Gia sư đang đọc bài làm của em."}</span></div>
-  </div>;
+  return <p className="tutor-wait thinking" role="status"><span className="pulse" aria-hidden="true" />
+    {slow ? "Gia sư đang cân nhắc kỹ cách gợi ý cho em, chờ thêm chút nhé." : "Gia sư đang đọc bài làm của em…"}</p>;
 }

@@ -1,53 +1,138 @@
-.auth-page { display: grid; place-items: center; min-height: 100dvh; padding: var(--space-6); }
-.auth-card { width: min(100%, 440px); }
-.auth-card h1 { margin: 22px 0 6px; font-size: 1.5rem; }
-.auth-description { color: var(--muted); font-size: .9375rem; }
-.auth-form { display: flex; flex-direction: column; gap: 6px; }
-.auth-form label { margin-top: 10px; font-size: .875rem; font-weight: 500; }
-.auth-form > button.primary { margin-top: 18px; }
-.auth-form textarea { resize: vertical; }
-.field-help { color: var(--muted); font-size: .8125rem; line-height: 1.6; }
-.form-error { margin: 10px 0 0; color: var(--danger); font-size: .875rem; }
-.auth-footnote { margin: 18px 0 0; color: var(--muted); font-size: .8125rem; }
-.auth-back { margin-top: 14px; text-align: center; font-size: .875rem; }
+math { font-family: var(--font-math); font-style: italic; }
+math mi { text-transform: none; }
+.math-text { white-space: pre-wrap; overflow-wrap: anywhere; }
+.math-text math { margin: 0 .12em; font-size: 1.08em; vertical-align: baseline; }
 
-.account-menu { display: flex; align-items: center; gap: 9px; min-width: 0; }
-.account-menu-text { display: flex; flex-direction: column; min-width: 0; line-height: 1.4; }
-.account-menu-text strong { overflow: hidden; font-size: .8125rem; text-overflow: ellipsis; white-space: nowrap; }
-.account-menu-text span { color: var(--muted); font-size: .75rem; }
-.link-button { min-height: 0; padding: 0; border: 0; background: transparent; color: var(--primary); font-size: inherit; text-decoration: underline; text-underline-offset: 3px; }
-.link-button:hover:not(:disabled) { background: transparent; color: var(--primary-hover); }
-.drawer-content .account-menu { margin-top: 18px; }
+/* Login */
+.login { display: flex; flex-wrap: wrap; min-height: 100dvh; background: var(--bg); }
+.login-intro { flex: 1 1 480px; display: flex; flex-direction: column; align-items: center; gap: 40px; min-height: 100dvh; padding: 48px var(--gutter); overflow: hidden; background: var(--soft); }
+.login-intro > * { width: 100%; max-width: 480px; }
+.login-intro > div { margin-top: clamp(8px, 4vh, 48px); }
+.login-intro .brand-logo { font-size: clamp(36px, 3vw, 48px); letter-spacing: -.03em; }
+.login-title { font-size: clamp(40px, 4.4vw, 64px); font-weight: 700; line-height: 1.08; letter-spacing: -.035em; }
+.login-lede { margin-top: 24px; color: var(--muted); font-size: clamp(17px, 1.25vw, 20px); line-height: 1.55; }
+.login-art { height: auto; margin-block: auto; }
+.login-main { flex: 1 1 480px; display: flex; align-items: center; justify-content: center; padding: 48px var(--gutter); }
+.login-form { width: 100%; max-width: 420px; }
+.login-form > .eyebrow { margin-bottom: 14px; }
+.login-h1 { font-size: 40px; font-weight: 700; line-height: 1.12; letter-spacing: -.03em; }
+.login-help { margin: 12px 0 32px; }
+.field-label.spaced { margin-top: 20px; }
+.password-field { display: flex; border: 1px solid var(--line-strong); border-radius: var(--radius); background: var(--paper); }
+.password-field:focus-within { outline: 3px solid var(--main); outline-offset: 1px; }
+.password-field input { flex: 1; min-width: 0; min-height: 56px; padding: 0 16px; border: 0; border-radius: var(--radius); background: transparent; outline: none; }
+.password-field button { width: 56px; border: 0; border-left: 1px solid var(--line); border-radius: 0 var(--radius) var(--radius) 0; background: transparent; color: var(--ink); display: grid; place-items: center; }
+.password-field button[aria-pressed="true"] { color: var(--main-text); }
+.login-submit { margin-top: 28px; }
+.login-note { display: flex; gap: 14px; margin-top: 28px; padding-top: 20px; border-top: 1px solid var(--line); color: var(--body); font-size: 14px; }
+.diamond.small { width: 8px; height: 8px; }
 
-.role-label { margin-right: auto; padding-left: 16px; border-left: 1px solid var(--line); color: var(--muted); font-size: .875rem; }
-.teacher-section { margin-bottom: 23px; }
-.teacher-columns { margin-bottom: 23px; }
-.back-link { margin-bottom: 8px; }
-.stat-grid.five { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+/* Account */
+.account-page { min-height: 100dvh; }
+.account-page .topbar-end { gap: 24px; }
+.account-main { display: flex; flex-wrap: wrap; gap: 48px 80px; padding-top: 64px; padding-bottom: 80px; }
+.account-copy { flex: 1 1 420px; }
+.account-copy > .eyebrow { margin-bottom: 14px; }
+.account-lede { max-width: 460px; margin-top: 20px; font-size: 16px; }
+.rules { max-width: 460px; margin: 36px 0 0; padding: 0; list-style: none; border-top: 1px solid var(--line-strong); }
+.rules li { display: flex; justify-content: space-between; gap: 16px; padding: 16px 0; border-bottom: 1px solid var(--line); }
+.rule-n { margin-right: 16px; color: var(--muted); font-size: 14px; font-weight: 600; }
+.rule-state { color: var(--muted); font-size: 13px; font-weight: 600; white-space: nowrap; }
+.rule-state.ok { color: var(--ink); }
+.rule-state.bad { color: var(--err); }
+.account-form { flex: 1 1 420px; max-width: 520px; padding: 36px 40px; border-top: 6px solid var(--line-strong); border-radius: var(--radius); background: var(--paper); }
+.account-submit { margin-top: 28px; }
 
-.table-scroll { overflow-x: auto; margin-top: 16px; }
-.data-table { width: 100%; border-collapse: collapse; font-size: .875rem; }
-.data-table th { padding: 10px 12px; border-bottom: 1px solid var(--line); color: var(--muted); font-size: .75rem; font-weight: 600; text-align: left; white-space: nowrap; }
-.data-table td { padding: 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
-.data-table tbody tr:hover { background: var(--canvas); }
-.data-table a { color: var(--ink); text-decoration: none; }
-.data-table a:hover { color: var(--primary); text-decoration: underline; }
-.row-actions { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; white-space: nowrap; }
-.credentials-table code { font-size: .875rem; }
+/* Teacher */
+.teacher .page { padding-top: 72px; }
+.teacher-nav { flex: 1 1 auto; }
+.teacher-end { margin-left: 0; }
+.teacher-messages { margin-bottom: 24px; }
+.t-block { padding-top: 64px; }
+.students-head { align-items: flex-end; flex-wrap: wrap; padding-bottom: 20px; }
+.students-head .search { flex: 0 1 340px; }
+.data-table.students { min-width: 900px; }
+.student-link { display: block; text-decoration: none; }
+.student-link b { display: block; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+.student-link span { display: block; color: var(--muted); font-size: 14px; font-weight: 600; }
+.cell-strong { color: var(--body); font-size: 14px; font-weight: 600; }
+.data-table .cell-end { text-align: right; }
+.data-table td.status { font-size: 13px; }
+.row-menu { display: inline-block; }
+.row-menu .menu-pop { min-width: 200px; text-align: left; }
+.mastery-cell { display: flex; align-items: center; gap: 12px; font-size: 14px; font-weight: 600; }
+.pair { display: flex; flex-wrap: wrap; margin-top: 72px; border-top: 1px solid var(--line-strong); }
+.pair-main { flex: 1 1 560px; min-width: 0; padding: 32px 48px 0 0; }
+.pair-main .title-md { margin-bottom: 6px; }
+.pair-title.title-md { margin-bottom: 20px; }
+.pair-lede { margin-bottom: 20px; color: var(--body); font-size: 14px; }
+.pair-side { flex: 1 1 380px; padding: 32px 36px; background: var(--soft); }
+.pair-side > .eyebrow { margin-bottom: 6px; }
+.pair-side > .title-md { margin-bottom: 18px; }
+.skill-line { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 24px; padding: 16px 0; border-top: 1px solid var(--line); }
+.skill-line > .num { flex: 0 0 40px; }
+.skill-line-title { flex: 1 1 200px; font-size: 15px; }
+.skill-line-title .eyebrow { display: block; font-size: 14px; }
+.skill-line > .meter { flex: 0 0 150px; }
+.skill-line-state { flex: 0 0 150px; font-size: 13px; font-weight: 600; }
+.skill-line-pct { flex: 0 0 64px; text-align: right; font-size: 14px; font-weight: 600; }
+.mis-row { display: flex; gap: 18px; padding: 16px 0; border-top: 1px solid var(--line); }
+.mis-count { flex: 0 0 auto; font-size: 28px; font-weight: 700; line-height: 1; }
+.mis-title { font-weight: 600; }
+.hyp { padding: 18px 0; border-top: 1px solid var(--line); }
+.hyp .mis-title { font-size: 17px; }
+.hyp .eyebrow { margin-top: 6px; }
+.badge { padding: 4px 8px; border: 1px solid var(--line-strong); border-radius: var(--radius); font-size: 13px; font-weight: 600; white-space: nowrap; }
+.badge.acc { border-color: var(--acc); background: var(--acc); color: var(--on-acc); }
+.back { margin-top: -24px; }
+.student-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 32px; padding: 28px 0 36px; }
+.student-head .eyebrow { margin-bottom: 14px; }
+.student-head .lede { margin-top: 12px; }
+.student-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+.stats.five .stat { flex-basis: 180px; padding: 26px 20px; }
+.stats.five .stat:first-child { padding-left: 20px; }
+.stats.five .stat:last-child { padding-right: 20px; }
+.stats.five .v { font-size: 40px; }
+.stats.five .l { font-size: 14px; }
+.sessions-title { margin-bottom: 16px; }
+.session-row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 40px; width: 100%; padding: 22px 0; border: 0; border-top: 1px solid var(--line); background: transparent; color: var(--ink); text-align: left; }
+.session-row:hover .session-title, .session-row.selected .session-title { color: var(--main-text); }
+.session-row.selected { box-shadow: inset 3px 0 0 var(--acc); padding-left: 14px; }
+.session-day { flex: 0 0 120px; font-size: 24px; font-weight: 700; line-height: 1; }
+.session-main { flex: 1 1 320px; min-width: 0; color: var(--body); font-size: 14px; }
+.session-main > span { display: block; }
+.session-title { color: var(--ink); font-size: 16px; font-weight: 600; }
+.session-row .status { flex: 0 0 140px; }
+.session-row .text-link { min-height: 0; border-bottom-color: currentColor; }
+.teacher-report .busy-note { margin-top: 24px; }
+.credentials { margin-top: 24px; }
+.credentials td { padding-top: 14px; padding-bottom: 14px; }
+.credentials .pass { color: var(--main-text); }
+.cred-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+.add-fields { display: grid; padding-top: 24px; }
+.add-fields .field-label.spaced { margin-top: 12px; }
+.names { width: 100%; padding: 14px 16px; border: 1px solid var(--line-strong); border-radius: var(--radius); font-family: var(--font-mono); font-size: 15px; line-height: 2; resize: vertical; background-image: repeating-linear-gradient(transparent 0 29px, var(--notebook) 29px 30px); background-position: 0 14px; }
+.names:focus { outline: 3px solid var(--main); outline-offset: 1px; }
+.field-help .over { color: var(--err); }
+.modal .note-box + .table-scroll { margin-top: 0; }
 
-.misconception-list { margin: 16px 0 0; padding: 0; list-style: none; }
-.misconception-list li { display: flex; align-items: start; justify-content: space-between; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--line); font-size: .875rem; }
-
-.modal { width: min(100% - 32px, 640px); max-height: calc(100dvh - 48px); padding: clamp(20px, 3vw, 30px); border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); color: var(--ink); }
-.modal::backdrop { background: rgba(24, 59, 43, .35); }
-.modal-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 8px; }
-.modal-head h2 { margin: 0; font-size: 1.25rem; }
-.modal-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: center; gap: 12px; margin-top: 18px; }
-.tabs { display: flex; gap: 4px; padding: 4px; border-radius: var(--radius-sm); background: var(--subtle); }
-.tabs button { flex: 1; min-height: 40px; border-color: transparent; background: transparent; }
-.tabs button[aria-selected="true"] { background: var(--surface); border-color: var(--line); color: var(--primary-hover); font-weight: 600; }
-
+@media (max-width: 1080px) {
+  .teacher .nav { display: none; }
+  .teacher .topbar-end .account { display: block; }
+  .teacher .menu-toggle { display: none; }
+  .teacher-end { margin-left: auto; }
+}
 @media (max-width: 900px) {
-  .stat-grid.five { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 16px; }
-  .role-label { display: none; }
+  .pair-main { padding-right: 0; padding-bottom: 32px; }
+  .login-intro { min-height: 0; }
+  .login-art { display: none; }
+}
+@media (max-width: 720px) {
+  .teacher .page { padding-top: 40px; }
+  .role-tag { display: none; }
+  .pair-side { padding: 24px 20px; }
+  .account-form { padding: 28px 20px; }
+  .session-row { gap: 8px 16px; }
+  .session-day, .session-row .status { flex-basis: auto; }
+  .stats.five .stat, .stats.five .stat:first-child { padding-left: 0; }
 }

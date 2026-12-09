@@ -244,7 +244,7 @@ Chỉ gửi đề bài và bài làm cho model. Số bước sai được đổi
 | Bộ 37 bài nhỏ, tự soạn, một người gán nhãn | Chỉ cho thấy cách hoạt động, chưa phải đánh giá chính thức |
 | Lượt có dòng lẫn chữ chậm thêm khoảng 1–7 s | Lượt gõ thuần phép tính không đổi |
 | Mọi lỗi (model, chốt chặn, bộ chấm) đều quay về cách cũ | Học sinh có thể vẫn bị bảo viết lại; không có chuyện bài bị chấm theo đoạn chưa kiểm |
-| Kết quả 12.4 đo trước khi sửa bộ chấm (12.6) | Ca `TH2-12` nay được chấm đúng khi gõ thuần phép tính; chưa chạy lại bộ 37 bài bằng model thật |
+| Kết quả 12.4 đo trước khi sửa bộ chấm | Đã chạy lại sau khi sửa, xem cuối 12.6 |
 
 ### 12.6. Sửa bộ chấm: cách viết đúng bị chấm sai (7/12/2026)
 
@@ -263,3 +263,13 @@ Cách sửa trong `step_validator.py` (`_read_line`), chỉ chạy khi dòng kh�
 2. **Chuỗi dấu bằng** (`_chain`): `A = B = C` mà các vế phải bằng nhau về số thì thu về `A = C`. Ở dạng có đáp án là số hay biểu thức, `A = B` đúng khi vế cuối là đáp án và không vế nào bị chấm sai. Chuỗi lặp lại cùng một vế (`x^2-9x+20=0=0`) không được thu gọn.
 
 Dòng cuối vẫn phải qua kiểm dạng đáp án cuối như trước, nên `(-13)*(-4) = (-13)*(-4)` hay `52 = (-13)*(-4)` không được chấm đúng. Test: `tests/test_validator_written_forms.py` (đúng được nhận, sai vẫn bị bắt, cả 240 đáp án mẫu viết có dấu cách và viết dạng chuỗi).
+
+**Chạy lại bộ 37 bài sau khi sửa (8/12/2026)**, cùng lời dặn `task-extraction-prompt-0.3.0`:
+
+| Bộ | Chấm đúng (không / có extraction) | Hỏi lại | Chấm sai |
+|---|---|---|---|
+| dev (13) | 2 / **12** | 11 / 1 | 0 / 0 |
+| heldout-1 (12) | 1 / **11** | 11 / 1 | 0 / 0 |
+| heldout-2 (12) | 0 / **9** | 12 / 3 | 0 / **0** |
+
+36 lần gọi, latency trung vị 1,1 s, lớn nhất 4,4 s; 0,0055 USD. Ca chấm sai `TH2-12` của 12.4 nay được chấm đúng. Kết quả thô: `data/extraction/task-p03-after-validator-fix.jsonl` (không commit).

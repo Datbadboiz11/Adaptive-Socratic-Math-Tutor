@@ -2,6 +2,7 @@
 import { useState, type FormEvent, type RefObject } from "react";
 import type { CreatedStudents, StudentCredentials } from "../lib/api-types";
 import { api, ApiFailure } from "../lib/api";
+import { pad } from "../lib/format";
 import { Icon } from "./Icon";
 
 const MAX_STUDENTS = 60;
@@ -18,28 +19,28 @@ function downloadCsv(rows: StudentCredentials[]) {
   URL.revokeObjectURL(link.href);
 }
 
-function CopyButton({ text, label }: { text: string; label: string }) {
+function CopyButton({ text, label, ariaLabel, className = "btn xs outline" }: { text: string; label: string; ariaLabel?: string; className?: string }) {
   const [copied, setCopied] = useState(false);
-  return <button type="button" className="link-button" onClick={async () => {
+  return <button type="button" className={className} aria-label={ariaLabel} onClick={async () => {
     await navigator.clipboard.writeText(text); setCopied(true); setTimeout(() => setCopied(false), 1500);
   }}>{copied ? "Đã sao chép" : label}</button>;
 }
 
 export function CredentialsTable({ rows }: { rows: StudentCredentials[] }) {
   return <>
-    <div className="table-scroll"><table className="data-table credentials-table">
+    <div className="table-scroll"><table className="data-table credentials">
       <thead><tr><th scope="col">Họ tên</th><th scope="col">Tên đăng nhập</th><th scope="col">Mật khẩu tạm</th><th scope="col"><span className="sr-only">Sao chép</span></th></tr></thead>
-      <tbody>{rows.map(row => <tr key={row.account_id}><td>{row.display_name}</td><td><code>{row.username}</code></td><td><code>{row.temporary_password}</code></td>
-        <td><CopyButton text={`Tên đăng nhập: ${row.username}\nMật khẩu tạm: ${row.temporary_password}`} label="Sao chép" /></td></tr>)}</tbody>
+      <tbody>{rows.map(row => <tr key={row.account_id}><td className="cell-strong">{row.display_name}</td><td className="mono">{row.username}</td><td className="mono pass">{row.temporary_password}</td>
+        <td className="cell-end"><CopyButton text={`Tên đăng nhập: ${row.username}\nMật khẩu tạm: ${row.temporary_password}`} label="Sao chép" ariaLabel={`Sao chép tài khoản của ${row.display_name}`} /></td></tr>)}</tbody>
     </table></div>
-    <div className="modal-actions">
-      <CopyButton text={asText(rows)} label="Sao chép tất cả" />
-      <button type="button" onClick={() => downloadCsv(rows)}>Tải file CSV</button>
+    <div className="cred-actions">
+      <CopyButton text={asText(rows)} label="Sao chép tất cả" className="btn sm outline" />
+      <button type="button" className="btn sm outline" onClick={() => downloadCsv(rows)}>Tải file CSV ↓</button>
     </div>
   </>;
 }
 
-export function AddStudentsDialog({ dialogRef, onCreated }: { dialogRef: RefObject<HTMLDialogElement | null>; onCreated: () => void }) {
+export function AddStudentsDialog({ dialogRef, teacherName, onCreated }: { dialogRef: RefObject<HTMLDialogElement | null>; teacherName: string; onCreated: () => void }) {
   const [tab, setTab] = useState<"one" | "many">("one");
   const [name, setName] = useState("");
   const [username, setUsername] = useState("");
@@ -49,6 +50,7 @@ export function AddStudentsDialog({ dialogRef, onCreated }: { dialogRef: RefObje
   const [error, setError] = useState("");
   const [created, setCreated] = useState<StudentCredentials[] | null>(null);
   const names = list.split(/\r?\n/).map(line => line.trim()).filter(Boolean);
+  const close = () => dialogRef.current?.close();
 
   const reset = () => { setName(""); setUsername(""); setUsernameEdited(false); setList(""); setError(""); setCreated(null); };
   const suggest = async () => {
@@ -70,32 +72,37 @@ export function AddStudentsDialog({ dialogRef, onCreated }: { dialogRef: RefObje
   const tooMany = names.length > MAX_STUDENTS;
 
   return <dialog className="modal" ref={dialogRef} aria-labelledby="add-title" onClose={reset}>
-    <div className="modal-head"><h2 id="add-title">{created ? "Đã tạo tài khoản" : "Thêm học sinh"}</h2>
-      <button className="icon-button" aria-label="Đóng" onClick={() => dialogRef.current?.close()}><Icon name="close" /></button></div>
-    {created ? <>
-      <p>Đã tạo {created.length} tài khoản. Mật khẩu tạm <strong>chỉ hiện một lần</strong>: hãy sao chép hoặc tải file trước khi đóng. Học sinh sẽ phải đổi mật khẩu ở lần đăng nhập đầu tiên.</p>
-      <CredentialsTable rows={created} />
-      <div className="modal-actions"><button type="button" onClick={reset}>Thêm học sinh khác</button><button type="button" className="primary" onClick={() => dialogRef.current?.close()}>Xong</button></div>
-    </> : <form onSubmit={submit} className="auth-form">
-      <div className="tabs" role="tablist">
-        <button type="button" role="tab" aria-selected={tab === "one"} onClick={() => setTab("one")}>Một học sinh</button>
-        <button type="button" role="tab" aria-selected={tab === "many"} onClick={() => setTab("many")}>Cả danh sách</button>
-      </div>
-      {tab === "one" ? <>
-        <label htmlFor="student-name">Họ tên</label>
-        <input id="student-name" required maxLength={100} value={name} onChange={e => setName(e.target.value)} onBlur={suggest} placeholder="Nguyễn Văn An" />
-        <label htmlFor="student-username">Tên đăng nhập</label>
-        <input id="student-username" maxLength={40} autoCapitalize="none" spellCheck={false} aria-describedby="username-help" value={username}
-          onChange={e => { setUsername(e.target.value.toLowerCase()); setUsernameEdited(true); }} placeholder="an.nguyen" />
-        <small id="username-help" className="field-help">Tự gợi ý từ họ tên, có thể sửa. Chỉ gồm chữ thường không dấu, số, dấu chấm, gạch ngang.</small>
-      </> : <>
-        <label htmlFor="student-list">Danh sách họ tên, mỗi dòng một học sinh</label>
-        <textarea id="student-list" rows={10} value={list} onChange={e => setList(e.target.value)} aria-describedby="list-help" placeholder={"Nguyễn Văn An\nTrần Thị Bình\nLê Minh Châu"} />
-        <small id="list-help" className="field-help">Có thể dán cột họ tên từ Excel. Hệ thống tự tạo tên đăng nhập và mật khẩu tạm. {names.length} học sinh{tooMany ? `, tối đa ${MAX_STUDENTS} mỗi lần` : ""}.</small>
-      </>}
-      {error && <p className="form-error" role="alert">{error}</p>}
-      <div className="modal-actions"><button type="button" onClick={() => dialogRef.current?.close()}>Hủy</button>
-        <button className="primary" disabled={busy || (tab === "one" ? !name.trim() : !names.length || tooMany)}>{busy ? "Đang tạo…" : tab === "one" ? "Tạo tài khoản" : `Tạo ${names.length} tài khoản`}</button></div>
-    </form>}
+    <div className="modal-head">
+      <div><p className="eyebrow main">Lớp của {teacherName} / {created ? "02" : "01"} / 02</p>
+        <h2 id="add-title">{created ? `Đã tạo ${pad(created.length)} tài khoản.` : "Thêm học sinh."}</h2></div>
+      <button type="button" className="icon-button" aria-label="Đóng" onClick={close}><Icon name="close" /></button>
+    </div>
+    <div className="modal-body">
+      {created ? <>
+        <div className="note-box" role="note"><span className="diamond" aria-hidden="true" /><p><b>Mật khẩu tạm chỉ hiện một lần.</b> Hãy sao chép hoặc tải file trước khi đóng. Các em sẽ đổi mật khẩu ở lần đăng nhập đầu tiên.</p></div>
+        <CredentialsTable rows={created} />
+        <div className="modal-foot"><button type="button" className="text-link" onClick={reset}>Thêm em khác</button><button type="button" className="btn sm" onClick={close}>Xong</button></div>
+      </> : <form onSubmit={submit}>
+        <div className="tabs" role="tablist" aria-label="Cách thêm">
+          <button type="button" role="tab" aria-selected={tab === "one"} onClick={() => setTab("one")}>01 · Một học sinh</button>
+          <button type="button" role="tab" aria-selected={tab === "many"} onClick={() => setTab("many")}>02 · Cả danh sách</button>
+        </div>
+        {tab === "one" ? <div className="add-fields">
+          <label className="field-label" htmlFor="student-name">Họ tên</label>
+          <input id="student-name" className="input" required maxLength={100} value={name} onChange={e => setName(e.target.value)} onBlur={suggest} placeholder="Nguyễn Văn An" />
+          <label className="field-label spaced" htmlFor="student-username">Tên đăng nhập</label>
+          <input id="student-username" className="input mono" maxLength={40} autoCapitalize="none" spellCheck={false} aria-describedby="username-help" value={username}
+            onChange={e => { setUsername(e.target.value.toLowerCase()); setUsernameEdited(true); }} placeholder="an.nguyen" />
+          <p id="username-help" className="field-help">Gợi ý từ họ tên, thầy cô có thể sửa. Chỉ gồm chữ thường không dấu, số, dấu chấm, gạch ngang.</p>
+        </div> : <div className="add-fields">
+          <label className="field-label" htmlFor="student-list">Họ tên học sinh, mỗi dòng một em</label>
+          <textarea id="student-list" className="names lined" rows={6} value={list} onChange={e => setList(e.target.value)} aria-describedby="list-help" placeholder={"Nguyễn Văn An\nTrần Thị Bình\nLê Minh Châu"} />
+          <p id="list-help" className="field-help">Có thể dán thẳng cột họ tên từ Excel. Tối đa {MAX_STUDENTS} em một lần. Tên đăng nhập được tạo tự động.{tooMany && <b className="over"> Danh sách đang có {names.length} em.</b>}</p>
+        </div>}
+        {error && <p className="field-error" role="alert">{error}</p>}
+        <div className="modal-foot"><button type="button" className="text-link" onClick={close}>Hủy</button>
+          <button className="btn" disabled={busy || (tab === "one" ? !name.trim() : !names.length || tooMany)}>{busy ? "Đang tạo…" : tab === "one" ? "Tạo tài khoản" : `Tạo ${pad(names.length)} tài khoản`}<span aria-hidden="true">→</span></button></div>
+      </form>}
+    </div>
   </dialog>;
 }

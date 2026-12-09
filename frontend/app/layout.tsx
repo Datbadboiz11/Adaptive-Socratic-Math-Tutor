@@ -16,6 +16,26 @@ const bodyFont = localFont({
   preload: true,
 });
 
+const mathFont = localFont({
+  src: [
+    { path: "./fonts/STIXTwoText-Variable.ttf", weight: "400 700", style: "normal" },
+    { path: "./fonts/STIXTwoText-Italic-Variable.ttf", weight: "400 700", style: "italic" },
+  ],
+  variable: "--font-serif",
+  display: "swap",
+  preload: false,
+});
+
+const monoFont = localFont({
+  src: [
+    { path: "./fonts/IBMPlexMono-Regular.ttf", weight: "400", style: "normal" },
+    { path: "./fonts/IBMPlexMono-Medium.ttf", weight: "500", style: "normal" },
+  ],
+  variable: "--font-code",
+  display: "swap",
+  preload: false,
+});
+
 export const metadata: Metadata = {
   title: "Mở — Học toán từ cách nghĩ",
   description: "Không gian học toán Socratic. Tự khám phá cách giải, nhận gợi ý và nhìn lại tiến bộ từng bước.",
@@ -24,5 +44,5 @@ export const metadata: Metadata = {
 };
 
 export default function Layout({ children }: Readonly<{ children: React.ReactNode }>) {
-  return <html lang="vi"><body className={bodyFont.variable}>{children}</body></html>;
+  return <html lang="vi"><body className={`${bodyFont.variable} ${mathFont.variable} ${monoFont.variable}`}>{children}</body></html>;
 }
