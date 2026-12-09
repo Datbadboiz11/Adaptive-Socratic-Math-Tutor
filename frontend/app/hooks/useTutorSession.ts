@@ -3,7 +3,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import type { SessionView as Session, TopicView as Topic, Report, ProgressSummary } from "../lib/api-types";
 import { api, ApiFailure } from "../lib/api";
 type Profile = { student_id: string; display_name: string };
-type History = { session_id: string; status: string; created_at: string };
+type History = { session_id: string; status: string; created_at: string; updated_at?: string; topic_id?: string };
 type Pending = { path: string; method: string; body: Record<string, unknown>; apply: "session" | "turn" | "report" };
 
 export function useTutorSession(initialReady: boolean) {

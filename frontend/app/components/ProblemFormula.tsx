@@ -1,14 +1,17 @@
 import type { SessionView } from "../lib/api-types";
 import { Formula, Fraction } from "./MathText";
 
+const HIDDEN = ["word_equation", "number_conversion", "exponent_numeric", "function_domain", "rational_simplify",
+  "rational_equation", "linear_substitution", "linear_function_sign", "quadratic_sign", "log_value",
+  "exp_log_equation", "vieta", "slope_intercept"];
+export const showsFormula = (problem: SessionView["problem"]) => !("task" in problem) || !HIDDEN.includes(problem.task.kind);
+
 export function ProblemFormula({ problem }: { problem: SessionView["problem"] }) {
   if (!("task" in problem)) return null;
   const { kind, expression, variable_value } = problem.task;
   // Only display given quantities. Never derive the equation of a word problem,
   // factorization, solution, excluded values or any other requested answer.
-  if (["word_equation", "number_conversion", "exponent_numeric", "function_domain", "rational_simplify",
-    "rational_equation", "linear_substitution", "linear_function_sign", "quadratic_sign", "log_value",
-    "exp_log_equation", "vieta", "slope_intercept"].includes(kind)) return null;
+  if (HIDDEN.includes(kind)) return null;
   if (kind === "rational_operation") {
     const [operation, ...fractions] = expression.split(";").map(s => s.trim());
     if (!/^[+\-*/]$/.test(operation) || fractions.length !== 2 || fractions.some(f => f.split("|").length !== 2)) return null;

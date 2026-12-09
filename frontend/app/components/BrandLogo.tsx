@@ -1,7 +1,10 @@
-/** Original Mở identity, retained at the user's request. */
-export function BrandLogo({ compact = false }: { compact?: boolean }) {
-  return <span className={compact ? "brand-logo brand-logo-compact" : "brand-logo"} role="img" aria-label="Mở">
-    {!compact && <span className="brand-symbol" aria-hidden="true" />}
-    <span className="brand-wordmark" aria-hidden="true">mở<span>.</span></span>
-  </span>;
+export function BrandLogo() {
+  return <span className="brand-logo" role="img" aria-label="Mở"><span aria-hidden="true">Mở<span className="dot">.</span></span></span>;
+}
+
+export function SiteFooter() {
+  return <footer className="site-footer"><div className="wide">
+    <div className="footer-top"><p className="footer-mark" aria-hidden="true">Mở<span className="dot">.</span></p><p>Học toán từ cách nghĩ.</p></div>
+    <p className="footer-meta">Mở / Gia sư toán Socratic · bản thử nghiệm nội bộ</p>
+  </div></footer>;
 }
