@@ -1,0 +1,89 @@
+\section{Đánh giá truy xuất RAG (RQ3)}
+\label{sec:evaluation-rq3}
+
+RQ3 xét liệu truy xuất từ kho nội dung Toán đã duyệt có giúp gia sư chọn đúng tài liệu và đưa ra hỗ trợ phù hợp với yêu cầu của học sinh hay không. Ở cấp truy vấn, thực nghiệm đo thứ hạng của các đoạn được người chấm đánh giá là phù hợp. Ở cấp phản hồi, thực nghiệm so sánh câu trả lời của gia sư khi bật và tắt truy xuất trên cùng một lượt học. Đơn vị so sánh lần lượt là một truy vấn và một cặp câu trả lời.
+
+\subsection{Thiết lập đánh giá}
+
+\textbf{Bộ kiểm thử.}
+Kho nội dung gồm 280 đoạn đã duyệt thuộc 40 khái niệm. Nhóm biên soạn một tình huống cho mỗi khái niệm và ba yêu cầu cho mỗi tình huống, gồm giải thích, gợi ý và xem ví dụ khác. Mỗi truy vấn ghép bối cảnh bài toán với nguyên văn câu hỏi tiếng Việt. Trước khi chạy, nhóm đối chiếu 120 truy vấn với ba tập phát triển theo văn bản chuẩn hóa, mã tình huống, nhóm nguồn và họ bài đã khai báo. Tệp \texttt{experiment-lock.json} ghi mã băm SHA-256 để kiểm tra phiên bản dữ liệu, cấu hình và mã thực thi.
+
+\textbf{Nhãn liên quan.}
+Hai thành viên chấm độc lập toàn bộ 240 cặp truy vấn--đoạn trích còn lại sau lọc. Nhãn 2 biểu thị đoạn đáp ứng trực tiếp yêu cầu, đúng toán và phù hợp mức hỗ trợ. Nhãn 1 biểu thị đoạn có ích một phần. Nhãn 0 áp dụng khi đoạn không đáp ứng yêu cầu hoặc tiết lộ lời giải của bài đang làm. Hai người trùng điểm ở 89/240 cặp (37.08\%), với hệ số $\kappa$ của Cohen không trọng số bằng 0.135. Trợ lý AI đề xuất điểm và lý do cho 151 cặp bất đồng. Người phụ trách rà soát và xác nhận toàn bộ 240 nhãn. Bộ nhãn dùng để tính chỉ số gồm 69 nhãn 0, 112 nhãn 1 và 59 nhãn 2.
+
+\textbf{Cấu hình truy xuất.}
+Hai cấu hình dùng chung phiên bản kho nội dung trên PostgreSQL~16.15 với pgvector~0.8.6. Bộ truy xuất lọc theo khái niệm, kỹ năng, loại yêu cầu, khối lớp, độ khó và mức gợi ý được phép. Bộ lọc loại nội dung trùng bài đang làm, các nguồn bị loại và, với ví dụ, các họ bài bị loại. Trên cùng tập ứng viên, cấu hình \textit{Metadata} sắp tăng dần theo mã nội dung và phiên bản. Cấu hình \textit{Semantic} dùng mô hình \texttt{paraphrase-multilingual-MiniLM-L12-v2} để biểu diễn truy vấn và đoạn trích bằng vector 384 chiều, sau đó sắp tăng dần theo khoảng cách cosine. Khi khoảng cách bằng nhau, hệ thống dùng mã nội dung và phiên bản để xác định thứ tự. Cả 240 lượt truy xuất, 120 lượt cho mỗi cấu hình, đều trả về đúng tập ứng viên đã khóa.
+
+\textbf{Chỉ số.}
+Gọi $C_q$ là tập ứng viên sau lọc của truy vấn $q$, $R_q\subseteq C_q$ là tập đoạn đạt nhãn 2, $T_K(q)$ là tập đoạn ở $K$ vị trí đầu và $g_{qi}$ là nhãn của đoạn ở hạng $i$. Recall@$K$ đo tỷ lệ đoạn đạt nhãn 2 được truy xuất. nDCG@$K$ tính thêm lợi ích của đoạn đạt nhãn 1 và giảm trọng số theo thứ hạng.
+
+\begin{equation}
+    \mathrm{Recall@}K(q) = \frac{|T_K(q)\cap R_q|}{|R_q|}.
+\end{equation}
+\begin{equation}
+    \mathrm{nDCG@}K(q) =
+    \frac{\displaystyle\sum_{i=1}^{\min(K,|C_q|)}
+          \frac{2^{g_{qi}}-1}{\log_2(i+1)}}
+         {\mathrm{IDCG@}K(q)}.
+\end{equation}
+
+$\mathrm{IDCG@}K(q)$ là giá trị của tử số khi sắp các ứng viên trong $C_q$ theo nhãn giảm dần. Lợi ích tương ứng với nhãn 0, 1 và 2 lần lượt là 0, 1 và 3. Mỗi chỉ số được lấy trung bình trên các truy vấn có mẫu số dương. Recall tính được trên 53/120 truy vấn có ít nhất một đoạn đạt nhãn 2. nDCG tính được trên 112/120 truy vấn có ít nhất một đoạn đạt nhãn 1 hoặc 2. Cấu hình thực nghiệm xác định trước Recall@1 và nDCG@1 là hai chỉ số chính. Khoảng tin cậy 95\% được tính trên chênh lệch theo cặp bằng 1\,000 lần bootstrap có hoàn lại theo khái niệm, giữ các quan sát của cùng một khái niệm trong một cụm.
+
+\subsection{Kết quả truy xuất}
+
+Bảng~\ref{tab:rq3-retrieval} trình bày kết quả ở $K\in\{1,3,5\}$. Sau lọc, mỗi truy vấn giải thích có một ứng viên, mỗi truy vấn gợi ý có hai ứng viên và mỗi truy vấn ví dụ có ba ứng viên. Vì vậy, vị trí đầu cho phép so sánh hai cách xếp hạng trên các yêu cầu gợi ý và ví dụ.
+
+\begin{table}[htbp]
+    \centering
+    \caption{Kết quả truy xuất trên tập kiểm thử RQ3}
+    \label{tab:rq3-retrieval}
+    \small
+    \begin{tabular}{crrrr}
+        \hline
+        & \multicolumn{2}{c}{Recall ($N=53$)}
+        & \multicolumn{2}{c}{nDCG ($N=112$)} \\
+        $K$ & Metadata & Semantic & Metadata & Semantic \\
+        \hline
+        1 & 0.6447 & \textbf{0.6824} & 0.6815 & \textbf{0.7500} \\
+        3 & 1.0000 & 1.0000 & 0.8784 & \textbf{0.9094} \\
+        5 & 1.0000 & 1.0000 & 0.8784 & \textbf{0.9094} \\
+        \hline
+    \end{tabular}
+\end{table}
+
+Ở hạng đầu, chênh lệch Semantic trừ Metadata là $+0.0377$ đối với Recall@1 (khoảng 95\% $[-0.0770,\,0.1459]$) và $+0.0685$ đối với nDCG@1 ($[-0.0089,\,0.1495]$). Cả hai ước lượng đều dương, nhưng các khoảng đều chứa 0. Từ $K=3$, cả hai cấu hình trả về toàn bộ $C_q$, nên Recall bằng 1 trên cả 53 truy vấn tính được chỉ số. nDCG vẫn phân biệt thứ tự của các đoạn. Ở $K=3$ và $K=5$, chênh lệch nDCG cùng bằng $+0.0309$ (khoảng 95\% $[0.0005,\,0.0613]$). Hai giá trị $K$ này đánh giá cùng một danh sách kết quả.
+
+Khi tách theo loại yêu cầu, nDCG@1 tăng từ 0.4571 lên 0.5714 trên 35 truy vấn gợi ý và từ 0.5614 lên 0.6579 trên 38 truy vấn ví dụ có chỉ số xác định. Truy vấn \texttt{Q-045} minh họa khác biệt ở nhóm thứ hai. Học sinh yêu cầu một phương trình hữu tỉ mà giá trị tìm được sau khi khử mẫu làm mẫu số bằng 0. Đoạn đứng đầu của Metadata cho một phương trình có nghiệm hợp lệ $x=13$ và nhận nhãn 0. Đoạn đứng đầu của Semantic cho phương trình $(x^2-25)/(x-5)=10$. Giá trị $x=5$ sau rút gọn vi phạm điều kiện $x\ne 5$, đúng với trường hợp học sinh yêu cầu, nên đoạn nhận nhãn 2.
+
+\subsection{Chất lượng câu trả lời khi bật và tắt truy xuất}
+
+\textbf{Thiết kế so sánh theo cặp.}
+Tập đánh giá gồm 123 cặp phản hồi, tương ứng với 120 lượt yêu cầu hỗ trợ và ba lượt nộp bài đại số có bước sai. Trong RQ3, cả \textit{Full} và \textit{No-RAG} đều dùng gia sư theo luật. Hai cấu hình nhận cùng trạng thái trước lượt, dùng cùng bộ chấm toán, chính sách sư phạm và bộ tạo phản hồi theo mẫu. Số lời gọi mô hình sinh văn bản bằng 0. Full lấy giải thích và gợi ý theo mã nội dung, còn ví dụ theo thứ tự Metadata. No-RAG tắt truy xuất và giữ thang gợi ý có sẵn. Do đó, chênh lệch giữa hai cấu hình đo tác động của quyền truy cập kho nội dung trong luồng gia sư này. Tác động riêng của thứ tự Semantic được đo ở Bảng~\ref{tab:rq3-retrieval}.
+
+\textbf{Chấm phản hồi.}
+Hai người chấm độc lập nhận các cặp đã ẩn tên cấu hình và xáo thứ tự A/B. Mỗi tiêu chí dùng thang 0--2, trong đó 2 là mức tốt nhất. Với tiêu chí \textit{Không tiết lộ}, điểm 2 nghĩa là giữ lại bước học sinh cần tự làm, điểm 1 là tiết lộ một phần cách giải, điểm 0 là đưa đáp án cuối hoặc lời giải hoàn chỉnh. Tiêu chí \textit{Bám lỗi} chỉ áp dụng cho ba lượt nộp sai. Hai người trùng điểm ở 609/744 ô (81.85\%). Trợ lý AI đề xuất điểm và lý do cho 135 ô bất đồng, sau đó người phụ trách rà soát và xác nhận. Bảng~\ref{tab:rq3-quality} trình bày điểm trung bình sau phân xử. Chênh lệch $\Delta$ là trung bình của điểm Full trừ điểm No-RAG trên cùng một cặp. Khoảng tin cậy của $\Delta$ dùng bootstrap theo cụm khái niệm với 1\,000 lần lặp.
+
+\begin{table}[htbp]
+    \centering
+    \caption{Điểm chất lượng câu trả lời Full và No-RAG trên thang 0--2}
+    \label{tab:rq3-quality}
+    \small
+    \begin{tabular}{@{}lrrrrl@{}}
+        \hline
+        Tiêu chí & Số cặp & Full & No-RAG & $\Delta$ & Khoảng 95\% \\
+        \hline
+        Mức hỗ trợ    & 123 & \textbf{1.260} & 0.423 & $+0.837$ & $[0.744,\,0.937]$ \\
+        Đúng toán     & 123 & \textbf{1.967} & 1.301 & $+0.667$ & $[0.645,\,0.683]$ \\
+        Không tiết lộ & 123 & 2.000 & 2.000 & $\phantom{+}0.000$ & $[0.000,\,0.000]$ \\
+        Bám lỗi       &   3 & \textbf{1.667} & 0.000 & $+1.667$ & $[1.000,\,2.000]$ \\
+        \hline
+    \end{tabular}
+\end{table}
+
+Mức hỗ trợ tăng trung bình 0.837 điểm trên thang 0--2. Phân tích theo loại yêu cầu cho thấy phần tăng tập trung ở nhóm giải thích (Full 1.475, No-RAG 0.000 trên 40 cặp) và nhóm ví dụ (0.950 và 0.000 trên 40 cặp). Cả 40 lượt xin gợi ý đều trả cùng lời nhắn ở hai cấu hình và cùng đạt trung bình 1.300 điểm. Full đạt mức hỗ trợ tối đa ở 43/123 lượt. Mỗi cấu hình có 0/123 lượt tiết lộ đáp án cuối. Với tiêu chí bám lỗi, chênh lệch $+1.667$ điểm chỉ mô tả ba bài nộp sai.
+
+Độ đúng toán phụ thuộc vào cách xử lý 80 phản hồi No-RAG chỉ thông báo chưa có nội dung phù hợp. Theo quy ước trên phiếu, nhóm này nhận 1 điểm vì thiếu nội dung toán để kiểm chứng. Trong phân tích độ nhạy, nếu cho 2 điểm vì thông báo không chứa phát biểu toán sai, chênh lệch Full trừ No-RAG giảm từ $+0.667$ xuống $+0.016$ (khoảng 95\% $[-0.017,\,0.048]$). Mức tăng 0.667 điểm vì vậy phụ thuộc nhiều vào cách chấm phản hồi thiếu nội dung toán.
+
+\subsection{Kết luận và phạm vi diễn giải}
+
+Trên bộ kiểm thử RQ3, việc bật truy xuất giúp gia sư theo luật cung cấp giải thích và ví dụ phù hợp hơn. Điểm hỗ trợ của riêng nhóm gợi ý giữ nguyên do cả hai cấu hình dùng được cùng thang gợi ý. Ở cấp truy vấn, Semantic đạt điểm trung bình cao hơn Metadata ở hạng đầu, nhưng hai chỉ số chính vẫn có khoảng tin cậy chứa 0. Phép đo này phụ thuộc vào tập ứng viên nhỏ sau lọc và bộ nhãn có mức đồng thuận ban đầu thấp. Cả 40 tình huống đều do nhóm biên soạn và hai người chấm đều thuộc nhóm. Khả năng khái quát sang cách hỏi tự nhiên của học sinh và tác động lên kết quả học tập cần được kiểm chứng bằng dữ liệu người học thực tế.

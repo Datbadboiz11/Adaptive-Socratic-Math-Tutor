@@ -1,0 +1,1380 @@
+{
+  "reviewer": "OpenAI Codex (AI)",
+  "method": "ai_adjudication_of_human_disagreements",
+  "human_adjudication": false,
+  "formal_test_ready": false,
+  "review_source_sha256": {
+    "RQ3-Cuong.md": "616322708fa280b5144ad317cbd5a26e08642c51b44903183be5676cd12ca1bf",
+    "RQ3-Dat.md": "345342dd65918ae210be5385ba8fb161ff6a397bdfefab4e20294959ba2c12cd"
+  },
+  "draft_sha256": "8f8edc24eb5465d2630ae6219b470dde819139a9b82bc2c8d6e1a62a08f53142",
+  "accepted_queries": 120,
+  "agreed_pairs": 89,
+  "adjudicated_pairs": 151,
+  "label_distribution": {
+    "0": 69,
+    "1": 112,
+    "2": 59
+  },
+  "resolutions": [
+    {
+      "review_item_id": "R-001",
+      "query_id": "Q-001",
+      "content_id": "A01-explanation",
+      "relevance": 1,
+      "cuong": 0,
+      "dat": 1,
+      "reason": "Việc đặt số âm vào ngoặc giúp đọc đúng biểu thức, nhưng chưa giải thích dấu của bình phương và của tích hai số âm."
+    },
+    {
+      "review_item_id": "R-004",
+      "query_id": "Q-003",
+      "content_id": "D-A01-M2-ORIG02-EX-01",
+      "relevance": 0,
+      "cuong": 0,
+      "dat": 1,
+      "reason": "Ví dụ chỉ nhân hai số âm và trừ 17. Cả hai cấu trúc học sinh muốn so sánh đều vắng mặt."
+    },
+    {
+      "review_item_id": "R-005",
+      "query_id": "Q-003",
+      "content_id": "D-A01-M2-ORIG02-EX-02",
+      "relevance": 1,
+      "cuong": 2,
+      "dat": 1,
+      "reason": "Ví dụ minh họa bình phương của −3. Phép trừ cuối cùng là trừ 11, nên còn thiếu trường hợp trừ một biến có giá trị âm."
+    },
+    {
+      "review_item_id": "R-009",
+      "query_id": "Q-005",
+      "content_id": "A02-hint-2",
+      "relevance": 1,
+      "cuong": 1,
+      "dat": 2,
+      "reason": "Tách từng tích là bước hữu ích, nhưng gợi ý chưa hướng học sinh đến hai thừa số của riêng hạng tử chứa u."
+    },
+    {
+      "review_item_id": "R-015",
+      "query_id": "Q-008",
+      "content_id": "A03-hint-2",
+      "relevance": 2,
+      "cuong": 1,
+      "dat": 2,
+      "reason": "Gợi ý chỉ đúng phần cần đối chiếu là phần biến của từng hạng tử, vừa đủ để học sinh tự tìm hạng tử ghép với 6m²n."
+    },
+    {
+      "review_item_id": "R-018",
+      "query_id": "Q-009",
+      "content_id": "D-A03-M1-ORIG02-EX-03",
+      "relevance": 1,
+      "cuong": 0,
+      "dat": 1,
+      "reason": "Ví dụ phân biệt x² với x khi gom hạng tử, minh họa được vai trò của số mũ nhưng thiếu biến thứ hai."
+    },
+    {
+      "review_item_id": "R-022",
+      "query_id": "Q-012",
+      "content_id": "D-A04-M2-ORIG02-EX-01",
+      "relevance": 0,
+      "cuong": 1,
+      "dat": 0,
+      "reason": "Chỉ một ngoặc có hai hạng tử nên phép nhân không sinh ra cặp tích giữa mà học sinh muốn xem."
+    },
+    {
+      "review_item_id": "R-023",
+      "query_id": "Q-012",
+      "content_id": "D-A04-M2-ORIG02-EX-02",
+      "relevance": 0,
+      "cuong": 1,
+      "dat": 0,
+      "reason": "Nhân một hằng số với ba hạng tử minh họa quy tắc phân phối, nhưng không tạo hai tích giữa của hai nhị thức."
+    },
+    {
+      "review_item_id": "R-027",
+      "query_id": "Q-014",
+      "content_id": "A05-hint-2",
+      "relevance": 1,
+      "cuong": 2,
+      "dat": 1,
+      "reason": "Gợi ý nêu hạng tử 2ab và dấu của nó, nhưng chưa hướng học sinh tìm hai tích chéo trong hai ngoặc."
+    },
+    {
+      "review_item_id": "R-029",
+      "query_id": "Q-015",
+      "content_id": "D-A05-M3-ORIG01-EX-02",
+      "relevance": 1,
+      "cuong": 2,
+      "dat": 1,
+      "reason": "Khai triển đúng bình phương một hiệu. Bài dùng x và một hằng số nên chỉ minh họa một phần dạng hai hạng tử có hệ số như 3p và 2q."
+    },
+    {
+      "review_item_id": "R-030",
+      "query_id": "Q-015",
+      "content_id": "D-A05-M3-ORIG01-EX-03",
+      "relevance": 1,
+      "cuong": 2,
+      "dat": 1,
+      "reason": "Ví dụ xử lý đúng dấu của hạng tử giữa, nhưng dạng 6 − x thiếu hai hạng tử chứa biến với hệ số thể hiện rõ như bài đang học."
+    },
+    {
+      "review_item_id": "R-032",
+      "query_id": "Q-017",
+      "content_id": "A06-hint-1",
+      "relevance": 1,
+      "cuong": 2,
+      "dat": 1,
+      "reason": "Câu hỏi giúp nhận ra hiệu hai bình phương, nhưng chưa gợi cách tìm cơ số của từng bình phương."
+    },
+    {
+      "review_item_id": "R-034",
+      "query_id": "Q-018",
+      "content_id": "D-A06-M1-ORIG02-EX-01",
+      "relevance": 1,
+      "cuong": 2,
+      "dat": 0,
+      "reason": "Chiều khai triển cho thấy hai liên hợp dẫn đến hiệu hai bình phương. Ví dụ chưa minh họa cách nhận ra bình phương ẩn trong lũy thừa như b⁴."
+    },
+    {
+      "review_item_id": "R-035",
+      "query_id": "Q-018",
+      "content_id": "D-A06-M1-ORIG02-EX-02",
+      "relevance": 1,
+      "cuong": 2,
+      "dat": 1,
+      "reason": "Ví dụ nhận diện được 4x² là (2x)², nhưng thiếu bước nhận diện dạng như b⁴ = (b²)² mà tình huống nhắm đến."
+    },
+    {
+      "review_item_id": "R-036",
+      "query_id": "Q-018",
+      "content_id": "D-A06-M1-ORIG02-EX-03",
+      "relevance": 1,
+      "cuong": 2,
+      "dat": 1,
+      "reason": "Ví dụ dùng đúng công thức phân tích hiệu hai bình phương, nhưng bình phương đã viết tường minh và không có lũy thừa bậc cao cần nhận ra."
+    },
+    {
+      "review_item_id": "R-037",
+      "query_id": "Q-019",
+      "content_id": "A07-explanation",
+      "relevance": 1,
+      "cuong": 0,
+      "dat": 1,
+      "reason": "Quy tắc số mũ nhỏ nhất trả lời một phần câu hỏi. Chỉ dẫn lấy nhân tử dương bỏ qua mục đích chọn nhân tử âm để đổi dấu trong ngoặc."
+    },
+    {
+      "review_item_id": "R-039",
+      "query_id": "Q-020",
+      "content_id": "A07-hint-2",
+      "relevance": 0,
+      "cuong": 1,
+      "dat": 0,
+      "reason": "Tìm ước chung là bước trước khi chọn nhân tử. Học sinh đã chọn −6rs và đang hỏi cách kiểm tra các số hạng sau khi đưa ra ngoài."
+    },
+    {
+      "review_item_id": "R-043",
+      "query_id": "Q-022",
+      "content_id": "A08-explanation",
+      "relevance": 1,
+      "cuong": 2,
+      "dat": 1,
+      "reason": "Đoạn nêu mục tiêu làm cho hai ngoặc giống nhau, nhưng thiếu bước đặt −1 ra ngoài một nhóm khi hai ngoặc đối dấu."
+    },
+    {
+      "review_item_id": "R-044",
+      "query_id": "Q-023",
+      "content_id": "A08-hint-1",
+      "relevance": 0,
+      "cuong": 1,
+      "dat": 0,
+      "reason": "Học sinh đã chọn cách nhóm và đã chỉ ra hai số hạng có y. Câu hỏi phân loại biểu thức không giúp thực hiện bước đó."
+    },
+    {
+      "review_item_id": "R-048",
+      "query_id": "Q-024",
+      "content_id": "D-A08-M3-ORIG01-EX-03",
+      "relevance": 1,
+      "cuong": 2,
+      "dat": 1,
+      "reason": "Ví dụ làm xuất hiện nhân tử chung bằng một cách nhóm đúng, nhưng chưa minh họa việc đổi từ cách nhóm ban đầu sang cách khác."
+    },
+    {
+      "review_item_id": "R-055",
+      "query_id": "Q-028",
+      "content_id": "A10-explanation",
+      "relevance": 0,
+      "cuong": 2,
+      "dat": 0,
+      "reason": "Đoạn nói về điều kiện xác định của phân thức và phép chia. Không có quy tắc xử lý dấu trừ trước cả tử."
+    },
+    {
+      "review_item_id": "R-061",
+      "query_id": "Q-031",
+      "content_id": "E01-explanation",
+      "relevance": 1,
+      "cuong": 2,
+      "dat": 1,
+      "reason": "Điều kiện chia cho số khác 0 giúp nhận ra rủi ro. Còn thiếu lập luận rằng k − 5 có thể bằng 0 và khi đó phương trình ban đầu vẫn đúng."
+    },
+    {
+      "review_item_id": "R-062",
+      "query_id": "Q-032",
+      "content_id": "E01-hint-1",
+      "relevance": 0,
+      "cuong": 1,
+      "dat": 0,
+      "reason": "Chia cả hai vế cho cùng một biểu thức vẫn có thể làm mất nghiệm. Gợi ý chỉ kiểm tra hai vế có làm giống nhau nên bỏ qua chỗ học sinh đang vướng."
+    },
+    {
+      "review_item_id": "R-064",
+      "query_id": "Q-033",
+      "content_id": "D-E01-M3-ORIG01-EX-01",
+      "relevance": 1,
+      "cuong": 2,
+      "dat": 1,
+      "reason": "Ví dụ nói rõ nhân với 4 là an toàn vì 4 khác 0. Nó cung cấp điều kiện để đối chiếu, nhưng chưa cho thấy một trường hợp tập nghiệm bị thay đổi."
+    },
+    {
+      "review_item_id": "R-065",
+      "query_id": "Q-033",
+      "content_id": "D-E01-M3-ORIG01-EX-02",
+      "relevance": 0,
+      "cuong": 2,
+      "dat": 0,
+      "reason": "Chia cho hằng số 5 luôn hợp lệ. Ví dụ không đặt ra tình huống phép chia có thể loại mất nghiệm."
+    },
+    {
+      "review_item_id": "R-066",
+      "query_id": "Q-033",
+      "content_id": "D-E01-M3-ORIG01-EX-03",
+      "relevance": 0,
+      "cuong": 2,
+      "dat": 0,
+      "reason": "Bước chia cho 3 giữ nguyên tập nghiệm. Các bước khai triển và thử lại cũng không minh họa nguy cơ người học hỏi."
+    },
+    {
+      "review_item_id": "R-067",
+      "query_id": "Q-034",
+      "content_id": "E02-explanation",
+      "relevance": 1,
+      "cuong": 2,
+      "dat": 1,
+      "reason": "Nguyên tắc biến đổi giống nhau ở hai vế giải thích được việc giữ đẳng thức. Còn thiếu tính phân phối để thấy từng hạng tử đều phải được nhân."
+    },
+    {
+      "review_item_id": "R-068",
+      "query_id": "Q-035",
+      "content_id": "E02-hint-1",
+      "relevance": 0,
+      "cuong": 1,
+      "dat": 0,
+      "reason": "Đưa phương trình về dạng bậc nhất là mục tiêu cuối. Gợi ý này không giúp nhận diện hai khối phân thức đang cần nhân với 12."
+    },
+    {
+      "review_item_id": "R-069",
+      "query_id": "Q-035",
+      "content_id": "E02-hint-2",
+      "relevance": 1,
+      "cuong": 2,
+      "dat": 1,
+      "reason": "Lời nhắc phân phối đủ mọi hạng tử giúp tránh bỏ sót, nhưng chưa hướng học sinh nhận diện từng khối ở vế trái."
+    },
+    {
+      "review_item_id": "R-070",
+      "query_id": "Q-036",
+      "content_id": "D-E02-M1-ORIG02-EX-01",
+      "relevance": 0,
+      "cuong": 2,
+      "dat": 0,
+      "reason": "Phương trình 9x + 4 = 58 không có phân thức để minh họa dấu trừ trước tử thứ hai."
+    },
+    {
+      "review_item_id": "R-071",
+      "query_id": "Q-036",
+      "content_id": "D-E02-M1-ORIG02-EX-02",
+      "relevance": 0,
+      "cuong": 2,
+      "dat": 0,
+      "reason": "Ví dụ chỉ có phép phân phối 3 vào một ngoặc. Cấu trúc hai mẫu số và tử đứng sau dấu trừ đều vắng mặt."
+    },
+    {
+      "review_item_id": "R-072",
+      "query_id": "Q-036",
+      "content_id": "D-E02-M1-ORIG02-EX-03",
+      "relevance": 0,
+      "cuong": 2,
+      "dat": 0,
+      "reason": "Ví dụ chuyển các hạng tử nguyên giữa hai vế. Học sinh không thấy hai mẫu số hay cách xử lý dấu trừ trước một tử."
+    },
+    {
+      "review_item_id": "R-073",
+      "query_id": "Q-037",
+      "content_id": "E03-explanation",
+      "relevance": 1,
+      "cuong": 2,
+      "dat": 1,
+      "reason": "Hướng dẫn đặt ẩn và dịch quan hệ thành biểu thức là bước đầu phù hợp. Còn thiếu quan hệ lấy tổng trừ lượng của bể thứ nhất để tìm bể kia."
+    },
+    {
+      "review_item_id": "R-074",
+      "query_id": "Q-038",
+      "content_id": "E03-hint-1",
+      "relevance": 0,
+      "cuong": 2,
+      "dat": 0,
+      "reason": "Học sinh đã xác định ẩn và đơn vị. Câu hỏi không giúp biểu diễn lượng ban đầu của bể thứ hai rồi cộng phần nước nhận thêm."
+    },
+    {
+      "review_item_id": "R-076",
+      "query_id": "Q-039",
+      "content_id": "D-E03-M2-ORIG02-EX-01",
+      "relevance": 0,
+      "cuong": 2,
+      "dat": 0,
+      "reason": "Ba khay bằng nhau và số gói để ngoài minh họa cách cộng các nhóm cố định. Bài không có hai lượng trao đổi với nhau."
+    },
+    {
+      "review_item_id": "R-077",
+      "query_id": "Q-039",
+      "content_id": "D-E03-M2-ORIG02-EX-02",
+      "relevance": 1,
+      "cuong": 2,
+      "dat": 1,
+      "reason": "Hai quầy chia sẻ một tổng cố định, phù hợp với phần đầu của yêu cầu. Chênh lệch 11 vé là dữ kiện tĩnh, chưa có thao tác chuyển giữa hai quầy."
+    },
+    {
+      "review_item_id": "R-078",
+      "query_id": "Q-039",
+      "content_id": "D-E03-M2-ORIG02-EX-03",
+      "relevance": 0,
+      "cuong": 2,
+      "dat": 0,
+      "reason": "Câu chuyện chỉ theo dõi số túi còn lại sau ba chuyến. Không có lượng ở nơi nhận để minh họa hai biến thiên ngược chiều trong một tổng cố định."
+    },
+    {
+      "review_item_id": "R-081",
+      "query_id": "Q-041",
+      "content_id": "E04-hint-2",
+      "relevance": 0,
+      "cuong": 2,
+      "dat": 0,
+      "reason": "Phương trình đã có dạng tích bằng 0. Hướng dẫn chuyển vế và đặt nhân tử không gợi viết từng thừa số bằng 0."
+    },
+    {
+      "review_item_id": "R-087",
+      "query_id": "Q-044",
+      "content_id": "E05-hint-2",
+      "relevance": 1,
+      "cuong": 2,
+      "dat": 1,
+      "reason": "Nhắc thử nghiệm theo điều kiện là đúng hướng. Để thực hiện bước đang hỏi, học sinh còn cần nhìn lại các mẫu ban đầu tại x = 5."
+    },
+    {
+      "review_item_id": "R-088",
+      "query_id": "Q-045",
+      "content_id": "D-E05-M1-ORIG02-EX-01",
+      "relevance": 0,
+      "cuong": 2,
+      "dat": 0,
+      "reason": "Nghiệm 13 thỏa điều kiện x khác 3. Ví dụ không cho thấy một nghiệm tìm được phải loại vì làm mẫu bằng 0."
+    },
+    {
+      "review_item_id": "R-089",
+      "query_id": "Q-045",
+      "content_id": "D-E05-M1-ORIG02-EX-02",
+      "relevance": 1,
+      "cuong": 2,
+      "dat": 0,
+      "reason": "Việc giữ điều kiện x khác 4 khi rút gọn minh họa giá trị phải loại. Cách giải được trình bày chỉ thu được −3, nên thiếu bước phát hiện một nghiệm tìm được làm mẫu bằng 0."
+    },
+    {
+      "review_item_id": "R-092",
+      "query_id": "Q-047",
+      "content_id": "E06-hint-1",
+      "relevance": 0,
+      "cuong": 2,
+      "dat": 0,
+      "reason": "Gợi ý lặp lại bước xác định hệ số mà học sinh đã xong. Nó chưa đưa học sinh đến biểu thức biệt thức cần so với 0."
+    },
+    {
+      "review_item_id": "R-094",
+      "query_id": "Q-048",
+      "content_id": "D-E06-M2-ORIG02-EX-01",
+      "relevance": 1,
+      "cuong": 2,
+      "dat": 0,
+      "reason": "Ví dụ tính được biệt thức từ ba hệ số, là bước đầu dùng được. Biệt thức dương rồi bài tiếp tục tính hai nghiệm nên thiếu trường hợp kết luận vô nghiệm."
+    },
+    {
+      "review_item_id": "R-095",
+      "query_id": "Q-048",
+      "content_id": "D-E06-M2-ORIG02-EX-02",
+      "relevance": 1,
+      "cuong": 2,
+      "dat": 0,
+      "reason": "Phép tính biệt thức và kết luận nghiệm kép minh họa liên hệ giữa dấu biệt thức và số nghiệm. Học sinh vẫn thiếu một ví dụ biệt thức âm."
+    },
+    {
+      "review_item_id": "R-097",
+      "query_id": "Q-049",
+      "content_id": "E07-explanation",
+      "relevance": 1,
+      "cuong": 2,
+      "dat": 1,
+      "reason": "Công thức Viète cung cấp tổng và tích để xét, nhưng đoạn trích chưa giải thích một tích âm cho biết hai nghiệm trái dấu."
+    },
+    {
+      "review_item_id": "R-098",
+      "query_id": "Q-050",
+      "content_id": "E07-hint-1",
+      "relevance": 0,
+      "cuong": 1,
+      "dat": 0,
+      "reason": "Kiểm tra biệt thức trả lời câu hỏi có nghiệm thực hay không. Học sinh đang cần một đại lượng để phân biệt hai nghiệm cùng dấu với trái dấu."
+    },
+    {
+      "review_item_id": "R-099",
+      "query_id": "Q-050",
+      "content_id": "E07-hint-2",
+      "relevance": 2,
+      "cuong": 2,
+      "dat": 1,
+      "reason": "Gợi ý nhắc cả tổng và tích và cho công thức tích c/a. Khi đã biết tổng, học sinh có thể tự chọn và xét dấu của đại lượng còn lại."
+    },
+    {
+      "review_item_id": "R-100",
+      "query_id": "Q-051",
+      "content_id": "D-E07-M3-ORIG01-EX-01",
+      "relevance": 1,
+      "cuong": 2,
+      "dat": 1,
+      "reason": "Ví dụ tính cả S và P với hai nghiệm thực. Bước dùng P để xét cùng dấu rồi dùng S để xác định dấu chung chưa xuất hiện."
+    },
+    {
+      "review_item_id": "R-101",
+      "query_id": "Q-051",
+      "content_id": "D-E07-M3-ORIG01-EX-02",
+      "relevance": 1,
+      "cuong": 2,
+      "dat": 0,
+      "reason": "Ví dụ dùng tổng tìm nghiệm còn lại và dùng tích kiểm tra, cho thấy vai trò của cả hai đại lượng. Nó chưa minh họa cách dự đoán dấu trước khi biết từng nghiệm."
+    },
+    {
+      "review_item_id": "R-102",
+      "query_id": "Q-051",
+      "content_id": "D-E07-M3-ORIG01-EX-03",
+      "relevance": 0,
+      "cuong": 2,
+      "dat": 0,
+      "reason": "Lập phương trình mới từ S và P phục vụ một bài toán ngược. Lời giải không dùng các dấu của S và P để phân loại dấu nghiệm."
+    },
+    {
+      "review_item_id": "R-103",
+      "query_id": "Q-052",
+      "content_id": "E08-explanation",
+      "relevance": 1,
+      "cuong": 2,
+      "dat": 1,
+      "reason": "Đoạn nêu rằng cả biểu thức thay cho một ẩn. Còn thiếu bước nối ý đó với việc hệ số nhân mọi hạng tử trong ngoặc."
+    },
+    {
+      "review_item_id": "R-104",
+      "query_id": "Q-053",
+      "content_id": "E08-hint-1",
+      "relevance": 0,
+      "cuong": 1,
+      "dat": 0,
+      "reason": "Học sinh đã có sẵn y theo x. Việc hỏi chọn phương trình không giúp xác định phạm vi của hệ số −2."
+    },
+    {
+      "review_item_id": "R-105",
+      "query_id": "Q-053",
+      "content_id": "E08-hint-2",
+      "relevance": 1,
+      "cuong": 2,
+      "dat": 0,
+      "reason": "Cụm “thế biểu thức vừa tìm” nhắc rằng cả biểu thức thay cho y, nhưng chưa gợi dùng ngoặc để −2 nhân đủ hai hạng tử."
+    },
+    {
+      "review_item_id": "R-106",
+      "query_id": "Q-054",
+      "content_id": "D-E08-M1-ORIG02-EX-01",
+      "relevance": 1,
+      "cuong": 2,
+      "dat": 1,
+      "reason": "Thế y = 5x − 13 minh họa phép thay một nhị thức. Trong phương trình nhận phép thế, hệ số của y là +3 nên ví dụ thiếu dấu âm cần luyện."
+    },
+    {
+      "review_item_id": "R-107",
+      "query_id": "Q-054",
+      "content_id": "D-E08-M1-ORIG02-EX-02",
+      "relevance": 1,
+      "cuong": 2,
+      "dat": 1,
+      "reason": "Dòng 4(2y − 5) cho thấy rõ cách dùng ngoặc. Biểu thức thay cho x có hệ số +4 ở phương trình nhận, nên chưa minh họa việc nhân một biểu thức thay y với hệ số âm."
+    },
+    {
+      "review_item_id": "R-108",
+      "query_id": "Q-054",
+      "content_id": "D-E08-M1-ORIG02-EX-03",
+      "relevance": 1,
+      "cuong": 2,
+      "dat": 1,
+      "reason": "Có nhị thức y = 5x − 17 để thế, nhưng ở phương trình nhận phép thế y mang hệ số +2. Dấu âm ở phương trình dùng để rút y không đáp ứng yêu cầu đó."
+    },
+    {
+      "review_item_id": "R-110",
+      "query_id": "Q-056",
+      "content_id": "E09-hint-1",
+      "relevance": 1,
+      "cuong": 2,
+      "dat": 1,
+      "reason": "Kiểm tra hai hệ số đã đối nhau chưa giải thích nhu cầu nhân thêm. Gợi ý chưa chỉ cách tìm một bội chung cho 6 và 4."
+    },
+    {
+      "review_item_id": "R-112",
+      "query_id": "Q-057",
+      "content_id": "D-E09-M2-ORIG02-EX-01",
+      "relevance": 0,
+      "cuong": 2,
+      "dat": 0,
+      "reason": "Hai hệ số của y đã đối nhau nên cộng ngay được. Ví dụ bỏ qua đúng bước người học muốn thấy ở cả hai phương trình."
+    },
+    {
+      "review_item_id": "R-113",
+      "query_id": "Q-057",
+      "content_id": "D-E09-M2-ORIG02-EX-02",
+      "relevance": 1,
+      "cuong": 2,
+      "dat": 0,
+      "reason": "Hệ số −1 minh họa cách đổi dấu một phương trình trước khi cộng. Phương trình còn lại có hệ số nhân 1, nên chỉ minh họa được một phần yêu cầu."
+    },
+    {
+      "review_item_id": "R-116",
+      "query_id": "Q-059",
+      "content_id": "E10-hint-1",
+      "relevance": 1,
+      "cuong": 1,
+      "dat": 2,
+      "reason": "Việc xét dấu hệ số hướng đúng tới lý do phải đổi chiều. Gợi ý chưa chỉ rõ thời điểm là lúc chia cả hai vế cho số âm."
+    },
+    {
+      "review_item_id": "R-118",
+      "query_id": "Q-060",
+      "content_id": "D-E10-M3-ORIG01-EX-01",
+      "relevance": 0,
+      "cuong": 2,
+      "dat": 0,
+      "reason": "Phép chia cho 3 giữ nguyên chiều và lời giải không thử giá trị nào. Cả hai thao tác cụ thể được yêu cầu đều vắng mặt."
+    },
+    {
+      "review_item_id": "R-119",
+      "query_id": "Q-060",
+      "content_id": "D-E10-M3-ORIG01-EX-02",
+      "relevance": 1,
+      "cuong": 2,
+      "dat": 1,
+      "reason": "Lời giải thực hiện đúng bước chia cho −2 và đổi chiều. Còn thiếu việc chọn một giá trị rồi thế vào bất phương trình ban đầu để kiểm."
+    },
+    {
+      "review_item_id": "R-120",
+      "query_id": "Q-060",
+      "content_id": "D-E10-M3-ORIG01-EX-03",
+      "relevance": 1,
+      "cuong": 2,
+      "dat": 1,
+      "reason": "Lời giải minh họa đúng phép chia cho số âm sau khi gom hạng tử. Kết quả x ≥ 5 chưa được kiểm bằng một giá trị cụ thể."
+    },
+    {
+      "review_item_id": "R-121",
+      "query_id": "Q-061",
+      "content_id": "F01-explanation",
+      "relevance": 1,
+      "cuong": 2,
+      "dat": 1,
+      "reason": "Đoạn giải thích thao tác thay giá trị đầu vào và dùng ngoặc cho số âm. Nó chưa nối rõ −3 với đầu vào và 7 − 2t² với quy tắc cho ra f(−3)."
+    },
+    {
+      "review_item_id": "R-124",
+      "query_id": "Q-063",
+      "content_id": "D-F01-M1-ORIG02-EX-01",
+      "relevance": 1,
+      "cuong": 2,
+      "dat": 1,
+      "reason": "Phép thay −3 vào hàm số minh họa đúng đầu vào âm. Biểu thức 4x + 9 không có hạng tử bình phương."
+    },
+    {
+      "review_item_id": "R-127",
+      "query_id": "Q-064",
+      "content_id": "F02-explanation",
+      "relevance": 2,
+      "cuong": 2,
+      "dat": 1,
+      "reason": "Hai yêu cầu được nêu cùng nhau. Giá trị dưới căn có thể bằng 0 khi lấy căn, nhưng khi căn là mẫu thì mẫu còn phải khác 0. Đây là lý do đầu mút bị loại."
+    },
+    {
+      "review_item_id": "R-129",
+      "query_id": "Q-065",
+      "content_id": "F02-hint-2",
+      "relevance": 0,
+      "cuong": 2,
+      "dat": 1,
+      "reason": "Trong bài này phải đồng thời kiểm tra căn có nghĩa và mẫu khác 0. Chữ “hoặc” có thể khiến học sinh giữ chính đầu mút làm mẫu bằng 0."
+    },
+    {
+      "review_item_id": "R-130",
+      "query_id": "Q-066",
+      "content_id": "D-F02-M2-ORIG02-EX-01",
+      "relevance": 1,
+      "cuong": 2,
+      "dat": 0,
+      "reason": "Ví dụ giải thích vì sao loại một giá trị làm mẫu bằng 0. Vì mẫu không chứa căn nên thiếu sự đối chiếu với đầu mút do điều kiện dưới căn tạo ra."
+    },
+    {
+      "review_item_id": "R-131",
+      "query_id": "Q-066",
+      "content_id": "D-F02-M2-ORIG02-EX-02",
+      "relevance": 1,
+      "cuong": 2,
+      "dat": 1,
+      "reason": "Ví dụ minh họa đầu mút được lấy vì căn của 0 có nghĩa. Còn thiếu vế đối chiếu là đặt căn ở mẫu để thấy khi nào phải bỏ đầu mút."
+    },
+    {
+      "review_item_id": "R-132",
+      "query_id": "Q-066",
+      "content_id": "D-F02-M2-ORIG02-EX-03",
+      "relevance": 1,
+      "cuong": 2,
+      "dat": 1,
+      "reason": "Ví dụ cho thấy một đầu mút phải được lấy khi chỉ có điều kiện dưới căn. Nó chưa minh họa điều kiện bổ sung khi căn ở mẫu."
+    },
+    {
+      "review_item_id": "R-134",
+      "query_id": "Q-068",
+      "content_id": "F03-hint-1",
+      "relevance": 2,
+      "cuong": 1,
+      "dat": 2,
+      "reason": "Câu hỏi nêu đúng phép thử tại đầu vào 0 và chỉ vào hệ số nhân với biến. Học sinh có thể dùng cả hai gợi ý trực tiếp với t và C."
+    },
+    {
+      "review_item_id": "R-135",
+      "query_id": "Q-068",
+      "content_id": "F03-hint-2",
+      "relevance": 1,
+      "cuong": 2,
+      "dat": 1,
+      "reason": "Sắp xếp về dạng ax + b giúp nhận diện hệ số. Đoạn trích chưa gợi thử đầu vào bằng 0 để tách giá trị ban đầu."
+    },
+    {
+      "review_item_id": "R-137",
+      "query_id": "Q-069",
+      "content_id": "D-F03-M3-ORIG01-EX-02",
+      "relevance": 1,
+      "cuong": 2,
+      "dat": 0,
+      "reason": "Ví dụ phân biệt được hệ số góc và tung độ gốc, trong đó tung độ gốc dương. Hệ số góc +4 chưa minh họa tình huống giảm như đề yêu cầu."
+    },
+    {
+      "review_item_id": "R-138",
+      "query_id": "Q-069",
+      "content_id": "D-F03-M3-ORIG01-EX-03",
+      "relevance": 1,
+      "cuong": 2,
+      "dat": 0,
+      "reason": "Hai vai trò vẫn được minh họa bằng độ dốc và điểm cắt trục tung. Dấu của cả hai hệ số đều ngược với trường hợp người học yêu cầu."
+    },
+    {
+      "review_item_id": "R-142",
+      "query_id": "Q-072",
+      "content_id": "D-F04-M1-ORIG02-EX-01",
+      "relevance": 1,
+      "cuong": 2,
+      "dat": 1,
+      "reason": "Các bước tìm nghiệm và chia khoảng xét dấu có thể áp dụng lại. Hệ số góc dương khiến thứ tự khoảng âm, dương ngược với ví dụ cần học."
+    },
+    {
+      "review_item_id": "R-144",
+      "query_id": "Q-072",
+      "content_id": "D-F04-M1-ORIG02-EX-03",
+      "relevance": 1,
+      "cuong": 2,
+      "dat": 1,
+      "reason": "Lời giải dùng nghiệm để chia khoảng và xét dấu đúng. Hệ số 2/3 dương, nên phần cần minh họa về hệ số góc âm còn thiếu."
+    },
+    {
+      "review_item_id": "R-145",
+      "query_id": "Q-073",
+      "content_id": "F05-explanation",
+      "relevance": 1,
+      "cuong": 2,
+      "dat": 1,
+      "reason": "Dạng (x − h)² cung cấp cách đọc tọa độ đỉnh. Còn thiếu lời giải thích rằng phải làm biểu thức trong ngoặc bằng 0, nên khi thấy dấu cộng thì hoành độ có dấu ngược lại."
+    },
+    {
+      "review_item_id": "R-146",
+      "query_id": "Q-074",
+      "content_id": "F05-hint-1",
+      "relevance": 0,
+      "cuong": 1,
+      "dat": 0,
+      "reason": "Phân biệt tọa độ điểm với phương trình đường thẳng không giúp tìm giá trị làm x + 4 bằng 0."
+    },
+    {
+      "review_item_id": "R-148",
+      "query_id": "Q-075",
+      "content_id": "D-F05-M2-ORIG02-EX-01",
+      "relevance": 1,
+      "cuong": 2,
+      "dat": 1,
+      "reason": "Ví dụ dùng điều kiện bình phương bằng 0 để đọc đỉnh. Trong ngoặc là dấu trừ và lời giải chưa nêu phương trình trục đối xứng."
+    },
+    {
+      "review_item_id": "R-149",
+      "query_id": "Q-075",
+      "content_id": "D-F05-M2-ORIG02-EX-02",
+      "relevance": 0,
+      "cuong": 2,
+      "dat": 0,
+      "reason": "Ví dụ bắt đầu từ dạng khai triển và dùng công thức −b/(2a). Học sinh không được thấy thao tác đọc đỉnh và trục từ một ngoặc có dấu cộng."
+    },
+    {
+      "review_item_id": "R-150",
+      "query_id": "Q-075",
+      "content_id": "D-F05-M2-ORIG02-EX-03",
+      "relevance": 0,
+      "cuong": 2,
+      "dat": 0,
+      "reason": "Tính trục bằng hệ số của dạng khai triển không minh họa tác động của dấu cộng trong ngoặc, cũng chưa cho cả tọa độ đỉnh."
+    },
+    {
+      "review_item_id": "R-153",
+      "query_id": "Q-077",
+      "content_id": "F06-hint-2",
+      "relevance": 0,
+      "cuong": 2,
+      "dat": 0,
+      "reason": "Bài đã cho dạng đỉnh. Công thức tính hoành độ đỉnh không giúp học sinh chọn hai điểm cùng bên trái rồi so sánh hai giá trị hàm."
+    },
+    {
+      "review_item_id": "R-154",
+      "query_id": "Q-078",
+      "content_id": "D-F06-M3-ORIG01-EX-01",
+      "relevance": 1,
+      "cuong": 2,
+      "dat": 1,
+      "reason": "Ví dụ dùng hoành độ đỉnh làm mốc tách hai khoảng. Parabol mở lên nên chiều biến thiên ở từng khoảng ngược với ví dụ được yêu cầu."
+    },
+    {
+      "review_item_id": "R-156",
+      "query_id": "Q-078",
+      "content_id": "D-F06-M3-ORIG01-EX-03",
+      "relevance": 1,
+      "cuong": 2,
+      "dat": 1,
+      "reason": "Cách lấy đỉnh làm ranh giới hai khoảng có thể áp dụng lại. Hệ số 2 dương nên ví dụ chưa cho thấy chiều tăng, giảm của parabol quay xuống."
+    },
+    {
+      "review_item_id": "R-157",
+      "query_id": "Q-079",
+      "content_id": "F07-explanation",
+      "relevance": 2,
+      "cuong": 2,
+      "dat": 1,
+      "reason": "Hai nhân tử trong bài có hai nghiệm phân biệt. Quy tắc trong đoạn nêu đúng dấu ở hai khoảng ngoài và dấu trái lại ở khoảng giữa, đủ để giải thích sự đổi dấu khi đi qua từng mốc."
+    },
+    {
+      "review_item_id": "R-158",
+      "query_id": "Q-080",
+      "content_id": "F07-hint-1",
+      "relevance": 0,
+      "cuong": 2,
+      "dat": 0,
+      "reason": "Hai nghiệm đã được xác định. Tính biệt thức không giúp thử dấu từng nhân tử tại một điểm giữa hai nghiệm."
+    },
+    {
+      "review_item_id": "R-159",
+      "query_id": "Q-080",
+      "content_id": "F07-hint-2",
+      "relevance": 1,
+      "cuong": 2,
+      "dat": 1,
+      "reason": "Quy tắc dùng hệ số bậc hai giúp dự đoán dấu của cả tích ở khoảng giữa. Nó chưa hướng tới thao tác thử một giá trị rồi xét dấu riêng hai nhân tử."
+    },
+    {
+      "review_item_id": "R-160",
+      "query_id": "Q-081",
+      "content_id": "D-F07-M1-ORIG02-EX-01",
+      "relevance": 1,
+      "cuong": 2,
+      "dat": 1,
+      "reason": "Lời giải có phân tích thành tích, hai mốc và dấu giữa các mốc. Để minh họa bất phương trình có dấu bằng còn cần xét đưa các mốc vào tập nghiệm."
+    },
+    {
+      "review_item_id": "R-161",
+      "query_id": "Q-081",
+      "content_id": "D-F07-M1-ORIG02-EX-02",
+      "relevance": 1,
+      "cuong": 2,
+      "dat": 1,
+      "reason": "Ví dụ minh họa đúng hai mốc và liên hệ việc lấy đầu mút với dấu bất phương trình. Nó chỉ giải trường hợp nghiêm ngặt nên thiếu trường hợp nhận dấu bằng."
+    },
+    {
+      "review_item_id": "R-162",
+      "query_id": "Q-081",
+      "content_id": "D-F07-M1-ORIG02-EX-03",
+      "relevance": 1,
+      "cuong": 2,
+      "dat": 0,
+      "reason": "Trường hợp bình phương bằng 0 minh họa tác dụng của dấu bằng. Nghiệm kép chỉ tạo một mốc nên thiếu bảng dấu giữa hai nghiệm phân biệt."
+    },
+    {
+      "review_item_id": "R-163",
+      "query_id": "Q-082",
+      "content_id": "F08-explanation",
+      "relevance": 1,
+      "cuong": 2,
+      "dat": 1,
+      "reason": "Đoạn nêu đúng hai phép trên số mũ. Còn thiếu bước viết lũy thừa thành các thừa số lặp lại để giải thích vì sao một trường hợp cộng, một trường hợp nhân."
+    },
+    {
+      "review_item_id": "R-164",
+      "query_id": "Q-083",
+      "content_id": "F08-hint-1",
+      "relevance": 0,
+      "cuong": 1,
+      "dat": 0,
+      "reason": "Kiểm tra điều kiện cơ số không giúp quyết định dùng phép toán nào cho hai số mũ lồng nhau."
+    },
+    {
+      "review_item_id": "R-165",
+      "query_id": "Q-083",
+      "content_id": "F08-hint-2",
+      "relevance": 1,
+      "cuong": 2,
+      "dat": 1,
+      "reason": "Việc phân loại gợi cho học sinh nhận ra lũy thừa của lũy thừa. Đoạn chưa gắn dạng đó với phép nhân hai số mũ."
+    },
+    {
+      "review_item_id": "R-166",
+      "query_id": "Q-084",
+      "content_id": "D-F08-M2-ORIG02-EX-01",
+      "relevance": 1,
+      "cuong": 2,
+      "dat": 1,
+      "reason": "Ví dụ có phép nhân cùng cơ số và số mũ âm. Nó thiếu bước xử lý một lũy thừa lồng trước khi nhân."
+    },
+    {
+      "review_item_id": "R-167",
+      "query_id": "Q-084",
+      "content_id": "D-F08-M2-ORIG02-EX-02",
+      "relevance": 0,
+      "cuong": 2,
+      "dat": 0,
+      "reason": "Ví dụ dùng phép chia và số mũ âm chỉ xuất hiện ở kết quả. Không có lũy thừa lồng hay thừa số có số mũ âm như truy vấn."
+    },
+    {
+      "review_item_id": "R-168",
+      "query_id": "Q-084",
+      "content_id": "D-F08-M2-ORIG02-EX-03",
+      "relevance": 1,
+      "cuong": 2,
+      "dat": 1,
+      "reason": "Ví dụ minh họa rõ quy tắc nhân số mũ của lũy thừa lồng. Còn thiếu tích với một lũy thừa riêng có số mũ âm."
+    },
+    {
+      "review_item_id": "R-170",
+      "query_id": "Q-086",
+      "content_id": "F09-hint-1",
+      "relevance": 0,
+      "cuong": 2,
+      "dat": 0,
+      "reason": "Cơ số và điều kiện dương không quyết định cách kết hợp hai logarit trong câu hỏi này. Gợi ý chưa khai thác các số mũ của 3."
+    },
+    {
+      "review_item_id": "R-171",
+      "query_id": "Q-086",
+      "content_id": "F09-hint-2",
+      "relevance": 1,
+      "cuong": 2,
+      "dat": 1,
+      "reason": "Lời nhắc liên hệ hiệu hai logarit với logarit của thương giúp chọn đúng phép. Nó chưa hướng học sinh kiểm lại bằng định nghĩa lũy thừa."
+    },
+    {
+      "review_item_id": "R-172",
+      "query_id": "Q-087",
+      "content_id": "D-F09-M3-ORIG01-EX-01",
+      "relevance": 0,
+      "cuong": 2,
+      "dat": 0,
+      "reason": "Tính một logarit đơn không minh họa cách khai triển logarit của thương."
+    },
+    {
+      "review_item_id": "R-173",
+      "query_id": "Q-087",
+      "content_id": "D-F09-M3-ORIG01-EX-02",
+      "relevance": 0,
+      "cuong": 2,
+      "dat": 0,
+      "reason": "Ví dụ gộp tổng thành logarit của tích. Quy tắc đặc thù cho thương và phép trừ mà học sinh đang nhầm đều vắng mặt."
+    },
+    {
+      "review_item_id": "R-174",
+      "query_id": "Q-087",
+      "content_id": "D-F09-M3-ORIG01-EX-03",
+      "relevance": 1,
+      "cuong": 2,
+      "dat": 1,
+      "reason": "Đẳng thức giữa hiệu và logarit của một thương là phù hợp. Lời giải đi theo chiều gộp nên học sinh còn phải tự đảo bước để thấy cách khai triển."
+    },
+    {
+      "review_item_id": "R-176",
+      "query_id": "Q-089",
+      "content_id": "F10-hint-1",
+      "relevance": 0,
+      "cuong": 2,
+      "dat": 0,
+      "reason": "Học sinh đã tìm được nghiệm. Nhận diện dạng phương trình không hướng dẫn thử nghiệm vào đối số và kiểm tra tính dương."
+    },
+    {
+      "review_item_id": "R-177",
+      "query_id": "Q-089",
+      "content_id": "F10-hint-2",
+      "relevance": 0,
+      "cuong": 2,
+      "dat": 0,
+      "reason": "Gợi ý đưa logarit về dạng mũ để giải, trong khi bước đang hỏi là kiểm tra điều kiện sau khi có nghiệm."
+    },
+    {
+      "review_item_id": "R-178",
+      "query_id": "Q-090",
+      "content_id": "D-F10-M3-ORIG01-EX-01",
+      "relevance": 0,
+      "cuong": 2,
+      "dat": 0,
+      "reason": "Phương trình mũ này không có đối số logarit để đặt điều kiện hay kiểm nghiệm."
+    },
+    {
+      "review_item_id": "R-179",
+      "query_id": "Q-090",
+      "content_id": "D-F10-M3-ORIG01-EX-02",
+      "relevance": 0,
+      "cuong": 2,
+      "dat": 0,
+      "reason": "Đưa 8 và 16 về cùng cơ số không minh họa điều kiện dương của đối số trong một phương trình logarit."
+    },
+    {
+      "review_item_id": "R-180",
+      "query_id": "Q-090",
+      "content_id": "D-F10-M3-ORIG01-EX-03",
+      "relevance": 1,
+      "cuong": 2,
+      "dat": 1,
+      "reason": "Ví dụ có phương trình logarit và kiểm tra đối số tại x = 8. Điều kiện tổng quát 3x + 1 > 0 chưa được ghi riêng trước khi kiểm nghiệm."
+    },
+    {
+      "review_item_id": "R-181",
+      "query_id": "Q-091",
+      "content_id": "N01-explanation",
+      "relevance": 1,
+      "cuong": 2,
+      "dat": 1,
+      "reason": "Quy tắc cộng trừ cho biết cách tính khi đã gán dấu. Còn thiếu bước giải thích dấu của nhiệt độ ban đầu so với mốc 0 và dấu của từng thay đổi theo chiều tăng, giảm."
+    },
+    {
+      "review_item_id": "R-182",
+      "query_id": "Q-092",
+      "content_id": "N01-hint-1",
+      "relevance": 0,
+      "cuong": 2,
+      "dat": 0,
+      "reason": "Hỏi hai số có cùng dấu không giả định học sinh đã chọn được dấu. Chỗ vướng hiện tại là chuyển “giảm 8” thành một số có dấu."
+    },
+    {
+      "review_item_id": "R-183",
+      "query_id": "Q-092",
+      "content_id": "N01-hint-2",
+      "relevance": 0,
+      "cuong": 2,
+      "dat": 0,
+      "reason": "So sánh giá trị tuyệt đối dùng để tìm dấu của tổng. Học sinh đang cần xác định dấu của lần giảm trước khi cộng."
+    },
+    {
+      "review_item_id": "R-184",
+      "query_id": "Q-093",
+      "content_id": "D-N01-M1-ORIG02-EX-01",
+      "relevance": 1,
+      "cuong": 2,
+      "dat": 1,
+      "reason": "Phép cộng bắt đầu từ −29 rồi tăng 17. Ví dụ thiếu lần thay đổi thứ hai theo chiều ngược lại."
+    },
+    {
+      "review_item_id": "R-185",
+      "query_id": "Q-093",
+      "content_id": "D-N01-M1-ORIG02-EX-02",
+      "relevance": 1,
+      "cuong": 2,
+      "dat": 1,
+      "reason": "Có giá trị âm ban đầu và một biến đổi tương đương với tăng 14. Hai dấu trừ trong ký hiệu chỉ thuộc một phép tính, chưa tạo hai lần thay đổi."
+    },
+    {
+      "review_item_id": "R-186",
+      "query_id": "Q-093",
+      "content_id": "D-N01-M1-ORIG02-EX-03",
+      "relevance": 1,
+      "cuong": 2,
+      "dat": 1,
+      "reason": "Biểu thức thể hiện điểm đầu âm và một lần tăng. Cần thêm một lần giảm để minh họa đủ chuỗi hai thay đổi."
+    },
+    {
+      "review_item_id": "R-187",
+      "query_id": "Q-094",
+      "content_id": "N02-explanation",
+      "relevance": 1,
+      "cuong": 2,
+      "dat": 1,
+      "reason": "Quy tắc hai số âm cho tích dương cho phép dự đoán dấu. Nó chưa giải thích rằng hoàn tác một lần giảm sẽ làm lượng đang xét tăng trở lại."
+    },
+    {
+      "review_item_id": "R-189",
+      "query_id": "Q-095",
+      "content_id": "N02-hint-2",
+      "relevance": 0,
+      "cuong": 2,
+      "dat": 1,
+      "reason": "Lời gợi ý yêu cầu tính độ lớn trước và không cho tiêu chí dự đoán dấu. Học sinh đang muốn xác định phía của 0 ngay từ đầu."
+    },
+    {
+      "review_item_id": "R-190",
+      "query_id": "Q-096",
+      "content_id": "D-N02-M2-ORIG02-EX-01",
+      "relevance": 1,
+      "cuong": 2,
+      "dat": 1,
+      "reason": "Ví dụ áp dụng đúng quy tắc hai số âm cho tích dương. Lời giải chưa dùng một thao tác hoàn tác hay đi ngược để giải thích dấu."
+    },
+    {
+      "review_item_id": "R-191",
+      "query_id": "Q-096",
+      "content_id": "D-N02-M2-ORIG02-EX-02",
+      "relevance": 1,
+      "cuong": 2,
+      "dat": 1,
+      "reason": "Ví dụ giải thích dấu của thương bằng dấu hai toán hạng. Để đáp ứng truy vấn còn cần minh họa ý nghĩa của việc đi ngược một thao tác."
+    },
+    {
+      "review_item_id": "R-192",
+      "query_id": "Q-096",
+      "content_id": "D-N02-M2-ORIG02-EX-03",
+      "relevance": 1,
+      "cuong": 2,
+      "dat": 1,
+      "reason": "Phép chia rồi nhân minh họa hai bước xét dấu đúng. Hai phép tính liên tiếp ở đây chưa thể hiện việc hoàn tác một biến đổi trước đó."
+    },
+    {
+      "review_item_id": "R-193",
+      "query_id": "Q-097",
+      "content_id": "N03-explanation",
+      "relevance": 1,
+      "cuong": 2,
+      "dat": 1,
+      "reason": "Quy tắc đặt ngoặc trước và phép trừ sau giúp sửa ý định trừ 18 cho 2 ngay. Còn thiếu vị trí của lũy thừa giữa bước tính ngoặc và bước nhân."
+    },
+    {
+      "review_item_id": "R-195",
+      "query_id": "Q-098",
+      "content_id": "N03-hint-2",
+      "relevance": 1,
+      "cuong": 2,
+      "dat": 1,
+      "reason": "Câu đầu giúp khoanh đúng phần (7 − 3). Phần tiếp theo bảo chuyển sang nhân, chia và bỏ mất bình phương ngay sau ngoặc trong chính bài này."
+    },
+    {
+      "review_item_id": "R-196",
+      "query_id": "Q-099",
+      "content_id": "D-N03-M3-ORIG01-EX-01",
+      "relevance": 0,
+      "cuong": 2,
+      "dat": 0,
+      "reason": "Ví dụ chỉ so thứ tự phép nhân và phép cộng. Nó thiếu cả ngoặc, lũy thừa sau ngoặc và phép trừ bên ngoài."
+    },
+    {
+      "review_item_id": "R-197",
+      "query_id": "Q-099",
+      "content_id": "D-N03-M3-ORIG01-EX-02",
+      "relevance": 0,
+      "cuong": 2,
+      "dat": 0,
+      "reason": "Quy tắc từ trái sang phải cho nhân và chia cùng cấp không minh họa thứ tự giữa ngoặc, lũy thừa và phép trừ."
+    },
+    {
+      "review_item_id": "R-198",
+      "query_id": "Q-099",
+      "content_id": "D-N03-M3-ORIG01-EX-03",
+      "relevance": 1,
+      "cuong": 2,
+      "dat": 1,
+      "reason": "Ví dụ có ngoặc và phép trừ bên ngoài, cho thấy một phần thứ tự thực hiện. Không có lũy thừa đặt sau ngoặc."
+    },
+    {
+      "review_item_id": "R-201",
+      "query_id": "Q-101",
+      "content_id": "N04-hint-2",
+      "relevance": 1,
+      "cuong": 2,
+      "dat": 1,
+      "reason": "Chia cả tử và mẫu cho cùng một ước là thao tác phù hợp. Gợi ý chưa hướng học sinh kiểm tra lại tử và mẫu mới còn chung ước lớn hơn 1 hay không."
+    },
+    {
+      "review_item_id": "R-202",
+      "query_id": "Q-102",
+      "content_id": "D-N04-M1-ORIG02-EX-01",
+      "relevance": 1,
+      "cuong": 2,
+      "dat": 1,
+      "reason": "Ví dụ đưa một phân số về tối giản. Nó chưa rút gọn hai phân số ban đầu khác nhau rồi đối chiếu hai dạng tối giản."
+    },
+    {
+      "review_item_id": "R-203",
+      "query_id": "Q-102",
+      "content_id": "D-N04-M1-ORIG02-EX-02",
+      "relevance": 0,
+      "cuong": 2,
+      "dat": 0,
+      "reason": "Tử và mẫu trùng độ lớn với phân số 42/70 đang làm. Chỉ việc bỏ dấu âm trong ví dụ là có ngay kết quả rút gọn của phần đó."
+    },
+    {
+      "review_item_id": "R-204",
+      "query_id": "Q-102",
+      "content_id": "D-N04-M1-ORIG02-EX-03",
+      "relevance": 1,
+      "cuong": 2,
+      "dat": 1,
+      "reason": "Phép rút gọn 72/120 cho thấy cách tìm dạng tối giản. Ví dụ chỉ xử lý một phân số đầu vào nên thiếu bước nhận diện hai phân số qua cùng kết quả."
+    },
+    {
+      "review_item_id": "R-205",
+      "query_id": "Q-103",
+      "content_id": "N05-explanation",
+      "relevance": 2,
+      "cuong": 2,
+      "dat": 1,
+      "reason": "Việc đưa về cùng mẫu cho thấy cần so số phần bằng nhau bằng cách nhìn tử số. Đây là lý do mẫu số riêng lẻ chưa quyết định giá trị khi hai tử khác nhau."
+    },
+    {
+      "review_item_id": "R-206",
+      "query_id": "Q-104",
+      "content_id": "N05-hint-1",
+      "relevance": 0,
+      "cuong": 2,
+      "dat": 1,
+      "reason": "Câu hỏi hướng học sinh tìm ước chung của hai mẫu. Câu hỏi của học sinh cần ghép mỗi tử với mẫu bên kia để tạo hai tích so sánh."
+    },
+    {
+      "review_item_id": "R-207",
+      "query_id": "Q-104",
+      "content_id": "N05-hint-2",
+      "relevance": 1,
+      "cuong": 2,
+      "dat": 1,
+      "reason": "Quy đồng có thể tạo hai tử mới chính là hai tích chéo nếu chọn tích hai mẫu làm mẫu chung. Gợi ý chưa chỉ cách ghép từng tử với mẫu bên kia."
+    },
+    {
+      "review_item_id": "R-209",
+      "query_id": "Q-105",
+      "content_id": "D-N05-M2-ORIG02-EX-02",
+      "relevance": 1,
+      "cuong": 2,
+      "dat": 0,
+      "reason": "Ví dụ làm rõ cách quy đồng rồi so hai tử và có một phân số lớn hơn. Cả hai phân số đều âm nên bước so hai tử âm không đúng với trường hợp dương được yêu cầu."
+    },
+    {
+      "review_item_id": "R-210",
+      "query_id": "Q-105",
+      "content_id": "D-N05-M2-ORIG02-EX-03",
+      "relevance": 1,
+      "cuong": 2,
+      "dat": 0,
+      "reason": "Hai phân số dương có cả tử và mẫu khác nhau, và cách quy đồng được trình bày đúng. Hai giá trị bằng nhau nên ví dụ chưa minh họa trường hợp một phân số lớn hơn."
+    },
+    {
+      "review_item_id": "R-212",
+      "query_id": "Q-107",
+      "content_id": "N06-hint-1",
+      "relevance": 1,
+      "cuong": 2,
+      "dat": 1,
+      "reason": "Kiểm tra hai mẫu giúp nhận ra nhu cầu chia lại thành các phần bằng nhau. Còn thiếu gợi ý tìm số phần chia hết cho cả 12 và 8."
+    },
+    {
+      "review_item_id": "R-215",
+      "query_id": "Q-108",
+      "content_id": "D-N06-M3-ORIG01-EX-02",
+      "relevance": 1,
+      "cuong": 2,
+      "dat": 1,
+      "reason": "Quy đồng 10 và 6 minh họa cách tạo các phần bằng nhau. Ví dụ lại trừ hai phân số và thiếu ngữ cảnh cộng các phần của cùng một toàn thể."
+    },
+    {
+      "review_item_id": "R-216",
+      "query_id": "Q-108",
+      "content_id": "D-N06-M3-ORIG01-EX-03",
+      "relevance": 1,
+      "cuong": 2,
+      "dat": 1,
+      "reason": "Đưa về mẫu 24 để cộng các tử minh họa được kỹ thuật. Số âm, phép trừ và ba số hạng làm ví dụ thiếu ý nghĩa cộng hai phần đã dùng của cùng một toàn thể."
+    },
+    {
+      "review_item_id": "R-217",
+      "query_id": "Q-109",
+      "content_id": "N07-explanation",
+      "relevance": 1,
+      "cuong": 2,
+      "dat": 1,
+      "reason": "Quy tắc nêu lấy nghịch đảo của phân số dùng làm số chia. Còn thiếu lời giải thích rằng nhân với nghịch đảo làm số chia trở thành 1."
+    },
+    {
+      "review_item_id": "R-218",
+      "query_id": "Q-110",
+      "content_id": "N07-hint-1",
+      "relevance": 1,
+      "cuong": 2,
+      "dat": 1,
+      "reason": "Hỏi về số chia giúp học sinh hướng sự chú ý tới phân số thứ hai. Gợi ý chưa nối vai trò đó với thao tác chỉ đảo phân số này."
+    },
+    {
+      "review_item_id": "R-219",
+      "query_id": "Q-110",
+      "content_id": "N07-hint-2",
+      "relevance": 1,
+      "cuong": 2,
+      "dat": 1,
+      "reason": "Gợi ý đưa được phép chia về phép nhân với nghịch đảo. Chỗ học sinh đang nhầm là đảo cả hai phân số, nên cần nói rõ giữ nguyên số bị chia."
+    },
+    {
+      "review_item_id": "R-220",
+      "query_id": "Q-111",
+      "content_id": "D-N07-M1-ORIG02-EX-01",
+      "relevance": 0,
+      "cuong": 2,
+      "dat": 0,
+      "reason": "Phép nhân hai phân số không trả lời câu hỏi có bao nhiêu đoạn chuẩn chứa trong một lượng đã cho."
+    },
+    {
+      "review_item_id": "R-221",
+      "query_id": "Q-111",
+      "content_id": "D-N07-M1-ORIG02-EX-02",
+      "relevance": 1,
+      "cuong": 2,
+      "dat": 1,
+      "reason": "Phép chia hai độ lớn dương có thể dùng để tính số phần của một đoạn chuẩn. Lời giải thiếu ngữ cảnh đo và cách đọc thương 2/3 theo ý nghĩa đó."
+    },
+    {
+      "review_item_id": "R-222",
+      "query_id": "Q-111",
+      "content_id": "D-N07-M1-ORIG02-EX-03",
+      "relevance": 0,
+      "cuong": 2,
+      "dat": 0,
+      "reason": "Độ dài của đoạn chuẩn phải dương. Dùng số chia −8/25 và thu được số phần âm khiến ví dụ không thể minh họa tình huống đo này."
+    },
+    {
+      "review_item_id": "R-224",
+      "query_id": "Q-113",
+      "content_id": "N08-hint-1",
+      "relevance": 0,
+      "cuong": 1,
+      "dat": 0,
+      "reason": "Đích phần trăm đã rõ trong truy vấn. Hỏi lại tên dạng đích không giúp viết 1% thành phân số để đếm số phần trăm."
+    },
+    {
+      "review_item_id": "R-229",
+      "query_id": "Q-115",
+      "content_id": "N09-explanation",
+      "relevance": 1,
+      "cuong": 2,
+      "dat": 1,
+      "reason": "Quy tắc nghịch đảo giải thích tác dụng của số mũ âm. Đoạn chưa giải thích dấu của kết quả khi cơ số âm còn phụ thuộc số mũ chẵn hay lẻ."
+    },
+    {
+      "review_item_id": "R-230",
+      "query_id": "Q-116",
+      "content_id": "N09-hint-1",
+      "relevance": 0,
+      "cuong": 2,
+      "dat": 0,
+      "reason": "Đây là một lũy thừa đơn. Phân loại phép nhân, chia hay lũy thừa lồng không gợi được cách chuyển số mũ âm thành nghịch đảo."
+    },
+    {
+      "review_item_id": "R-231",
+      "query_id": "Q-116",
+      "content_id": "N09-hint-2",
+      "relevance": 0,
+      "cuong": 2,
+      "dat": 0,
+      "reason": "Học sinh không có hai số mũ để cộng, trừ hay nhân. Gợi ý thiếu quy tắc lấy nghịch đảo cần cho bước đầu."
+    },
+    {
+      "review_item_id": "R-232",
+      "query_id": "Q-117",
+      "content_id": "D-N09-M3-ORIG01-EX-01",
+      "relevance": 1,
+      "cuong": 2,
+      "dat": 0,
+      "reason": "Việc đổi 7⁻¹ thành 1/7 minh họa lấy nghịch đảo. Dùng cơ số dương nên ví dụ chưa cho thấy dấu của kết quả khi cơ số cũng âm."
+    },
+    {
+      "review_item_id": "R-233",
+      "query_id": "Q-117",
+      "content_id": "D-N09-M3-ORIG01-EX-02",
+      "relevance": 1,
+      "cuong": 2,
+      "dat": 0,
+      "reason": "Bước 3⁻³ = 1/27 minh họa tác dụng của số mũ âm. Cơ số dương khiến ví dụ thiếu phần phân biệt tác dụng của dấu ở cơ số."
+    },
+    {
+      "review_item_id": "R-234",
+      "query_id": "Q-117",
+      "content_id": "D-N09-M3-ORIG01-EX-03",
+      "relevance": 1,
+      "cuong": 2,
+      "dat": 0,
+      "reason": "Cách chuyển (3/4)⁻² sang nghịch đảo minh họa đúng một nửa yêu cầu. Cơ số vẫn dương nên học sinh chưa thấy vai trò riêng của cơ số âm."
+    },
+    {
+      "review_item_id": "R-236",
+      "query_id": "Q-119",
+      "content_id": "N10-hint-1",
+      "relevance": 0,
+      "cuong": 2,
+      "dat": 0,
+      "reason": "Câu hỏi hướng tới dấu của số dưới căn. Học sinh cần xét điều kiện không âm của chính giá trị căn để chọn giữa 14 và −14."
+    },
+    {
+      "review_item_id": "R-238",
+      "query_id": "Q-120",
+      "content_id": "D-N10-M1-ORIG02-EX-01",
+      "relevance": 1,
+      "cuong": 2,
+      "dat": 1,
+      "reason": "Ví dụ chọn đúng 26 vì căn số học không âm. Còn thiếu phương trình x² = 676 đặt cạnh đó để thấy vì sao phương trình nhận cả hai dấu."
+    },
+    {
+      "review_item_id": "R-239",
+      "query_id": "Q-120",
+      "content_id": "D-N10-M1-ORIG02-EX-02",
+      "relevance": 1,
+      "cuong": 2,
+      "dat": 1,
+      "reason": "Ví dụ cho thấy căn số học của phân số là giá trị không âm. Nó chưa đặt cạnh phương trình bình phương có hai nghiệm đối nhau."
+    },
+    {
+      "review_item_id": "R-240",
+      "query_id": "Q-120",
+      "content_id": "D-N10-M1-ORIG02-EX-03",
+      "relevance": 1,
+      "cuong": 2,
+      "dat": 1,
+      "reason": "Ví dụ cho thấy cách chọn căn số học sau khi tính tích dưới căn. Chưa có phương trình để so một giá trị căn với hai nghiệm đối nhau."
+    }
+  ]
+}

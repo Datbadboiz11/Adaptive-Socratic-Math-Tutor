@@ -23,7 +23,9 @@ export default function Workspace({ initialReady, account }: { initialReady: boo
   const { topics, selectedTopic, setSelectedTopic, selectedTopicData, profile, history,
     session, draft, setDraft, report, progressSummary, busy, thinking, error, notice, conflict, pending, ready, dirty, locked,
     feedbackRef, retry, reconnect, reconcile, startSession, openSession, submitTurn, saveThen, saveDraft, resume,
-  } = useTutorSession(initialReady);
+  } = useTutorSession(initialReady, () => {
+    if (window.location.hash === "#learn") navigate("report");
+  });
   const [view, setView] = useState<View>("overview");
   const [preview, setPreview] = useState<SessionView | null>(null);
   const mainRef = useRef<HTMLElement>(null);
@@ -64,7 +66,10 @@ export default function Workspace({ initialReady, account }: { initialReady: boo
     setView(next);
     window.location.hash = next;
   };
-  const openEntry = async (entry: HistoryEntry) => { await openSession(entry.session_id); navigate(entry.status === "completed" ? "report" : "learn"); };
+  const openEntry = async (entry: HistoryEntry) => {
+    const status = await openSession(entry.session_id);
+    if (status) navigate(status === "completed" ? "report" : "learn");
+  };
   const chooseTopic = (topicId: string) => { setSelectedTopic(topicId); navigate("learn"); };
   const startLearning = async () => { await startSession(); navigate("learn"); };
   const live = session && session.status !== "completed" ? session : null;
@@ -72,7 +77,7 @@ export default function Workspace({ initialReady, account }: { initialReady: boo
   const resumeLearning = () => { if (live) navigate("learn"); else if (resumable) openEntry({ session_id: resumable.session_id, status: resumable.status, created_at: resumable.created_at }); else navigate("topics"); };
   const sessionTopic = session ? findTopic(topics, sessionTopicId(session)) : undefined;
   const title = session ? sessionTopic?.title || ("equation" in session.problem ? "Phương trình bậc nhất" : `Bài luyện ${session.problem.concept_id}`) : "";
-  const inSession = view === "learn" && Boolean(live) && !report;
+  const inSession = view === "learn" && Boolean(live);
   const latestDone = history.find(entry => entry.status === "completed");
   const act = (action: SessionAction) => saveThen(action);
   const navLabel = (id: View) => id === "report" ? "history" : id;
@@ -85,7 +90,7 @@ export default function Workspace({ initialReady, account }: { initialReady: boo
 
   const startPage = <div className="page">
     <div className="page-head">
-      <div><p className="eyebrow main">Học / Phiên mới</p><h1 className="display">Chọn chủ đề.<br /><span className="accent">Bắt đầu phiên học.</span></h1></div>
+      <div><p className="eyebrow main">Học / Phiên mới</p><h1 className="display">Chọn chủ đề<br /><span className="accent">Bắt đầu phiên học</span></h1></div>
     </div>
     <div className="start-grid">
       <section className="start-card" aria-labelledby="start-title">
@@ -99,8 +104,10 @@ export default function Workspace({ initialReady, account }: { initialReady: boo
           </select>
           <button type="button" className="btn" disabled={!profile || !selectedTopicData?.internal_demo_available || locked} onClick={startLearning}>Bắt đầu học<Icon name="arrow" /></button>
         </div>
-        {selectedTopicData && <p className="eyebrow muted">{gradeText(selectedTopicData.grade)} · {selectedTopicData.problem_count} bài tập · {selectedTopicData.tutoring_ready ? "Nội dung đã duyệt" : selectedTopicData.validator_available ? "Bộ chấm thử nghiệm" : "Chưa có bộ chấm"}</p>}
-        {selectedTopicData?.reason && <details className="how-to"><summary>Phạm vi chủ đề ↓</summary><p>{selectedTopicData.reason}</p></details>}
+        {selectedTopicData && <p className="eyebrow muted">
+          {gradeText(selectedTopicData.grade)}
+          {!selectedTopicData.tutoring_ready && (selectedTopicData.validator_available ? " · Bộ chấm thử nghiệm" : " · Chưa có bộ chấm")}
+        </p>}
         <button type="button" className="text-link plain" onClick={() => navigate("topics")}>Xem tất cả chủ đề →</button>
       </section>
       <section className="recent" aria-labelledby="recent-learn">
@@ -168,17 +175,15 @@ export default function Workspace({ initialReady, account }: { initialReady: boo
       {view === "report" && (reportPage || <div className="page"><p className="empty"><strong>Chưa có báo cáo được mở</strong>Mở một phiên đã kết thúc từ lịch sử để xem lại từng bài.</p>
         <button type="button" className="btn" onClick={() => navigate("history")}>Xem lịch sử<span aria-hidden="true">→</span></button></div>)}
 
-      {view === "learn" && <>
-        {report && session?.status === "completed" ? reportPage : live ? <>
-          {selectedTopicData && selectedTopic !== sessionTopicId(live) && <div className="page switch-wrap"><div className="switch-strip">
-            <p>Em vừa chọn <b>{selectedTopicData.title}</b>. Bài đang làm vẫn được giữ nguyên.</p>
-            <div><button type="button" className="text-link plain" onClick={() => setSelectedTopic(sessionTopicId(live))}>Ở lại bài này</button>
-              <button type="button" className="btn xs" disabled={locked || !selectedTopicData.internal_demo_available} onClick={startLearning}>Bắt đầu học</button></div>
-          </div></div>}
-          <LearnSession session={live} title={title} topic={sessionTopic} draft={draft} setDraft={setDraft} dirty={dirty} locked={locked} thinking={thinking}
-            feedbackRef={feedbackRef} onSubmit={submitTurn} onSaveDraft={saveDraft} onAction={act} onResume={resume} onTopics={() => navigate("topics")} />
-        </> : startPage}
-      </>}
+      {view === "learn" && (live ? <>
+        {selectedTopicData && selectedTopic !== sessionTopicId(live) && <div className="page switch-wrap"><div className="switch-strip">
+          <p>Em vừa chọn <b>{selectedTopicData.title}</b>. Bài đang làm vẫn được giữ nguyên.</p>
+          <div><button type="button" className="text-link plain" onClick={() => setSelectedTopic(sessionTopicId(live))}>Ở lại bài này</button>
+            <button type="button" className="btn xs" disabled={locked || !selectedTopicData.internal_demo_available} onClick={startLearning}>Bắt đầu học</button></div>
+        </div></div>}
+        <LearnSession session={live} title={title} topic={sessionTopic} draft={draft} setDraft={setDraft} dirty={dirty} locked={locked} thinking={thinking}
+          feedbackRef={feedbackRef} onSubmit={submitTurn} onSaveDraft={saveDraft} onAction={act} onResume={resume} onTopics={() => navigate("topics")} />
+      </> : startPage)}
     </main>
     {view === "overview" && <SiteFooter />}
   </div>;

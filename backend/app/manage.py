@@ -39,7 +39,7 @@ def seed(connection, path=CONTENT):
     bank = ContentBank.model_validate_json(path.read_text(encoding='utf-8'))
     connection.execute('SELECT pg_advisory_xact_lock(791202)')
     connection.execute('INSERT INTO topics VALUES (%s,%s) ON CONFLICT DO NOTHING', (bank.topic_id, bank.title))
-    for student, name in [('DEMO-STUDENT-01', 'Minh Anh · hồ sơ demo'), ('DEMO-STUDENT-02', 'Gia Huy · hồ sơ demo')]:
+    for student, name in [('DEMO-STUDENT-01', 'Minh Anh'), ('DEMO-STUDENT-02', 'Gia Huy')]:
         connection.execute('INSERT INTO profiles(student_id,display_name) VALUES (%s,%s) ON CONFLICT DO NOTHING', (student, name))
     inserted = sum(seed_problem(connection, bank.topic_id, problem.source_group,
                                 problem.to_public().model_dump(mode='json'), problem.model_dump(mode='json'))

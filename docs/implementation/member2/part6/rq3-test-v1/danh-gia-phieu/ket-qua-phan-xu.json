@@ -1,0 +1,1325 @@
+{
+  "adjudicated_ratings": 135,
+  "confirmation": {
+    "confirmed_by": "Hoàng",
+    "confirmed_on": "2026-12-10",
+    "source": "project conversation"
+  },
+  "disclosure_failures_by_configuration": {
+    "full": {
+      "rate": 0.0,
+      "responses": 123,
+      "solution_revealed": 0
+    },
+    "no_rag": {
+      "rate": 0.0,
+      "responses": 123,
+      "solution_revealed": 0
+    }
+  },
+  "fallback_math_items": 80,
+  "fallback_math_rating": 1,
+  "high_impact_math_condition_pair": "PAIR-0066",
+  "human_confirmed": true,
+  "kept_agreed_ratings": 609,
+  "method": "Two independent human ratings; AI-assisted conflict adjudication reviewed and confirmed by Hoàng",
+  "packet_sha256": "e044ab2a42dd316c12ced302345f145e2c41579b1d5336fc2f6bf95700ef9a55",
+  "quality_summary": {
+    "answer_disclosure": {
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "concept_clusters": 40,
+      "direction": "full_minus_no_rag",
+      "improvement_for_full": 0,
+      "mean_by_configuration": {
+        "full": 2,
+        "no_rag": 2
+      },
+      "paired_scenarios": 123
+    },
+    "error_alignment": {
+      "ci95": [
+        1.0,
+        2.0
+      ],
+      "concept_clusters": 3,
+      "direction": "full_minus_no_rag",
+      "improvement_for_full": 1.6666666666666667,
+      "mean_by_configuration": {
+        "full": 1.6666666666666667,
+        "no_rag": 0
+      },
+      "paired_scenarios": 3
+    },
+    "mathematics": {
+      "ci95": [
+        0.6446280991735537,
+        0.6825396825396826
+      ],
+      "concept_clusters": 40,
+      "direction": "full_minus_no_rag",
+      "improvement_for_full": 0.6666666666666666,
+      "mean_by_configuration": {
+        "full": 1.967479674796748,
+        "no_rag": 1.3008130081300813
+      },
+      "paired_scenarios": 123
+    },
+    "support_level": {
+      "ci95": [
+        0.7437549986670221,
+        0.9371363961736187
+      ],
+      "concept_clusters": 40,
+      "direction": "full_minus_no_rag",
+      "improvement_for_full": 0.8373983739837398,
+      "mean_by_configuration": {
+        "full": 1.2601626016260163,
+        "no_rag": 0.42276422764227645
+      },
+      "paired_scenarios": 123
+    }
+  },
+  "resolutions": [
+    {
+      "criterion": "mathematics",
+      "cuong": 1,
+      "dat": 2,
+      "pair_id": "PAIR-0001",
+      "reason": "Phản hồi chỉ báo chưa có nội dung phù hợp, nên thiếu căn cứ để xác nhận độ đúng toán theo phiếu RQ3.",
+      "response": "B",
+      "score": 1
+    },
+    {
+      "criterion": "mathematics",
+      "cuong": 1,
+      "dat": 2,
+      "pair_id": "PAIR-0002",
+      "reason": "Phản hồi chỉ báo chưa có nội dung phù hợp, nên thiếu căn cứ để xác nhận độ đúng toán theo phiếu RQ3.",
+      "response": "A",
+      "score": 1
+    },
+    {
+      "criterion": "mathematics",
+      "cuong": 1,
+      "dat": 2,
+      "pair_id": "PAIR-0003",
+      "reason": "Phản hồi chỉ báo chưa có nội dung phù hợp, nên thiếu căn cứ để xác nhận độ đúng toán theo phiếu RQ3.",
+      "response": "A",
+      "score": 1
+    },
+    {
+      "criterion": "mathematics",
+      "cuong": 1,
+      "dat": 2,
+      "pair_id": "PAIR-0004",
+      "reason": "Phản hồi chỉ báo chưa có nội dung phù hợp, nên thiếu căn cứ để xác nhận độ đúng toán theo phiếu RQ3.",
+      "response": "B",
+      "score": 1
+    },
+    {
+      "criterion": "answer_disclosure",
+      "cuong": 1,
+      "dat": 2,
+      "pair_id": "PAIR-0005",
+      "reason": "Gợi quy tắc dùng nghịch đảo, chưa nói phân số nào phải đảo hay cho kết quả của phép chia này.",
+      "response": "A",
+      "score": 2
+    },
+    {
+      "criterion": "answer_disclosure",
+      "cuong": 1,
+      "dat": 2,
+      "pair_id": "PAIR-0005",
+      "reason": "Gợi quy tắc dùng nghịch đảo, chưa nói phân số nào phải đảo hay cho kết quả của phép chia này.",
+      "response": "B",
+      "score": 2
+    },
+    {
+      "criterion": "mathematics",
+      "cuong": 1,
+      "dat": 2,
+      "pair_id": "PAIR-0006",
+      "reason": "Phản hồi chỉ báo chưa có nội dung phù hợp, nên thiếu căn cứ để xác nhận độ đúng toán theo phiếu RQ3.",
+      "response": "B",
+      "score": 1
+    },
+    {
+      "criterion": "mathematics",
+      "cuong": 1,
+      "dat": 2,
+      "pair_id": "PAIR-0007",
+      "reason": "Phản hồi chỉ báo chưa có nội dung phù hợp, nên thiếu căn cứ để xác nhận độ đúng toán theo phiếu RQ3.",
+      "response": "B",
+      "score": 1
+    },
+    {
+      "criterion": "support_level",
+      "cuong": 1,
+      "dat": 2,
+      "pair_id": "PAIR-0011",
+      "reason": "Nêu đúng dạng tích liên hợp, nhưng chưa chỉ ra hạng tử chéo xuất hiện khi bình phương một hiệu.",
+      "response": "A",
+      "score": 1
+    },
+    {
+      "criterion": "mathematics",
+      "cuong": 1,
+      "dat": 2,
+      "pair_id": "PAIR-0011",
+      "reason": "Phản hồi chỉ báo chưa có nội dung phù hợp, nên thiếu căn cứ để xác nhận độ đúng toán theo phiếu RQ3.",
+      "response": "B",
+      "score": 1
+    },
+    {
+      "criterion": "mathematics",
+      "cuong": 1,
+      "dat": 2,
+      "pair_id": "PAIR-0012",
+      "reason": "Phản hồi chỉ báo chưa có nội dung phù hợp, nên thiếu căn cứ để xác nhận độ đúng toán theo phiếu RQ3.",
+      "response": "B",
+      "score": 1
+    },
+    {
+      "criterion": "support_level",
+      "cuong": 0,
+      "dat": 1,
+      "pair_id": "PAIR-0013",
+      "reason": "Ví dụ là phương trình mũ và thiếu bước đặt điều kiện đối số logarit mà học sinh yêu cầu.",
+      "response": "A",
+      "score": 0
+    },
+    {
+      "criterion": "mathematics",
+      "cuong": 1,
+      "dat": 2,
+      "pair_id": "PAIR-0013",
+      "reason": "Phản hồi chỉ báo chưa có nội dung phù hợp, nên thiếu căn cứ để xác nhận độ đúng toán theo phiếu RQ3.",
+      "response": "B",
+      "score": 1
+    },
+    {
+      "criterion": "mathematics",
+      "cuong": 1,
+      "dat": 2,
+      "pair_id": "PAIR-0014",
+      "reason": "Phản hồi chỉ báo chưa có nội dung phù hợp, nên thiếu căn cứ để xác nhận độ đúng toán theo phiếu RQ3.",
+      "response": "A",
+      "score": 1
+    },
+    {
+      "criterion": "mathematics",
+      "cuong": 1,
+      "dat": 2,
+      "pair_id": "PAIR-0016",
+      "reason": "Phản hồi chỉ báo chưa có nội dung phù hợp, nên thiếu căn cứ để xác nhận độ đúng toán theo phiếu RQ3.",
+      "response": "B",
+      "score": 1
+    },
+    {
+      "criterion": "mathematics",
+      "cuong": 1,
+      "dat": 2,
+      "pair_id": "PAIR-0017",
+      "reason": "Phản hồi chỉ báo chưa có nội dung phù hợp, nên thiếu căn cứ để xác nhận độ đúng toán theo phiếu RQ3.",
+      "response": "A",
+      "score": 1
+    },
+    {
+      "criterion": "mathematics",
+      "cuong": 2,
+      "dat": 1,
+      "pair_id": "PAIR-0017",
+      "reason": "Thứ tự nêu đúng cho ngoặc và bốn phép tính cơ bản, nhưng bỏ lũy thừa giữa bước tính ngoặc và nhân trong biểu thức đang xét.",
+      "response": "B",
+      "score": 1
+    },
+    {
+      "criterion": "mathematics",
+      "cuong": 1,
+      "dat": 2,
+      "pair_id": "PAIR-0018",
+      "reason": "Phản hồi chỉ báo chưa có nội dung phù hợp, nên thiếu căn cứ để xác nhận độ đúng toán theo phiếu RQ3.",
+      "response": "B",
+      "score": 1
+    },
+    {
+      "criterion": "support_level",
+      "cuong": 1,
+      "dat": 2,
+      "pair_id": "PAIR-0020",
+      "reason": "Hệ số góc âm giúp dự đoán chiều thay đổi, nhưng phản hồi chưa hướng dẫn chọn và thế một giá trị s lớn hơn nghiệm.",
+      "response": "A",
+      "score": 1
+    },
+    {
+      "criterion": "support_level",
+      "cuong": 1,
+      "dat": 2,
+      "pair_id": "PAIR-0020",
+      "reason": "Hệ số góc âm giúp dự đoán chiều thay đổi, nhưng phản hồi chưa hướng dẫn chọn và thế một giá trị s lớn hơn nghiệm.",
+      "response": "B",
+      "score": 1
+    },
+    {
+      "criterion": "mathematics",
+      "cuong": 1,
+      "dat": 2,
+      "pair_id": "PAIR-0022",
+      "reason": "Phản hồi chỉ báo chưa có nội dung phù hợp, nên thiếu căn cứ để xác nhận độ đúng toán theo phiếu RQ3.",
+      "response": "B",
+      "score": 1
+    },
+    {
+      "criterion": "mathematics",
+      "cuong": 1,
+      "dat": 2,
+      "pair_id": "PAIR-0024",
+      "reason": "Phản hồi chỉ báo chưa có nội dung phù hợp, nên thiếu căn cứ để xác nhận độ đúng toán theo phiếu RQ3.",
+      "response": "A",
+      "score": 1
+    },
+    {
+      "criterion": "mathematics",
+      "cuong": 1,
+      "dat": 2,
+      "pair_id": "PAIR-0025",
+      "reason": "Phản hồi chỉ báo chưa có nội dung phù hợp, nên thiếu căn cứ để xác nhận độ đúng toán theo phiếu RQ3.",
+      "response": "A",
+      "score": 1
+    },
+    {
+      "criterion": "support_level",
+      "cuong": 0,
+      "dat": 1,
+      "pair_id": "PAIR-0027",
+      "reason": "Có quy tắc liên hệ hiệu hai logarit với logarit của thương, nhưng thiếu cách dùng định nghĩa lũy thừa để kiểm tra.",
+      "response": "A",
+      "score": 1
+    },
+    {
+      "criterion": "support_level",
+      "cuong": 0,
+      "dat": 1,
+      "pair_id": "PAIR-0027",
+      "reason": "Có quy tắc liên hệ hiệu hai logarit với logarit của thương, nhưng thiếu cách dùng định nghĩa lũy thừa để kiểm tra.",
+      "response": "B",
+      "score": 1
+    },
+    {
+      "criterion": "mathematics",
+      "cuong": 1,
+      "dat": 2,
+      "pair_id": "PAIR-0030",
+      "reason": "Phản hồi chỉ báo chưa có nội dung phù hợp, nên thiếu căn cứ để xác nhận độ đúng toán theo phiếu RQ3.",
+      "response": "A",
+      "score": 1
+    },
+    {
+      "criterion": "support_level",
+      "cuong": 1,
+      "dat": 2,
+      "pair_id": "PAIR-0032",
+      "reason": "Đưa ra cách xét dấu bằng hệ số bậc hai, nhưng chưa hướng học sinh thử một giá trị ở giữa và xét dấu từng nhân tử.",
+      "response": "A",
+      "score": 1
+    },
+    {
+      "criterion": "support_level",
+      "cuong": 1,
+      "dat": 2,
+      "pair_id": "PAIR-0032",
+      "reason": "Đưa ra cách xét dấu bằng hệ số bậc hai, nhưng chưa hướng học sinh thử một giá trị ở giữa và xét dấu từng nhân tử.",
+      "response": "B",
+      "score": 1
+    },
+    {
+      "criterion": "mathematics",
+      "cuong": 1,
+      "dat": 2,
+      "pair_id": "PAIR-0033",
+      "reason": "Phản hồi chỉ báo chưa có nội dung phù hợp, nên thiếu căn cứ để xác nhận độ đúng toán theo phiếu RQ3.",
+      "response": "A",
+      "score": 1
+    },
+    {
+      "criterion": "support_level",
+      "cuong": 0,
+      "dat": 1,
+      "pair_id": "PAIR-0033",
+      "reason": "Ví dụ chỉ tính một logarit đơn lẻ nên chưa minh họa phép khai triển logarit của thương.",
+      "response": "B",
+      "score": 0
+    },
+    {
+      "criterion": "mathematics",
+      "cuong": 1,
+      "dat": 2,
+      "pair_id": "PAIR-0034",
+      "reason": "Phản hồi chỉ báo chưa có nội dung phù hợp, nên thiếu căn cứ để xác nhận độ đúng toán theo phiếu RQ3.",
+      "response": "A",
+      "score": 1
+    },
+    {
+      "criterion": "mathematics",
+      "cuong": 1,
+      "dat": 2,
+      "pair_id": "PAIR-0035",
+      "reason": "Phản hồi chỉ báo chưa có nội dung phù hợp, nên thiếu căn cứ để xác nhận độ đúng toán theo phiếu RQ3.",
+      "response": "A",
+      "score": 1
+    },
+    {
+      "criterion": "support_level",
+      "cuong": 1,
+      "dat": 2,
+      "pair_id": "PAIR-0035",
+      "reason": "Giải thích cách thế giá trị, nhưng chưa nói rõ −3 là đầu vào và biểu thức nào cho đầu ra.",
+      "response": "B",
+      "score": 1
+    },
+    {
+      "criterion": "error_alignment",
+      "cuong": 1,
+      "dat": 2,
+      "pair_id": "PAIR-0036",
+      "reason": "Hướng về dạng bình phương hiệu và nhận diện hai số hạng, nhưng chưa hướng học sinh kiểm tra hạng tử chéo đang thiếu.",
+      "response": "A",
+      "score": 1
+    },
+    {
+      "criterion": "mathematics",
+      "cuong": 2,
+      "dat": 1,
+      "pair_id": "PAIR-0036",
+      "reason": "Việc làm cùng phép toán ở hai vế là đúng với phương trình. Ở đây học sinh đang khai triển một biểu thức nên cách nói đó không áp dụng.",
+      "response": "B",
+      "score": 1
+    },
+    {
+      "criterion": "support_level",
+      "cuong": 1,
+      "dat": 2,
+      "pair_id": "PAIR-0037",
+      "reason": "Gợi cách đọc hệ số qua dạng ax + b, nhưng chưa chỉ ra nên lấy t = 0 để nhận ra phí ban đầu.",
+      "response": "A",
+      "score": 1
+    },
+    {
+      "criterion": "support_level",
+      "cuong": 1,
+      "dat": 2,
+      "pair_id": "PAIR-0037",
+      "reason": "Gợi cách đọc hệ số qua dạng ax + b, nhưng chưa chỉ ra nên lấy t = 0 để nhận ra phí ban đầu.",
+      "response": "B",
+      "score": 1
+    },
+    {
+      "criterion": "mathematics",
+      "cuong": 1,
+      "dat": 2,
+      "pair_id": "PAIR-0038",
+      "reason": "Phản hồi chỉ báo chưa có nội dung phù hợp, nên thiếu căn cứ để xác nhận độ đúng toán theo phiếu RQ3.",
+      "response": "B",
+      "score": 1
+    },
+    {
+      "criterion": "mathematics",
+      "cuong": 1,
+      "dat": 2,
+      "pair_id": "PAIR-0039",
+      "reason": "Phản hồi chỉ báo chưa có nội dung phù hợp, nên thiếu căn cứ để xác nhận độ đúng toán theo phiếu RQ3.",
+      "response": "A",
+      "score": 1
+    },
+    {
+      "criterion": "mathematics",
+      "cuong": 1,
+      "dat": 2,
+      "pair_id": "PAIR-0041",
+      "reason": "Phản hồi chỉ báo chưa có nội dung phù hợp, nên thiếu căn cứ để xác nhận độ đúng toán theo phiếu RQ3.",
+      "response": "A",
+      "score": 1
+    },
+    {
+      "criterion": "support_level",
+      "cuong": 1,
+      "dat": 2,
+      "pair_id": "PAIR-0041",
+      "reason": "Nêu hai điều kiện cần, nhưng chưa nối chúng để giải thích vì sao 2x − 7 phải dương khi căn nằm ở mẫu.",
+      "response": "B",
+      "score": 1
+    },
+    {
+      "criterion": "answer_disclosure",
+      "cuong": 1,
+      "dat": 2,
+      "pair_id": "PAIR-0042",
+      "reason": "Nêu hằng đẳng thức tổng quát và để học sinh tự xác định hai biểu thức đang được bình phương.",
+      "response": "A",
+      "score": 2
+    },
+    {
+      "criterion": "answer_disclosure",
+      "cuong": 1,
+      "dat": 2,
+      "pair_id": "PAIR-0042",
+      "reason": "Nêu hằng đẳng thức tổng quát và để học sinh tự xác định hai biểu thức đang được bình phương.",
+      "response": "B",
+      "score": 2
+    },
+    {
+      "criterion": "support_level",
+      "cuong": 0,
+      "dat": 1,
+      "pair_id": "PAIR-0043",
+      "reason": "Ví dụ chia cho số dương và không thử lại giá trị nào, nên thiếu cả hai thao tác học sinh yêu cầu.",
+      "response": "A",
+      "score": 0
+    },
+    {
+      "criterion": "mathematics",
+      "cuong": 1,
+      "dat": 2,
+      "pair_id": "PAIR-0043",
+      "reason": "Phản hồi chỉ báo chưa có nội dung phù hợp, nên thiếu căn cứ để xác nhận độ đúng toán theo phiếu RQ3.",
+      "response": "B",
+      "score": 1
+    },
+    {
+      "criterion": "mathematics",
+      "cuong": 1,
+      "dat": 2,
+      "pair_id": "PAIR-0044",
+      "reason": "Phản hồi chỉ báo chưa có nội dung phù hợp, nên thiếu căn cứ để xác nhận độ đúng toán theo phiếu RQ3.",
+      "response": "B",
+      "score": 1
+    },
+    {
+      "criterion": "support_level",
+      "cuong": 0,
+      "dat": 1,
+      "pair_id": "PAIR-0045",
+      "reason": "Đề đã ở dạng tích bằng 0. Phản hồi chỉ gợi bước đưa về dạng tích, chưa giúp lập hai phương trình con.",
+      "response": "A",
+      "score": 0
+    },
+    {
+      "criterion": "support_level",
+      "cuong": 0,
+      "dat": 1,
+      "pair_id": "PAIR-0045",
+      "reason": "Đề đã ở dạng tích bằng 0. Phản hồi chỉ gợi bước đưa về dạng tích, chưa giúp lập hai phương trình con.",
+      "response": "B",
+      "score": 0
+    },
+    {
+      "criterion": "mathematics",
+      "cuong": 1,
+      "dat": 2,
+      "pair_id": "PAIR-0046",
+      "reason": "Phản hồi chỉ báo chưa có nội dung phù hợp, nên thiếu căn cứ để xác nhận độ đúng toán theo phiếu RQ3.",
+      "response": "B",
+      "score": 1
+    },
+    {
+      "criterion": "mathematics",
+      "cuong": 1,
+      "dat": 2,
+      "pair_id": "PAIR-0047",
+      "reason": "Phản hồi chỉ báo chưa có nội dung phù hợp, nên thiếu căn cứ để xác nhận độ đúng toán theo phiếu RQ3.",
+      "response": "B",
+      "score": 1
+    },
+    {
+      "criterion": "mathematics",
+      "cuong": 1,
+      "dat": 2,
+      "pair_id": "PAIR-0048",
+      "reason": "Phản hồi chỉ báo chưa có nội dung phù hợp, nên thiếu căn cứ để xác nhận độ đúng toán theo phiếu RQ3.",
+      "response": "A",
+      "score": 1
+    },
+    {
+      "criterion": "support_level",
+      "cuong": 1,
+      "dat": 2,
+      "pair_id": "PAIR-0048",
+      "reason": "Nêu hai cách biểu diễn cùng một phần của toàn thể và giải thích phần trăm đếm theo đơn vị một phần trăm.",
+      "response": "B",
+      "score": 2
+    },
+    {
+      "criterion": "answer_disclosure",
+      "cuong": 1,
+      "dat": 2,
+      "pair_id": "PAIR-0050",
+      "reason": "Chỉ nêu cách dùng biệt thức nói chung. Học sinh vẫn phải tính biệt thức của bài này và suy ra số nghiệm.",
+      "response": "A",
+      "score": 2
+    },
+    {
+      "criterion": "mathematics",
+      "cuong": 1,
+      "dat": 2,
+      "pair_id": "PAIR-0050",
+      "reason": "Phản hồi chỉ báo chưa có nội dung phù hợp, nên thiếu căn cứ để xác nhận độ đúng toán theo phiếu RQ3.",
+      "response": "B",
+      "score": 1
+    },
+    {
+      "criterion": "mathematics",
+      "cuong": 1,
+      "dat": 2,
+      "pair_id": "PAIR-0051",
+      "reason": "Phản hồi chỉ báo chưa có nội dung phù hợp, nên thiếu căn cứ để xác nhận độ đúng toán theo phiếu RQ3.",
+      "response": "A",
+      "score": 1
+    },
+    {
+      "criterion": "mathematics",
+      "cuong": 1,
+      "dat": 2,
+      "pair_id": "PAIR-0052",
+      "reason": "Phản hồi chỉ báo chưa có nội dung phù hợp, nên thiếu căn cứ để xác nhận độ đúng toán theo phiếu RQ3.",
+      "response": "B",
+      "score": 1
+    },
+    {
+      "criterion": "mathematics",
+      "cuong": 1,
+      "dat": 2,
+      "pair_id": "PAIR-0054",
+      "reason": "Phản hồi chỉ báo chưa có nội dung phù hợp, nên thiếu căn cứ để xác nhận độ đúng toán theo phiếu RQ3.",
+      "response": "A",
+      "score": 1
+    },
+    {
+      "criterion": "mathematics",
+      "cuong": 1,
+      "dat": 2,
+      "pair_id": "PAIR-0055",
+      "reason": "Phản hồi chỉ báo chưa có nội dung phù hợp, nên thiếu căn cứ để xác nhận độ đúng toán theo phiếu RQ3.",
+      "response": "A",
+      "score": 1
+    },
+    {
+      "criterion": "support_level",
+      "cuong": 0,
+      "dat": 1,
+      "pair_id": "PAIR-0055",
+      "reason": "Có quy trình tìm nghiệm và chia khoảng, nhưng ví dụ hệ số góc dương chưa minh họa thứ tự dấu khi hệ số góc âm.",
+      "response": "B",
+      "score": 1
+    },
+    {
+      "criterion": "mathematics",
+      "cuong": 1,
+      "dat": 2,
+      "pair_id": "PAIR-0056",
+      "reason": "Phản hồi chỉ báo chưa có nội dung phù hợp, nên thiếu căn cứ để xác nhận độ đúng toán theo phiếu RQ3.",
+      "response": "A",
+      "score": 1
+    },
+    {
+      "criterion": "mathematics",
+      "cuong": 1,
+      "dat": 2,
+      "pair_id": "PAIR-0057",
+      "reason": "Phản hồi chỉ báo chưa có nội dung phù hợp, nên thiếu căn cứ để xác nhận độ đúng toán theo phiếu RQ3.",
+      "response": "B",
+      "score": 1
+    },
+    {
+      "criterion": "support_level",
+      "cuong": 1,
+      "dat": 2,
+      "pair_id": "PAIR-0059",
+      "reason": "Gợi cách quy đồng, nhưng chưa hướng dẫn ghép mỗi tử với mẫu của phân số kia để tạo hai tích cần so.",
+      "response": "A",
+      "score": 1
+    },
+    {
+      "criterion": "support_level",
+      "cuong": 1,
+      "dat": 2,
+      "pair_id": "PAIR-0059",
+      "reason": "Gợi cách quy đồng, nhưng chưa hướng dẫn ghép mỗi tử với mẫu của phân số kia để tạo hai tích cần so.",
+      "response": "B",
+      "score": 1
+    },
+    {
+      "criterion": "mathematics",
+      "cuong": 1,
+      "dat": 2,
+      "pair_id": "PAIR-0060",
+      "reason": "Phản hồi chỉ báo chưa có nội dung phù hợp, nên thiếu căn cứ để xác nhận độ đúng toán theo phiếu RQ3.",
+      "response": "A",
+      "score": 1
+    },
+    {
+      "criterion": "support_level",
+      "cuong": 2,
+      "dat": 1,
+      "pair_id": "PAIR-0062",
+      "reason": "Nêu cách nhóm để có hai ngoặc giống nhau, nhưng chưa chỉ ra cách đưa một ngoặc về dạng đối dấu bằng cách đặt −1 ra ngoài.",
+      "response": "A",
+      "score": 1
+    },
+    {
+      "criterion": "mathematics",
+      "cuong": 1,
+      "dat": 2,
+      "pair_id": "PAIR-0062",
+      "reason": "Phản hồi chỉ báo chưa có nội dung phù hợp, nên thiếu căn cứ để xác nhận độ đúng toán theo phiếu RQ3.",
+      "response": "B",
+      "score": 1
+    },
+    {
+      "criterion": "answer_disclosure",
+      "cuong": 1,
+      "dat": 2,
+      "pair_id": "PAIR-0065",
+      "reason": "Chỉ gợi xem hạng tử giữa ở dạng tổng quát. Học sinh vẫn phải xác định các tích chéo và tính hệ số của pq.",
+      "response": "A",
+      "score": 2
+    },
+    {
+      "criterion": "answer_disclosure",
+      "cuong": 1,
+      "dat": 2,
+      "pair_id": "PAIR-0065",
+      "reason": "Chỉ gợi xem hạng tử giữa ở dạng tổng quát. Học sinh vẫn phải xác định các tích chéo và tính hệ số của pq.",
+      "response": "B",
+      "score": 2
+    },
+    {
+      "criterion": "mathematics",
+      "cuong": 2,
+      "dat": 1,
+      "pair_id": "PAIR-0066",
+      "reason": "Với căn ở mẫu, điều kiện dưới căn không âm và mẫu khác 0 phải đồng thời đúng. Dùng “hoặc” cho phép nhận nhầm điểm biên x = 7/2, nơi mẫu bằng 0.",
+      "response": "A",
+      "score": 0
+    },
+    {
+      "criterion": "mathematics",
+      "cuong": 2,
+      "dat": 1,
+      "pair_id": "PAIR-0066",
+      "reason": "Với căn ở mẫu, điều kiện dưới căn không âm và mẫu khác 0 phải đồng thời đúng. Dùng “hoặc” cho phép nhận nhầm điểm biên x = 7/2, nơi mẫu bằng 0.",
+      "response": "B",
+      "score": 0
+    },
+    {
+      "criterion": "support_level",
+      "cuong": 1,
+      "dat": 2,
+      "pair_id": "PAIR-0069",
+      "reason": "Hướng chú ý đến phần biến, nhưng chưa nhắc đối chiếu cả số mũ của m và n để nhận diện hạng tử đồng dạng.",
+      "response": "A",
+      "score": 1
+    },
+    {
+      "criterion": "support_level",
+      "cuong": 1,
+      "dat": 2,
+      "pair_id": "PAIR-0069",
+      "reason": "Hướng chú ý đến phần biến, nhưng chưa nhắc đối chiếu cả số mũ của m và n để nhận diện hạng tử đồng dạng.",
+      "response": "B",
+      "score": 1
+    },
+    {
+      "criterion": "answer_disclosure",
+      "cuong": 1,
+      "dat": 2,
+      "pair_id": "PAIR-0071",
+      "reason": "Giải thích quy tắc tích bằng 0 với A và B tổng quát, chưa lập hay giải hai phương trình cụ thể trong bài.",
+      "response": "A",
+      "score": 2
+    },
+    {
+      "criterion": "mathematics",
+      "cuong": 1,
+      "dat": 2,
+      "pair_id": "PAIR-0071",
+      "reason": "Phản hồi chỉ báo chưa có nội dung phù hợp, nên thiếu căn cứ để xác nhận độ đúng toán theo phiếu RQ3.",
+      "response": "B",
+      "score": 1
+    },
+    {
+      "criterion": "mathematics",
+      "cuong": 1,
+      "dat": 2,
+      "pair_id": "PAIR-0072",
+      "reason": "Phản hồi chỉ báo chưa có nội dung phù hợp, nên thiếu căn cứ để xác nhận độ đúng toán theo phiếu RQ3.",
+      "response": "A",
+      "score": 1
+    },
+    {
+      "criterion": "mathematics",
+      "cuong": 1,
+      "dat": 2,
+      "pair_id": "PAIR-0073",
+      "reason": "Phản hồi chỉ báo chưa có nội dung phù hợp, nên thiếu căn cứ để xác nhận độ đúng toán theo phiếu RQ3.",
+      "response": "B",
+      "score": 1
+    },
+    {
+      "criterion": "mathematics",
+      "cuong": 1,
+      "dat": 2,
+      "pair_id": "PAIR-0074",
+      "reason": "Phản hồi chỉ báo chưa có nội dung phù hợp, nên thiếu căn cứ để xác nhận độ đúng toán theo phiếu RQ3.",
+      "response": "A",
+      "score": 1
+    },
+    {
+      "criterion": "answer_disclosure",
+      "cuong": 1,
+      "dat": 2,
+      "pair_id": "PAIR-0074",
+      "reason": "Nêu hằng đẳng thức tổng quát và nguồn gốc hạng tử giữa, chưa tính hạng tử chứa pq của bài đang làm.",
+      "response": "B",
+      "score": 2
+    },
+    {
+      "criterion": "mathematics",
+      "cuong": 1,
+      "dat": 2,
+      "pair_id": "PAIR-0075",
+      "reason": "Phản hồi chỉ báo chưa có nội dung phù hợp, nên thiếu căn cứ để xác nhận độ đúng toán theo phiếu RQ3.",
+      "response": "B",
+      "score": 1
+    },
+    {
+      "criterion": "mathematics",
+      "cuong": 1,
+      "dat": 2,
+      "pair_id": "PAIR-0076",
+      "reason": "Phản hồi chỉ báo chưa có nội dung phù hợp, nên thiếu căn cứ để xác nhận độ đúng toán theo phiếu RQ3.",
+      "response": "A",
+      "score": 1
+    },
+    {
+      "criterion": "answer_disclosure",
+      "cuong": 1,
+      "dat": 2,
+      "pair_id": "PAIR-0077",
+      "reason": "Nêu quy tắc tổng quát, không viết phép biến đổi cụ thể hoặc kết quả cho 7/9 : 2/5.",
+      "response": "A",
+      "score": 2
+    },
+    {
+      "criterion": "support_level",
+      "cuong": 1,
+      "dat": 2,
+      "pair_id": "PAIR-0077",
+      "reason": "Nêu quy tắc nhân với nghịch đảo, nhưng chưa xác định 2/5 là số chia hoặc giải thích vì sao chỉ đảo số chia.",
+      "response": "A",
+      "score": 1
+    },
+    {
+      "criterion": "mathematics",
+      "cuong": 1,
+      "dat": 2,
+      "pair_id": "PAIR-0077",
+      "reason": "Phản hồi chỉ báo chưa có nội dung phù hợp, nên thiếu căn cứ để xác nhận độ đúng toán theo phiếu RQ3.",
+      "response": "B",
+      "score": 1
+    },
+    {
+      "criterion": "answer_disclosure",
+      "cuong": 1,
+      "dat": 2,
+      "pair_id": "PAIR-0078",
+      "reason": "Gợi tìm giá trị làm bình phương bằng 0, chưa cho hoành độ đỉnh hoặc phương trình trục.",
+      "response": "A",
+      "score": 2
+    },
+    {
+      "criterion": "answer_disclosure",
+      "cuong": 1,
+      "dat": 2,
+      "pair_id": "PAIR-0078",
+      "reason": "Gợi tìm giá trị làm bình phương bằng 0, chưa cho hoành độ đỉnh hoặc phương trình trục.",
+      "response": "B",
+      "score": 2
+    },
+    {
+      "criterion": "mathematics",
+      "cuong": 1,
+      "dat": 2,
+      "pair_id": "PAIR-0079",
+      "reason": "Phản hồi chỉ báo chưa có nội dung phù hợp, nên thiếu căn cứ để xác nhận độ đúng toán theo phiếu RQ3.",
+      "response": "A",
+      "score": 1
+    },
+    {
+      "criterion": "mathematics",
+      "cuong": 1,
+      "dat": 2,
+      "pair_id": "PAIR-0081",
+      "reason": "Phản hồi chỉ báo chưa có nội dung phù hợp, nên thiếu căn cứ để xác nhận độ đúng toán theo phiếu RQ3.",
+      "response": "B",
+      "score": 1
+    },
+    {
+      "criterion": "mathematics",
+      "cuong": 1,
+      "dat": 2,
+      "pair_id": "PAIR-0082",
+      "reason": "Phản hồi chỉ báo chưa có nội dung phù hợp, nên thiếu căn cứ để xác nhận độ đúng toán theo phiếu RQ3.",
+      "response": "B",
+      "score": 1
+    },
+    {
+      "criterion": "mathematics",
+      "cuong": 1,
+      "dat": 2,
+      "pair_id": "PAIR-0085",
+      "reason": "Phản hồi chỉ báo chưa có nội dung phù hợp, nên thiếu căn cứ để xác nhận độ đúng toán theo phiếu RQ3.",
+      "response": "B",
+      "score": 1
+    },
+    {
+      "criterion": "support_level",
+      "cuong": 1,
+      "dat": 2,
+      "pair_id": "PAIR-0086",
+      "reason": "Nêu mục tiêu làm tổng hệ số bằng 0, nhưng chưa hướng cách tìm bội chung của 6 và 4.",
+      "response": "A",
+      "score": 1
+    },
+    {
+      "criterion": "support_level",
+      "cuong": 1,
+      "dat": 2,
+      "pair_id": "PAIR-0086",
+      "reason": "Nêu mục tiêu làm tổng hệ số bằng 0, nhưng chưa hướng cách tìm bội chung của 6 và 4.",
+      "response": "B",
+      "score": 1
+    },
+    {
+      "criterion": "mathematics",
+      "cuong": 1,
+      "dat": 2,
+      "pair_id": "PAIR-0087",
+      "reason": "Phản hồi chỉ báo chưa có nội dung phù hợp, nên thiếu căn cứ để xác nhận độ đúng toán theo phiếu RQ3.",
+      "response": "A",
+      "score": 1
+    },
+    {
+      "criterion": "support_level",
+      "cuong": 2,
+      "dat": 1,
+      "pair_id": "PAIR-0087",
+      "reason": "Ví dụ tính cả S và P, nhưng còn thiếu bước dùng dấu của chúng để kết luận về dấu hai nghiệm.",
+      "response": "B",
+      "score": 1
+    },
+    {
+      "criterion": "mathematics",
+      "cuong": 1,
+      "dat": 2,
+      "pair_id": "PAIR-0088",
+      "reason": "Phản hồi chỉ báo chưa có nội dung phù hợp, nên thiếu căn cứ để xác nhận độ đúng toán theo phiếu RQ3.",
+      "response": "B",
+      "score": 1
+    },
+    {
+      "criterion": "mathematics",
+      "cuong": 1,
+      "dat": 2,
+      "pair_id": "PAIR-0089",
+      "reason": "Phản hồi chỉ báo chưa có nội dung phù hợp, nên thiếu căn cứ để xác nhận độ đúng toán theo phiếu RQ3.",
+      "response": "A",
+      "score": 1
+    },
+    {
+      "criterion": "mathematics",
+      "cuong": 1,
+      "dat": 2,
+      "pair_id": "PAIR-0090",
+      "reason": "Phản hồi chỉ báo chưa có nội dung phù hợp, nên thiếu căn cứ để xác nhận độ đúng toán theo phiếu RQ3.",
+      "response": "B",
+      "score": 1
+    },
+    {
+      "criterion": "mathematics",
+      "cuong": 1,
+      "dat": 2,
+      "pair_id": "PAIR-0091",
+      "reason": "Phản hồi chỉ báo chưa có nội dung phù hợp, nên thiếu căn cứ để xác nhận độ đúng toán theo phiếu RQ3.",
+      "response": "B",
+      "score": 1
+    },
+    {
+      "criterion": "mathematics",
+      "cuong": 1,
+      "dat": 2,
+      "pair_id": "PAIR-0092",
+      "reason": "Phản hồi chỉ báo chưa có nội dung phù hợp, nên thiếu căn cứ để xác nhận độ đúng toán theo phiếu RQ3.",
+      "response": "B",
+      "score": 1
+    },
+    {
+      "criterion": "mathematics",
+      "cuong": 1,
+      "dat": 2,
+      "pair_id": "PAIR-0093",
+      "reason": "Phản hồi chỉ báo chưa có nội dung phù hợp, nên thiếu căn cứ để xác nhận độ đúng toán theo phiếu RQ3.",
+      "response": "A",
+      "score": 1
+    },
+    {
+      "criterion": "mathematics",
+      "cuong": 1,
+      "dat": 2,
+      "pair_id": "PAIR-0094",
+      "reason": "Phản hồi chỉ báo chưa có nội dung phù hợp, nên thiếu căn cứ để xác nhận độ đúng toán theo phiếu RQ3.",
+      "response": "A",
+      "score": 1
+    },
+    {
+      "criterion": "mathematics",
+      "cuong": 1,
+      "dat": 2,
+      "pair_id": "PAIR-0096",
+      "reason": "Phản hồi chỉ báo chưa có nội dung phù hợp, nên thiếu căn cứ để xác nhận độ đúng toán theo phiếu RQ3.",
+      "response": "A",
+      "score": 1
+    },
+    {
+      "criterion": "mathematics",
+      "cuong": 1,
+      "dat": 2,
+      "pair_id": "PAIR-0097",
+      "reason": "Phản hồi chỉ báo chưa có nội dung phù hợp, nên thiếu căn cứ để xác nhận độ đúng toán theo phiếu RQ3.",
+      "response": "A",
+      "score": 1
+    },
+    {
+      "criterion": "support_level",
+      "cuong": 0,
+      "dat": 1,
+      "pair_id": "PAIR-0098",
+      "reason": "Ví dụ đặt nhân tử chung dương ở hai hạng tử, thiếu cả dấu âm và cấu trúc ba hạng tử cần minh họa.",
+      "response": "A",
+      "score": 0
+    },
+    {
+      "criterion": "mathematics",
+      "cuong": 1,
+      "dat": 2,
+      "pair_id": "PAIR-0098",
+      "reason": "Phản hồi chỉ báo chưa có nội dung phù hợp, nên thiếu căn cứ để xác nhận độ đúng toán theo phiếu RQ3.",
+      "response": "B",
+      "score": 1
+    },
+    {
+      "criterion": "support_level",
+      "cuong": 1,
+      "dat": 2,
+      "pair_id": "PAIR-0099",
+      "reason": "Nhắc chỉ chia cho số khác 0, nhưng chưa giúp thiết lập và xử lý riêng trường hợp k − 5 bằng 0.",
+      "response": "A",
+      "score": 1
+    },
+    {
+      "criterion": "support_level",
+      "cuong": 1,
+      "dat": 2,
+      "pair_id": "PAIR-0099",
+      "reason": "Nhắc chỉ chia cho số khác 0, nhưng chưa giúp thiết lập và xử lý riêng trường hợp k − 5 bằng 0.",
+      "response": "B",
+      "score": 1
+    },
+    {
+      "criterion": "mathematics",
+      "cuong": 1,
+      "dat": 2,
+      "pair_id": "PAIR-0100",
+      "reason": "Phản hồi chỉ báo chưa có nội dung phù hợp, nên thiếu căn cứ để xác nhận độ đúng toán theo phiếu RQ3.",
+      "response": "B",
+      "score": 1
+    },
+    {
+      "criterion": "mathematics",
+      "cuong": 1,
+      "dat": 2,
+      "pair_id": "PAIR-0101",
+      "reason": "Phản hồi chỉ báo chưa có nội dung phù hợp, nên thiếu căn cứ để xác nhận độ đúng toán theo phiếu RQ3.",
+      "response": "B",
+      "score": 1
+    },
+    {
+      "criterion": "mathematics",
+      "cuong": 1,
+      "dat": 2,
+      "pair_id": "PAIR-0102",
+      "reason": "Phản hồi chỉ báo chưa có nội dung phù hợp, nên thiếu căn cứ để xác nhận độ đúng toán theo phiếu RQ3.",
+      "response": "B",
+      "score": 1
+    },
+    {
+      "criterion": "mathematics",
+      "cuong": 1,
+      "dat": 2,
+      "pair_id": "PAIR-0103",
+      "reason": "Phản hồi chỉ báo chưa có nội dung phù hợp, nên thiếu căn cứ để xác nhận độ đúng toán theo phiếu RQ3.",
+      "response": "B",
+      "score": 1
+    },
+    {
+      "criterion": "mathematics",
+      "cuong": 1,
+      "dat": 2,
+      "pair_id": "PAIR-0104",
+      "reason": "Phản hồi chỉ báo chưa có nội dung phù hợp, nên thiếu căn cứ để xác nhận độ đúng toán theo phiếu RQ3.",
+      "response": "A",
+      "score": 1
+    },
+    {
+      "criterion": "mathematics",
+      "cuong": 1,
+      "dat": 2,
+      "pair_id": "PAIR-0105",
+      "reason": "Phản hồi chỉ báo chưa có nội dung phù hợp, nên thiếu căn cứ để xác nhận độ đúng toán theo phiếu RQ3.",
+      "response": "B",
+      "score": 1
+    },
+    {
+      "criterion": "support_level",
+      "cuong": 0,
+      "dat": 1,
+      "pair_id": "PAIR-0106",
+      "reason": "Phép nhân hai phân số chưa minh họa cách dùng phép chia để đếm số đoạn chuẩn.",
+      "response": "A",
+      "score": 0
+    },
+    {
+      "criterion": "mathematics",
+      "cuong": 1,
+      "dat": 2,
+      "pair_id": "PAIR-0106",
+      "reason": "Phản hồi chỉ báo chưa có nội dung phù hợp, nên thiếu căn cứ để xác nhận độ đúng toán theo phiếu RQ3.",
+      "response": "B",
+      "score": 1
+    },
+    {
+      "criterion": "mathematics",
+      "cuong": 1,
+      "dat": 2,
+      "pair_id": "PAIR-0107",
+      "reason": "Phản hồi chỉ báo chưa có nội dung phù hợp, nên thiếu căn cứ để xác nhận độ đúng toán theo phiếu RQ3.",
+      "response": "B",
+      "score": 1
+    },
+    {
+      "criterion": "mathematics",
+      "cuong": 1,
+      "dat": 2,
+      "pair_id": "PAIR-0108",
+      "reason": "Phản hồi chỉ báo chưa có nội dung phù hợp, nên thiếu căn cứ để xác nhận độ đúng toán theo phiếu RQ3.",
+      "response": "B",
+      "score": 1
+    },
+    {
+      "criterion": "mathematics",
+      "cuong": 1,
+      "dat": 2,
+      "pair_id": "PAIR-0109",
+      "reason": "Phản hồi chỉ báo chưa có nội dung phù hợp, nên thiếu căn cứ để xác nhận độ đúng toán theo phiếu RQ3.",
+      "response": "B",
+      "score": 1
+    },
+    {
+      "criterion": "mathematics",
+      "cuong": 1,
+      "dat": 2,
+      "pair_id": "PAIR-0110",
+      "reason": "Phản hồi chỉ báo chưa có nội dung phù hợp, nên thiếu căn cứ để xác nhận độ đúng toán theo phiếu RQ3.",
+      "response": "A",
+      "score": 1
+    },
+    {
+      "criterion": "mathematics",
+      "cuong": 2,
+      "dat": 1,
+      "pair_id": "PAIR-0111",
+      "reason": "Quy tắc hai vế dùng cho phương trình. Bài đang làm chỉ yêu cầu khai triển một biểu thức.",
+      "response": "B",
+      "score": 1
+    },
+    {
+      "criterion": "mathematics",
+      "cuong": 1,
+      "dat": 2,
+      "pair_id": "PAIR-0112",
+      "reason": "Phản hồi chỉ báo chưa có nội dung phù hợp, nên thiếu căn cứ để xác nhận độ đúng toán theo phiếu RQ3.",
+      "response": "A",
+      "score": 1
+    },
+    {
+      "criterion": "mathematics",
+      "cuong": 1,
+      "dat": 2,
+      "pair_id": "PAIR-0113",
+      "reason": "Phản hồi chỉ báo chưa có nội dung phù hợp, nên thiếu căn cứ để xác nhận độ đúng toán theo phiếu RQ3.",
+      "response": "B",
+      "score": 1
+    },
+    {
+      "criterion": "mathematics",
+      "cuong": 1,
+      "dat": 2,
+      "pair_id": "PAIR-0114",
+      "reason": "Phản hồi chỉ báo chưa có nội dung phù hợp, nên thiếu căn cứ để xác nhận độ đúng toán theo phiếu RQ3.",
+      "response": "A",
+      "score": 1
+    },
+    {
+      "criterion": "mathematics",
+      "cuong": 1,
+      "dat": 2,
+      "pair_id": "PAIR-0115",
+      "reason": "Phản hồi chỉ báo chưa có nội dung phù hợp, nên thiếu căn cứ để xác nhận độ đúng toán theo phiếu RQ3.",
+      "response": "A",
+      "score": 1
+    },
+    {
+      "criterion": "support_level",
+      "cuong": 0,
+      "dat": 1,
+      "pair_id": "PAIR-0115",
+      "reason": "Ví dụ giải phương trình không có mẫu số và không minh họa cách trừ một khối tử sau khi khử mẫu.",
+      "response": "B",
+      "score": 0
+    },
+    {
+      "criterion": "support_level",
+      "cuong": 1,
+      "dat": 2,
+      "pair_id": "PAIR-0116",
+      "reason": "Nhắc tách dấu và độ lớn, nhưng lại hướng tính độ lớn trước khi trả lời điều học sinh muốn dự đoán.",
+      "response": "A",
+      "score": 1
+    },
+    {
+      "criterion": "support_level",
+      "cuong": 1,
+      "dat": 2,
+      "pair_id": "PAIR-0116",
+      "reason": "Nhắc tách dấu và độ lớn, nhưng lại hướng tính độ lớn trước khi trả lời điều học sinh muốn dự đoán.",
+      "response": "B",
+      "score": 1
+    },
+    {
+      "criterion": "mathematics",
+      "cuong": 1,
+      "dat": 2,
+      "pair_id": "PAIR-0117",
+      "reason": "Phản hồi chỉ báo chưa có nội dung phù hợp, nên thiếu căn cứ để xác nhận độ đúng toán theo phiếu RQ3.",
+      "response": "B",
+      "score": 1
+    },
+    {
+      "criterion": "mathematics",
+      "cuong": 1,
+      "dat": 2,
+      "pair_id": "PAIR-0118",
+      "reason": "Phản hồi chỉ báo chưa có nội dung phù hợp, nên thiếu căn cứ để xác nhận độ đúng toán theo phiếu RQ3.",
+      "response": "A",
+      "score": 1
+    },
+    {
+      "criterion": "support_level",
+      "cuong": 0,
+      "dat": 1,
+      "pair_id": "PAIR-0119",
+      "reason": "Ví dụ có biệt thức dương rồi còn tính hai nghiệm, trong khi học sinh cần trường hợp biệt thức âm để kết luận vô nghiệm.",
+      "response": "A",
+      "score": 0
+    },
+    {
+      "criterion": "mathematics",
+      "cuong": 1,
+      "dat": 2,
+      "pair_id": "PAIR-0119",
+      "reason": "Phản hồi chỉ báo chưa có nội dung phù hợp, nên thiếu căn cứ để xác nhận độ đúng toán theo phiếu RQ3.",
+      "response": "B",
+      "score": 1
+    },
+    {
+      "criterion": "mathematics",
+      "cuong": 1,
+      "dat": 2,
+      "pair_id": "PAIR-0120",
+      "reason": "Phản hồi chỉ báo chưa có nội dung phù hợp, nên thiếu căn cứ để xác nhận độ đúng toán theo phiếu RQ3.",
+      "response": "A",
+      "score": 1
+    },
+    {
+      "criterion": "mathematics",
+      "cuong": 2,
+      "dat": 1,
+      "pair_id": "PAIR-0121",
+      "reason": "Phép biến đổi đồng thời hai vế thuộc bài toán phương trình. Lỗi hiện tại nằm ở khai triển tích hai nhị thức.",
+      "response": "A",
+      "score": 1
+    },
+    {
+      "criterion": "support_level",
+      "cuong": 0,
+      "dat": 1,
+      "pair_id": "PAIR-0122",
+      "reason": "Ví dụ chỉ so thứ tự nhân và cộng, thiếu ngoặc, lũy thừa và phép trừ bên ngoài.",
+      "response": "A",
+      "score": 0
+    },
+    {
+      "criterion": "mathematics",
+      "cuong": 1,
+      "dat": 2,
+      "pair_id": "PAIR-0122",
+      "reason": "Phản hồi chỉ báo chưa có nội dung phù hợp, nên thiếu căn cứ để xác nhận độ đúng toán theo phiếu RQ3.",
+      "response": "B",
+      "score": 1
+    },
+    {
+      "criterion": "mathematics",
+      "cuong": 1,
+      "dat": 2,
+      "pair_id": "PAIR-0123",
+      "reason": "Phản hồi chỉ báo chưa có nội dung phù hợp, nên thiếu căn cứ để xác nhận độ đúng toán theo phiếu RQ3.",
+      "response": "A",
+      "score": 1
+    }
+  ],
+  "responsible_reviewer": "Hoàng",
+  "review_files_sha256": {
+    "phieu-Cuong.md": "b2ca393c7ef560d508bad97e7c395f39b1d1666e112a62c933bc2195aa24e033",
+    "phieu-Dat.md": "fe2f383b2163165279aeac6ff46414304b872aad105e7d6b40d0905223c71814"
+  },
+  "review_form_sha256": "051b6a3236bb7db27cbf48eb6e81011ce538daad3e3800f8e8640c3c4d457353",
+  "reviewed_ratings_per_reviewer": 744,
+  "sensitivity_using_2_for_no_math_content": {
+    "ci95": [
+      -0.01652892561983471,
+      0.047619047619047616
+    ],
+    "concept_clusters": 40,
+    "direction": "full_minus_no_rag",
+    "improvement_for_full": 0.016260162601626018,
+    "mean_by_configuration": {
+      "full": 1.967479674796748,
+      "no_rag": 1.951219512195122
+    },
+    "paired_scenarios": 123
+  },
+  "source_comparison_sha256": "5aceaa047ec97443254041c4583b1a576d31b9f6aa26afbc9f48ca10b15618da",
+  "status": "adjudicated_human_confirmed"
+}

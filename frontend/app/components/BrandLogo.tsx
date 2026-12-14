@@ -5,6 +5,6 @@ export function BrandLogo() {
 export function SiteFooter() {
   return <footer className="site-footer"><div className="wide">
     <div className="footer-top"><p className="footer-mark" aria-hidden="true">Mở<span className="dot">.</span></p><p>Học toán từ cách nghĩ.</p></div>
-    <p className="footer-meta">Mở / Gia sư toán Socratic · bản thử nghiệm nội bộ</p>
+    <p className="footer-meta">Mở / Gia sư toán Socratic </p>
   </div></footer>;
 }

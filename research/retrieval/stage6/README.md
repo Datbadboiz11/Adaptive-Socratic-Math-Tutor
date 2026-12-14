@@ -36,7 +36,7 @@ Sau khi hai người hoàn tất review ở hai bản làm việc riêng, chạy
 python scripts/retrieval/review_member2_stage6.py --run THU_MUC_KET_QUA --first REVIEW_A.json --second REVIEW_B.json --output artifacts/stage6-rating-comparison.json
 ```
 
-Công cụ kiểm hash packet, rubric, danh tính/thời điểm, đủ cặp/tiêu chí và N/A. Khi còn bất đồng, không xuất điểm chất lượng hợp nhất. Khi đồng thuận, báo agreement/kappa và khoảng tin cậy theo concept; chỉ số tiết lộ được đảo chiều vì điểm thấp hơn tốt hơn. Không gán review giả hoặc tự biến bộ dev thành test chính thức.
+Công cụ kiểm hash packet, rubric, danh tính, thời điểm, độ phủ và N/A. Khi còn bất đồng, báo cáo liệt kê các mục cần phân xử. Khi đồng thuận, báo cáo tính độ đồng thuận, kappa và khoảng tin cậy theo khái niệm. Với tiêu chí không tiết lộ đáp án, điểm 2 là không tiết lộ, điểm 1 là tiết lộ một phần và điểm 0 là đưa đáp án cuối hoặc lời giải hoàn chỉnh. Công cụ nhận diện rubric cũ của phiếu JSON dev để quy đổi điểm không tiết lộ sang thang này trước khi đối chiếu. Báo cáo lấy điểm Full trừ điểm No-RAG. [Rubric chung](../../../docs/implementation/evaluation/socratic-rubric.v1.md#25-không-tiết-lộ-no_reveal) · [Phiếu Markdown của bộ test RQ3](../../../docs/implementation/member2/part6/rq3-test-v1/README.md#chấm-câu-trả-lời-fullno-rag)
 
 ## Chạy đánh giá dev trên 40 concept
 

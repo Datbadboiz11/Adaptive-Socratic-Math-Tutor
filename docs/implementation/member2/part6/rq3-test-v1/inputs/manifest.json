@@ -1,0 +1,19 @@
+{
+  "corpus_source": "team-v1",
+  "dataset_id": "rq3-team40-human-reviewed-holdout-v1",
+  "dev_queries_sha256": {
+    "docs/implementation/member2/part6/team40-dev-2026-12-01/queries.json": "a162b06143dadb1acc179add20d3a4d7623d55d897c5320222549018093cbf2c",
+    "research/retrieval/dev/member2-13.v1/queries.json": "8aaae35380ac3cbe64d0bbbc030dee6eb648de5aa3acf412c4c7c2357d0f1788",
+    "research/retrieval/stage5/member2-13.v1/queries.json": "e71723084983b01e1380e936feaa32307321b5f9947d66aecbae99884aa47075"
+  },
+  "files_sha256": {
+    "adjudication.json": "cbf00b0d0c142539479bf8d7b142e3d1af0e8366c7a3f9eb78ee0efb6c58c2e3",
+    "config.json": "fa304bf088e1ecdd746164f116536c82ec7c7569b01dad5c255fac69d57ff57f",
+    "corpus.json": "b846373a18851cbfc1b4363c5d924928f24b52770f57d636bcc6dfa1c13777d1",
+    "qrels.json": "1dd7dcbc9ba8cc98952bfd4bb7024357c27c95b2cdd6c242c80be0e94f24f5a8",
+    "queries.json": "d337df623658bfb9e019c97f7ed0f44cb63e8f9d9422d0d925bedc8b0c7ea3f0",
+    "review-A.json": "bb1e2fcc403d19b1ce30b84fa2fb9eaefb077fb291c85badd8d49747396f287f",
+    "review-B.json": "4bb6bc6c44d49a94c839b473c233cc2467fb63ca2cda8081c009527e08b2bca1"
+  },
+  "protocol_version": "rq3-formal-retrieval-1.0.0"
+}

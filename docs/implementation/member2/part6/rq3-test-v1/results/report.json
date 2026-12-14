@@ -1,0 +1,291 @@
+{
+  "cutoffs": {
+    "metadata": {
+      "1": {
+        "hit": {
+          "defined_queries": 53,
+          "mean": 0.6792452830188679,
+          "undefined_queries": 67
+        },
+        "ndcg": {
+          "defined_queries": 112,
+          "mean": 0.6815476190476191,
+          "undefined_queries": 8
+        },
+        "recall": {
+          "defined_queries": 53,
+          "mean": 0.6446540880503144,
+          "undefined_queries": 67
+        }
+      },
+      "3": {
+        "hit": {
+          "defined_queries": 53,
+          "mean": 1.0,
+          "undefined_queries": 67
+        },
+        "ndcg": {
+          "defined_queries": 112,
+          "mean": 0.8784204366946671,
+          "undefined_queries": 8
+        },
+        "recall": {
+          "defined_queries": 53,
+          "mean": 1.0,
+          "undefined_queries": 67
+        }
+      },
+      "5": {
+        "hit": {
+          "defined_queries": 53,
+          "mean": 1.0,
+          "undefined_queries": 67
+        },
+        "ndcg": {
+          "defined_queries": 112,
+          "mean": 0.8784204366946671,
+          "undefined_queries": 8
+        },
+        "recall": {
+          "defined_queries": 53,
+          "mean": 1.0,
+          "undefined_queries": 67
+        }
+      }
+    },
+    "semantic": {
+      "1": {
+        "hit": {
+          "defined_queries": 53,
+          "mean": 0.7169811320754716,
+          "undefined_queries": 67
+        },
+        "ndcg": {
+          "defined_queries": 112,
+          "mean": 0.75,
+          "undefined_queries": 8
+        },
+        "recall": {
+          "defined_queries": 53,
+          "mean": 0.6823899371069182,
+          "undefined_queries": 67
+        }
+      },
+      "3": {
+        "hit": {
+          "defined_queries": 53,
+          "mean": 1.0,
+          "undefined_queries": 67
+        },
+        "ndcg": {
+          "defined_queries": 112,
+          "mean": 0.9093540071430607,
+          "undefined_queries": 8
+        },
+        "recall": {
+          "defined_queries": 53,
+          "mean": 1.0,
+          "undefined_queries": 67
+        }
+      },
+      "5": {
+        "hit": {
+          "defined_queries": 53,
+          "mean": 1.0,
+          "undefined_queries": 67
+        },
+        "ndcg": {
+          "defined_queries": 112,
+          "mean": 0.9093540071430607,
+          "undefined_queries": 8
+        },
+        "recall": {
+          "defined_queries": 53,
+          "mean": 1.0,
+          "undefined_queries": 67
+        }
+      }
+    }
+  },
+  "embedding_runtime": {
+    "fastembed": "0.9.1",
+    "onnxruntime": "1.32.0"
+  },
+  "environment": {
+    "observations": 0,
+    "pgvector": "0.8.6",
+    "postgres": "16.15",
+    "sessions": 0
+  },
+  "experiment_lock_sha256": "7d762ead5410f277a4003379f46fe0d6695f3877d72f6e74788d005d38b8487d",
+  "formal_rq3_complete": false,
+  "intervals": {
+    "hit@1": {
+      "bootstrap_samples": 1000,
+      "ci95": [
+        -0.0769607843137255,
+        0.14589120370370365
+      ],
+      "concept_clusters": 28,
+      "defined_queries": 53,
+      "interpretation": "paired differences on defined queries, resampled by concept",
+      "semantic_minus_metadata": 0.03773584905660377
+    },
+    "hit@3": {
+      "bootstrap_samples": 1000,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "concept_clusters": 28,
+      "defined_queries": 53,
+      "interpretation": "paired differences on defined queries, resampled by concept",
+      "semantic_minus_metadata": 0.0
+    },
+    "hit@5": {
+      "bootstrap_samples": 1000,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "concept_clusters": 28,
+      "defined_queries": 53,
+      "interpretation": "paired differences on defined queries, resampled by concept",
+      "semantic_minus_metadata": 0.0
+    },
+    "ndcg@1": {
+      "bootstrap_samples": 1000,
+      "ci95": [
+        -0.008932629870129875,
+        0.14945071711931643
+      ],
+      "concept_clusters": 40,
+      "defined_queries": 112,
+      "interpretation": "paired differences on defined queries, resampled by concept",
+      "semantic_minus_metadata": 0.06845238095238096
+    },
+    "ndcg@3": {
+      "bootstrap_samples": 1000,
+      "ci95": [
+        0.0005162495728654432,
+        0.06131912354639667
+      ],
+      "concept_clusters": 40,
+      "defined_queries": 112,
+      "interpretation": "paired differences on defined queries, resampled by concept",
+      "semantic_minus_metadata": 0.03093357044839365
+    },
+    "ndcg@5": {
+      "bootstrap_samples": 1000,
+      "ci95": [
+        0.0005162495728654432,
+        0.06131912354639667
+      ],
+      "concept_clusters": 40,
+      "defined_queries": 112,
+      "interpretation": "paired differences on defined queries, resampled by concept",
+      "semantic_minus_metadata": 0.03093357044839365
+    },
+    "recall@1": {
+      "bootstrap_samples": 1000,
+      "ci95": [
+        -0.0769607843137255,
+        0.14589120370370365
+      ],
+      "concept_clusters": 28,
+      "defined_queries": 53,
+      "interpretation": "paired differences on defined queries, resampled by concept",
+      "semantic_minus_metadata": 0.03773584905660377
+    },
+    "recall@3": {
+      "bootstrap_samples": 1000,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "concept_clusters": 28,
+      "defined_queries": 53,
+      "interpretation": "paired differences on defined queries, resampled by concept",
+      "semantic_minus_metadata": 0.0
+    },
+    "recall@5": {
+      "bootstrap_samples": 1000,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "concept_clusters": 28,
+      "defined_queries": 53,
+      "interpretation": "paired differences on defined queries, resampled by concept",
+      "semantic_minus_metadata": 0.0
+    }
+  },
+  "isolation": {
+    "schema": "stage3_check_307d6764c3a0",
+    "schema_removed": true,
+    "serving_after": {
+      "migrated": false
+    },
+    "serving_before": {
+      "migrated": false
+    }
+  },
+  "pairs": {
+    "assessment_comparison": "all_fields_except_assessment_id",
+    "concept_count": 40,
+    "different_messages": 83,
+    "generator": "current_product_reviewed_text_assembler_no_free_form_llm",
+    "identical_messages": 40,
+    "interpretation": "Identical hints are expected: the no_rag baseline already contains the approved hint ladder. Message differences do not establish improved teaching quality or learning outcomes.",
+    "model_api_calls": 0,
+    "pair_count": 123,
+    "quality_ratings": null,
+    "quality_status": "pending_independent_human_review",
+    "same_assessment_and_policy": true,
+    "session_writes": 0,
+    "wrong_submission_pairs": 3
+  },
+  "status": "retrieval_completed_paired_outputs_pending_human_review",
+  "sync": {
+    "activated": true,
+    "active_snapshot_before": null,
+    "bank_hash": "151296dceae1e4d7dc9774a0bca346547a0e44bd6a6e407d75392b9f352a8fb1",
+    "blocked": [],
+    "cached_embeddings": 0,
+    "chunks": 280,
+    "computed_embeddings": 280,
+    "concepts": 40,
+    "dimension": 384,
+    "embedding_strategy": "fastembed",
+    "inserted_chunks": 280,
+    "model_api_calls": 0,
+    "namespace": "runtime",
+    "new_chunk_versions": 280,
+    "new_embeddings": 280,
+    "profile_id": "b91dc530d438749338cd9f5817acd79d6878d2af805470459b12232673d9eae0",
+    "registry_hash": "c77dd08f6ec8a218fd51d71ba66ae8c223e2b129728dee5940f2114f0dd6a575",
+    "registry_version": "team-8d7a2f20467dd036052c1b10",
+    "run_id": "794b3bbd-aeee-4ca2-bbf0-d066a3492662",
+    "skills": 40,
+    "snapshot_exists": false,
+    "snapshot_id": "KB-b4b1a28bd0c36a745b5fe065b3483f37ba5013628aa46151a927a3dde0ef2dec",
+    "source_files_modified": false,
+    "status": "published",
+    "synthetic_fixture": false
+  },
+  "validation": {
+    "adjudicated": 151,
+    "concepts": 40,
+    "corpus_source": "team-v1",
+    "dataset_id": "rq3-team40-human-reviewed-holdout-v1",
+    "manifest_sha256": "269ec95cb492478c074b68f08c4f94139d78ecd1d8de36d40a5cdae7a9194dd5",
+    "qrels": 240,
+    "queries": 120,
+    "rankings_or_pair_scores_produced": false,
+    "routes": {
+      "retrieve": 120
+    },
+    "snapshot_id": "KB-b4b1a28bd0c36a745b5fe065b3483f37ba5013628aa46151a927a3dde0ef2dec",
+    "status": "frozen_retrieval_inputs_validated"
+  }
+}

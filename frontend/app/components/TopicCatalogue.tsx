@@ -27,7 +27,7 @@ function look(topic: TopicView, skill: ProgressSkill | undefined, current: { top
     return { state: `Cần ôn · ${value}%`, tone: "acc", bar: value, barTone: "deep", rule: "acc", cta: "Ôn tập", started: true };
   }
   if (skill && (skill.evidence_count || skill.assisted_correct)) return { state: `Đang luyện · ${skill.independent_observations}/3 lần`, tone: "body", bar: 15, barTone: "grey", rule: "", cta: "Học tiếp", started: true };
-  return { state: `Chưa học · ${topic.problem_count} bài`, tone: "body", bar: 0, barTone: "", rule: "", cta: "Bắt đầu", started: false };
+  return { state: "Chưa học", tone: "body", bar: 0, barTone: "", rule: "", cta: "Bắt đầu", started: false };
 }
 
 export function TopicCatalogue({ topics, skills, locked, current, initialGrade, onChoose, onSuggest }: {
@@ -43,11 +43,10 @@ export function TopicCatalogue({ topics, skills, locked, current, initialGrade, 
   const query = search.trim().toLocaleLowerCase("vi");
   const shown = query ? groupByGrade(topics.filter(t => t.title.toLocaleLowerCase("vi").includes(query) || topicCode(t.topic_id).toLowerCase().includes(query)))
     : groups.filter(([g]) => g === grade);
-  const known = grades.filter((g): g is number => g !== null);
 
   return <div className="page">
     <div className="page-head">
-      <h1 className="display">{topics.length} chủ đề.{known.length > 0 && <><br />Từ lớp {Math.min(...known)} đến lớp {Math.max(...known)}.</>}</h1>
+      <h1 className="sr-only">Chủ đề</h1>
       <div className="topics-search">
         <p className="lede">Học theo lớp của em, hoặc quay về lớp dưới để ôn phần còn chưa chắc.</p>
         <label className="search"><Icon name="search" /><span className="sr-only">Tìm chủ đề</span>
@@ -85,7 +84,7 @@ export function TopicCatalogue({ topics, skills, locked, current, initialGrade, 
       <div>
         <p className="eyebrow main">Kiến thức nền</p>
         <h2 className="aside-title">Chưa biết bắt đầu từ đâu?</h2>
-        <p className="lede">{topics.length} chủ đề nối với nhau bằng quan hệ “cần biết trước”. Khi em vấp vì thiếu kiến thức nền, gia sư đưa em về chủ đề trước đó để ôn, rồi quay lại bài đang làm.</p>
+        <p className="lede"> Khi em vấp vì thiếu kiến thức nền, gia sư đưa em về chủ đề trước đó để ôn, rồi quay lại bài đang làm.</p>
       </div>
       <button type="button" className="btn" onClick={onSuggest}>Gợi ý cho em<span aria-hidden="true">→</span></button>
     </aside>

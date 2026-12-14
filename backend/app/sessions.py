@@ -146,7 +146,7 @@ def topics(student=Depends(principal)):
         if pending_review:
             reason = 'Nội dung đã nhập và đang chờ duyệt để mở luyện tập.'
         if kinds:
-            reason = ('Pack đã duyệt. Bộ chấm xác minh tuần tự các bước.' if approved_demo
+            reason = ('Bộ chấm xác minh tuần tự các bước.' if approved_demo
                       else 'Có bộ chấm phương trình bậc nhất trong demo nội bộ.')
         results.append(TopicView(topic_id=topic_id, title=title, problem_count=0 if pending_review else len(problems),
             tutoring_ready=approved_demo and bool(kinds),

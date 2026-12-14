@@ -88,8 +88,6 @@
 .send-compact, .tools-compact, .compact-meta { display: none; }
 .work-actions { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-top: 16px; }
 .work-actions .btn.sm { min-height: 56px; }
-.work-send { display: flex; align-items: center; gap: 16px; }
-.work-send .eyebrow { font-size: 14px; }
 .send-wide { min-height: 56px; }
 .chat-head { padding-bottom: 16px; }
 .chat { display: flex; flex-direction: column; }
@@ -131,7 +129,6 @@
 .tool .dots span { width: 9px; height: 9px; border-color: var(--faint); }
 .tool .dots span.on { border-color: var(--acc-deep); }
 .tool:disabled { color: var(--faint); cursor: not-allowed; }
-.tools-note { margin-top: 14px; color: var(--body); font-size: 14px; }
 .switch-wrap { padding-top: 24px; padding-bottom: 0; }
 .switch-strip { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px 24px; padding: 14px 20px; border-radius: var(--radius); background: var(--soft); font-size: 15px; }
 .switch-strip div { display: flex; align-items: center; gap: 20px; }
@@ -204,7 +201,7 @@
 .stats.diamonds .stat:last-child { padding-right: 0; }
 .stats.diamonds .diamond { position: absolute; top: -6px; left: 24px; margin: 0; }
 .stats.diamonds .stat:first-child .diamond { left: 0; }
-.stats.diamonds .v { margin-top: 18px; font-size: 40px; }
+.stats.diamonds .v { font-size: 40px; }
 .stats.diamonds .l { color: var(--ink); }
 .legend { display: flex; gap: 20px; flex-wrap: wrap; }
 .legend > span { display: inline-flex; align-items: center; gap: 8px; }
@@ -290,7 +287,6 @@
 .bkt-provenance dd { margin: 2px 0 8px; overflow-wrap: anywhere; }
 .diagnosis { margin: 12px 0; padding: 14px 16px; border-radius: var(--radius); background: var(--paper); }
 .diagnosis ul { padding-left: 18px; font-size: 13px; }
-.review-reason { margin-top: 10px; padding: 10px 14px; border-radius: var(--radius); background: var(--soft); color: var(--main-text); font-weight: 600; }
 
 @media (max-width: 1080px) {
   .learn-left { padding-right: 32px; }

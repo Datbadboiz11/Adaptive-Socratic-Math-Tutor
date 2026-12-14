@@ -73,8 +73,8 @@ export function AddStudentsDialog({ dialogRef, teacherName, onCreated }: { dialo
 
   return <dialog className="modal" ref={dialogRef} aria-labelledby="add-title" onClose={reset}>
     <div className="modal-head">
-      <div><p className="eyebrow main">Lớp của {teacherName} / {created ? "02" : "01"} / 02</p>
-        <h2 id="add-title">{created ? `Đã tạo ${pad(created.length)} tài khoản.` : "Thêm học sinh."}</h2></div>
+      <div><p className="eyebrow main">Lớp của {teacherName}</p>
+        <h2 id="add-title">{created ? `Đã tạo ${pad(created.length)} tài khoản.` : "Thêm học sinh"}</h2></div>
       <button type="button" className="icon-button" aria-label="Đóng" onClick={close}><Icon name="close" /></button>
     </div>
     <div className="modal-body">

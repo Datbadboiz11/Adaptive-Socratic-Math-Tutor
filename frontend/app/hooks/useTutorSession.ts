@@ -6,7 +6,7 @@ type Profile = { student_id: string; display_name: string };
 type History = { session_id: string; status: string; created_at: string; updated_at?: string; topic_id?: string };
 type Pending = { path: string; method: string; body: Record<string, unknown>; apply: "session" | "turn" | "report" };
 
-export function useTutorSession(initialReady: boolean) {
+export function useTutorSession(initialReady: boolean, onSessionCompleted: () => void) {
   const [topics, setTopics] = useState<Topic[]>([]);
   const [selectedTopic, setSelectedTopic] = useState("");
   const [profile, setProfile] = useState<Profile | null>(null);
@@ -69,10 +69,10 @@ export function useTutorSession(initialReady: boolean) {
     const topic = "equation" in value.problem ? "TOPIC-LINEAR-01" : `TOPIC-${value.problem.concept_id}`;
     setSelectedTopic(topic);
   };
-  const act = async (fn: () => Promise<void>) => {
+  const act = async <T,>(fn: () => Promise<T>) => {
     if (busyRef.current) return;
     busyRef.current = true; setBusy(true); setError(""); setNotice("");
-    try { await fn(); }
+    try { return await fn(); }
     catch (e) { const failure = e as ApiFailure; setError(failure.message); if (failure.code === "network_unavailable") setReady(false); if (["state_conflict", "opportunity_conflict"].includes(failure.code)) setConflict(true); }
     finally { busyRef.current = false; setBusy(false); }
   };
@@ -83,8 +83,11 @@ export function useTutorSession(initialReady: boolean) {
       setPending(null); setConflict(false);
       setReady(true);
       let next: Session | null = null;
-      if (request.apply === "report") { setReport(data); setSession(s => s ? { ...s, status: "completed" } : s); }
-      else {
+      if (request.apply === "report") {
+        setReport(data);
+        setSession(s => s ? { ...s, status: "completed" } : s);
+        onSessionCompleted();
+      } else {
         if (request.apply === "turn") focusAfterTurn.current = true;
         next = request.apply === "turn" ? data.session : data; accept(next);
       }
@@ -110,11 +113,13 @@ export function useTutorSession(initialReady: boolean) {
     else await mutation(current, action, {}, action === "finish" ? "report" : "session");
   };
   const openSession = async (id: string) => {
-    if (session?.session_id === id) return;
+    if (session?.session_id === id && (session.status !== "completed" || report)) return session.status;
     await saveCurrentDraft();
     const value = await api<Session>(`sessions/${id}`);
+    const savedReport = value.status === "completed" ? await api<Report>(`sessions/${id}/report`) : null;
     accept(value); setConflict(false); setPending(null);
-    if (value.status === "completed") setReport(await api<Report>(`sessions/${id}/report`));
+    if (savedReport) setReport(savedReport);
+    return value.status;
   };
   const locked = busy || Boolean(pending) || conflict;
   const selectedTopicData = topics.find(topic => topic.topic_id === selectedTopic);
@@ -139,7 +144,10 @@ export function useTutorSession(initialReady: boolean) {
     setSession(fresh);
     if (!same || !dirty) setDraft(fresh.draft);
     setPending(null); setConflict(false); setError(""); setReady(true);
-    if (fresh.status === "completed") setReport(await api<Report>(`sessions/${fresh.session_id}/report`));
+    if (fresh.status === "completed") {
+      setReport(await api<Report>(`sessions/${fresh.session_id}/report`));
+      onSessionCompleted();
+    }
     setNotice(same ? editing ? "Đã đối soát với máy chủ. Bạn có thể sửa bài rồi gửi như yêu cầu mới." : "Đã tải trạng thái mới, giữ bản nháp đang viết. Bạn có thể lưu lại." : "Đã tải trạng thái mới.");
   });
   const startSession = () => act(async () => {

@@ -1,5 +1,7 @@
 # Chặng 6 — Đánh giá dev và bàn giao 13 concept Member 2
 
+**Cập nhật nghiệm thu RQ3 ngày 10/12/2026.** Đã khóa 240 nhãn truy xuất, đo hai phương pháp trên 120 truy vấn và đối chiếu hai phiếu chấm độc lập cho 123 cặp Full/No-RAG. Hoàng đã xác nhận bộ điểm sau phân xử. [Biên bản nghiệm thu](rq3-test-v1/README.md)
+
 Ngày 01/12/2026 đã chạy thêm đánh giá retrieval dev trên đủ **40 concept**, 280 đoạn KB và 200 truy vấn. Lượt mới có kết quả theo từng concept và hồ sơ gán nhãn cho hai người chấm. Các kết quả dưới đây ghi lượt 13 concept ngày 27/11, gồm bộ cặp phản hồi riêng. [Báo cáo 40 concept](team40-dev-2026-12-01/report.md)
 
 Đã sinh thêm 160 cặp Full/No-RAG trên luồng KB có kiểm soát cho 40 concept, gồm 80 cặp phản hồi giống nhau. Bộ chấm API dùng 320 mục relevance và bộ cặp này. [Hồ sơ cặp 40 concept](team40-pairs-dev-2026-12-01/report.json) · [Cách chạy chấm API](../../../../research/retrieval/stage6/README.md#gán-nhãn-và-chấm-cặp-bằng-api)
@@ -94,7 +96,7 @@ Lượt mới tự có run ID/thư mục riêng; có thể truyền `--output` t
 
 Nghiệm thu local: **92 test offline/hồi quy liên quan và 1 test tích hợp DB bao phủ đủ 104 cặp**, 0 lỗi/0 bỏ qua. [Verification](verification-2026-11-27.json) ghi hash, lệnh và giới hạn. [Manifest kết quả](dev-2026-11-27/manifest.json) giữ checksum 14 artifact, gồm config, input hashes, ranking/trace thô, checkpoint, query plan, report và packet review. [Workflow CI](../../../../.github/workflows/stage6-member2-checks.yml) có PostgreSQL/pgvector và kiểm graph với fixture vectors; chưa chạy remote CI hoặc semantic inference trên CI.
 
-## Điều kiện còn mở để nghiệm thu RQ3 chính thức
+## Điều kiện ghi nhận trước lượt test ngày 09/12/2026
 
 [Trạng thái bàn giao](completion-status-2026-11-27.json) đánh dấu kỹ thuật/dev đã hoàn tất, `formal_rq3_complete: false`. Phần còn thiếu là nhãn relevance và chấm cặp độc lập, hòa giải bất đồng, bộ scenario test độc lập chưa dùng tuning cùng cấu hình/snapshot đã khóa trước chạy test. Bằng chứng remote CI, browser/toàn lượt và tải đồng thời cũng chưa được thu trong lượt nghiên cứu này.
 

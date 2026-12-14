@@ -1,0 +1,36 @@
+{
+  "bootstrap_samples": 1000,
+  "cutoffs": [
+    1,
+    3,
+    5
+  ],
+  "embedding_profile_id": "b91dc530d438749338cd9f5817acd79d6878d2af805470459b12232673d9eae0",
+  "methods": [
+    "metadata",
+    "semantic"
+  ],
+  "model_id": "controlled-rule-tutor-no-llm",
+  "ndcg_gain_by_grade": {
+    "0": 0,
+    "1": 1,
+    "2": 3
+  },
+  "paired_case_design": "120 support requests and 3 controlled algebra submissions; no runtime student data",
+  "policy_version": "member2-reviewed-hints-1.0.0 / grounded-delivery-1.1.0",
+  "primary_endpoints": [
+    "recall@1",
+    "ndcg@1"
+  ],
+  "prompt_version": "bounded-wording-1.0.0",
+  "query_format": "case context, newline, exact student question",
+  "relevance_threshold": 2,
+  "response_variants": [
+    "full",
+    "no_rag"
+  ],
+  "seed": 20261209,
+  "snapshot_id": "KB-b4b1a28bd0c36a745b5fe065b3483f37ba5013628aa46151a927a3dde0ef2dec",
+  "top_k": 5,
+  "warm_repeats": 0
+}

@@ -70,7 +70,7 @@ def choose_policy(s):
                    else 'Em đã tìm được nghiệm đúng. Em có muốn thử bài tiếp theo không?')
     elif s['action'] in ('request_explanation','request_example'):
         action='explanation' if s['action']=='request_explanation' else 'different_example'
-        message='Chưa có nội dung đã duyệt phù hợp cho yêu cầu này. Em có thể tiếp tục bài hiện tại hoặc xin gợi ý.'
+        message='Gia sư chưa có câu trả lời phù hợp. Em có thể tiếp tục bài hiện tại hoặc xin gợi ý.'
     elif s['action']=='request_hint' or a['assessment_status']=='verified_incorrect':
         count = 1 if progress > op['best_progress'] else count+1
         if level>=3 or count>3:

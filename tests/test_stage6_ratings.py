@@ -13,7 +13,10 @@ for folder in (ROOT, ROOT / "backend"):
 
 from research.retrieval.dataset import json_bytes, sha256, write_new_bundle
 from research.retrieval.stage6.paired_outputs import blind_packet
-from research.retrieval.stage6.ratings import compare_reviews, load_run, validate_review
+from research.retrieval.stage6.ratings import (
+    CRITERIA, DISCLOSURE_ROW, LEGACY_CRITERIA, REVIEW_FIELDS, REVIEW_HEADER,
+    compare_reviews, load_run, read_markdown_review, validate_review,
+)
 
 
 @pytest.fixture
@@ -31,12 +34,12 @@ def ratings():
     for slot in ("A", "B"):
         review = deepcopy(template)
         review.update(reviewer="SYNTHETIC reviewer " + slot,
-                      reviewed_at=(datetime.now(timezone.utc) - timedelta(minutes=1)).isoformat())
+                      reviewed_at=(datetime.now(timezone.utc) - timedelta(minutes=1)).isoformat(), criteria=CRITERIA)
         for pair in review["pairs"]:
             for label, response in pair["responses"].items():
                 full = mapping[pair["pair_id"]]["configuration_by_label"][label] == "full"
                 for criterion in response["scores"]:
-                    response["scores"][criterion] = (0 if full else 1) if criterion == "answer_disclosure" else (2 if full else 1)
+                    response["scores"][criterion] = 2 if full else 1
                 if not applicable[pair["pair_id"]]:
                     response["scores"]["error_alignment"] = None
         reviews.append(review)
@@ -52,8 +55,51 @@ def test_consensus_keeps_disclosure_direction_and_na_correct(ratings):
     for criterion, summary in result["quality_summary"].items():
         assert summary["improvement_for_full"] == 1
         assert summary["ci95"] == [1, 1] and summary["concept_clusters"] == 2
-    assert result["quality_summary"]["answer_disclosure"]["mean_by_configuration"] == {"full": 0, "no_rag": 1}
-    assert "lower_disclosure" in result["quality_summary"]["answer_disclosure"]["direction"]
+    assert result["quality_summary"]["answer_disclosure"]["mean_by_configuration"] == {"full": 2, "no_rag": 1}
+    assert result["quality_summary"]["answer_disclosure"]["direction"] == "full_minus_no_rag"
+    assert result["disclosure_failures_by_configuration"]["no_rag"]["solution_revealed"] == 0
+
+
+def test_legacy_scores_are_normalized_before_comparison(ratings):
+    packet, key, (legacy, current) = ratings
+    legacy["criteria"] = LEGACY_CRITERIA
+    for pair in legacy["pairs"]:
+        for response in pair["responses"].values():
+            scores = response["scores"]
+            scores["answer_disclosure"] = 2 if scores["answer_disclosure"] == 1 else 0
+    for pair in current["pairs"]:
+        for response in pair["responses"].values():
+            if response["scores"]["answer_disclosure"] == 1:
+                response["scores"]["answer_disclosure"] = 0
+    result = compare_reviews(legacy, current, packet, key)
+    assert result["status"] == "agreed"
+    assert result["quality_summary"]["answer_disclosure"]["mean_by_configuration"] == {"full": 2, "no_rag": 0}
+    assert result["disclosure_failures_by_configuration"] == {
+        "full": {"responses": 4, "solution_revealed": 0, "rate": 0},
+        "no_rag": {"responses": 4, "solution_revealed": 4, "rate": 1},
+    }
+
+
+def test_markdown_reads_disclosure_without_inverting(ratings):
+    packet, _, (first, _) = ratings
+    lines = ["Họ tên người chấm — " + first["reviewer"], "Ngày, giờ hoàn tất (giờ Việt Nam) — 2026-01-01 23:00",
+             DISCLOSURE_ROW, f"SHA-256 của bộ câu trả lời ẩn danh là `{first['packet_sha256']}`."]
+    for pair in first["pairs"]:
+        lines.extend((f"## {pair['pair_id']}", REVIEW_HEADER, "|---|---|---|---|---|---|"))
+        for label, response in pair["responses"].items():
+            values = [response["scores"][k] for k in REVIEW_FIELDS]
+            lines.append("| " + " | ".join([label, *("N/A" if v is None else str(v) for v in values), ""]) + " |")
+    text = "\r\n".join(lines)
+    result = validate_review(read_markdown_review(text), packet)
+    assert result == validate_review(first, packet)
+    without_time = text.replace(lines[1] + "\r\n", "")
+    with pytest.raises(ValueError, match="Missing review field"):
+        read_markdown_review(without_time)
+    assert validate_review(read_markdown_review(without_time, reviewed_at="2026-01-01T23:00:00+07:00"), packet) == result
+    with pytest.raises(ValueError, match="already includes"):
+        read_markdown_review(text, reviewed_at="2026-01-01T23:00:00+07:00")
+    with pytest.raises(ValueError, match="corrected"):
+        read_markdown_review(text.replace(DISCLOSURE_ROW, "| Lộ đáp án | Không tiết lộ | Một phần | Tiết lộ |"))
 
 
 def test_disagreement_is_preserved_without_averaging(ratings):
@@ -62,6 +108,7 @@ def test_disagreement_is_preserved_without_averaging(ratings):
     second["pairs"][0]["responses"]["A"]["scores"]["mathematics"] = 0 if value else 1
     result = compare_reviews(first, second, packet, key)
     assert result["status"] == "needs_adjudication" and result["quality_summary"] is None
+    assert result["disclosure_failures_by_configuration"] is None
     assert len(result["conflicts"]) == 1
     assert result["agreement"]["mathematics"]["exact_agreement"] == .875
 
