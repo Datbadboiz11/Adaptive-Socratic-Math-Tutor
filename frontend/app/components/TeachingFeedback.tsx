@@ -4,19 +4,21 @@ import type { TurnPublic } from "../lib/api-types";
 import { clock, pad } from "../lib/format";
 import { Formula, MathText } from "./MathText";
 
-export const sourceLabel = (source: string) => ({
-  reviewed_kb: "Nội dung từ kho kiến thức đã duyệt", reviewed_hint: "Gợi ý từ nội dung đã duyệt",
-  reviewed_pack: "Nội dung từ pack đã duyệt",
-  assessment_feedback: "Phản hồi từ bộ chấm", gemini: "Gemini · câu trả lời thuộc danh sách cho phép",
-  openai: "OpenAI · cách diễn đạt đã được kiểm tra", draft_template: "Mẫu gợi mở thử nghiệm · chưa duyệt chuyên môn",
-}[source] || "Thông báo lưu trữ");
+export function sourceLabel(source: string) {
+  if (source === "reviewed_kb" || source === "reviewed_hint" || source === "reviewed_pack") return null;
+  return ({
+    assessment_feedback: "Phản hồi từ bộ chấm", gemini: "Gemini · câu trả lời thuộc danh sách cho phép",
+    openai: "OpenAI · cách diễn đạt đã được kiểm tra", draft_template: "Mẫu gợi mở thử nghiệm · chưa duyệt chuyên môn",
+  })[source] || "Thông báo lưu trữ";
+}
 
 const ASSESSMENT: Record<string, string> = {
   verified_correct: "✓ Đúng", verified_incorrect: "Chưa đúng", needs_clarification: "Cần viết rõ hơn", unverified: "Chưa xác minh",
 };
 
 function Source({ turn }: { turn: TurnPublic }) {
-  return <p className="turn-source">{sourceLabel(turn.response.response_source)}</p>;
+  const label = sourceLabel(turn.response.response_source);
+  return label ? <p className="turn-source">{label}</p> : null;
 }
 
 function Steps({ turn }: { turn: TurnPublic }) {
@@ -30,6 +32,9 @@ function Steps({ turn }: { turn: TurnPublic }) {
 
 export function TutorTurn({ turn }: { turn: TurnPublic }) {
   const refs = turn.response.content_refs;
+  const message = turn.response.message.replace(
+    "Chưa có nội dung đã duyệt phù hợp cho yêu cầu này.", "Gia sư chưa có câu trả lời phù hợp.",
+  );
   if (turn.action === "submit") {
     const status = turn.assessment.assessment_status;
     return <>
@@ -39,17 +44,17 @@ export function TutorTurn({ turn }: { turn: TurnPublic }) {
       </article>
       <article className="turn-tutor">
         <p className="turn-meta"><span className="who"><span className="sq" aria-hidden="true" />Gia sư Mở</span></p>
-        <p className="turn-text"><MathText text={turn.response.message} /></p>
+        <p className="turn-text"><MathText text={message} /></p>
         <Source turn={turn} />
       </article>
     </>;
   }
-  const label = turn.action === "request_hint" ? `Gợi ý ${pad(turn.response.hint_level)} / 04`
+  const label = turn.action === "request_hint" ? `Gợi ý ${pad(turn.response.hint_level)}`
     : turn.action === "request_explanation" ? "Giải thích khái niệm" : "Ví dụ khác · khác bài đang làm";
   return <article className="turn-help">
     <p className="turn-meta"><span className="help-label">{label}</span><span>{turn.action === "request_hint" ? "Em đã xin gợi ý" : "Em đã hỏi"}</span></p>
-    <p className="turn-text"><MathText text={turn.response.message} /></p>
-    {refs.length > 0 && <p className="help-source">Từ bài học: {refs.map((ref, i) => <span key={`${ref.content_id}:${ref.content_version}`} title={`Phiên bản ${ref.content_version}`}>{i > 0 && ", "}<b>{ref.title}</b></span>)}</p>}
+    <p className="turn-text"><MathText text={message} /></p>
+    {refs.length > 0 && <p className="help-source">Từ bài học: {refs.map((ref, i) => <span key={`${ref.content_id}:${ref.content_version}`} title={`Phiên bản ${ref.content_version}`}>{i > 0 && ", "}<b>{ref.title.replace(/Nội dung đã duyệt$/, "Kiến thức liên quan")}</b></span>)}</p>}
     <Source turn={turn} />
     {turn.response.counts_as_assistance && turn.action !== "request_hint" && <p className="turn-source">Được ghi nhận là hỗ trợ cho bài hiện tại.</p>}
   </article>;

@@ -17,7 +17,7 @@ function MeterRow({ skill, weakTone = "weak" }: { skill: ProgressSkill; weakTone
   return <div className={value < WEAK ? `meter ${weakTone}` : "meter"} role="meter" aria-label={skill.title} aria-valuemin={0} aria-valuemax={100} aria-valuenow={value}><span style={{ width: `${value}%` }} /></div>;
 }
 
-type Pick = { topic: TopicView; title: string; text: string; state: string; tone: string; cta: string };
+type Pick = { topic: TopicView; title: string; text?: string; state: string; tone: string; cta: string };
 function recommendations(progress: ProgressSummary | null, topics: TopicView[]): Pick[] {
   const picks: Pick[] = [];
   const topicOf = (s: ProgressSkill) => topics.find(t => t.topic_id === `TOPIC-${s.concept_id}` && t.internal_demo_available);
@@ -35,7 +35,7 @@ function recommendations(progress: ProgressSummary | null, topics: TopicView[]):
   const grades = skills.map(s => topics.find(t => t.topic_id === `TOPIC-${s.concept_id}`)?.grade).filter((g): g is number => typeof g === "number");
   const grade = grades.length ? Math.max(...grades) : Math.min(...topics.map(t => t.grade ?? 99));
   const fresh = topics.filter(t => t.internal_demo_available && !touched.has(t.topic_id)).sort((a, b) => Math.abs((a.grade ?? 99) - grade) - Math.abs((b.grade ?? 99) - grade));
-  for (const topic of fresh) picks.push({ topic, title: topic.title, text: `Chủ đề của ${gradeText(topic.grade).toLocaleLowerCase("vi")}, gồm ${topic.problem_count} bài.`, state: "Chưa học", tone: "body", cta: "Bắt đầu" });
+  for (const topic of fresh) picks.push({ topic, title: topic.title, state: "Chưa học", tone: "body", cta: "Bắt đầu" });
   return picks.slice(0, 3);
 }
 
@@ -52,7 +52,7 @@ export function Overview({ name, resumable, topics, progress, history, onResume,
       <div className="wide hero-inner">
         <div className="hero-copy">
           <p className="eyebrow muted">{weekday(now)} / {fullDate(now.toISOString())}</p>
-          <h1 className="hero-title big">Chào {name}.<br /><span className="accent">Mở bài toán tiếp theo.</span></h1>
+          <h1 className="hero-title big">Chào {name}<br /><span className="accent">Mở bài toán tiếp theo</span></h1>
           <div className="hero-current">
             {resumable ? <>
               <p className="eyebrow muted">Bài đang làm{topic ? ` / ${gradeText(topic.grade)} / ${topic.title}` : ""}</p>
@@ -81,17 +81,19 @@ export function Overview({ name, resumable, topics, progress, history, onResume,
         ["Bài đã làm", pad(progress?.problems_attempted ?? 0), null],
         ["Lần tự làm đúng", pad(progress?.independent_correct ?? 0), progress?.independent_observations ?? 0],
         ["Bài đúng sau gợi ý", pad(progress?.assisted_correct ?? 0), null],
-      ] as const).map(([label, value, of], i) => <div className="stat" key={label}><p className="num">{pad(i + 1)}</p><p className="v">{value}{of ? <small>/{of}</small> : null}</p><p className="l">{label}</p></div>)}</section>
+      ] as const).map(([label, value, of]) => <div className="stat" key={label}><p className="v">{value}{of ? <small>/{of}</small> : null}</p><p className="l">{label}</p></div>)}</section>
 
       <section className="next" aria-labelledby="next-title" id="next">
         <div className="section-head next-head">
-          <h2 id="next-title" className="display">Nên học tiếp.<br />Từ chỗ em còn chưa chắc.</h2>
-          <p className="lede">Chọn theo mức nắm vững ước lượng từ những bài em tự làm, không phải điểm số.</p>
+          <h2 id="next-title" className="display">Nên học tiếp<br />Từ chỗ em còn chưa chắc</h2>
         </div>
         {!picks.length && <p className="empty">Chưa tải được chủ đề. Thử tải lại trang sau ít phút.</p>}
         {picks.map((pick, i) => <button type="button" className="next-row" key={pick.topic.topic_id} onClick={() => onChoose(pick.topic.topic_id)}>
-          <span className="num">{pad(i + 1)} / {pad(picks.length)}</span>
-          <span className="next-main"><span className="next-title">{pick.title}</span><span className="next-text">{pick.text}</span></span>
+          <span className="num">{pad(i + 1)}</span>
+          <span className="next-main">
+            <span className="next-title">{pick.title}</span>
+            {pick.text && <span className="next-text">{pick.text}</span>}
+          </span>
           <span className={`next-state ${pick.tone}`}>{pick.state}</span>
           <span className="text-link">{pick.cta} →</span>
         </button>)}
@@ -125,7 +127,7 @@ export function HistoryView({ history, topics, locked, onOpen, onNew }: { histor
   const count = (key: string) => key === "all" ? history.length : history.filter(h => h.status === key).length;
   const rows = history.map((entry, index) => ({ entry, index })).filter(({ entry }) => filter === "all" || entry.status === filter);
   return <div className="page">
-    <div className="page-head"><h1 className="display">Lịch sử học tập.</h1><button type="button" className="btn" onClick={onNew}>Phiên học mới<Icon name="plus" /></button></div>
+    <div className="page-head"><h1 className="display">Lịch sử học tập</h1><button type="button" className="btn" onClick={onNew}>Phiên học mới<Icon name="plus" /></button></div>
     <div className="segments" role="group" aria-label="Lọc theo trạng thái">{filters.map(([key, label]) =>
       <button type="button" key={key} aria-pressed={filter === key} onClick={() => setFilter(key)}><span>{label}</span><span className="seg-count">{pad(count(key))}</span></button>)}</div>
     <section aria-label="Danh sách phiên học" className="history-list">
@@ -151,13 +153,12 @@ export function ProgressView({ progress, topics, gradeHint, hasReport, onChoose,
     .sort((a, b) => skillPercent(a)! - skillPercent(b)!)[0];
   return <>
     <section className="band"><div className="page band-inner">
-      <p className="eyebrow main">Tiến độ của em{gradeHint ? ` / Lớp ${gradeHint}` : ""}</p>
-      <h1 className="display">{total ? <>{right} trên {total} lần<br />tự làm đúng.</> : <>Chưa có lần<br />tự làm nào.</>}</h1>
+      <h1 className="eyebrow main">Tiến độ của em{gradeHint ? ` / Lớp ${gradeHint}` : ""}</h1>
       <p className="band-lede">Mức nắm vững được ước lượng từ những bài em tự làm, không phải điểm số. Bài làm có gợi ý được ghi nhận riêng.</p>
       <div className="stats diamonds">{([
         ["Tỉ lệ tự làm đúng", ratio === null ? "–" : `${ratio}%`], ["Phiên học", pad(progress?.session_count ?? 0)],
         ["Bài đã làm", pad(progress?.problems_attempted ?? 0)], ["Đúng sau gợi ý", pad(progress?.assisted_correct ?? 0)],
-      ] as const).map(([label, value], i) => <div className="stat" key={label}><span className="diamond" aria-hidden="true" /><p className="num">{pad(i + 1)} / 04</p><p className="v">{value}</p><p className="l">{label}</p></div>)}</div>
+      ] as const).map(([label, value]) => <div className="stat" key={label}><span className="diamond" aria-hidden="true" /><p className="v">{value}</p><p className="l">{label}</p></div>)}</div>
     </div></section>
     <div className="page">
       <div className="section-head">

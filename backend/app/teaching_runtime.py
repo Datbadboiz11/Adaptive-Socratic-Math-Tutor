@@ -175,7 +175,7 @@ def validate_grounded_candidate(state,candidate):
 
 
 def delivery_receipts(state):
-    title = state.get('retrieval',{}).get('concept_title','Nội dung đã duyệt')
+    title = state.get('retrieval',{}).get('concept_title','Kiến thức liên quan')
     chunks = [KBChunk.model_validate(chunk) for chunk in selected_chunks(state)]
     if len(chunks) == 1:
         return [{**_reference(chunks[0]), 'kind':chunks[0].kind, 'title':title}]

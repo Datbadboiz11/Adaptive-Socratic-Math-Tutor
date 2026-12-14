@@ -61,7 +61,7 @@ export function StudentDetail({ account, accountId }: { account: AccountView; ac
     {progress && <section className="stats ruled five" aria-label="Số liệu của học sinh">{([
       ["Phiên học", progress.session_count], ["Bài đã làm", progress.problems_attempted],
       ["Lần tự làm được ghi nhận", progress.independent_observations], ["Tự làm đúng", progress.independent_correct], ["Đúng sau gợi ý", progress.assisted_correct],
-    ] as const).map(([label, value], i) => <div className="stat" key={label}><p className="num">{pad(i + 1)}</p><p className="v">{pad(value)}</p><p className="l">{label}</p></div>)}</section>}
+    ] as const).map(([label, value]) => <div className="stat" key={label}><p className="v">{pad(value)}</p><p className="l">{label}</p></div>)}</section>}
 
     <div className="pair">
       <section className="pair-main" aria-labelledby="m-title">

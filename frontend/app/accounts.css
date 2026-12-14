@@ -14,9 +14,7 @@ math mi { text-transform: none; }
 .login-art { height: auto; margin-block: auto; }
 .login-main { flex: 1 1 480px; display: flex; align-items: center; justify-content: center; padding: 48px var(--gutter); }
 .login-form { width: 100%; max-width: 420px; }
-.login-form > .eyebrow { margin-bottom: 14px; }
-.login-h1 { font-size: 40px; font-weight: 700; line-height: 1.12; letter-spacing: -.03em; }
-.login-help { margin: 12px 0 32px; }
+.login-h1 { margin-bottom: 28px; font-size: 40px; font-weight: 700; line-height: 1.12; letter-spacing: -.03em; }
 .field-label.spaced { margin-top: 20px; }
 .password-field { display: flex; border: 1px solid var(--line-strong); border-radius: var(--radius); background: var(--paper); }
 .password-field:focus-within { outline: 3px solid var(--main); outline-offset: 1px; }
@@ -24,8 +22,6 @@ math mi { text-transform: none; }
 .password-field button { width: 56px; border: 0; border-left: 1px solid var(--line); border-radius: 0 var(--radius) var(--radius) 0; background: transparent; color: var(--ink); display: grid; place-items: center; }
 .password-field button[aria-pressed="true"] { color: var(--main-text); }
 .login-submit { margin-top: 28px; }
-.login-note { display: flex; gap: 14px; margin-top: 28px; padding-top: 20px; border-top: 1px solid var(--line); color: var(--body); font-size: 14px; }
-.diamond.small { width: 8px; height: 8px; }
 
 /* Account */
 .account-page { min-height: 100dvh; }
@@ -129,7 +125,6 @@ math mi { text-transform: none; }
 }
 @media (max-width: 720px) {
   .teacher .page { padding-top: 40px; }
-  .role-tag { display: none; }
   .pair-side { padding: 24px 20px; }
   .account-form { padding: 28px 20px; }
   .session-row { gap: 8px 16px; }

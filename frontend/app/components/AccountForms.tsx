@@ -28,16 +28,14 @@ export function LoginForm() {
     <section className="login-intro" aria-label="Giới thiệu">
       <BrandLogo />
       <div>
-        <p className="login-title">Học toán<br />từ cách nghĩ.</p>
-        <p className="login-lede">Gia sư không đưa đáp án. Gia sư hỏi đúng câu để em tự tìm ra lời giải.</p>
+        <p className="login-title">Học toán<br />từ cách nghĩ</p>
+        <p className="login-lede">Gia sư không đưa đáp án. Gia sư đưa gợi ý để em tự tìm ra lời giải.</p>
       </div>
       <img className="login-art" src="/illustrations/hero.svg" width={720} height={640} alt="Mặt cầu dạng lưới và đồ thị parabol y = x² − 4x + 3 với đỉnh (2, −1)" />
     </section>
     <main className="login-main" id="main-content">
       <form className="login-form" onSubmit={submit}>
-        <p className="eyebrow main">01 / Đăng nhập</p>
-        <h1 className="login-h1">Vào lớp.</h1>
-        <p className="lede login-help">Học sinh dùng tài khoản thầy cô đã phát. Giáo viên dùng tài khoản của trường.</p>
+        <h1 className="login-h1">Vào lớp!</h1>
         <label className="field-label" htmlFor="username">Tên đăng nhập</label>
         <input id="username" className="input mono" autoComplete="username" autoCapitalize="none" spellCheck={false} required maxLength={40}
           placeholder="ví dụ: minhanh" value={username} onChange={e => setUsername(e.target.value)} />
@@ -49,7 +47,6 @@ export function LoginForm() {
         </div>
         {error && <p className="field-error" role="alert">{error}</p>}
         <button className="btn block login-submit" disabled={busy}>{busy ? "Đang đăng nhập…" : "Đăng nhập"}<span aria-hidden="true">→</span></button>
-        <div className="login-note"><span className="diamond small" aria-hidden="true" /><p>Quên mật khẩu? Nhờ thầy cô đặt lại, em sẽ nhận một mật khẩu tạm mới.</p></div>
       </form>
     </main>
   </div>;
@@ -88,7 +85,7 @@ export function ChangePasswordForm({ account }: { account: AccountView }) {
     <main className="page account-main" id="main-content">
       <div className="account-copy">
         <p className="eyebrow main">{first ? "Lần đăng nhập đầu tiên" : `Tài khoản / ${account.username}`}</p>
-        <h1 className="hero-title">Chào {account.display_name}.<br /><span className="accent">{first ? `Đặt mật khẩu của riêng ${student ? "em" : "mình"}.` : "Đổi mật khẩu."}</span></h1>
+        <h1 className="hero-title"><span className="accent">{first ? `Đặt mật khẩu của riêng ${student ? "em" : "mình"}.` : "Đổi mật khẩu."}</span></h1>
         <p className="lede account-lede">{first
           ? `Mật khẩu tạm ${student ? "thầy cô phát" : "được cấp"} chỉ dùng một lần. Đừng chia sẻ mật khẩu mới với ${student ? "bạn bè" : "người khác"}.`
           : "Các thiết bị khác đang đăng nhập sẽ phải đăng nhập lại."}</p>

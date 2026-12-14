@@ -1,5 +1,42 @@
 import type { SkillReport } from "../lib/api-types";
 
+function ReviewLinks({ skill }: { skill: SkillReport }) {
+  const needsReview = new Map<string, number | null>(skill.evidence_turn_ids.map(id => [id, null]));
+  const repeated = new Map<string, number | null>();
+  const corrected = new Map<string, number | null>();
+
+  for (const diagnosis of skill.diagnoses ?? []) {
+    for (const item of diagnosis.evidence) {
+      if (item.assessment_status === "verified_correct") {
+        if (diagnosis.status === "rejected") corrected.set(item.turn_id, null);
+      } else if (diagnosis.status === "supported") {
+        repeated.set(item.turn_id, item.first_error_step);
+      } else {
+        needsReview.set(item.turn_id, item.first_error_step);
+      }
+    }
+  }
+  for (const id of repeated.keys()) needsReview.delete(id);
+
+  const groups = [
+    ["Cần xem lại", "Xem bài làm", needsReview],
+    ["Lỗi lặp lại", "Xem bài làm", repeated],
+    ["Đã sửa đúng", "Xem bài đã sửa", corrected],
+  ] as const;
+  if (!groups.some(([, , turns]) => turns.size > 0)) return null;
+
+  return <>
+    <h4>Xem lại bài làm</h4>
+    {groups.map(([label, linkText, turns]) => turns.size > 0 && <div className="diagnosis" key={label}>
+      <p><strong>{label}</strong></p>
+      <ul>{[...turns].map(([id, step], i) => <li key={id}>
+        <a href={`#report-turn-${id}`}>{linkText}{turns.size > 1 ? ` ${i + 1}` : ""}</a>
+        {step ? ` · Bước ${step}` : ""}
+      </li>)}</ul>
+    </div>)}
+  </>;
+}
+
 export function SkillEvidence({ skills }: { skills: SkillReport[] }) {
   return <section aria-label="Bằng chứng theo kỹ năng">{skills.map(skill => <div className="skill-evidence" key={skill.skill_id}>
     <div className="skill-heading"><h3>{skill.title}</h3>{skill.mastery_after !== null && <span className="skill-estimate">Ước lượng: {(skill.mastery_after * 100).toFixed(1)}%</span>}</div>
@@ -16,19 +53,6 @@ export function SkillEvidence({ skills }: { skills: SkillReport[] }) {
         <dt>Nguồn tham số</dt><dd>{skill.parameter_source || "Chưa có dữ liệu nguồn tham số."}</dd>
         <dt>Cập nhật bằng chứng gần nhất trong phiên</dt><dd>{skill.updated_at ? <time dateTime={skill.updated_at}>{new Date(skill.updated_at).toLocaleString("vi-VN", { timeZone: "Asia/Bangkok" })}</time> : "Chưa có thời điểm cập nhật."}</dd></dl>
     </details>}
-    <h4>Nhận định từ bài làm</h4>
-    <p className="muted">Các nhận định mô tả dấu vết trong bài làm, không kết luận học sinh yếu hay đã thành thạo.</p>
-    {!skill.diagnoses?.length && <p>Chưa đủ bằng chứng để gán một mẫu lỗi cụ thể.</p>}
-    {skill.diagnoses?.map((diagnosis, index) => <div className="diagnosis" key={index}>
-      <p><strong>{({ suspected: "Nghi vấn", supported: "Có bằng chứng lặp lại", rejected: "Đã bác bỏ ở bài làm mới nhất" })[diagnosis.status]}</strong> · {diagnosis.hypothesis}</p>
-      <p>{diagnosis.explanation}</p><p>{diagnosis.review_action}</p>
-      <ul>{diagnosis.evidence.map((item, i) => <li key={item.turn_id}>
-        <a href={`#report-turn-${item.turn_id}`}>Xem bài làm làm căn cứ {i + 1}</a>
-        {item.first_error_step ? ` · Bước ${item.first_error_step}` : ""}
-        <details><summary>Dữ kiện xác minh</summary>{item.facts.map((fact, j) => <p key={j}><code>{fact}</code></p>)}</details>
-      </li>)}</ul>
-    </div>)}
-    {skill.review_reason && <p className="review-reason">{skill.review_reason}</p>}
-    {!!skill.evidence_turn_ids.length && <p>{skill.evidence_turn_ids.map((id, i) => <span key={id}><a href={`#report-turn-${id}`}>Bài làm cần xem lại {i + 1}</a>{" "}</span>)}</p>}
+    <ReviewLinks skill={skill} />
   </div>)}</section>;
 }

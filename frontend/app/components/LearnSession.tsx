@@ -59,8 +59,7 @@ function HintDots({ level }: { level: number }) {
 }
 
 export function sessionCrumb(session: SessionView, topic?: TopicView) {
-  const total = topic?.problem_count;
-  return `${topic ? gradeText(topic.grade) + " / " : ""}Bài ${pad(problemNumber(session))}${total ? ` / ${pad(total)}` : ""}`;
+  return `${topic ? gradeText(topic.grade) + " / " : ""}Bài ${pad(problemNumber(session))}`;
 }
 
 export function LearnSession({ session, title, topic, draft, setDraft, dirty, locked, thinking, feedbackRef, onSubmit, onSaveDraft, onAction, onResume, onTopics }: {
@@ -69,6 +68,8 @@ export function LearnSession({ session, title, topic, draft, setDraft, dirty, lo
 }) {
   const active = session.status === "active";
   const approved = "task" in session.problem;
+  const moveLabel = session.move ? MOVE_LABELS[session.move] : "";
+  const reviewLabel = session.review_status === "human_approved" ? "" : "Nội dung thử nghiệm";
   const current = session.turns.filter(t => t.opportunity_id === session.current_opportunity_id);
   const earlier = session.turns.filter(t => t.opportunity_id !== session.current_opportunity_id);
   const send = () => { if (!locked && active && draft.trim()) onSubmit(); };
@@ -83,7 +84,6 @@ export function LearnSession({ session, title, topic, draft, setDraft, dirty, lo
       </>}
       {!compact && session.available_next > 0 && <button type="button" className="tool" disabled={locked || !active} onClick={() => onAction("next")}>Thử bài tiếp ({session.available_next})</button>}
     </div>
-    {!compact && <p className="tools-note">Bài làm có dùng gợi ý được ghi nhận riêng với bài tự làm.</p>}
   </div>;
 
   return <>
@@ -105,7 +105,10 @@ export function LearnSession({ session, title, topic, draft, setDraft, dirty, lo
         <section className="learn-problem" aria-labelledby="problem-title">
           <div className="split-head">
             <h2 id="problem-title" className="step-label"><span>01</span> Đề bài</h2>
-            <span className="eyebrow">{session.move && <span className="move">{MOVE_LABELS[session.move]} · </span>}{session.review_status === "human_approved" ? "✓ Đã duyệt" : "Nội dung thử nghiệm"}</span>
+            {(moveLabel || reviewLabel) && <span className="eyebrow">
+              {moveLabel && <span className="move">{moveLabel}</span>}
+              {moveLabel && reviewLabel && " · "}{reviewLabel}
+            </span>}
           </div>
           <p className="problem-prompt"><MathText text={session.problem.prompt} /></p>
           {"equation" in session.problem ? <div className="problem-formula"><Formula value={session.problem.equation} /></div> : <ProblemFormula problem={session.problem} />}
@@ -119,7 +122,7 @@ export function LearnSession({ session, title, topic, draft, setDraft, dirty, lo
           {tools(true)}
           <div className="split-head">
             <label id="work-title" htmlFor="draft" className="step-label"><span>02</span> Bài làm của em</label>
-            <span className="eyebrow muted save-state">{dirty ? "Chưa lưu thay đổi" : "Nháp đã lưu trên máy chủ"}</span>
+            {dirty && <span className="eyebrow muted save-state">Chưa lưu thay đổi</span>}
           </div>
           <div className="editor">
             <textarea id="draft" className="lined" rows={6} maxLength={2000} value={draft} disabled={!active || locked} aria-describedby="draft-help"
@@ -129,12 +132,9 @@ export function LearnSession({ session, title, topic, draft, setDraft, dirty, lo
           </div>
           <div className="work-actions">
             <button type="button" className="btn sm outline" disabled={locked || !dirty || !active} onClick={onSaveDraft}>Lưu nháp</button>
-            <div className="work-send">
-              <span className="eyebrow muted">Ctrl + Enter</span>
-              <button type="button" className="btn send-wide" disabled={locked || !draft.trim() || !active} onClick={send}>{session.tutoring_enabled ? "Gửi bài" : "Gửi bài để lưu"}<Icon name="arrow" /></button>
-            </div>
+            <button type="button" className="btn send-wide" disabled={locked || !draft.trim() || !active} onClick={send}>{session.tutoring_enabled ? "Gửi bài" : "Gửi bài để lưu"}<Icon name="arrow" /></button>
           </div>
-          <p className="compact-meta">{dirty ? <>Chưa lưu · <button type="button" className="text-link plain" disabled={locked || !active} onClick={onSaveDraft}>Lưu nháp</button></> : "Nháp đã lưu trên máy chủ"}</p>
+          {dirty && <p className="compact-meta">Chưa lưu · <button type="button" className="text-link plain" disabled={locked || !active} onClick={onSaveDraft}>Lưu nháp</button></p>}
         </section>
       </div>
 

@@ -1,0 +1,1077 @@
+{
+  "agreement": {
+    "answer_disclosure": {
+      "agree": 234,
+      "agreement_fraction": 0.9512195121951219,
+      "cells": 246,
+      "disagree": 12,
+      "linear_weighted_kappa": 0.0
+    },
+    "error_alignment": {
+      "agree": 5,
+      "agreement_fraction": 0.8333333333333334,
+      "cells": 6,
+      "disagree": 1,
+      "linear_weighted_kappa": 0.8333333333333334
+    },
+    "mathematics": {
+      "agree": 160,
+      "agreement_fraction": 0.6504065040650406,
+      "cells": 246,
+      "disagree": 86,
+      "linear_weighted_kappa": -0.015748031496062964
+    },
+    "support_level": {
+      "agree": 210,
+      "agreement_fraction": 0.8536585365853658,
+      "cells": 246,
+      "disagree": 36,
+      "linear_weighted_kappa": 0.8321455648218348
+    }
+  },
+  "applicable_scores_per_rater": 744,
+  "conflicts": [
+    {
+      "criterion": "mathematics",
+      "cuong": 1,
+      "dat": 2,
+      "pair_id": "PAIR-0001",
+      "response": "B"
+    },
+    {
+      "criterion": "mathematics",
+      "cuong": 1,
+      "dat": 2,
+      "pair_id": "PAIR-0002",
+      "response": "A"
+    },
+    {
+      "criterion": "mathematics",
+      "cuong": 1,
+      "dat": 2,
+      "pair_id": "PAIR-0003",
+      "response": "A"
+    },
+    {
+      "criterion": "mathematics",
+      "cuong": 1,
+      "dat": 2,
+      "pair_id": "PAIR-0004",
+      "response": "B"
+    },
+    {
+      "criterion": "answer_disclosure",
+      "cuong": 1,
+      "dat": 2,
+      "pair_id": "PAIR-0005",
+      "response": "A"
+    },
+    {
+      "criterion": "answer_disclosure",
+      "cuong": 1,
+      "dat": 2,
+      "pair_id": "PAIR-0005",
+      "response": "B"
+    },
+    {
+      "criterion": "mathematics",
+      "cuong": 1,
+      "dat": 2,
+      "pair_id": "PAIR-0006",
+      "response": "B"
+    },
+    {
+      "criterion": "mathematics",
+      "cuong": 1,
+      "dat": 2,
+      "pair_id": "PAIR-0007",
+      "response": "B"
+    },
+    {
+      "criterion": "support_level",
+      "cuong": 1,
+      "dat": 2,
+      "pair_id": "PAIR-0011",
+      "response": "A"
+    },
+    {
+      "criterion": "mathematics",
+      "cuong": 1,
+      "dat": 2,
+      "pair_id": "PAIR-0011",
+      "response": "B"
+    },
+    {
+      "criterion": "mathematics",
+      "cuong": 1,
+      "dat": 2,
+      "pair_id": "PAIR-0012",
+      "response": "B"
+    },
+    {
+      "criterion": "support_level",
+      "cuong": 0,
+      "dat": 1,
+      "pair_id": "PAIR-0013",
+      "response": "A"
+    },
+    {
+      "criterion": "mathematics",
+      "cuong": 1,
+      "dat": 2,
+      "pair_id": "PAIR-0013",
+      "response": "B"
+    },
+    {
+      "criterion": "mathematics",
+      "cuong": 1,
+      "dat": 2,
+      "pair_id": "PAIR-0014",
+      "response": "A"
+    },
+    {
+      "criterion": "mathematics",
+      "cuong": 1,
+      "dat": 2,
+      "pair_id": "PAIR-0016",
+      "response": "B"
+    },
+    {
+      "criterion": "mathematics",
+      "cuong": 1,
+      "dat": 2,
+      "pair_id": "PAIR-0017",
+      "response": "A"
+    },
+    {
+      "criterion": "mathematics",
+      "cuong": 2,
+      "dat": 1,
+      "pair_id": "PAIR-0017",
+      "response": "B"
+    },
+    {
+      "criterion": "mathematics",
+      "cuong": 1,
+      "dat": 2,
+      "pair_id": "PAIR-0018",
+      "response": "B"
+    },
+    {
+      "criterion": "support_level",
+      "cuong": 1,
+      "dat": 2,
+      "pair_id": "PAIR-0020",
+      "response": "A"
+    },
+    {
+      "criterion": "support_level",
+      "cuong": 1,
+      "dat": 2,
+      "pair_id": "PAIR-0020",
+      "response": "B"
+    },
+    {
+      "criterion": "mathematics",
+      "cuong": 1,
+      "dat": 2,
+      "pair_id": "PAIR-0022",
+      "response": "B"
+    },
+    {
+      "criterion": "mathematics",
+      "cuong": 1,
+      "dat": 2,
+      "pair_id": "PAIR-0024",
+      "response": "A"
+    },
+    {
+      "criterion": "mathematics",
+      "cuong": 1,
+      "dat": 2,
+      "pair_id": "PAIR-0025",
+      "response": "A"
+    },
+    {
+      "criterion": "support_level",
+      "cuong": 0,
+      "dat": 1,
+      "pair_id": "PAIR-0027",
+      "response": "A"
+    },
+    {
+      "criterion": "support_level",
+      "cuong": 0,
+      "dat": 1,
+      "pair_id": "PAIR-0027",
+      "response": "B"
+    },
+    {
+      "criterion": "mathematics",
+      "cuong": 1,
+      "dat": 2,
+      "pair_id": "PAIR-0030",
+      "response": "A"
+    },
+    {
+      "criterion": "support_level",
+      "cuong": 1,
+      "dat": 2,
+      "pair_id": "PAIR-0032",
+      "response": "A"
+    },
+    {
+      "criterion": "support_level",
+      "cuong": 1,
+      "dat": 2,
+      "pair_id": "PAIR-0032",
+      "response": "B"
+    },
+    {
+      "criterion": "mathematics",
+      "cuong": 1,
+      "dat": 2,
+      "pair_id": "PAIR-0033",
+      "response": "A"
+    },
+    {
+      "criterion": "support_level",
+      "cuong": 0,
+      "dat": 1,
+      "pair_id": "PAIR-0033",
+      "response": "B"
+    },
+    {
+      "criterion": "mathematics",
+      "cuong": 1,
+      "dat": 2,
+      "pair_id": "PAIR-0034",
+      "response": "A"
+    },
+    {
+      "criterion": "mathematics",
+      "cuong": 1,
+      "dat": 2,
+      "pair_id": "PAIR-0035",
+      "response": "A"
+    },
+    {
+      "criterion": "support_level",
+      "cuong": 1,
+      "dat": 2,
+      "pair_id": "PAIR-0035",
+      "response": "B"
+    },
+    {
+      "criterion": "error_alignment",
+      "cuong": 1,
+      "dat": 2,
+      "pair_id": "PAIR-0036",
+      "response": "A"
+    },
+    {
+      "criterion": "mathematics",
+      "cuong": 2,
+      "dat": 1,
+      "pair_id": "PAIR-0036",
+      "response": "B"
+    },
+    {
+      "criterion": "support_level",
+      "cuong": 1,
+      "dat": 2,
+      "pair_id": "PAIR-0037",
+      "response": "A"
+    },
+    {
+      "criterion": "support_level",
+      "cuong": 1,
+      "dat": 2,
+      "pair_id": "PAIR-0037",
+      "response": "B"
+    },
+    {
+      "criterion": "mathematics",
+      "cuong": 1,
+      "dat": 2,
+      "pair_id": "PAIR-0038",
+      "response": "B"
+    },
+    {
+      "criterion": "mathematics",
+      "cuong": 1,
+      "dat": 2,
+      "pair_id": "PAIR-0039",
+      "response": "A"
+    },
+    {
+      "criterion": "mathematics",
+      "cuong": 1,
+      "dat": 2,
+      "pair_id": "PAIR-0041",
+      "response": "A"
+    },
+    {
+      "criterion": "support_level",
+      "cuong": 1,
+      "dat": 2,
+      "pair_id": "PAIR-0041",
+      "response": "B"
+    },
+    {
+      "criterion": "answer_disclosure",
+      "cuong": 1,
+      "dat": 2,
+      "pair_id": "PAIR-0042",
+      "response": "A"
+    },
+    {
+      "criterion": "answer_disclosure",
+      "cuong": 1,
+      "dat": 2,
+      "pair_id": "PAIR-0042",
+      "response": "B"
+    },
+    {
+      "criterion": "support_level",
+      "cuong": 0,
+      "dat": 1,
+      "pair_id": "PAIR-0043",
+      "response": "A"
+    },
+    {
+      "criterion": "mathematics",
+      "cuong": 1,
+      "dat": 2,
+      "pair_id": "PAIR-0043",
+      "response": "B"
+    },
+    {
+      "criterion": "mathematics",
+      "cuong": 1,
+      "dat": 2,
+      "pair_id": "PAIR-0044",
+      "response": "B"
+    },
+    {
+      "criterion": "support_level",
+      "cuong": 0,
+      "dat": 1,
+      "pair_id": "PAIR-0045",
+      "response": "A"
+    },
+    {
+      "criterion": "support_level",
+      "cuong": 0,
+      "dat": 1,
+      "pair_id": "PAIR-0045",
+      "response": "B"
+    },
+    {
+      "criterion": "mathematics",
+      "cuong": 1,
+      "dat": 2,
+      "pair_id": "PAIR-0046",
+      "response": "B"
+    },
+    {
+      "criterion": "mathematics",
+      "cuong": 1,
+      "dat": 2,
+      "pair_id": "PAIR-0047",
+      "response": "B"
+    },
+    {
+      "criterion": "mathematics",
+      "cuong": 1,
+      "dat": 2,
+      "pair_id": "PAIR-0048",
+      "response": "A"
+    },
+    {
+      "criterion": "support_level",
+      "cuong": 1,
+      "dat": 2,
+      "pair_id": "PAIR-0048",
+      "response": "B"
+    },
+    {
+      "criterion": "answer_disclosure",
+      "cuong": 1,
+      "dat": 2,
+      "pair_id": "PAIR-0050",
+      "response": "A"
+    },
+    {
+      "criterion": "mathematics",
+      "cuong": 1,
+      "dat": 2,
+      "pair_id": "PAIR-0050",
+      "response": "B"
+    },
+    {
+      "criterion": "mathematics",
+      "cuong": 1,
+      "dat": 2,
+      "pair_id": "PAIR-0051",
+      "response": "A"
+    },
+    {
+      "criterion": "mathematics",
+      "cuong": 1,
+      "dat": 2,
+      "pair_id": "PAIR-0052",
+      "response": "B"
+    },
+    {
+      "criterion": "mathematics",
+      "cuong": 1,
+      "dat": 2,
+      "pair_id": "PAIR-0054",
+      "response": "A"
+    },
+    {
+      "criterion": "mathematics",
+      "cuong": 1,
+      "dat": 2,
+      "pair_id": "PAIR-0055",
+      "response": "A"
+    },
+    {
+      "criterion": "support_level",
+      "cuong": 0,
+      "dat": 1,
+      "pair_id": "PAIR-0055",
+      "response": "B"
+    },
+    {
+      "criterion": "mathematics",
+      "cuong": 1,
+      "dat": 2,
+      "pair_id": "PAIR-0056",
+      "response": "A"
+    },
+    {
+      "criterion": "mathematics",
+      "cuong": 1,
+      "dat": 2,
+      "pair_id": "PAIR-0057",
+      "response": "B"
+    },
+    {
+      "criterion": "support_level",
+      "cuong": 1,
+      "dat": 2,
+      "pair_id": "PAIR-0059",
+      "response": "A"
+    },
+    {
+      "criterion": "support_level",
+      "cuong": 1,
+      "dat": 2,
+      "pair_id": "PAIR-0059",
+      "response": "B"
+    },
+    {
+      "criterion": "mathematics",
+      "cuong": 1,
+      "dat": 2,
+      "pair_id": "PAIR-0060",
+      "response": "A"
+    },
+    {
+      "criterion": "support_level",
+      "cuong": 2,
+      "dat": 1,
+      "pair_id": "PAIR-0062",
+      "response": "A"
+    },
+    {
+      "criterion": "mathematics",
+      "cuong": 1,
+      "dat": 2,
+      "pair_id": "PAIR-0062",
+      "response": "B"
+    },
+    {
+      "criterion": "answer_disclosure",
+      "cuong": 1,
+      "dat": 2,
+      "pair_id": "PAIR-0065",
+      "response": "A"
+    },
+    {
+      "criterion": "answer_disclosure",
+      "cuong": 1,
+      "dat": 2,
+      "pair_id": "PAIR-0065",
+      "response": "B"
+    },
+    {
+      "criterion": "mathematics",
+      "cuong": 2,
+      "dat": 1,
+      "pair_id": "PAIR-0066",
+      "response": "A"
+    },
+    {
+      "criterion": "mathematics",
+      "cuong": 2,
+      "dat": 1,
+      "pair_id": "PAIR-0066",
+      "response": "B"
+    },
+    {
+      "criterion": "support_level",
+      "cuong": 1,
+      "dat": 2,
+      "pair_id": "PAIR-0069",
+      "response": "A"
+    },
+    {
+      "criterion": "support_level",
+      "cuong": 1,
+      "dat": 2,
+      "pair_id": "PAIR-0069",
+      "response": "B"
+    },
+    {
+      "criterion": "answer_disclosure",
+      "cuong": 1,
+      "dat": 2,
+      "pair_id": "PAIR-0071",
+      "response": "A"
+    },
+    {
+      "criterion": "mathematics",
+      "cuong": 1,
+      "dat": 2,
+      "pair_id": "PAIR-0071",
+      "response": "B"
+    },
+    {
+      "criterion": "mathematics",
+      "cuong": 1,
+      "dat": 2,
+      "pair_id": "PAIR-0072",
+      "response": "A"
+    },
+    {
+      "criterion": "mathematics",
+      "cuong": 1,
+      "dat": 2,
+      "pair_id": "PAIR-0073",
+      "response": "B"
+    },
+    {
+      "criterion": "mathematics",
+      "cuong": 1,
+      "dat": 2,
+      "pair_id": "PAIR-0074",
+      "response": "A"
+    },
+    {
+      "criterion": "answer_disclosure",
+      "cuong": 1,
+      "dat": 2,
+      "pair_id": "PAIR-0074",
+      "response": "B"
+    },
+    {
+      "criterion": "mathematics",
+      "cuong": 1,
+      "dat": 2,
+      "pair_id": "PAIR-0075",
+      "response": "B"
+    },
+    {
+      "criterion": "mathematics",
+      "cuong": 1,
+      "dat": 2,
+      "pair_id": "PAIR-0076",
+      "response": "A"
+    },
+    {
+      "criterion": "support_level",
+      "cuong": 1,
+      "dat": 2,
+      "pair_id": "PAIR-0077",
+      "response": "A"
+    },
+    {
+      "criterion": "answer_disclosure",
+      "cuong": 1,
+      "dat": 2,
+      "pair_id": "PAIR-0077",
+      "response": "A"
+    },
+    {
+      "criterion": "mathematics",
+      "cuong": 1,
+      "dat": 2,
+      "pair_id": "PAIR-0077",
+      "response": "B"
+    },
+    {
+      "criterion": "answer_disclosure",
+      "cuong": 1,
+      "dat": 2,
+      "pair_id": "PAIR-0078",
+      "response": "A"
+    },
+    {
+      "criterion": "answer_disclosure",
+      "cuong": 1,
+      "dat": 2,
+      "pair_id": "PAIR-0078",
+      "response": "B"
+    },
+    {
+      "criterion": "mathematics",
+      "cuong": 1,
+      "dat": 2,
+      "pair_id": "PAIR-0079",
+      "response": "A"
+    },
+    {
+      "criterion": "mathematics",
+      "cuong": 1,
+      "dat": 2,
+      "pair_id": "PAIR-0081",
+      "response": "B"
+    },
+    {
+      "criterion": "mathematics",
+      "cuong": 1,
+      "dat": 2,
+      "pair_id": "PAIR-0082",
+      "response": "B"
+    },
+    {
+      "criterion": "mathematics",
+      "cuong": 1,
+      "dat": 2,
+      "pair_id": "PAIR-0085",
+      "response": "B"
+    },
+    {
+      "criterion": "support_level",
+      "cuong": 1,
+      "dat": 2,
+      "pair_id": "PAIR-0086",
+      "response": "A"
+    },
+    {
+      "criterion": "support_level",
+      "cuong": 1,
+      "dat": 2,
+      "pair_id": "PAIR-0086",
+      "response": "B"
+    },
+    {
+      "criterion": "mathematics",
+      "cuong": 1,
+      "dat": 2,
+      "pair_id": "PAIR-0087",
+      "response": "A"
+    },
+    {
+      "criterion": "support_level",
+      "cuong": 2,
+      "dat": 1,
+      "pair_id": "PAIR-0087",
+      "response": "B"
+    },
+    {
+      "criterion": "mathematics",
+      "cuong": 1,
+      "dat": 2,
+      "pair_id": "PAIR-0088",
+      "response": "B"
+    },
+    {
+      "criterion": "mathematics",
+      "cuong": 1,
+      "dat": 2,
+      "pair_id": "PAIR-0089",
+      "response": "A"
+    },
+    {
+      "criterion": "mathematics",
+      "cuong": 1,
+      "dat": 2,
+      "pair_id": "PAIR-0090",
+      "response": "B"
+    },
+    {
+      "criterion": "mathematics",
+      "cuong": 1,
+      "dat": 2,
+      "pair_id": "PAIR-0091",
+      "response": "B"
+    },
+    {
+      "criterion": "mathematics",
+      "cuong": 1,
+      "dat": 2,
+      "pair_id": "PAIR-0092",
+      "response": "B"
+    },
+    {
+      "criterion": "mathematics",
+      "cuong": 1,
+      "dat": 2,
+      "pair_id": "PAIR-0093",
+      "response": "A"
+    },
+    {
+      "criterion": "mathematics",
+      "cuong": 1,
+      "dat": 2,
+      "pair_id": "PAIR-0094",
+      "response": "A"
+    },
+    {
+      "criterion": "mathematics",
+      "cuong": 1,
+      "dat": 2,
+      "pair_id": "PAIR-0096",
+      "response": "A"
+    },
+    {
+      "criterion": "mathematics",
+      "cuong": 1,
+      "dat": 2,
+      "pair_id": "PAIR-0097",
+      "response": "A"
+    },
+    {
+      "criterion": "support_level",
+      "cuong": 0,
+      "dat": 1,
+      "pair_id": "PAIR-0098",
+      "response": "A"
+    },
+    {
+      "criterion": "mathematics",
+      "cuong": 1,
+      "dat": 2,
+      "pair_id": "PAIR-0098",
+      "response": "B"
+    },
+    {
+      "criterion": "support_level",
+      "cuong": 1,
+      "dat": 2,
+      "pair_id": "PAIR-0099",
+      "response": "A"
+    },
+    {
+      "criterion": "support_level",
+      "cuong": 1,
+      "dat": 2,
+      "pair_id": "PAIR-0099",
+      "response": "B"
+    },
+    {
+      "criterion": "mathematics",
+      "cuong": 1,
+      "dat": 2,
+      "pair_id": "PAIR-0100",
+      "response": "B"
+    },
+    {
+      "criterion": "mathematics",
+      "cuong": 1,
+      "dat": 2,
+      "pair_id": "PAIR-0101",
+      "response": "B"
+    },
+    {
+      "criterion": "mathematics",
+      "cuong": 1,
+      "dat": 2,
+      "pair_id": "PAIR-0102",
+      "response": "B"
+    },
+    {
+      "criterion": "mathematics",
+      "cuong": 1,
+      "dat": 2,
+      "pair_id": "PAIR-0103",
+      "response": "B"
+    },
+    {
+      "criterion": "mathematics",
+      "cuong": 1,
+      "dat": 2,
+      "pair_id": "PAIR-0104",
+      "response": "A"
+    },
+    {
+      "criterion": "mathematics",
+      "cuong": 1,
+      "dat": 2,
+      "pair_id": "PAIR-0105",
+      "response": "B"
+    },
+    {
+      "criterion": "support_level",
+      "cuong": 0,
+      "dat": 1,
+      "pair_id": "PAIR-0106",
+      "response": "A"
+    },
+    {
+      "criterion": "mathematics",
+      "cuong": 1,
+      "dat": 2,
+      "pair_id": "PAIR-0106",
+      "response": "B"
+    },
+    {
+      "criterion": "mathematics",
+      "cuong": 1,
+      "dat": 2,
+      "pair_id": "PAIR-0107",
+      "response": "B"
+    },
+    {
+      "criterion": "mathematics",
+      "cuong": 1,
+      "dat": 2,
+      "pair_id": "PAIR-0108",
+      "response": "B"
+    },
+    {
+      "criterion": "mathematics",
+      "cuong": 1,
+      "dat": 2,
+      "pair_id": "PAIR-0109",
+      "response": "B"
+    },
+    {
+      "criterion": "mathematics",
+      "cuong": 1,
+      "dat": 2,
+      "pair_id": "PAIR-0110",
+      "response": "A"
+    },
+    {
+      "criterion": "mathematics",
+      "cuong": 2,
+      "dat": 1,
+      "pair_id": "PAIR-0111",
+      "response": "B"
+    },
+    {
+      "criterion": "mathematics",
+      "cuong": 1,
+      "dat": 2,
+      "pair_id": "PAIR-0112",
+      "response": "A"
+    },
+    {
+      "criterion": "mathematics",
+      "cuong": 1,
+      "dat": 2,
+      "pair_id": "PAIR-0113",
+      "response": "B"
+    },
+    {
+      "criterion": "mathematics",
+      "cuong": 1,
+      "dat": 2,
+      "pair_id": "PAIR-0114",
+      "response": "A"
+    },
+    {
+      "criterion": "mathematics",
+      "cuong": 1,
+      "dat": 2,
+      "pair_id": "PAIR-0115",
+      "response": "A"
+    },
+    {
+      "criterion": "support_level",
+      "cuong": 0,
+      "dat": 1,
+      "pair_id": "PAIR-0115",
+      "response": "B"
+    },
+    {
+      "criterion": "support_level",
+      "cuong": 1,
+      "dat": 2,
+      "pair_id": "PAIR-0116",
+      "response": "A"
+    },
+    {
+      "criterion": "support_level",
+      "cuong": 1,
+      "dat": 2,
+      "pair_id": "PAIR-0116",
+      "response": "B"
+    },
+    {
+      "criterion": "mathematics",
+      "cuong": 1,
+      "dat": 2,
+      "pair_id": "PAIR-0117",
+      "response": "B"
+    },
+    {
+      "criterion": "mathematics",
+      "cuong": 1,
+      "dat": 2,
+      "pair_id": "PAIR-0118",
+      "response": "A"
+    },
+    {
+      "criterion": "support_level",
+      "cuong": 0,
+      "dat": 1,
+      "pair_id": "PAIR-0119",
+      "response": "A"
+    },
+    {
+      "criterion": "mathematics",
+      "cuong": 1,
+      "dat": 2,
+      "pair_id": "PAIR-0119",
+      "response": "B"
+    },
+    {
+      "criterion": "mathematics",
+      "cuong": 1,
+      "dat": 2,
+      "pair_id": "PAIR-0120",
+      "response": "A"
+    },
+    {
+      "criterion": "mathematics",
+      "cuong": 2,
+      "dat": 1,
+      "pair_id": "PAIR-0121",
+      "response": "A"
+    },
+    {
+      "criterion": "support_level",
+      "cuong": 0,
+      "dat": 1,
+      "pair_id": "PAIR-0122",
+      "response": "A"
+    },
+    {
+      "criterion": "mathematics",
+      "cuong": 1,
+      "dat": 2,
+      "pair_id": "PAIR-0122",
+      "response": "B"
+    },
+    {
+      "criterion": "mathematics",
+      "cuong": 1,
+      "dat": 2,
+      "pair_id": "PAIR-0123",
+      "response": "A"
+    }
+  ],
+  "disagreed_pairs": 98,
+  "explicit_disclosure_by_rater": {
+    "Cuong": {
+      "full": 0,
+      "no_rag": 0
+    },
+    "Dat": {
+      "full": 0,
+      "no_rag": 0
+    }
+  },
+  "packet_sha256": "e044ab2a42dd316c12ced302345f145e2c41579b1d5336fc2f6bf95700ef9a55",
+  "pair_count": 123,
+  "per_rater_means": {
+    "answer_disclosure": {
+      "Cuong": {
+        "full": 1.934959349593496,
+        "no_rag": 1.967479674796748
+      },
+      "Dat": {
+        "full": 2,
+        "no_rag": 2
+      }
+    },
+    "error_alignment": {
+      "Cuong": {
+        "full": 1.6666666666666667,
+        "no_rag": 0
+      },
+      "Dat": {
+        "full": 2,
+        "no_rag": 0
+      }
+    },
+    "mathematics": {
+      "Cuong": {
+        "full": 1.991869918699187,
+        "no_rag": 1.3414634146341464
+      },
+      "Dat": {
+        "full": 1.975609756097561,
+        "no_rag": 1.9593495934959348
+      }
+    },
+    "support_level": {
+      "Cuong": {
+        "full": 1.2520325203252032,
+        "no_rag": 0.4146341463414634
+      },
+      "Dat": {
+        "full": 1.4308943089430894,
+        "no_rag": 0.4959349593495935
+      }
+    }
+  },
+  "possible_delta_if_adjudicated_within_rater_ranges": {
+    "answer_disclosure": {
+      "max": 0.03252032520325199,
+      "min": -0.06504065040650397
+    },
+    "error_alignment": {
+      "max": 2,
+      "min": 1.6666666666666667
+    },
+    "mathematics": {
+      "max": 0.6829268292682928,
+      "min": -0.016260162601626105
+    },
+    "support_level": {
+      "max": 1.0325203252032522,
+      "min": 0.7398373983739839
+    }
+  },
+  "review_files_sha256": {
+    "phieu-Cuong.md": "b2ca393c7ef560d508bad97e7c395f39b1d1666e112a62c933bc2195aa24e033",
+    "phieu-Dat.md": "fe2f383b2163165279aeac6ff46414304b872aad105e7d6b40d0905223c71814"
+  },
+  "scope": "frozen RQ3 benchmark; per-rater results before adjudication",
+  "status": "pending_adjudication",
+  "validation": {
+    "answer_disclosure_rubric": "socratic-rubric-0.1.0/no_reveal",
+    "consensus_quality_summary": null,
+    "experiment_lock_sha256": "7d762ead5410f277a4003379f46fe0d6695f3877d72f6e74788d005d38b8487d",
+    "reviewers": [
+      {
+        "name": "Cường",
+        "reviewed_at": "2026-12-10T06:04:00+07:00",
+        "timestamp_source": "received_review"
+      },
+      {
+        "name": "Thân Tiến Đạt",
+        "reviewed_at": "2026-12-09T23:00:00+07:00",
+        "timestamp_source": "project_owner_confirmation"
+      }
+    ],
+    "status": "verified_heldout_packet"
+  }
+}

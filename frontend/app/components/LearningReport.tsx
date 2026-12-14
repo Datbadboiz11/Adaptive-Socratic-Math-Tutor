@@ -64,7 +64,7 @@ export function LearningReport({ report, topic, startedAt, embedded = false, onB
       <section className="stats" aria-label="Kết quả phiên">{([
         ["Tự làm đúng", report.independent_correct], ["Đúng sau gợi ý", report.assisted_correct],
         ["Lần gửi bài", report.submitted_turns], ["Lần xin gợi ý", report.requested_hints],
-      ] as const).map(([label, value], i) => <div className="stat" key={label}><p className="num">{pad(i + 1)}</p><p className="v">{pad(value)}</p><p className="l">{label}</p></div>)}</section>
+      ] as const).map(([label, value]) => <div className="stat" key={label}><p className="v">{pad(value)}</p><p className="l">{label}</p></div>)}</section>
 
       <section className="report-problems" aria-labelledby="turns-title">
         <div className="section-head">
@@ -73,7 +73,7 @@ export function LearningReport({ report, topic, startedAt, embedded = false, onB
         </div>
         {list.map((problem, index) => <details key={problem.id} className="report-problem" open={index === firstOpen}>
           <summary>
-            <span className="num">{pad(index + 1)} / {pad(list.length)}</span>
+            <span className="num">{pad(index + 1)}</span>
             <span className="problem-gist">Bài {pad(index + 1)}<span> · {problem.submits.length} lần gửi{problem.hints ? ` · ${problem.hints} gợi ý` : ""}</span></span>
             <span className={`attempt-status ${problem.status.tone}`}>{problem.status.label}</span>
           </summary>
@@ -90,7 +90,7 @@ export function LearningReport({ report, topic, startedAt, embedded = false, onB
 
       <div className="report-foot">
         <details className="how-to report-how">
-          <summary>Cách đọc báo cáo này ↓</summary>
+          <summary>Xem báo cáo</summary>
           <p>Mức nắm vững là ước lượng thống kê từ những bài tự làm, không phải điểm số. Bài đúng sau gợi ý được ghi riêng và không làm tăng mức nắm vững.</p>
           <ul className="report-extra">
             <li>{report.valid_observations} bằng chứng hợp lệ trong phiên</li>

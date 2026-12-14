@@ -327,9 +327,9 @@ def student_report(account_id: UUID, session_id: UUID, teacher_id=Depends(teache
 
 def seed_demo_accounts(connection) -> int:
     """Demo teacher and students with known passwords; only for DEMO_MODE."""
-    demo = [('giaovien', 'Cô Lan · giáo viên demo', 'teacher', 'giaovien123', None),
-            ('minhanh', 'Minh Anh · hồ sơ demo', 'student', 'hocsinh123', 'DEMO-STUDENT-01'),
-            ('giahuy', 'Gia Huy · hồ sơ demo', 'student', 'hocsinh123', 'DEMO-STUDENT-02')]
+    demo = [('giaovien', 'Cô Lan', 'teacher', 'giaovien123', None),
+            ('minhanh', 'Minh Anh', 'student', 'hocsinh123', 'DEMO-STUDENT-01'),
+            ('giahuy', 'Gia Huy', 'student', 'hocsinh123', 'DEMO-STUDENT-02')]
     connection.execute('SELECT pg_advisory_xact_lock(791203)')
     teacher_row = connection.execute("SELECT account_id FROM accounts WHERE username='giaovien'").fetchone()
     teacher_id = teacher_row['account_id'] if teacher_row else None

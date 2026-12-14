@@ -1,0 +1,30 @@
+{
+  "adjudication_origin": "89 human agreements, 151 AI adjudications, all 240 manually approved by project owner",
+  "owner_confirmation": "Đã duyệt 240 nhãn hiện tại",
+  "paired_scenarios_sha256": "755ea430f3b7a97b659e15fd1e08908795ba65c7535432201b826b24f5698fb8",
+  "protocol": "rq3-team40-heldout-run-v1",
+  "retrieval_manifest_sha256": "269ec95cb492478c074b68f08c4f94139d78ecd1d8de36d40a5cdae7a9194dd5",
+  "scope_note": "Synthetic case scopes reconstructed from the Markdown packets. Problem-family names are assigned test identifiers; candidate texts, versions and coverage were verified.",
+  "sealed_at": "2026-12-09T09:03:02.482655+00:00",
+  "source_sha256": {
+    "RQ3-Cuong.md": "616322708fa280b5144ad317cbd5a26e08642c51b44903183be5676cd12ca1bf",
+    "RQ3-Dat.md": "345342dd65918ae210be5385ba8fb161ff6a397bdfefab4e20294959ba2c12cd",
+    "backend/app/agent_runtime.py": "1e67ffa04c7b9f3bb76c267553cc3308b52fd157b81ba9629558540b87c30969",
+    "backend/app/embeddings.py": "5ce5c756fb63c1be7aaf81bc8c7413a6d60af41efb885279042ee6e9bf0acd9f",
+    "backend/app/kb_projection.py": "e3d5bc90fb7c72b09db56b352da90592d6bab8649a38e50f92001bd61aac23f6",
+    "backend/app/kb_sync.py": "fadf229671e2bdbf522a37744643c38a6b10d712535918253911c698c1fcb3f1",
+    "backend/app/math_validator.py": "32cb5efc6892605b44d52898af8d7da2bc93844d0efdfcc2cbe6c2fb761217c4",
+    "backend/app/retrieval.py": "0cf00d32b3dfc63a651728d4fc1f12c557dabe87daa4bd8a709e41c241e00710",
+    "backend/app/teaching_runtime.py": "32f8d29bb3a2118b8cdf4fccea4b414259c3f8da157c9da8e158ccfcc966a289",
+    "backend/app/tutor.py": "4411e2d5415b5243c21e5068f55cfbe9ee17bf38816f5756910236d7b69593b1",
+    "content/kb/embedding-profile.v1.json": "6d68fc9851d5525a526c0014beb10e1162fbc70bae3d84a4df29c1c90fded949",
+    "research/retrieval/dataset.py": "88773a977a9521a7d910c5e045139d1b7b604c52ce4b267c100fb8e82587fb10",
+    "research/retrieval/metrics.py": "abc3d40069d00835beac2763b6c678acea38f0d46952ae6481fe476fcd730340",
+    "research/retrieval/stage6/evaluation.py": "78fc7949c00888e2f5758b9eb6f12b1609ab12de8b49dda283953166dfdc931d",
+    "research/retrieval/stage6/paired_outputs.py": "bfbe8e4e3c7fcfc32daaf98aa80e629380ac68de4e7fb5c79e77d76321a127a0",
+    "scripts/checks/check_stage3_kb.py": "ed8a4bdcba73a4d27cbc230d6c807eece343d2adbda4b7d2075a151c98bace74",
+    "scripts/retrieval/check_rq3_formal_inputs.py": "029e892a55517ded1781ff72a437bc967e77ad2a143a030f632ffc69499518e5",
+    "scripts/retrieval/run_member2_stage6.py": "3641d8059b04ff4767e4b26e35e958e9080c066a8a32b7a4705651317fa59461",
+    "scripts/retrieval/run_rq3_holdout.py": "7d1faed1b017c9731467546edc0f27e132eaf4a6a767fc34ed68d69f6f21637c"
+  }
+}

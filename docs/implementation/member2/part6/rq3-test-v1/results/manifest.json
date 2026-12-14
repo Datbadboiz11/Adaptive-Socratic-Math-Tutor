@@ -1,0 +1,10 @@
+{
+  "experiment_lock_sha256": "7d762ead5410f277a4003379f46fe0d6695f3877d72f6e74788d005d38b8487d",
+  "files_sha256": {
+    "paired-blind.json": "e044ab2a42dd316c12ced302345f145e2c41579b1d5336fc2f6bf95700ef9a55",
+    "paired-key.json": "9d30f8c2cd2f039b1d44ed36bf007ecb772d168db87244dd6d510433c34c943e",
+    "paired-raw.json": "971bf1b596d401a71b4e7aaed564dcb876ccceea1382d3e6c3fe2595a59c1780",
+    "rankings.json": "da2d637965c4d66aeae0e599f37bf50b342ead50450aac7c899bec9712cb9050",
+    "report.json": "a92c5dd3e693dff28808729784a9379d4a277233b03d1d26b51f7d2ecedf5109"
+  }
+}

@@ -21,3 +21,6 @@ docs/implementation/member2/part4/*.xml -text whitespace=cr-at-eol
 docs/implementation/member2/part6/*.json -text whitespace=cr-at-eol
 docs/implementation/member2/part6/*/*.json -text whitespace=cr-at-eol
 docs/implementation/member2/part6/*.xml -text whitespace=cr-at-eol
+
+/RQ3-Cuong.md -text whitespace=cr-at-eol,-blank-at-eol
+/RQ3-Dat.md -text whitespace=-blank-at-eol

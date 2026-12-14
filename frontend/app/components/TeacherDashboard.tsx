@@ -28,7 +28,6 @@ export function TeacherShell({ account, children }: { account: AccountView; chil
     <a className="skip-link" href="#main-content">Đến nội dung chính</a>
     <header className="topbar soft"><div className="wide topbar-inner">
       <a href="/teacher" className="brand" aria-label="Mở, trang giáo viên"><BrandLogo /></a>
-      <span className="role-tag">/ giáo viên</span>
       <nav className="nav teacher-nav" aria-label="Điều hướng giáo viên"><a href="/teacher" aria-current="page">Lớp học</a></nav>
       <div className="topbar-end teacher-end"><AccountMenu account={account} variant="outline" /></div>
     </div></header>
@@ -112,16 +111,16 @@ export function TeacherDashboard({ account }: { account: AccountView }) {
 
   return <TeacherShell account={account}>
     <div className="page-head">
-      <div><p className="eyebrow">Lớp học / {pad(students.length)} học sinh</p><h1 className="display">Lớp của {account.display_name}.</h1></div>
+      <div><p className="eyebrow">Lớp học / {pad(students.length)} học sinh</p><h1 className="display">Lớp của {account.display_name}</h1></div>
       <button type="button" className="btn" onClick={() => addRef.current?.showModal()}>Thêm học sinh<Icon name="plus" /></button>
     </div>
     {message && <div className="messages teacher-messages"><div className="alert" role="alert"><Icon name="info" /><div><strong>Chưa thể hoàn tất thao tác</strong><p>{message}</p></div></div></div>}
 
     <section className="stats ruled" aria-label="Số liệu lớp">
-      <div className="stat"><p className="num">01</p><p className="v">{overview ? pad(overview.student_count) : "–"}</p><p className="l">Học sinh trong lớp</p></div>
-      <div className="stat"><p className="num">02</p><p className="v">{overview ? <>{pad(overview.active_last_7_days)}<small>/{pad(overview.student_count)}</small></> : "–"}</p><p className="l">Học trong 7 ngày qua</p></div>
-      <div className={weakSkills.length ? "stat highlight" : "stat"}><p className="num">03</p><p className="v">{pad(weakSkills.length)}</p><p className="l">Kỹ năng cả lớp cần ôn</p></div>
-      <div className="stat"><p className="num">04</p><p className="v">{pad(overview?.misconceptions.length ?? 0)}</p><p className="l">Lỗi sai lặp lại</p></div>
+      <div className="stat"><p className="v">{overview ? pad(overview.student_count) : "–"}</p><p className="l">Học sinh trong lớp</p></div>
+      <div className="stat"><p className="v">{overview ? <>{pad(overview.active_last_7_days)}<small>/{pad(overview.student_count)}</small></> : "–"}</p><p className="l">Học trong 7 ngày qua</p></div>
+      <div className={weakSkills.length ? "stat highlight" : "stat"}><p className="v">{pad(weakSkills.length)}</p><p className="l">Kỹ năng cả lớp cần ôn</p></div>
+      <div className="stat"><p className="v">{pad(overview?.misconceptions.length ?? 0)}</p><p className="l">Lỗi sai lặp lại</p></div>
     </section>
 
     <section className="t-block" aria-labelledby="students-title">
@@ -157,7 +156,6 @@ export function TeacherDashboard({ account }: { account: AccountView }) {
         </div>; })}
       </section>
       <section className="pair-side" aria-labelledby="errors-title">
-        <p className="eyebrow main">Giả thuyết hệ thống</p>
         <h2 id="errors-title" className="title-md">Lỗi sai lặp lại</h2>
         {!overview?.misconceptions.length && <p className="empty">Chưa ghi nhận lỗi sai lặp lại nào.</p>}
         {overview?.misconceptions.map(item => { const skill = overview.skills.find(s => s.skill_id === item.skill_id); return <div className="mis-row" key={`${item.skill_id}-${item.misconception_id}`}>
