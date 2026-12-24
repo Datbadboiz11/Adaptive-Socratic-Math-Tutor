@@ -41,7 +41,7 @@ export function SkillEvidence({ skills }: { skills: SkillReport[] }) {
   return <section aria-label="Bằng chứng theo kỹ năng">{skills.map(skill => <div className="skill-evidence" key={skill.skill_id}>
     <div className="skill-heading"><h3>{skill.title}</h3>{skill.mastery_after !== null && <span className="skill-estimate">Ước lượng: {(skill.mastery_after * 100).toFixed(1)}%</span>}</div>
     {skill.mastery_after !== null && <div className="meter" role="meter" aria-label={`Ước lượng ${skill.title}`} aria-valuemin={0} aria-valuemax={100} aria-valuenow={Number((skill.mastery_after * 100).toFixed(1))}><span style={{ width: `${Math.min(100, Math.max(0, skill.mastery_after * 100))}%` }} /></div>}
-    <p>{skill.independent_correct} bài tự làm đúng · {skill.assisted_correct} bài đúng sau hỗ trợ · {skill.repeat_or_near_correct} bài lặp hoặc gần đã đúng.</p>
+    <p>{skill.independent_correct} bài tự làm đúng (trong đó {skill.repeat_or_near_correct} bài lặp hoặc gần) · {skill.assisted_correct} bài đúng sau hỗ trợ.</p>
     <p>{skill.incorrect_submissions} lượt chưa đúng · {skill.unverified_submissions} lượt chưa xác minh.</p>
     {skill.mastery_before === null ? <p className="muted">Chưa có bằng chứng đủ điều kiện để ước lượng mức nắm vững kỹ năng này.</p> : <>
       <p>{skill.observation_ids.length} bằng chứng trong phiên; số bằng chứng tích lũy từ {skill.evidence_count_before} đến {skill.evidence_count_after}.</p>

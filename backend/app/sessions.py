@@ -501,7 +501,7 @@ def next_problem(session_id: UUID, body: Mutation, student=Depends(principal)):
 
 def report(connection, row):
     frozen=connection.execute('SELECT payload FROM session_reports WHERE session_id=%s',(row['session_id'],)).fetchone()
-    if frozen:
+    if frozen and frozen['payload'].get('report_version') == 'learning-report-2.2.0':
         return frozen['payload']
     counts = connection.execute('''SELECT count(*)::int AS viewed,
         count(*) FILTER (WHERE outcome='independent_correct')::int AS independent,
@@ -528,7 +528,11 @@ def report(connection, row):
         limitations = ['Bản thử nội bộ; nội dung/gợi ý chưa được người có chuyên môn duyệt.',
                        'BKT là ước lượng với tham số khởi tạo, chưa fit dataset hay hiệu chỉnh cho người học Việt Nam.',
                        'Chỉ theo dõi kỹ năng giải phương trình trong phạm vi hỗ trợ; chưa đủ bằng chứng cho các kỹ năng con.']
-    return Report(session_id=row['session_id'], status=row['status'], independent_correct=counts['independent'] - repeated,
+    # Count every independently solved opportunity in the user-facing report.
+    # Repeated/near-practice solves are a subset of these, but remain excluded
+    # from BKT observations. The per-problem timeline already labels them as
+    # independently correct, so subtracting them here made the summary disagree.
+    return Report(session_id=row['session_id'], status=row['status'], independent_correct=counts['independent'],
                   repeat_or_near_correct=repeated, assessment_scope='solution_steps' if g2_steps else 'final_answer',
                   assisted_correct=counts['assisted'], valid_observations=observations,
                   unverified_submissions=sum(t['action']=='submit' and t['assessment']['assessment_status'] in ('unverified','needs_clarification') for t in turns),
@@ -573,7 +577,7 @@ def skill_reports(connection,row,turns):
         after=last['state_after']['evidence_count'] if last else None
         repeated=sum(op['outcome']=='independent_correct' and op['relation'] in ('repeat','near_practice') for op in own)
         reports.append(dict(concept_id=own[0]['public_payload']['concept_id'],skill_id=skill,title=own[0]['title'],
-            problems_viewed=len(own),independent_correct=sum(op['outcome']=='independent_correct' for op in own)-repeated,
+            problems_viewed=len(own),independent_correct=sum(op['outcome']=='independent_correct' for op in own),
             assisted_correct=sum(op['outcome']=='assisted_correct' for op in own),repeat_or_near_correct=repeated,
             unverified_submissions=sum(t['assessment']['assessment_status'] in ('unverified','needs_clarification') for t in skill_turns),
             incorrect_submissions=len(wrong),observation_ids=[e['observation_id'] for e in evidence],
@@ -603,7 +607,8 @@ def finish(session_id: UUID, body: Mutation, student=Depends(principal)):
         if row['status'] != 'completed':
             row = advance(connection, row, status='completed')
         result=report(connection, row)
-        connection.execute('INSERT INTO session_reports(session_id,payload) VALUES (%s,%s) ON CONFLICT DO NOTHING',
+        connection.execute('INSERT INTO session_reports(session_id,payload) VALUES (%s,%s) '
+                           'ON CONFLICT (session_id) DO UPDATE SET payload=EXCLUDED.payload',
                            (session_id,Jsonb(result)))
         return result
     return mutation(student, f'{session_id}/finish', body, operation)

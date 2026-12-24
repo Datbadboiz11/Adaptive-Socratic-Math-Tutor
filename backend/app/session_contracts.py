@@ -212,5 +212,5 @@ class Report(Contract):
     completed_at: AwareDatetime | None
     timeline: list[TurnPublic]
     limitations: list[str]
-    report_version: Literal['learning-report-2.0.0', 'learning-report-2.1.0'] = 'learning-report-2.1.0'
+    report_version: Literal['learning-report-2.0.0', 'learning-report-2.1.0', 'learning-report-2.2.0'] = 'learning-report-2.2.0'
     skills: list[SkillReport] = Field(default_factory=list)
