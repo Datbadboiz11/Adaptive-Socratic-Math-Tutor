@@ -247,7 +247,7 @@ def test_legacy_report_has_diagnosis_evidence_parameter_provenance_and_frozen_co
         'request_id':str(uuid4()),'expected_state_version':fixed['session']['state_version']})
     assert response.status_code==200,response.text
     report=response.json(); skill=report['skills'][0]
-    assert report['report_version']=='learning-report-2.1.0'
+    assert report['report_version']=='learning-report-2.2.0'
     assert [d['status'] for d in skill['diagnoses']]==['suspected','rejected']
     ids={t['turn_id'] for t in report['timeline']}
     assert all(e['turn_id'] in ids for d in skill['diagnoses'] for e in d['evidence'])

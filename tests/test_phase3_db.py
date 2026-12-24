@@ -125,7 +125,7 @@ def test_first_error_hint_correct_near_and_repeat(learner):
     s,_=act(learner,s,'next'); assert s['relation']=='near_practice'
     r,_=act(learner,s,steps=['x=-6']); assert r['eligibility']['reason']=='near_practice'
     report,_=act(learner,r['session'],'finish')
-    assert report['assisted_correct']==1 and report['independent_correct']==0 and report['repeat_or_near_correct']==1 and report['valid_observations']==1
+    assert report['assisted_correct']==1 and report['independent_correct']==1 and report['repeat_or_near_correct']==1 and report['valid_observations']==1
     again=start(learner); assert again['relation']=='repeat'
 
 

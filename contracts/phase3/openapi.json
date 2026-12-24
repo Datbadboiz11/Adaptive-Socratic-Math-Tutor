@@ -1147,10 +1147,11 @@
             "type": "integer"
           },
           "report_version": {
-            "default": "learning-report-2.1.0",
+            "default": "learning-report-2.2.0",
             "enum": [
               "learning-report-2.0.0",
-              "learning-report-2.1.0"
+              "learning-report-2.1.0",
+              "learning-report-2.2.0"
             ],
             "title": "Report Version",
             "type": "string"
