@@ -66,11 +66,14 @@ def load_student_skills(connection, student_id, skill_ids=None) -> list[SkillSta
     for skill_id in all_ids:
         row = rows.get(skill_id)
         old = legacy.get(skill_id)
-        recent = list(row["recent_independent"] or []) if row else []
-        if not recent:
-            recent = history[skill_id][-5:]
+        # Prefer the observation ledger when present. Keep compatibility with
+        # older callers/data that update the materialized progress row without
+        # creating an observation row.
+        recent = history[skill_id][-5:] if history[skill_id] else (
+            list(row["recent_independent"] or [])[-5:] if row else []
+        )
         mastery = row["mastery"] if row else old["mastery"]
-        count = row["independent_observations"] if row else old["evidence_count"]
+        count = (len(history[skill_id]) or row["independent_observations"]) if row else old["evidence_count"]
         result.append(SkillState(
             skill_id=skill_id,
             p_mastery=mastery,
@@ -396,11 +399,15 @@ def student_progress_summary(connection, student_id) -> dict:
     """Return a database-backed, cross-session progress summary for one profile."""
     counts = connection.execute(
         """SELECT (SELECT count(*)::int FROM sessions WHERE student_id=%s) AS session_count,
-                  (SELECT count(DISTINCT problem_id)::int FROM opportunities WHERE student_id=%s) AS problems_attempted,
+                  (SELECT count(DISTINCT o.problem_id)::int FROM opportunities o
+                   WHERE o.student_id=%s AND EXISTS (
+                       SELECT 1 FROM turns t WHERE t.opportunity_id=o.opportunity_id AND t.action='submit'
+                   )) AS problems_attempted,
                   (SELECT count(*)::int FROM observations WHERE student_id=%s) AS independent_observations,
+                  (SELECT count(*)::int FROM observations WHERE student_id=%s AND correct) AS independent_correct_observations,
                   (SELECT count(*)::int FROM opportunities WHERE student_id=%s AND outcome='independent_correct') AS independent_correct,
                   (SELECT count(*)::int FROM opportunities WHERE student_id=%s AND outcome='assisted_correct') AS assisted_correct""",
-        (student_id,) * 5,
+        (student_id,) * 6,
     ).fetchone()
     skills = []
     for state in load_student_skills(connection, student_id):
@@ -434,6 +441,7 @@ def student_progress_summary(connection, student_id) -> dict:
         "session_count": counts["session_count"],
         "problems_attempted": counts["problems_attempted"],
         "independent_observations": counts["independent_observations"],
+        "independent_correct_observations": counts["independent_correct_observations"],
         "independent_correct": counts["independent_correct"],
         "assisted_correct": counts["assisted_correct"],
         "skills": skills,

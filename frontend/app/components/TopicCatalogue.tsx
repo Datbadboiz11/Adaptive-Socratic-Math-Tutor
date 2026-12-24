@@ -26,7 +26,7 @@ function look(topic: TopicView, skill: ProgressSkill | undefined, current: { top
     if (value >= WEAK) return { state: `Đang luyện · ${value}%`, tone: "body", bar: value, barTone: "", rule: "", cta: "Luyện tập", started: true };
     return { state: `Cần ôn · ${value}%`, tone: "acc", bar: value, barTone: "deep", rule: "acc", cta: "Ôn tập", started: true };
   }
-  if (skill && (skill.evidence_count || skill.assisted_correct)) return { state: `Đang luyện · ${skill.independent_observations}/3 lần`, tone: "body", bar: 15, barTone: "grey", rule: "", cta: "Học tiếp", started: true };
+  if (skill && (skill.evidence_count || skill.assisted_correct)) return { state: `Đang luyện · ${skill.independent_observations}/3 lượt đủ điều kiện`, tone: "body", bar: 15, barTone: "grey", rule: "", cta: "Học tiếp", started: true };
   return { state: "Chưa học", tone: "body", bar: 0, barTone: "", rule: "", cta: "Bắt đầu", started: false };
 }
 

@@ -851,6 +851,10 @@
             "title": "Independent Correct",
             "type": "integer"
           },
+          "independent_correct_observations": {
+            "title": "Independent Correct Observations",
+            "type": "integer"
+          },
           "independent_observations": {
             "title": "Independent Observations",
             "type": "integer"
@@ -881,6 +885,7 @@
           "session_count",
           "problems_attempted",
           "independent_observations",
+          "independent_correct_observations",
           "independent_correct",
           "assisted_correct"
         ],

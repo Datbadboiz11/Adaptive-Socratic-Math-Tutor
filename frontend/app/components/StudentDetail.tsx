@@ -59,7 +59,7 @@ export function StudentDetail({ account, accountId }: { account: AccountView; ac
     {message && <div className="messages teacher-messages"><div className="alert" role="alert"><Icon name="info" /><div><strong>Chưa tải được dữ liệu</strong><p>{message}</p></div></div></div>}
 
     {progress && <section className="stats ruled five" aria-label="Số liệu của học sinh">{([
-      ["Phiên học", progress.session_count], ["Bài đã làm", progress.problems_attempted],
+      ["Phiên học", progress.session_count], ["Bài đã làm (đã nộp)", progress.problems_attempted],
       ["Lần tự làm được ghi nhận", progress.independent_observations], ["Tự làm đúng", progress.independent_correct], ["Đúng sau gợi ý", progress.assisted_correct],
     ] as const).map(([label, value]) => <div className="stat" key={label}><p className="v">{pad(value)}</p><p className="l">{label}</p></div>)}</section>}
 
@@ -69,7 +69,7 @@ export function StudentDetail({ account, accountId }: { account: AccountView; ac
         {!progress?.skills.length && <p className="empty">Chưa có bằng chứng học tập.</p>}
         {progress?.skills.map(skill => { const value = skillPercent(skill); return <div className="skill-line" key={skill.skill_id}>
           <span className="num">{topicCode(`TOPIC-${skill.concept_id}`) || skill.concept_id}</span>
-          <span className="skill-line-title">{skill.title}<span className="eyebrow muted">{value === null ? `${skill.independent_observations}/3 lần · chưa đủ dữ liệu` : `${skill.independent_observations} lần tự làm${value < WEAK ? " · cần ôn" : ""}`}</span></span>
+          <span className="skill-line-title">{skill.title}<span className="eyebrow muted">{value === null ? `${skill.independent_observations}/3 lượt đủ điều kiện · chưa đủ dữ liệu` : `${skill.independent_observations} lượt đủ điều kiện${value < WEAK ? " · cần ôn" : ""}`}</span></span>
           <div className={value !== null && value < WEAK ? "meter deep" : "meter"} aria-hidden="true">{value !== null && <span style={{ width: `${value}%` }} />}</div>
           <span className={`skill-line-pct ${value === null ? "muted" : value < WEAK ? "acc" : ""}`}>{value === null ? "–" : `${value}%`}</span>
         </div>; })}
