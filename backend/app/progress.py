@@ -66,12 +66,14 @@ def load_student_skills(connection, student_id, skill_ids=None) -> list[SkillSta
     for skill_id in all_ids:
         row = rows.get(skill_id)
         old = legacy.get(skill_id)
-        # The immutable observation ledger is the source of truth for the
-        # displayed count. The progress row is a materialized BKT snapshot and
-        # can lag after older/imported data or interrupted migrations.
-        recent = history[skill_id][-5:]
+        # Prefer the observation ledger when present. Keep compatibility with
+        # older callers/data that update the materialized progress row without
+        # creating an observation row.
+        recent = history[skill_id][-5:] if history[skill_id] else (
+            list(row["recent_independent"] or [])[-5:] if row else []
+        )
         mastery = row["mastery"] if row else old["mastery"]
-        count = len(history[skill_id]) if row else old["evidence_count"]
+        count = (len(history[skill_id]) or row["independent_observations"]) if row else old["evidence_count"]
         result.append(SkillState(
             skill_id=skill_id,
             p_mastery=mastery,
