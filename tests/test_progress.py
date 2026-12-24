@@ -145,7 +145,7 @@ def test_sync_progress_is_idempotent_and_assistance_does_not_change_mastery():
 
     with connect() as connection:
         student_id = _profile(connection)
-        skill_id, opportunity_id, turn_id, _ = _one_opportunity(connection, student_id)
+        skill_id, opportunity_id, turn_id, problem_id = _one_opportunity(connection, student_id)
         observation_id = uuid4()
         params = progress.parameters_for(connection, skill_id)
         values = knowledge.update(params["prior"], True, params)
@@ -190,6 +190,24 @@ def test_sync_progress_is_idempotent_and_assistance_does_not_change_mastery():
         assert summary["independent_correct"] == 2
         assert summary["independent_observations"] == 1
         assert summary["independent_correct_observations"] == 1
+        second_problem = connection.execute(
+            "SELECT problem_id,content_version,primary_skill_id,topic_id FROM problems WHERE problem_id<>%s LIMIT 1",
+            (problem_id,),
+        ).fetchone()
+        opened_session, opened_opportunity = uuid4(), uuid4()
+        connection.execute(
+            "INSERT INTO sessions(session_id,student_id,topic_id,current_opportunity_id) VALUES (%s,%s,%s,%s)",
+            (opened_session, student_id, second_problem["topic_id"], opened_opportunity),
+        )
+        connection.execute(
+            """INSERT INTO opportunities
+               (opportunity_id,session_id,student_id,problem_id,content_version,target_skill_id,relation,ordinal)
+               VALUES (%s,%s,%s,%s,%s,%s,'initial',1)""",
+            (opened_opportunity, opened_session, student_id, second_problem["problem_id"],
+             second_problem["content_version"], second_problem["primary_skill_id"]),
+        )
+        summary = progress.student_progress_summary(connection, student_id)
+        assert summary["problems_attempted"] == 1
 
 
 @DB_REQUIRED

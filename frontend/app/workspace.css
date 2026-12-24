@@ -203,6 +203,7 @@
 .stats.diamonds .stat:first-child .diamond { left: 0; }
 .stats.diamonds .v { font-size: 40px; }
 .stats.diamonds .l { color: var(--ink); }
+.stats.diamonds .stat-detail { margin-top: 4px; color: var(--muted); font-size: 13px; line-height: 1.4; }
 .legend { display: flex; gap: 20px; flex-wrap: wrap; }
 .legend > span { display: inline-flex; align-items: center; gap: 8px; }
 .sq { display: inline-block; width: 16px; height: 16px; border-radius: var(--radius-sm); }

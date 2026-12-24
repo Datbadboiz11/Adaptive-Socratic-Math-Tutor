@@ -91,9 +91,9 @@ export function LearningReport({ report, topic, startedAt, embedded = false, onB
       <div className="report-foot">
         <details className="how-to report-how">
           <summary>Xem báo cáo</summary>
-          <p>Mức nắm vững là ước lượng thống kê từ những bài tự làm, không phải điểm số. Bài đúng sau gợi ý được ghi riêng và không làm tăng mức nắm vững.</p>
+          <p>Mức nắm vững là ước lượng thống kê, không phải điểm số. Lượt nộp vẫn nằm trong lịch sử phiên kể cả khi không đủ điều kiện cập nhật mức nắm vững.</p>
           <ul className="report-extra">
-            <li>{report.valid_observations} bằng chứng hợp lệ trong phiên</li>
+            <li>{report.valid_observations} lượt trong phiên được tính vào mức nắm vững</li>
             <li>Trong {report.independent_correct} bài tự làm đúng, có {report.repeat_or_near_correct} bài lặp hoặc gần; các bài này không tạo thêm bằng chứng BKT.</li>
             <li>{report.unverified_submissions} lượt chưa xác minh</li>
             {report.limitations.map(text => <li key={text}>{text}</li>)}

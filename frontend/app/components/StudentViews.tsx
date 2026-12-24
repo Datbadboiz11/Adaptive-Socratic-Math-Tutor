@@ -29,7 +29,7 @@ function recommendations(progress: ProgressSummary | null, topics: TopicView[]):
   }
   for (const s of skills.filter(s => skillPercent(s) === null && s.evidence_count > 0)) {
     const topic = topicOf(s);
-    if (topic) picks.push({ topic, title: s.title, text: `Đã có ${s.independent_observations}/3 lần tự làm. Cần thêm vài bài để ước lượng mức nắm vững.`, state: "Đang luyện", tone: "body", cta: "Học tiếp" });
+    if (topic) picks.push({ topic, title: s.title, text: `Có ${s.independent_observations}/3 lượt được tính vào mức nắm vững. Cần thêm lượt đủ điều kiện để hệ thống ước lượng.`, state: "Đang luyện", tone: "body", cta: "Học tiếp" });
   }
   const touched = new Set(skills.map(s => `TOPIC-${s.concept_id}`));
   const grades = skills.map(s => topics.find(t => t.topic_id === `TOPIC-${s.concept_id}`)?.grade).filter((g): g is number => typeof g === "number");
@@ -78,10 +78,10 @@ export function Overview({ name, resumable, topics, progress, history, onResume,
     <div className="wide">
       <section className="stats" aria-label="Số liệu học tập">{([
         ["Phiên học đã lưu", pad(progress?.session_count ?? history.length), null],
-        ["Bài đã làm", pad(progress?.problems_attempted ?? 0), null],
-        ["Lần tự làm đúng", pad(progress?.independent_correct ?? 0), null],
+        ["Bài đã làm (đã nộp)", pad(progress?.problems_attempted ?? 0), null],
+        ["Lần tự làm đúng", pad(progress?.independent_correct_observations ?? 0), progress?.independent_correct ?? 0],
         ["Bài đúng sau gợi ý", pad(progress?.assisted_correct ?? 0), null],
-      ] as const).map(([label, value, of]) => <div className="stat" key={label}><p className="v">{value}{of ? <small>/{of}</small> : null}</p><p className="l">{label}</p></div>)}</section>
+      ] as const).map(([label, value, of]) => <div className="stat" key={label}><p className="v">{value}{of !== null ? <small>/{pad(of)}</small> : null}</p><p className="l">{label}</p></div>)}</section>
 
       <section className="next" aria-labelledby="next-title" id="next">
         <div className="section-head next-head">
@@ -104,7 +104,7 @@ export function Overview({ name, resumable, topics, progress, history, onResume,
           <div className="split-head"><h2 id="mastery-title" className="title-md">Mức độ nắm vững</h2><button type="button" className="text-link plain" onClick={onProgress}>Xem tất cả →</button></div>
           {!skills.length && <p className="empty"><strong>Mỗi bài làm là một dấu mốc</strong>Khi có đủ bằng chứng, mức nắm vững từng kỹ năng sẽ xuất hiện ở đây.</p>}
           {skills.map(skill => { const value = skillPercent(skill); return <div className="mastery-row" key={skill.skill_id}>
-            <div className="split-head"><span>{skill.title}</span><span className={value === null ? "mono faint" : value < WEAK ? "mono main" : "mono"}>{value === null ? `${skill.independent_observations}/3 lần` : `${value}%`}</span></div>
+            <div className="split-head"><span>{skill.title}</span><span className={value === null ? "mono faint" : value < WEAK ? "mono main" : "mono"}>{value === null ? `${skill.independent_observations}/3 lượt` : `${value}%`}</span></div>
             <MeterRow skill={skill} />
           </div>; })}
         </section>
@@ -154,11 +154,16 @@ export function ProgressView({ progress, topics, gradeHint, hasReport, onChoose,
   return <>
     <section className="band"><div className="page band-inner">
       <h1 className="eyebrow main">Tiến độ của em{gradeHint ? ` / Lớp ${gradeHint}` : ""}</h1>
-      <p className="band-lede">Mức nắm vững được ước lượng từ những bài em tự làm, không phải điểm số. Bài làm có gợi ý được ghi nhận riêng.</p>
+      <p className="band-lede">Mức nắm vững là ước lượng, không phải điểm số. Một lượt chỉ được tính khi bài được chấm xác nhận, em tự làm ngay lần đầu, chưa dùng gợi ý và bài không lặp hoặc gần giống bài đã làm. Lượt đúng lẫn lượt sai đều được tính; bài sau gợi ý và bài lặp vẫn có trong lịch sử nhưng không làm tăng số lượt này. Tạm dừng rồi học tiếp không xóa lượt đã ghi nhận.</p>
       <div className="stats diamonds">{([
-        ["Tỉ lệ tự làm đúng", ratio === null ? "–" : `${ratio}%`], ["Phiên học", pad(progress?.session_count ?? 0)],
-        ["Bài đã làm", pad(progress?.problems_attempted ?? 0)], ["Đúng sau gợi ý", pad(progress?.assisted_correct ?? 0)],
-      ] as const).map(([label, value]) => <div className="stat" key={label}><span className="diamond" aria-hidden="true" /><p className="v">{value}</p><p className="l">{label}</p></div>)}</div>
+        ["Tỉ lệ tự làm đúng", ratio === null ? "–" : `${ratio}%`, total ? `Đúng ${right} trên ${total} bài được tính` : "Chưa có bài đủ điều kiện tính tỉ lệ"],
+        ["Phiên học", pad(progress?.session_count ?? 0), ""],
+        ["Bài đã làm (đã nộp)", pad(progress?.problems_attempted ?? 0), ""],
+        ["Đúng sau gợi ý", pad(progress?.assisted_correct ?? 0), ""],
+      ] as const).map(([label, value, detail]) => <div className="stat" key={label}>
+        <span className="diamond" aria-hidden="true" /><p className="v">{value}</p><p className="l">{label}</p>
+        {detail && <p className="stat-detail">{detail}</p>}
+      </div>)}</div>
     </div></section>
     <div className="page">
       <div className="section-head">
@@ -169,7 +174,7 @@ export function ProgressView({ progress, topics, gradeHint, hasReport, onChoose,
       {skills.map(skill => { const value = skillPercent(skill); const recent = skill.recent_independent.slice(-3); return <div className="skill-row" key={skill.skill_id}>
         <span className="num">{topicCode(`TOPIC-${skill.concept_id}`) || skill.concept_id}</span>
         <span className="skill-title">{skill.title}</span>
-        <div className="skill-meter"><MeterRow skill={skill} /><span className={value === null ? "eyebrow muted" : value < WEAK ? "mono main" : "mono"}>{value === null ? `${skill.independent_observations}/3` : `${value}%`}</span></div>
+        <div className="skill-meter"><MeterRow skill={skill} /><span className={value === null ? "eyebrow muted" : value < WEAK ? "mono main" : "mono"}>{value === null ? `${skill.independent_observations}/3 lượt` : `${value}%`}</span></div>
         {value === null ? <span className="eyebrow muted skill-recent">Chưa đủ</span>
           : <span className="skill-recent squares" role="img" aria-label={`Lần tự làm gần nhất: ${recent.map(r => r ? "đúng" : "sai").join(", ") || "chưa có"}`}>{recent.map((r, i) => <span key={i} className={r ? "sq right" : "sq wrong"} />)}</span>}
       </div>; })}
@@ -184,7 +189,7 @@ export function ProgressView({ progress, topics, gradeHint, hasReport, onChoose,
           <img src="/illustrations/sphere.svg" width={150} height={150} alt="" />
           <div>
             <h2 id="how-title">Con số này đến từ đâu?</h2>
-            <p>Mỗi lần em tự làm một bài và bộ chấm xác minh được, hệ thống cập nhật mức nắm vững. Cần ít nhất 3 lần tự làm cho mỗi kỹ năng.</p>
+            <p>Một lượt được tính khi bộ chấm xác minh bài nộp đầu tiên, em chưa xin gợi ý, bài không lặp/gần bài cũ và lời giải đang kiểm tra đúng kỹ năng này. Bài đúng hay sai đều là bằng chứng; bài sai được tính để mức ước lượng có thể giảm. Cần ít nhất 3 lượt như vậy cho từng kỹ năng. Tạm dừng rồi tiếp tục không làm mất bằng chứng đã lưu.</p>
             {hasReport && <button type="button" className="text-link" onClick={onReport}>Báo cáo phiên gần nhất →</button>}
           </div>
         </section>
