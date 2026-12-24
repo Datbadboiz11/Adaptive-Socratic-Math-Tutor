@@ -148,6 +148,7 @@ class ProgressSummary(Contract):
     session_count: int
     problems_attempted: int
     independent_observations: int
+    independent_correct_observations: int
     independent_correct: int
     assisted_correct: int
     skills: list[ProgressSkill] = Field(default_factory=list)

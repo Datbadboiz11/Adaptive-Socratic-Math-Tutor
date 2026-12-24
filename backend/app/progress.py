@@ -398,9 +398,10 @@ def student_progress_summary(connection, student_id) -> dict:
         """SELECT (SELECT count(*)::int FROM sessions WHERE student_id=%s) AS session_count,
                   (SELECT count(DISTINCT problem_id)::int FROM opportunities WHERE student_id=%s) AS problems_attempted,
                   (SELECT count(*)::int FROM observations WHERE student_id=%s) AS independent_observations,
+                  (SELECT count(*)::int FROM observations WHERE student_id=%s AND correct) AS independent_correct_observations,
                   (SELECT count(*)::int FROM opportunities WHERE student_id=%s AND outcome='independent_correct') AS independent_correct,
                   (SELECT count(*)::int FROM opportunities WHERE student_id=%s AND outcome='assisted_correct') AS assisted_correct""",
-        (student_id,) * 5,
+        (student_id,) * 6,
     ).fetchone()
     skills = []
     for state in load_student_skills(connection, student_id):
@@ -434,6 +435,7 @@ def student_progress_summary(connection, student_id) -> dict:
         "session_count": counts["session_count"],
         "problems_attempted": counts["problems_attempted"],
         "independent_observations": counts["independent_observations"],
+        "independent_correct_observations": counts["independent_correct_observations"],
         "independent_correct": counts["independent_correct"],
         "assisted_correct": counts["assisted_correct"],
         "skills": skills,

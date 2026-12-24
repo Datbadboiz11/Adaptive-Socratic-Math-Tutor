@@ -79,7 +79,7 @@ export function Overview({ name, resumable, topics, progress, history, onResume,
       <section className="stats" aria-label="Số liệu học tập">{([
         ["Phiên học đã lưu", pad(progress?.session_count ?? history.length), null],
         ["Bài đã làm", pad(progress?.problems_attempted ?? 0), null],
-        ["Lần tự làm đúng", pad(progress?.independent_correct ?? 0), progress?.independent_observations ?? 0],
+        ["Lần tự làm đúng", pad(progress?.independent_correct ?? 0), null],
         ["Bài đúng sau gợi ý", pad(progress?.assisted_correct ?? 0), null],
       ] as const).map(([label, value, of]) => <div className="stat" key={label}><p className="v">{value}{of ? <small>/{of}</small> : null}</p><p className="l">{label}</p></div>)}</section>
 
@@ -147,7 +147,7 @@ export function ProgressView({ progress, topics, gradeHint, hasReport, onChoose,
   progress: ProgressSummary | null; topics: TopicView[]; gradeHint?: number | null; hasReport: boolean; onChoose: (topicId: string) => void; onReport: () => void;
 }) {
   const skills = progress?.skills || [];
-  const total = progress?.independent_observations ?? 0, right = progress?.independent_correct ?? 0;
+  const total = progress?.independent_observations ?? 0, right = progress?.independent_correct_observations ?? 0;
   const ratio = total ? Math.round(right / total * 100) : null;
   const focus = skills.filter(s => skillPercent(s) !== null && topics.some(t => t.topic_id === `TOPIC-${s.concept_id}` && t.internal_demo_available))
     .sort((a, b) => skillPercent(a)! - skillPercent(b)!)[0];

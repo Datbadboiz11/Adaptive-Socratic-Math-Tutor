@@ -181,6 +181,15 @@ def test_sync_progress_is_idempotent_and_assistance_does_not_change_mastery():
         assert assisted["recent_independent"] == recent == [True]
         assert assisted["evidence_count"] == 1
         assert assisted["assisted_correct"] == 1
+        _, repeated_opportunity, _, _ = _one_opportunity(connection, student_id)
+        connection.execute(
+            "UPDATE opportunities SET relation='repeat',outcome='independent_correct' WHERE opportunity_id=%s",
+            (repeated_opportunity,),
+        )
+        summary = progress.student_progress_summary(connection, student_id)
+        assert summary["independent_correct"] == 2
+        assert summary["independent_observations"] == 1
+        assert summary["independent_correct_observations"] == 1
 
 
 @DB_REQUIRED
