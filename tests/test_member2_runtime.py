@@ -182,8 +182,8 @@ def test_policy_ladder_pause_and_report_without_model_or_false_mastery(learner, 
     independent, _ = mutate(learner, fixed_near['session'], 'next')
     fixed_independent, _ = submit(learner, independent, [pack.problems[2].reference_answer])
     report, _ = mutate(learner, fixed_independent['session'], 'finish')
-    assert (report['independent_correct'], report['assisted_correct'], report['repeat_or_near_correct']) == (1, 1, 1)
-    # Chỉ lần nộp độc lập đầu tiên của mỗi opportunity được tính; lượt sửa sau gợi ý và bài gần không tính.
+    assert (report['independent_correct'], report['assisted_correct'], report['repeat_or_near_correct']) == (2, 1, 1)
+    # Bài gần nằm trong tổng tự làm đúng nhưng không tạo bằng chứng BKT.
     assert report['valid_observations'] == 2
     assert len(report['mastery']) == 1
     assert report['mastery'][0]['evidence_count'] == 2
